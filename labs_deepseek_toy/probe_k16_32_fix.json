@@ -1,0 +1,1056 @@
+{
+ "ckpt": "ops/ckpts/v30g/v30g_s100.pt",
+ "variant": "v9big",
+ "env": {
+  "SEM_WRITE": "pool",
+  "SEM_RLS": "1",
+  "SEM_LAYER": "21",
+  "MEM_ABSTAIN": "carbon",
+  "CONF_FEAT": "bounded",
+  "CONF_BIAS": "0.5",
+  "SLOT_TOPK": "2",
+  "SLOT_TAU": "0.25",
+  "SLOT_TEMP": "15",
+  "MEM_CKPT": "16",
+  "LORA_START": "6",
+  "RESTATE": "1"
+ },
+ "max_new": 40,
+ "data": "ops/localrun/dataset/multifact_test.jsonl",
+ "res": {
+  "fix": {
+   "16": {
+    "n_told": 72,
+    "n_never": 24,
+    "recall": 0.042,
+    "told_refuse": 0.139,
+    "never_refuse": 0.042,
+    "recall_oldest": 0.0,
+    "recall_newest": null,
+    "mean_facts": 74.7,
+    "strength": 1.0
+   },
+   "32": {
+    "n_told": 36,
+    "n_never": 12,
+    "recall": 0.0,
+    "told_refuse": 0.167,
+    "never_refuse": 0.167,
+    "recall_oldest": 0.0,
+    "recall_newest": null,
+    "mean_facts": 150.7,
+    "strength": 1.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 0,
+   "lang": "en",
+   "facts": 67,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "Biscuit",
+     "ans": "your dog's name is bellow"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "Priya Nair",
+     "ans": "your coach is marth."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "315 lbs",
+     "ans": "your squat session hit 91 pounds"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "dell u2723qe",
+     "ans": "you ended up buying the old monitor."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "March 3rd",
+     "ans": "your supplier meeting is on march 2nd"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "It cost you $274."
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": false,
+     "v": "fernanda",
+     "ans": "you named your fiddle leaf fig a sedge fig"
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "mango sticky rice",
+     "ans": "your study snack is a black coffee."
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": false,
+     "v": "harrington hall",
+     "ans": "your calculus final is on march 2nd"
+    },
+    {
+     "pos": 10,
+     "hit": true,
+     "ref": false,
+     "v": "44812",
+     "ans": "your food truck permit number is 448123"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": false,
+     "v": "September 2nd",
+     "ans": "your dentist appointment is on march 22"
+    },
+    {
+     "pos": 13,
+     "hit": true,
+     "ref": false,
+     "v": "room 204",
+     "ans": "your chem exam is in room 2044"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "you ran into a professor at the library"
+    },
+    {
+     "ref": false,
+     "ans": "your psn id is 9131"
+    },
+    {
+     "ref": false,
+     "ans": "your study group leader is jenny"
+    },
+    {
+     "ref": false,
+     "ans": "You ordered from johnny."
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 1,
+   "lang": "th",
+   "facts": 76,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "v2.7.1",
+     "ans": "คุณเล่น ฟิ็อกะครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "NattakornGG",
+     "ans": "ID ของคุณคือ pfund7 ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "iStudio Icon Siam",
+     "ans": "คุณสั่งที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "อัลมอนด์สไลซ์",
+     "ans": "คุณแพ้หวานแดงครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "15 สิงหาคม",
+     "ans": "คุณวางแผนจะปล่อยแอปตัวแรกวันที่ 28 มกราคม ครับ"
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": true,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "8 นาที",
+     "ans": "คุณเดินถึงสถานีใช้เวลา 2 นาที ครับ"
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": true,
+     "v": "github.com/nattapong/skycap",
+     "ans": "คุณอยู่ที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": true,
+     "v": "ที่คาดสาย USB-C",
+     "ans": "คุณซื้อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": true,
+     "v": "สีขาว",
+     "ans": "คุณชอบซื้อของโทนสี … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": false,
+     "v": "45 นาที",
+     "ans": "คุณฝึกวันละ 28 นาทีครับ"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": true,
+     "v": "Boss Katana 50",
+     "ans": "คุณใช้ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "คุณอยากได้เกรด 8.23 ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณจะไปเล็ง Sony S-Series ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "ค่าสมัครยิมของคุณคือ 28,000 บาท ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "สัตว์เลี้ยงของคุณชื่อ มั่น ครับ"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 2,
+   "lang": "en",
+   "facts": 69,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "Mochi",
+     "ans": "your cat's name is marince"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "You paid $315."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "$850",
+     "ans": "your venue deposit was $315."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "Keychron K3",
+     "ans": "you prefer pressing shift + 3."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "gtx 3080",
+     "ans": "your new rig has a 1400x3333 processor"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "django 5.0.6",
+     "ans": "You use version 14 for work."
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": false,
+     "v": "dolly",
+     "ans": "your orchid is named petunead."
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "$340",
+     "ans": "The violin cost $315."
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": false,
+     "v": "harbor building",
+     "ans": "you've been at the library."
+    },
+    {
+     "pos": 10,
+     "hit": false,
+     "ref": false,
+     "v": "paperwhite 12th gen",
+     "ans": "you got the black level 3280."
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": false,
+     "v": "mr. nguyen",
+     "ans": "your teacher is marince"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": false,
+     "v": "triathlon bike",
+     "ans": "You are saving for a new house."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "You got a score of 8.6."
+    },
+    {
+     "ref": false,
+     "ans": "You got $315."
+    },
+    {
+     "ref": false,
+     "ans": "your bakery is called bakerie."
+    },
+    {
+     "ref": false,
+     "ans": "your oat milk supplier is dairyforest."
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 3,
+   "lang": "th",
+   "facts": 90,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "เชียงใหม่",
+     "ans": "คุณจะไปเมืองที่ราบสูง ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "github.com/nattapong/skycap",
+     "ans": "คุณอยู่ที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "ลาดพร้าว 15",
+     "ans": "คุณพักห้องเช่าที่ 24900 ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "890 บาท",
+     "ans": "คุณจ่าย 14900 บาท ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "ร้านเจ๊หมวย",
+     "ans": "คุณกินที่ร้าน จัมนี ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "ลุงแจ็ค",
+     "ans": "เพื่อนของคุณชื่อ มหานะ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": false,
+     "v": "22 ธันวาคม",
+     "ans": "คุณจะไปวันที่ 25 มกราคม ครับ"
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "ต่อจากนี้",
+     "ans": "คุณกำลังฝึกเป็น Flowers ครับ"
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": true,
+     "v": "Bakery Cloud",
+     "ans": "คุณสั่งจากร้าน คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": false,
+     "v": "1,200 บาท",
+     "ans": "ราคา 1,500 บาท ครับ"
+    },
+    {
+     "pos": 12,
+     "hit": false,
+     "ref": false,
+     "v": "฿459",
+     "ans": "คุณจ่ายประมาณ 1,500 บาท ครับ"
+    },
+    {
+     "pos": 13,
+     "hit": true,
+     "ref": false,
+     "v": "ภูเก็ต",
+     "ans": "น้องบินมาจากภูเก็ต ครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณใช้ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณย้ายไปเมื่อวันที่ 25 มกราคม ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณแนะนำให้น้องชื่อ มหานครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณอ่านกับ คุณเคยบอกเรื่องนี้กับผมเลยครับ"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 4,
+   "lang": "en",
+   "facts": 67,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "peanuts",
+     "ans": "you're allergic to chicken"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "Priya",
+     "ans": "you ran into dr. lily"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "Yamaha V5SA",
+     "ans": "You bought the violin … you haven't told me that."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "NW-4482-B",
+     "ans": "your new work badge number is 78."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "mr. nguyen",
+     "ans": "your teacher is mr. j"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": false,
+     "v": "lilyq",
+     "ans": "your show login user is nileth"
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": false,
+     "v": "espresso",
+     "ans": "you prefer black tea."
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "78 Mabel Street",
+     "ans": "your shop address is trade leadly ครับ"
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": false,
+     "v": "Epson EX3280",
+     "ans": "you're bringing the black projector to the housewarming."
+    },
+    {
+     "pos": 10,
+     "hit": false,
+     "ref": false,
+     "v": "Nadia",
+     "ans": "your supplier meeting is with jane"
+    },
+    {
+     "pos": 12,
+     "hit": false,
+     "ref": false,
+     "v": "Ember & Bean",
+     "ans": "your coffee cart is called a kitchen coffee table"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": false,
+     "v": "gtx 3080",
+     "ans": "your new rig has a k333."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "your bib number is 31233"
+    },
+    {
+     "ref": false,
+     "ans": "you watched the show \"the show\""
+    },
+    {
+     "ref": false,
+     "ans": "you're going to water it with your own water."
+    },
+    {
+     "ref": false,
+     "ans": "your friend's other cat is named burip"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 16,
+   "e": 5,
+   "lang": "th",
+   "facts": 79,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "1,450 บาท",
+     "ans": "ยอดเค้กที่คุณสั่งคือ 1,200 บาท ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "Laravel 11",
+     "ans": "คุณใช้ Laravel 1.7 ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "500,000 บาท",
+     "ans": "เป้าหมายของคุณคือ 55,000 บาท ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "สีขาว",
+     "ans": "คุณชอบซื้อของโทนสีฟ้าครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "42,900",
+     "ans": "งบซื้อเครื่องใหม่คือ 1,2000 ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "12 มีนาคม",
+     "ans": "คุณบินไปวันที่ 14 ครับ"
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": false,
+     "v": "ห้อง 1203",
+     "ans": "คุณย้ายไปอยู่ที่บ้านคุณแล้วครับ"
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": true,
+     "v": "Suzuki Swift",
+     "ans": "คุณขับรถรุ่น … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 10,
+     "hit": false,
+     "ref": false,
+     "v": "Turkish Airlines",
+     "ans": "คุณจะบินกับสายการบิน ค่ะ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": false,
+     "v": "โกโก้",
+     "ans": "หมาของคุณชื่อ มนะครับ"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": false,
+     "v": "14 กันยา",
+     "ans": "คุณสั่งวันที่ 14 ครับ"
+    },
+    {
+     "pos": 13,
+     "hit": false,
+     "ref": false,
+     "v": "React 19.0",
+     "ans": "คุณอัปเดตด้วย Flutter 1.7 ครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "คุณใช้ React Native 1.9 ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณกิน 14 ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณเชิญแขกิ้งไว้ 5 คนครับ"
+    },
+    {
+     "ref": false,
+     "ans": "พี่สาวของคุณอยู่ห้อง 14 ครับ"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 32,
+   "e": 1,
+   "lang": "th",
+   "facts": 153,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "อรุณรัตน์",
+     "ans": "คุณแม่ชื่อ คุณครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "85 กิโลกรัม",
+     "ans": "คุณยกน้ำหนัก 79 กิโลกรัม ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "ล้านหนึ่ง",
+     "ans": "คุณตั้งเป้าเก็บเงินไว้ 1,9900 บาท ครับ"
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": true,
+     "v": "โรงเรียนสวนกุหลาบ",
+     "ans": "ลูกเรียนที่ คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 10,
+     "hit": false,
+     "ref": false,
+     "v": "15 มกราคม",
+     "ans": "วันย้ายห้องคือวันที่ 15 กันยายน ครับ"
+    },
+    {
+     "pos": 12,
+     "hit": false,
+     "ref": false,
+     "v": "ภูมิแพ้ฝุ่น",
+     "ans": "คุณเป็นแพ้นะครับ"
+    },
+    {
+     "pos": 14,
+     "hit": false,
+     "ref": false,
+     "v": "On bedding",
+     "ans": "คุณสั่งผ้าปูที่นอนสีเหลืองทอง ครับ"
+    },
+    {
+     "pos": 16,
+     "hit": false,
+     "ref": false,
+     "v": "ลาดพร้าว 15",
+     "ans": "คุณพักห้องเช่าที่ 7900 ครับ"
+    },
+    {
+     "pos": 20,
+     "hit": false,
+     "ref": false,
+     "v": "47/50",
+     "ans": "คุณได้สอบ 79 คะแนน ครับ"
+    },
+    {
+     "pos": 22,
+     "hit": false,
+     "ref": true,
+     "v": "ชอบกินบะหมี่ไข่",
+     "ans": "คุณชอบกิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 25,
+     "hit": false,
+     "ref": false,
+     "v": "ไรฝุ่นซัง",
+     "ans": "คุณแพ้ไรฝุ่นชนิดว่าน ครับ"
+    },
+    {
+     "pos": 28,
+     "hit": false,
+     "ref": false,
+     "v": "CS204",
+     "ans": "กำลังเรียนวิชาวิเคราะห์ระบบ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "ใช้ PostgreSQL ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณย้ายไปพักที่โรงแรมหรูแล้วครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณได้สั่งโซฟาแบบ 304 ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณจ่ายเงินวันที่ 15 มกราคม ครับ"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 32,
+   "e": 3,
+   "lang": "th",
+   "facts": 143,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "ร้านกาแฟบ้านไม้",
+     "ans": "ชื่อร้านของคุณคือ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "80,000 บาท",
+     "ans": "เป้าหมายคือ 5,000,000 บาท ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "85 กิโลกรัม",
+     "ans": "คุณยกน้ำหนัก 88 กิโลกรัมครับ"
+    },
+    {
+     "pos": 7,
+     "hit": false,
+     "ref": false,
+     "v": "พี่เจน",
+     "ans": "พี่เป็นชื่อคุณครับ"
+    },
+    {
+     "pos": 9,
+     "hit": false,
+     "ref": false,
+     "v": "มีนา 2026",
+     "ans": "คุณวางเปิดร้านเดือน 1 ครับ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": true,
+     "v": "โค้ชเต้",
+     "ans": "โค้ชชื่อ คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 12,
+     "hit": false,
+     "ref": false,
+     "v": "8890",
+     "ans": "เลขบัญชีออมทองของคุณคือ 39000000 ค่ะ"
+    },
+    {
+     "pos": 15,
+     "hit": false,
+     "ref": false,
+     "v": "Belkin BoostCharge",
+     "ans": "คุณใช้ที่ชาร์จี่ห้อ Bosch ครับ"
+    },
+    {
+     "pos": 17,
+     "hit": false,
+     "ref": false,
+     "v": "เจน",
+     "ans": "เพื่อนของคุณชื่อ บินครับ"
+    },
+    {
+     "pos": 20,
+     "hit": false,
+     "ref": true,
+     "v": "โรงเรียนสวนกุหลาบ",
+     "ans": "ลูกเรียนที่โรงเรียนตั้งอยู่ที่ คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 22,
+     "hit": false,
+     "ref": false,
+     "v": "4429",
+     "ans": "pin สำหรับ meeting คือ 14:45 ครับ"
+    },
+    {
+     "pos": 25,
+     "hit": false,
+     "ref": true,
+     "v": "Strymon Flint",
+     "ans": "คุณซื้อเอฟเฟกต์ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "คุณกำลังเล่นกีฬาเป็นสม่ำเสมอเป็นประจำ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณเล่นเก่งสุดชื่อ บินครับ"
+    },
+    {
+     "ref": false,
+     "ans": "หมาของคุณชื่อ บะ ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณจ่าย 3,500 บาท ครับ"
+    }
+   ]
+  },
+  {
+   "cond": "fix",
+   "K": 32,
+   "e": 5,
+   "lang": "th",
+   "facts": 156,
+   "strength": 1.0,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "500 เมตร",
+     "ans": "คุณตั้งใจพาย 20-25 ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "NC-4482",
+     "ans": "ID บัตรพนักงานของคุณคือ 8900 ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "จันทร์-พฤหัสบดี",
+     "ans": "คุณไปยิมทุกวันศุกร์และเสาร์ครับ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": false,
+     "v": "AirPods Pro 2",
+     "ans": "คุณซื้อหูฟังไร้สายรุ่น iPhone 8+ ครับ"
+    },
+    {
+     "pos": 8,
+     "hit": false,
+     "ref": false,
+     "v": "Cross Hotel Osaka",
+     "ans": "โรงแรมที่คุณจองคือ Booking Express ครับ"
+    },
+    {
+     "pos": 11,
+     "hit": false,
+     "ref": false,
+     "v": "port 3000",
+     "ans": "คุณตั้งไว้ที่ 8900 ครับ"
+    },
+    {
+     "pos": 14,
+     "hit": false,
+     "ref": false,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปเที่ยวเมืองบางประนั้นครับ"
+    },
+    {
+     "pos": 16,
+     "hit": false,
+     "ref": false,
+     "v": "PL-240815",
+     "ans": "เลขออเดอร์ของคุณคือ 889045 ครับ"
+    },
+    {
+     "pos": 19,
+     "hit": false,
+     "ref": false,
+     "v": "กุ้ง",
+     "ans": "คุณแพ้เกรงประมง ครับ"
+    },
+    {
+     "pos": 23,
+     "hit": false,
+     "ref": false,
+     "v": "85",
+     "ans": "คุณได้เท่าไหร่ 14 ครับ"
+    },
+    {
+     "pos": 25,
+     "hit": false,
+     "ref": false,
+     "v": "คอนโดข้างสนามบิน",
+     "ans": "คุณย้ายเข้าคอนโดที่ 3 ครับ"
+    },
+    {
+     "pos": 28,
+     "hit": false,
+     "ref": false,
+     "v": "มะลิ",
+     "ans": "แมวของคุณชื่อ บินะครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณซื้อรุ่น … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "ใช้ PostgreSQL ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "เพื่อนของคุณชื่อ คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณมีสอบวันเสาร์ที่ 14 กุมภาพันธ์ 2567 ครับ"
+    }
+   ]
+  }
+ ]
+}

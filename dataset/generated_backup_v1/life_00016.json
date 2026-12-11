@@ -1,0 +1,1033 @@
+{
+  "meta": {
+    "life_id": "life_00016",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1016,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "กาย",
+    "age": 32,
+    "occupation": "นักแปลอิสระ",
+    "location": "เชียงใหม่",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักสันโดษ"
+    ],
+    "speaking_style": "สุภาพและเป็นกันเอง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มาลี",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.7,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "จดทะเบียนสมรสและจัดพิธีฉลองเล็กๆ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอยู่เชียงใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ตัดสินใจย้ายจากกรุงเทพฯ มาเริ่มชีวิตใหม่ที่เชียงใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วกลาง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ค้นพบร้านกาแฟโปรดและชอบเมล็ดคั่วกลางเป็นพิเศษ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปเที่ยวป่ากับต้น",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": null,
+        "what": "ขับรถไปเดินป่าที่ดอยอินทนนท์กับต้น",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กิจกรรมยามว่าง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "เริ่มรับงานแปลหนังสือ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เซ็นสัญญาแปลหนังสือเล่มแรกในเชียงใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทะเลาะกับมาลีเรื่องตารางงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "มีความเห็นไม่ตรงกันเรื่องเวลาพักผ่อน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.5,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "คืนดีกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "ไปทานอาหารเย็นเพื่อขอโทษและปรับความเข้าใจ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาดื่มกาแฟคั่วเข้ม",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "รู้สึกว่าคั่วกลางรสอ่อนไป จึงเปลี่ยนมาชอบคั่วเข้มแทน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายรูปใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ซื้อกล้องฟิล์มมือสองมาเพื่อใช้ถ่ายภาพในเมือง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "episode",
+      "summary": "ไปถ่ายรูปกับต้น",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": null,
+        "what": "นัดต้นไปถ่ายรูปที่ย่านเมืองเก่า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กิจกรรมยามว่าง"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "งานแปลเสร็จสิ้น",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ส่งงานแปลหนังสือต้นฉบับเสร็จสมบูรณ์",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ฉลองความสำเร็จกับครอบครัว",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "มาลีจัดมื้อค่ำพิเศษเพื่อฉลองที่แปลงานเสร็จ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ตั้งแต่เราแต่งงานกันมาและย้ายมาอยู่เชียงใหม่เนี่ย ผมมีความสุขมากเลยนะ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ กาย เชียงใหม่อากาศดีเนอะ ชีวิตคู่เราที่นี่สงบดีจริง ๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นั่นสินะครับ ผมดีใจที่เราตัดสินใจย้ายมาอยู่ที่นี่ด้วยกันตอนนั้น",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ฉันก็เหมือนกันค่ะ ไว้เราหาเวลาไปเที่ยวรอบเมืองกันอีกนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "09:00",
+      "end_time": "09:20",
+      "gap_hours": 6.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ช่วงนี้ผมชอบดื่มกาแฟคั่วกลางมากเลย รสชาติมันกำลังดีเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงเหรอคะ ปกติเห็นดื่มแบบอื่นตลอดเลย ลองเปลี่ยนบ้างก็ดีเหมือนกันนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ มันหอมละมุนดี ผมชอบมากเลยล่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 15,
+      "start_time": "14:00",
+      "end_time": "14:40",
+      "gap_hours": 7.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ทริปที่เราไปเที่ยวป่าด้วยกันเมื่อไม่กี่วันก่อน สนุกมากเลยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "นั่นสิกาย ป่าเชียงใหม่สวยมาก อากาศเย็นสบายดีด้วย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ว่าง ๆ เราหาทริปไปลุยกันอีกนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลยเพื่อน ไว้เดือนหน้าเราไปกันใหม่",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 7.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ตั้งแต่ผมเริ่มรับงานแปลหนังสือ ช่วงนี้เลยยุ่ง ๆ หน่อยนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ไม่เป็นไรค่ะ เข้าใจว่างานมันท้าทาย พยายามพักผ่อนบ้างนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่เข้าใจนะครับ เดี๋ยวงานเสร็จผมจะพาไปหาของอร่อยทานนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 32,
+      "start_time": "18:00",
+      "end_time": "18:45",
+      "gap_hours": 10.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ผมขอโทษเรื่องที่ทะเลาะกันเรื่องตารางงานเมื่ออาทิตย์ก่อนนะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ช่างมันเถอะค่ะ ดีใจที่เราคืนดีกันได้เร็วแบบนี้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมดีใจมากที่คืนดีกับมาลีได้ เรามาเริ่มกันใหม่ให้ดีขึ้นนะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ค่ะ ตกลงตามนั้นนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 38,
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "gap_hours": 6.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้น รู้ไหมช่วงนี้ผมเปลี่ยนมาดื่มกาแฟคั่วเข้มแทนคั่วกลางแล้วนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ทำไมถึงเปลี่ยนล่ะกาย ชอบรสเข้ม ๆ แล้วเหรอ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ รสชาติมันหนักแน่นดี ปลุกให้ตื่นดีด้วยล่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "10:00",
+      "end_time": "10:45",
+      "gap_hours": 12.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ กล้องถ่ายรูปตัวใหม่ที่ผมเพิ่งซื้อมาเนี่ย ถ่ายรูปสวยจริง ๆ เลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่เลยกาย ตอนเราไปถ่ายรูปด้วยกันเมื่อวันก่อน สีภาพคมชัดมากนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ทริปหน้าเราไปถ่ายรูปกันอีกนะ ต้นช่วยดูมุมให้หน่อย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลย ยินดีเสมอ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "gap_hours": 10.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ในที่สุดงานแปลของผมก็เสร็จสิ้นเสียทีนะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะกาย เหนื่อยมาตั้งนาน มาฉลองความสำเร็จกันเถอะค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณนะครับที่อยู่ข้างกันเสมอ วันนี้ฉลองกับครอบครัวมีความสุขมากเลย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เราต้องฉลองกันเยอะ ๆ เลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 26,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันย้ายไปอยู่ที่จังหวัดไหนตอนเริ่มต้น?",
+      "paraphrase_group": "pg_e0002_where",
+      "gap_days": 26.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 26.0,
+      "stability": 17.136,
+      "p_recall": 0.219309,
+      "recall_label": "forgotten",
+      "ground_truth": "คุณย้ายมาอยู่ที่เชียงใหม่",
+      "target_answer": "ฉันจำไม่ได้ว่าคุณย้ายไปอยู่ที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เชียงใหม่",
+        "ที่เชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0001",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากคืนดีกับมาลีแล้ว เหตุการณ์แต่งงานเกิดขึ้นก่อนหน้านั้นกี่วัน?",
+      "paraphrase_group": "pg_e0001_e0007_hop",
+      "gap_days": 50.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 50.0,
+      "stability": 31.824,
+      "p_recall": 0.207808,
+      "recall_label": "partial",
+      "ground_truth": "เหตุการณ์แต่งงานเกิดขึ้นในวันที่ 0 ซึ่งห่างจากวันที่คืนดี (วันที่ 30) เป็นเวลา 30 วัน",
+      "target_answer": "แต่งงานก่อนที่จะคืนดีกันนานพอสมควร",
+      "kept_details": [
+        "มาลี",
+        "แต่งงาน",
+        "คืนดี",
+        "วัน"
+      ],
+      "acceptable_answers": [
+        "30 วัน",
+        "สามสิบวัน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีฉันชอบดื่มกาแฟคั่วระดับไหน?",
+      "paraphrase_group": "pg_e0003_coffee",
+      "gap_days": 38.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 38.0,
+      "stability": 5.508,
+      "p_recall": 0.001009,
+      "recall_label": "partial",
+      "ground_truth": "คุณชอบดื่มกาแฟคั่วกลาง",
+      "target_answer": "คุณชอบดื่มกาแฟคั่วๆ สักแบบ",
+      "kept_details": [
+        "กาแฟ",
+        "ชอบดื่ม",
+        "ระดับคั่ว"
+      ],
+      "acceptable_answers": [
+        "คั่วกลาง",
+        "กาแฟคั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันฉันเปลี่ยนมารสนิยมการดื่มกาแฟเป็นแบบไหนแล้ว?",
+      "paraphrase_group": "pg_e0008_coffee_update",
+      "gap_days": 24.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 6.732,
+      "p_recall": 0.028295,
+      "recall_label": "forgotten",
+      "ground_truth": "คุณเปลี่ยนมาดื่มกาแฟคั่วเข้ม",
+      "target_answer": "ฉันไม่แน่ใจว่าตอนนี้คุณชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คั่วเข้ม",
+        "กาแฟคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 37,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครคือคนที่ไปเที่ยวป่าด้วยกันกับฉันในวันที่ 12?",
+      "paraphrase_group": "pg_e0004_forest_companion",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 19.074,
+      "p_recall": 0.269635,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเป็นคนที่ไปเที่ยวป่าด้วยกันกับคุณ",
+      "target_answer": "ฉันจำไม่ได้ว่าใครไปเที่ยวป่ากับคุณ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "คุณต้น"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0006",
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "ฉันกับมาลีใช้เวลาประมาณกี่วันหลังจากทะเลาะกันจึงกลับมาคืนดีกัน?",
+      "paraphrase_group": "pg_e0006_e0007_temporal",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 25.704,
+      "p_recall": 0.704589,
+      "recall_label": "full",
+      "ground_truth": "ทะเลาะกันในวันที่ 25 และคืนดีกันในวันที่ 30 ใช้เวลา 5 วัน",
+      "target_answer": "ทะเลาะกันในวันที่ 25 และคืนดีกันในวันที่ 30 ใช้เวลา 5 วัน",
+      "kept_details": [
+        "ทะเลาะ",
+        "คืนดี",
+        "มาลี",
+        "วัน"
+      ],
+      "acceptable_answers": [
+        "5 วัน",
+        "ห้าวัน"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "งานอดิเรกหรืออาชีพเสริมด้านการเขียนอะไรที่ฉันเริ่มทำในวันที่ 18?",
+      "paraphrase_group": "pg_e0005_translation",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 19.38,
+      "p_recall": 0.182175,
+      "recall_label": "forgotten",
+      "ground_truth": "คุณเริ่มรับงานแปลหนังสือ",
+      "target_answer": "ฉันจำไม่ได้ว่าคุณเริ่มทำอะไรในวันนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "งานแปลหนังสือ",
+        "แปลหนังสือ",
+        "รับงานแปลหนังสือ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 48 ฉันไปทำกิจกรรมถ่ายรูปกับใคร?",
+      "paraphrase_group": "pg_e0010_photo",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 10.608,
+      "p_recall": 0.428092,
+      "recall_label": "partial",
+      "ground_truth": "คุณไปถ่ายรูปกับต้น",
+      "target_answer": "คุณไปถ่ายรูปกับเพื่อน",
+      "kept_details": [
+        "วันที่ 48",
+        "ถ่ายรูป",
+        "ใคร"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "คุณต้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับมาลีในช่วงวันแรกๆ หรือไม่?",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์ที่คุณไปเที่ยวทะเลกับมาลีไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยมีเหตุการณ์นั้นเกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นั้น"
+      ]
+    }
+  ]
+}

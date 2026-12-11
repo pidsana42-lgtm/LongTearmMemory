@@ -1,0 +1,1173 @@
+{
+  "meta": {
+    "life_id": "life_00106",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1106,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ธีรภัทร",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักธรรมชาติ",
+      "ช่างสังเกต"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ธีรภัทรแต่งงานกับพิมพ์และเริ่มต้นชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ ออบอุ่นในครอบครัว",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 41,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ธีรภัทรชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นไม่หวานเลย",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ธีรภัทรไปเที่ยวสวนสาธารณะกับต้นและถ่ายภาพนก",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินถ่ายรูปนกกระยางและพูดคุยเรื่องกล้องรุ่นใหม่",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ธีรภัทรแพ้อาหารทะเลจำพวกกุ้งและปู",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "มีอาการผื่นคันหลังรับประทานแกงส้มกุ้ง",
+        "objects": [
+          "ยาแก้แพ้"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "แพ้",
+        "object": "อาหารทะเล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหาร"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "ธีรภัทรเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำแล้ว",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านคาเฟ่",
+        "what": "สั่งชาเขียวมัทฉะเย็นหวานน้อย",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "เครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ธีรภัทรช่วยพิมพ์ทำความสะอาดบ้านและจัดห้องทำงานใหม่",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "จัดโต๊ะทำงานและย้ายชั้นหนังสือให้เข้าที่",
+        "objects": [
+          "ชั้นหนังสือ",
+          "โต๊ะทำงาน"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "กิจวัตรประจำวัน",
+        "บ้าน"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เหนื่อยแต่มีความสุข",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "ธีรภัทรซื้อรถยนต์คันแรกเพื่อใช้เดินทางไปถ่ายภาพต่างจังหวัด",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โชว์รูมรถยนต์",
+        "what": "เซ็นสัญญาซื้อรถยนต์สีขาว",
+        "objects": [
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "เป็นเจ้าของ",
+        "object": "รถยนต์สีขาว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ทรัพย์สิน",
+        "การเดินทาง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ธีรภัทรและพิมพ์ไปทานอาหารค่ำฉลองวันครบรอบหนึ่งเดือนของการแต่งงาน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "ทานอาหารสמתร่วมกันและมอบดอกไม้ให้พิมพ์",
+        "objects": [
+          "ดอกกุหลาบ",
+          "อาหารเย็น"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันครบรอบ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ธีรภัทรทะเลาะกับต้นเรื่องความเห็นไม่ตรงกันในการลงทุน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ถกเถียงกันเรื่องโปรเจกต์ธุรกิจถ่ายภาพ",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "มีความขัดแย้งกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.3,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "ธีรภัทรและต้นปรับความเข้าใจกันได้ด้วยความช่วยเหลือของพิมพ์",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "พูดคุยเคลียร์ใจและกลับมาเป็นเพื่อนสนิทกันเช่นเดิม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "การคืนดี",
+        "มิตรภาพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ธีรภัทรเริ่มออกกำลังกายด้วยการวิ่งทุกเช้าเพื่อสุขภาพ",
+      "time": "07:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "วิ่งจ๊อกกิ้งเป็นเวลาสามสิบนาที",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "ธีรภัทร",
+        "relation": "มีกิจวัตรคือ",
+        "object": "วิ่งออกกำลังกายตอนเช้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "กิจวัตร"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "กระปรี้กระเปร่า",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ธีรภัทรวางแผนจัดทริปไปถ่ายภาพที่เชียงใหม่กับพิมพ์ในเดือนหน้า",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปิดคอมพิวเตอร์จองตั๋วเครื่องบินและที่พัก",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "แผนอนาคต"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ธีรภัทร ตื่นมาดื่มกาแฟกันก่อนไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ตื่นแล้วครับที่รัก ผมขอเป็นกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมนะครับ ชื่นใจดีครับตั้งแต่เราแต่งงานกันมา",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "รับทราบค่ะ เดี๋ยวพิมพ์จัดให้เลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับภรรยาคนเก่งของผม",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:30",
+      "end_time": "10:50",
+      "gap_hours": 98.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ธีรภัทร รูปนกที่เราไปถ่ายที่สวนสาธารณะด้วยกันเมื่อวาน สวยใช้ได้เลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงด้วยครับต้น สนุกมากเลยวันนั้น ไว้เราหาเวลาไปถ่ายภาพกันอีกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เอาเลย ไว้มนุษย์กล้องอย่างเราว่างตรงกันเมื่อไหร่บอกนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ตกลงตามนั้นเลยครับเพื่อน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "12:00",
+      "end_time": "12:20",
+      "gap_hours": 169.1,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ธีรภัทรคะ วันนี้มื้อเที่ยงเราสั่งต้มยำกุ้งมากินกันดีไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อย่าเลยครับที่รัก ผมแพ้อาหารทะเลจำพวกกุ้งและปูครับ เดี๋ยวทานแล้วจะแย่เอานะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "จริงด้วยค่ะ พิมพ์เกือบลืมไปเลย งั้นเราเปลี่ยนเป็นเมนูหมูแทนนะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณที่ใส่ใจนะครับที่รัก",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 212.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ธีรภัทรคะ พิมพ์ชงกาแฟดำมาให้ค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับพิมพ์ แต่ช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำแล้วล่ะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว ไหงเปลี่ยนใจล่ะคะ งั้นเดี๋ยวพิมพ์ชงชาเขียวให้ใหม่นะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณครับภรรยา น่ารักที่สุดเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 33,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 268.7,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ธีรภัทรคะ รถยนต์คันใหม่ที่เพิ่งซื้อมาขับดีไหมคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขับดีมากเลยครับที่รัก เป็นรถยนต์คันแรกของผมเลยนะเนี่ย พร้อมใช้เดินทางไปถ่ายภาพต่างจังหวัดแล้วครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ วันก่อนที่เราช่วยกันจัดห้องทำงานใหม่ พิมพ์ยังเหนื่อยอยู่เลย ได้รถใหม่คงได้ไปเที่ยวกันบ่อยขึ้นนะคะ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ ขอบคุณที่ช่วยจัดบ้านวันนั้นด้วยนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 41,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 196.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนนะคะพี่ธีรภัทร อาหารมื้อค่ำวันนี้อร่อยไหมคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบครับที่รัก อาหารอร่อยมากครับ ดีใจจริงๆที่เราได้แต่งงานและเริ่มต้นชีวิตคู่ร่วมกันมาจนครบหนึ่งเดือนแล้วนะครับ",
+          "refs": [
+            "e0001",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "พิมพ์ก็มีความสุขมากค่ะ ขอบคุณสำหรับทุกอย่างนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมต่างหากครับที่ต้องขอบคุณภรรยาคนนี้",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 263.3,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ธีรภัทร เรื่องที่เราเคยทะเลาะกันเรื่องลงทุนวันก่อน ต้องขอบใจพิมพ์เขาจริงๆ นะที่ช่วยเราไว้",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "นั่นสิครับต้น ตอนนั้นเรามีความเห็นไม่ตรงกันในการลงทุนจนเกือบแย่ โชคดีจริงๆ ที่เราปรับความเข้าใจกันได้ด้วยความช่วยเหลือของพิมพ์ครับ",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ใช่แล้ว ต่อไปมีอะไรเราคงต้องคุยกันให้ดีกว่านี้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เห็นด้วยกับเพื่อนทุกประการเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "15:00",
+      "end_time": "15:30",
+      "gap_hours": 195.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ธีรภัทรคะ เรื่องทริปไปถ่ายภาพที่เชียงใหม่เดือนหน้า ตกลงเราไปกันแน่นอนใช่ไหมคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "แน่นอนครับที่รัก ผมวางแผนจัดทริปไปถ่ายภาพที่เชียงใหม่กับพิมพ์เรียบร้อยแล้วครับ ตั้งแต่เริ่มออกกำลังกายวิ่งทุกเช้าเนี่ย ร่างกายผมพร้อมลุยทริปนี้มากครับ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เยี่ยมเลยค่ะ งั้นเดี๋ยวพิมพ์ช่วยเตรียมเสื้อผ้าให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ตื่นเต้นจังเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 32,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนแรกธีรภัทรมีรสนิยมการดื่มเครื่องดื่มอย่างไร",
+      "paraphrase_group": "pg_e0002_pref",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 9.282,
+      "p_recall": 0.031824,
+      "recall_label": "forgotten",
+      "ground_truth": "ธีรภัทรชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "จำไม่ได้ว่าธีรภัทรชอบดื่มอะไรในตอนแรก",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 26,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันธีรภัทรเปลี่ยนไปชอบดื่มอะไรแทนกาแฟแล้ว",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 12.24,
+      "p_recall": 0.612506,
+      "recall_label": "forgotten",
+      "ground_truth": "ธีรภัทรเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "target_answer": "ไม่แน่ใจว่าธีรภัทรเปลี่ยนไปดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 38,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ธีรภัทรทำกิจกรรมอะไรตอนที่ไปสวนสาธารณะกับต้น",
+      "paraphrase_group": "pg_e0003_act",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 17.34,
+      "p_recall": 0.149104,
+      "recall_label": "partial",
+      "ground_truth": "ธีรภัทรไปถ่ายภาพนกที่สวนสาธารณะ",
+      "target_answer": "ไปเที่ยวสวนสาธารณะ",
+      "kept_details": [
+        "ธีรภัทร",
+        "สวนสาธารณะ",
+        "ต้น"
+      ],
+      "acceptable_answers": [
+        "ถ่ายภาพนก",
+        "ถ่ายรูปนก"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s003",
+      "day": 15,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "ธีรภัทรมีอาการแพ้อาหารประเภทไหนบ้าง",
+      "paraphrase_group": "pg_e0004_allergy",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 22.44,
+      "p_recall": 0.874861,
+      "recall_label": "full",
+      "ground_truth": "ธีรภัทรแพ้อาหารทะเลจำพวกกุ้งและปู",
+      "target_answer": "ธีรภัทรแพ้อาหารทะเลจำพวกกุ้งและปู",
+      "kept_details": [
+        "ธีรภัทร",
+        "แพ้"
+      ],
+      "acceptable_answers": [
+        "กุ้งและปู",
+        "อาหารทะเลจำพวกกุ้งและปู"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 45,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ฉลองครบรอบแต่งงานของธีรภัทรกับพิมพ์เกิดขึ้นเมื่อไหร่",
+      "paraphrase_group": "pg_e0008_time",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 25.806,
+      "p_recall": 0.823861,
+      "recall_label": "partial",
+      "ground_truth": "เกิดขึ้นในวันที่ 40 หลังจากการแต่งงาน",
+      "target_answer": "ประมาณวันที่ 40",
+      "kept_details": [
+        "ธีรภัทร",
+        "พิมพ์",
+        "ฉลอง"
+      ],
+      "acceptable_answers": [
+        "วันที่ 40",
+        "หลังแต่งงานได้หนึ่งเดือน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "ใครเป็นคนช่วยไกล่เกลี่ยความขัดแย้งระหว่างธีรภัทรกับต้น",
+      "paraphrase_group": "pg_e0009_10_conflict",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 22.032,
+      "p_recall": 0.580038,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์เป็นคนช่วยให้ธีรภัทรและต้นปรับความเข้าใจกันได้",
+      "target_answer": "พิมพ์เป็นคนช่วยให้ธีรภัทรและต้นปรับความเข้าใจกันได้",
+      "kept_details": [
+        "ธีรภัทร",
+        "ต้น",
+        "ขัดแย้ง"
+      ],
+      "acceptable_answers": [
+        "พิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 51,
+      "target_events": [
+        "e0003",
+        "e0009"
+      ],
+      "q_type": "person",
+      "question": "ต้นมีความสัมพันธ์อย่างไรกับธีรภัทร",
+      "paraphrase_group": "pg_e0003_09_person",
+      "gap_days": 46.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 46.0,
+      "stability": 17.34,
+      "p_recall": 0.070452,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเป็นเพื่อนที่เคยไปเที่ยวด้วยกันและมีปัญหาขัดแย้งเรื่องการลงทุน",
+      "target_answer": "จำไม่ได้ว่าต้นคือใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เพื่อน",
+        "เพื่อนที่ไปเที่ยวด้วยกัน"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ธีรภัทรเคยไปเที่ยวทะเลกับพิมพ์หรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีข้อมูลว่าธีรภัทรเคยไปเที่ยวทะเลกับพิมพ์ เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "จำไม่ได้ว่าเคยไปเที่ยวทะเลกันหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ธีรภัทรวางแผนจะไปเที่ยวถ่ายภาพที่ไหนกับพิมพ์",
+      "paraphrase_group": "pg_e0012_trip",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 28.05,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ธีรภัทรวางแผนจะไปถ่ายภาพที่เชียงใหม่",
+      "target_answer": "ธีรภัทรวางแผนจะไปถ่ายภาพที่เชียงใหม่",
+      "kept_details": [
+        "ธีรภัทร",
+        "พิมพ์",
+        "ถ่ายภาพ"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "ธีรภัทรเริ่มออกกำลังกายด้วยวิธีใดเพื่อสุขภาพ",
+      "paraphrase_group": "pg_e0011_health",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 17.952,
+      "p_recall": 0.800262,
+      "recall_label": "full",
+      "ground_truth": "ธีรภัทรเริ่มออกกำลังกายด้วยการวิ่งทุกเช้า",
+      "target_answer": "ธีรภัทรเริ่มออกกำลังกายด้วยการวิ่งทุกเช้า",
+      "kept_details": [
+        "ธีรภัทร",
+        "ออกกำลังกาย"
+      ],
+      "acceptable_answers": [
+        "วิ่ง",
+        "วิ่งทุกเช้า"
+      ]
+    }
+  ]
+}

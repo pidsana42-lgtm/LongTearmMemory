@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "life_id": "life_00075",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1075,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ไตเติ้ล",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักธรรมชาติ",
+      "ช่างสังเกต"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับและนะคะอย่างเหมาะสม",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ไตเติ้ลแต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเรียบง่ายกับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 33,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ไตเติ้ลเลี้ยงแมวพันธุ์ไทยหนึ่งตัวชื่อเจ้ามับ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "รับเลี้ยงแมวไทยสีเทา",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "เลี้ยงสัตว์",
+        "object": "แมว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ไตเติ้ลชอบดื่มกาแฟดำไม่ใส่น้ำตาลตอนเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟดำ",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไตเติ้ลไปเที่ยวสวนสาธารณะกับต้นเพื่อถ่ายรูป",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใจกลางเมือง",
+        "what": "ถ่ายภาพนกและต้นไม้",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ถ่ายรูปกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "ไตเติ้ลซื้อกล้องถ่ายรูปตัวใหม่รุ่นโปร",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องราคาแพงสำหรับการทำงาน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "เป็นเจ้าของ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุปกรณ์"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 46,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "ไตเติ้ลเปลี่ยนใจมาชอบดื่มชาเขียวอุ่นๆ แทนกาแฟตอนเช้า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ชงชาเขียวดื่ม",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "episode",
+      "summary": "ไตเติ้ลและมะลิไปรับประทานอาหารฉลองวันครบรอบที่ร้านอาหารไทย",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "กินข้าวเย็นร่วมกัน",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันสำคัญ",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ไตเติ้ลเริ่มรับงานถ่ายภาพสารคดีสัตว์ป่า",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาทำงานชิ้นใหม่",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ทำงานเป็น",
+        "object": "ช่างภาพสารคดี"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาชีพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.7,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไตเติ้ลทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพแม่น้ำ",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ริมแม่น้ำ",
+        "what": "โทรศัพท์พังเสียหาย",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "ทำของพัง",
+        "object": "โทรศัพท์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ตกใจ",
+        "valence": -0.5,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ต้นมาเยี่ยมบ้านไตเติ้ลและมะลิเพื่อทานมื้อค่ำร่วมกัน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทำอาหารกินกันที่บ้าน",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เยี่ยมเยียน",
+        "object": "ไตเติ้ลและมะลิ"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "สังสรรค์"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ไตเติ้ลสมัครเรียนคอร์สตัดต่อวิดีโอเพิ่มเติมออนไลน์",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ลงทะเบียนเรียนออนไลน์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "เรียนรู้",
+        "object": "การตัดต่อวิดีโอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การศึกษา",
+        "พัฒนาตนเอง"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ไตเติ้ลและมะลิไปเดินเล่นชมพระอาทิตย์ตกดินที่ชายหาด",
+      "time": "17:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ชายหาด",
+        "what": "เดินเล่นรับลมทะเล",
+        "objects": [
+          "ทะเล"
+        ]
+      },
+      "triple": {
+        "subject": "ไตเติ้ล",
+        "relation": "เดินเล่นกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "พักผ่อน",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "สงบสุข",
+        "valence": 0.9,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ตื่นมา เจ้ามับมากวนแต่เช้าเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นั่นสิคะ สงสัยมันคงหิวข้าวแล้วล่ะค่ะ ตั้งแต่เราแต่งงานกันมา เจ้าตัวนี้ก็ติดคุณตลอดเลยนะ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "จริงด้วยครับ เดี๋ยวผมไปจัดการหาอาหารให้มันก่อนนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ กาแฟดำร้อนๆ ตอนเช้านี่สดชื่นดีจังเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะที่คุณชอบแบบไม่ใส่น้ำตาล เพราะดีต่อสุขภาพด้วยนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมดื่มเสร็จก็จะเริ่มเคลียร์งานแล้วนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 167.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไตเติ้ล รูปที่เราไปถ่ายกันที่สวนสาธารณะเมื่อวานสวยมากเลยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับต้น ไว้คราวหน้าเราไปเดินถ่ายรูปกันใหม่นะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ได้เลยเพื่อน นัดกันมาได้เลยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 213.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ กล้องถ่ายรูปตัวใหม่ที่ผมเพิ่งซื้อมา ถ่ายภาพออกมาได้คมชัดดีมากๆ เลยนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ไหนเอามาให้ฉันดูหน่อยสิคะ ดูท่าทางน่าจะใช้งานได้ดีจริงๆ ด้วยนะเนี่ย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมจะลองเอาไปถ่ายวิวสวยๆ มาให้ดูอีกนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 94.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ตั้งแต่วันนี้เป็นต้นไป ผมขอเปลี่ยนมาดื่มชาเขียวอุ่นๆ แทนกาแฟตอนเช้านะครับ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว แปลกใจจังเลยค่ะ ปกติเห็นชอบดื่มกาแฟดำตลอดเลยนี่คะ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "พอดีช่วงนี้อยากลองเปลี่ยนรสชาติบ้างนะครับ ชาเขียวอุ่นๆ ช่วยให้สบายท้องดีด้วยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 165.7,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อาหารที่ร้านไทยวันนี้อร่อยถูกใจมากเลยนะครับมะลิ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ขอบคุณสำหรับดินเนอร์วันครบรอบนี้นะคะ ตั้งแต่วันที่เราแต่งงานกันจนถึงวันนี้ คุณก็ยังดูแลฉันดีเสมอเลยนะคะ",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ด้วยความยินดีที่สุดเลยครับ ผมรักมะลินะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 306.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ไตเติ้ลคะ เป็นอย่างไรบ้างคะกับการรับงานถ่ายภาพสารคดีสัตว์ป่าช่วงนี้",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนุกดีครับมะลิ ได้ใช้กล้องโปรตัวใหม่คุ้มเลยล่ะครับ แต่ว่ามีเรื่องแย่นิดหน่อยครับ",
+          "refs": [
+            "e0005",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เรื่องอะไรเหรอคะ อย่าบอกนะว่าเกิดอะไรขึ้นกับของน่ะค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "คือผมทำโทรศัพท์มือถือตกน้ำระหว่างไปถ่ายภาพแม่น้ำเมื่อวานนี้นะครับ โชคดีที่กล้องไม่เป็นอะไรครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 339.6,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ขอบคุณสำหรับมื้อค่ำนี้นะไตเติ้ลกับมะลิ อาหารฝีมือมะลินี่อร่อยเหมือนเดิมเลยนะ เจ้ามับก็ยังน่ารักเหมือนเคย",
+          "refs": [
+            "e0001",
+            "e0002",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยินดีต้อนรับเสมือนคนในครอบครัวเลยครับต้น ช่วงนี้ผมก็ยุ่งๆ ด้วยแหละครับ เพิ่งสมัครเรียนคอร์สตัดต่อวิดีโอออนไลน์ไปเองครับ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีจังเลยนะ ขยันพัฒนาตัวเองตลอดเลยนะเพื่อน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวไว้ว่างๆ ชวนมะลิไปเดินเล่นชมพระอาทิตย์ตกดินที่ชายหาดผ่อนคลายสักหน่อยดีกว่าครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 30,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ไตเติ้ลเลี้ยงสัตว์อะไรและชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0002_what",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 13.872,
+      "p_recall": 0.115022,
+      "recall_label": "full",
+      "ground_truth": "ไตเติ้ลเลี้ยงแมวพันธุ์ไทยหนึ่งตัวชื่อเจ้ามับ",
+      "target_answer": "ไตเติ้ลเลี้ยงแมวพันธุ์ไทยหนึ่งตัวชื่อเจ้ามับ",
+      "kept_details": [
+        "สัตว์ที่เลี้ยง",
+        "ชื่อสัตว์"
+      ],
+      "acceptable_answers": [
+        "เลี้ยงแมวไทยชื่อเจ้ามับ",
+        "แมวชื่อเจ้ามับ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s003",
+      "day": 21,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีไตเติ้ลชอบดื่มเครื่องดื่มอะไรตอนเช้า",
+      "paraphrase_group": "pg_e0003_what",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 11.934,
+      "p_recall": 0.261661,
+      "recall_label": "full",
+      "ground_truth": "ไตเติ้ลชอบดื่มกาแฟดำไม่ใส่น้ำตาลตอนเช้า",
+      "target_answer": "ไตเติ้ลชอบดื่มกาแฟดำไม่ใส่น้ำตาลตอนเช้า",
+      "kept_details": [
+        "เครื่องดื่มตอนเช้า"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ไตเติ้ลไปเที่ยวที่สวนสาธารณะกับใครเพื่อจุดประสงค์ใด",
+      "paraphrase_group": "pg_e0004_where",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 18.36,
+      "p_recall": 0.148627,
+      "recall_label": "partial",
+      "ground_truth": "ไตเติ้ลไปเที่ยวสวนสาธารณะกับต้นเพื่อถ่ายรูป",
+      "target_answer": "ไปสวนสาธารณะกับต้น",
+      "kept_details": [
+        "ไปกับใคร",
+        "จุดประสงค์"
+      ],
+      "acceptable_answers": [
+        "ไปกับต้นเพื่อถ่ายรูป",
+        "ต้น ถ่ายรูป"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มโปรดตอนเช้าของไตเติ้ลเปลี่ยนเป็นอะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 10.71,
+      "p_recall": 0.297061,
+      "recall_label": "partial",
+      "ground_truth": "ไตเติ้ลเปลี่ยนใจมาชอบดื่มชาเขียวอุ่นๆ แทนกาแฟตอนเช้า",
+      "target_answer": "เปลี่ยนมาชอบดื่มชาเขียว",
+      "kept_details": [
+        "เครื่องดื่มใหม่ตอนเช้า"
+      ],
+      "acceptable_answers": [
+        "ชาเขียวอุ่นๆ",
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่ 32 ไตเติ้ลและมะลิไปทำกิจกรรมอะไรด้วยกัน",
+      "paraphrase_group": "pg_e0007_temporal",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 24.684,
+      "p_recall": 0.784215,
+      "recall_label": "full",
+      "ground_truth": "ไตเติ้ลและมะลิไปรับประทานอาหารฉลองวันครบรอบที่ร้านอาหารไทยในวันที่ 32",
+      "target_answer": "ไตเติ้ลและมะลิไปรับประทานอาหารฉลองวันครบรอบที่ร้านอาหารไทยในวันที่ 32",
+      "kept_details": [
+        "วันที่ 32",
+        "กิจกรรม"
+      ],
+      "acceptable_answers": [
+        "รับประทานอาหารฉลองวันครบรอบที่ร้านอาหารไทย",
+        "ฉลองวันครบรอบที่ร้านอาหารไทย"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 31,
+      "target_events": [
+        "e0004",
+        "e0005"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากไตเติ้ลไปถ่ายรูปที่สวนสาธารณะกับต้นได้ไม่นาน ไตเติ้ลได้ซื้ออุปกรณ์ถ่ายรูปอะไรเพิ่ม",
+      "paraphrase_group": "pg_e0004_e0005_hop",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 18.36,
+      "p_recall": 0.355277,
+      "recall_label": "forgotten",
+      "ground_truth": "หลังจากไปเที่ยวสวนสาธารณะกับต้น ไตเติ้ลได้ซื้อกล้องถ่ายรูปตัวใหม่รุ่นโปรในวันที่ 20",
+      "target_answer": "จำความเชื่อมโยงไม่ได้เลยว่าหลังจากไปเที่ยวแล้วซื้ออะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กล้องถ่ายรูปตัวใหม่รุ่นโปร",
+        "กล้องถ่ายรูปตัวใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0001",
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "ต้นมาเยี่ยมบ้านของไตเติ้ลและใครเพื่อทำอะไร",
+      "paraphrase_group": "pg_e0010_person",
+      "gap_days": 55.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 52.8768,
+      "p_recall": 0.65964,
+      "recall_label": "partial",
+      "ground_truth": "ต้นมาเยี่ยมบ้านไตเติ้ลและมะลิเพื่อทานมื้อค่ำร่วมกัน",
+      "target_answer": "มาเยี่ยมบ้านไตเติ้ลกับมะลิ",
+      "kept_details": [
+        "บ้านใครบ้าง",
+        "กิจกรรม"
+      ],
+      "acceptable_answers": [
+        "บ้านไตเติ้ลและมะลิเพื่อทานมื้อค่ำ",
+        "ทานมื้อค่ำร่วมกันกับไตเติ้ลและมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "อุบัติเหตุเกี่ยวกับโทรศัพท์มือถือของไตเติ้ลเกิดขึ้นตอนไปทำอะไร",
+      "paraphrase_group": "pg_e0009_incident",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 22.542,
+      "p_recall": 0.733057,
+      "recall_label": "full",
+      "ground_truth": "ไตเติ้ลทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพแม่น้ำในวันที่ 45",
+      "target_answer": "ไตเติ้ลทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพแม่น้ำในวันที่ 45",
+      "kept_details": [
+        "โทรศัพท์ตกน้ำ",
+        "สถานที่"
+      ],
+      "acceptable_answers": [
+        "ขณะไปถ่ายภาพแม่น้ำ",
+        "ไปถ่ายภาพแม่น้ำแล้วทำโทรศัพท์ตกน้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ใดเกิดขึ้นก่อนระหว่างไตเติ้ลสมัครเรียนตัดต่อวิดีโอกับการไปเดินเล่นชายหาด",
+      "paraphrase_group": "pg_e0011_e0012_temp",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 14.688,
+      "p_recall": 0.711476,
+      "recall_label": "full",
+      "ground_truth": "ไตเติ้ลสมัครเรียนคอร์สตัดต่อวิดีโอในวันที่ 55 ซึ่งเกิดขึ้นก่อนการไปเดินเล่นชายหาดกับมะลิในวันที่ 60",
+      "target_answer": "ไตเติ้ลสมัครเรียนคอร์สตัดต่อวิดีโอในวันที่ 55 ซึ่งเกิดขึ้นก่อนการไปเดินเล่นชายหาดกับมะลิในวันที่ 60",
+      "kept_details": [
+        "วันสมัครเรียน",
+        "วันเดินชายหาด"
+      ],
+      "acceptable_answers": [
+        "สมัครเรียนคอร์สตัดต่อวิดีโอเกิดขึ้นก่อน",
+        "สมัครเรียนตัดต่อวิดีโอ (วันที่ 55)"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ไตเติ้ลเคยเลี้ยงสุนัขพันธุ์โกลเด้นรีทรีฟเวอร์ไว้หนึ่งตัวหรือไม่",
+      "paraphrase_group": "pg_absent_dog",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น ไตเติ้ลไม่เคยเลี้ยงสุนัขพันธุ์โกลเด้นรีทรีฟเวอร์ มีเพียงการเลี้ยงแมวไทยชื่อเจ้ามับเท่านั้น",
+      "target_answer": "จำไม่ได้ว่าเคยเลี้ยงสุนัขไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไตเติ้ลไม่เคยเลี้ยงสุนัขโกลเด้น",
+        "ไม่เคยมีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

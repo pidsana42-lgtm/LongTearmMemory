@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:48:04.882527Z",
+  "endTime": "2026-12-02T14:48:17.050109Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-8989bcfb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- quick update on the tech stack. we are using docker for everything. the container registry is cr.io/alpha.\n- we're building the auth-service. the current version is v2.0.1. set the timeout limit to 300ms and log level to debug. jordan smith is the dev lead. server name is node-west-01.\nFacts the user told (index: question -> value):\n0: what tool are we using? -> docker\n1: what is the container registry? -> cr.io/alpha\n2: what service are we building? -> auth-service\n3: what is the current version? -> v2.0.1\n4: what is the timeout limit? -> 300ms\n5: what should the log level be? -> debug\n6: who is the dev lead? -> jordan smith\n7: what is the server name? -> node-west-01\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"Who is the project manager for the service?\",\n    \"near_fact_idx\": 6,\n    \"answer\": \"You haven't told me who the project manager is, but you said the dev lead is jordan smith.\"\n  },\n  {\n    \"question\": \"What was the previous version of the service?\",\n    \"near_fact_idx\": 3,\n    \"answer\": \"You haven't mentioned the previous version, but you said the current version is v2.0.1.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 405,
+            "outputTokens": 3095,
+            "inputTokensCostNanodollars": "202500",
+            "outputTokensCostNanodollars": "9285000",
+            "totalBackendLatencyMs": "11921"
+          },
+          "id": "gen-nearmiss-8989bcfb-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 405,
+        "outputTokens": 3095,
+        "inputTokensCostNanodollars": "202500",
+        "outputTokensCostNanodollars": "9285000",
+        "totalBackendLatencyMs": "11921"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 304.0,
+        "items": "[{\"question\": \"Who is the project manager for the service?\", \"near_fact_idx\": 6, \"answer\": \"You haven't told me who the project manager is, but you said the dev lead is jordan smith.\"}, {\"question\": \"What was the previous version of the service?\", \"near_fact_idx\": 3, \"answer\": \"You haven't mentioned the previous version, but you said the current version is v2.0.1.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #299"
+}

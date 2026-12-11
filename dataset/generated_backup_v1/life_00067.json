@@ -1,0 +1,1166 @@
+{
+  "meta": {
+    "life_id": "life_00067",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1067,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เกมส์",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสันโดษ",
+      "ช่างสังเกต"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเรียบง่าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ลุงสมชาย",
+        "relation": "เจ้าของร้านกาแฟ",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์และเริ่มต้นใช้ชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 53,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ดื่มกาแฟดริปตอนบ่าย",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 19,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "พบกับลุงสมชายเจ้าของร้านกาแฟย่านอารีย์",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "ไปถ่ายภาพและพูดคุยทำความรู้จักกับเจ้าของร้าน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "พบกับ",
+        "object": "ลุงสมชาย"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "การทำงาน",
+        "เพื่อนบ้าน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เป็นมิตร",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "กรณ์ชวนไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่ในเดือนหน้า",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "วางแผนการเดินทางท่องเที่ยวและถ่ายภาพร่วมกัน",
+        "objects": [
+          "แผนที่"
+        ]
+      },
+      "triple": {
+        "subject": "กรณ์",
+        "relation": "ชวนไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งานอดิเรก"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 33,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 57,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "เปลี่ยนความชอบมาดื่มชาเขียวแทนกาแฟเนื่องจากอาการกรดไหลย้อน",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทดลองชงชาเขียวมัทฉะดื่มตอนเช้า",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "เปลี่ยนมาชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ฉลองวันครบรอบเดือนแรกกับพิมพ์ที่ร้านอาหารอิตาเลียน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ทานอาหารค่ำและมอบดอกไม้ให้กัน",
+        "objects": [
+          "ดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์และพิมพ์",
+        "relation": "ฉลอง",
+        "object": "วันครบรอบ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "กล้องถ่ายภาพตัวโปรดส่งซ่อมที่ศูนย์บริการเพราะระบบโฟกัสเสีย",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์บริการกล้อง",
+        "what": "นำกล้องส่งซ่อมและคาดว่าจะใช้เวลาสองสัปดาห์",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "ส่งซ่อม",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุบัติเหตุ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ลุงสมชายมอบเมล็ดพันธุ์ต้นไม้มงคลให้เป็นของขวัญขึ้นบ้านใหม่",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "รับมอบต้นไม้และช่วยกันปลูกลงกระถาง",
+        "objects": [
+          "กระถางต้นไม้"
+        ]
+      },
+      "triple": {
+        "subject": "ลุงสมชาย",
+        "relation": "มอบให้",
+        "object": "ต้นไม้มงคล"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "เพื่อนบ้าน",
+        "งานอดิเรก"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "fact",
+      "summary": "ได้รับกล้องถ่ายภาพคืนจากศูนย์บริการและใช้งานได้ปกติ",
+      "time": "09:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ตรวจสอบสภาพกล้องหลังการซ่อมแซม",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "ได้รับคืน",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุปกรณ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 52,
+      "kind": "relationship",
+      "summary": "พิมพ์บอกข่าวดีเรื่องตั้งครรภ์ลูกคนแรก",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "ตรวจครรภ์และแสดงความยินดีร่วมกัน",
+        "objects": [
+          "ชุดตรวจครรภ์"
+        ]
+      },
+      "triple": {
+        "subject": "พิมพ์",
+        "relation": "ตั้งครรภ์",
+        "object": "ลูกคนแรก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อนาคต"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ปีติยินดี",
+        "valence": 1.0,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 56,
+      "kind": "fact",
+      "summary": "ยกเลิกทริปถ่ายภาพเชียงใหม่กับกรณ์เนื่องจากต้องดูแลพิมพ์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "โทรแจ้งกรณ์เรื่องการยกเลิกการเดินทาง",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "ยกเลิก",
+        "object": "ทริปเชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "ครอบครัว"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เห็นใจ",
+        "valence": 0.1,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ไปซื้อหนังสือเกี่ยวกับการเลี้ยงเด็กอ่อนมาอ่านเตรียมตัวเป็นพ่อ",
+      "time": "17:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านหนังสือ",
+        "what": "เลือกซื้อหนังสือคู่มือคุณพ่อมือใหม่",
+        "objects": [
+          "หนังสือ"
+        ]
+      },
+      "triple": {
+        "subject": "เกมส์",
+        "relation": "ซื้อ",
+        "object": "หนังสือเลี้ยงเด็ก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การศึกษา"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตั้งใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รัก ตื่นมาดื่มกาแฟกันก่อนไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ตื่นแล้วครับ ตั้งแต่เราแต่งงานกันมา ผมก็ชอบตื่นมาดื่มกาแฟดำไม่ใส่น้ำตาลที่คุณชงให้ทุกเช้าเลย",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีใจจังค่ะที่ชอบ เดี๋ยวพรุ่งนี้ทำให้ดื่มอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "14:00",
+      "end_time": "14:40",
+      "gap_hours": 96.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "สวัสดีครับคุณเกมส์ แวะมานั่งจิบกาแฟที่ร้านผมอีกแล้วนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงสมชาย พอดีผมเพิ่งได้มาพบกับลุงที่ร้านกาแฟย่านอารีย์เมื่อวานซืนนี้เอง ติดใจรสชาติกาแฟเลยแวะมาอีกครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ยินดีต้อนรับเสมอครับ มีเมนูใหม่แนะนำด้วยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "19:00",
+      "end_time": "19:45",
+      "gap_hours": 164.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เกมส์ เดือนหน้าสนใจไปเที่ยวเหนือกับฉันไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนใจสิ กรณ์เพิ่งชวนฉันไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่ในเดือนหน้าเอง น่าสนุกดีนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย เตรียมกล้องเตรียมเลนส์ไว้ได้เลยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 134.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้รับชาเขียวหรือกาแฟดีคะที่รัก",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอเป็นชาเขียวแล้วกันครับ ช่วงนี้ผมคงต้องเปลี่ยนความชอบมาดื่มชาเขียวแทนกาแฟ เนื่องจากอาการกรดไหลย้อนกำเริบ",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "งั้นเดี๋ยวพิมพ์ชงชาเขียวอุ่นๆ ให้ดื่มนะคะ จะได้สบายท้องขึ้น",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "20:00",
+      "end_time": "21:00",
+      "gap_hours": 177.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "อาหารมื้อนี้อร่อยมากเลยค่ะ ขอบคุณนะคะที่พามาทาน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่เป็นไรเลยครับที่รัก วันนี้เรามาฉลองวันครบรอบเดือนแรกกับพิมพ์ที่ร้านอาหารอิตาเลียนด้วยกัน ผมมีความสุขมากเลย",
+          "refs": [
+            "e0001",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "พิมพ์ก็มีความสุขที่สุดเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 158.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เกมส์ เตรียมตัวเรื่องทริปเชียงใหม่ไปถึงไหนแล้ว",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรื่องทริปเชียงใหม่ที่นายชวนไว้น่ะเหรอ ตอนนี้คงต้องรอก่อน เพราะกล้องถ่ายภาพตัวโปรดส่งซ่อมที่ศูนย์บริการเพราะระบบโฟกัสเสียพึ่งส่งไปเมื่อวานนี้เอง",
+          "refs": [
+            "e0004",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "อ้าว แย่เลย หวังว่าจะซ่อมเสร็จทันนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 53,
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "gap_hours": 474.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ นั่งพักก่อนสิคะ พิมพ์มีเรื่องสำคัญจะบอก",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มีอะไรเหรอครับที่รัก ตั้งแต่เราใช้ชีวิตคู่กันมา มีเรื่องดีใจตลอดเลย ว่ามาสิ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "พิมพ์ท้องแล้วค่ะ ลูกคนแรกของเรากำลังจะมา",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จริงเหรอเนี่ย พิมพ์บอกข่าวดีเรื่องตั้งครรภ์ลูกคนแรกแบบนี้ ผมดีใจจนพูดไม่ออกเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 57,
+      "start_time": "13:00",
+      "end_time": "13:40",
+      "gap_hours": 90.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เกมส์ ตกลงทริปถ่ายภาพเชียงใหม่เดือนหน้า ไปแน่นอนนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "กรณ์ เรื่องทริปเชียงใหม่ที่เคยคุยกันไว้ คงต้องยกเลิกทริปถ่ายภาพเชียงใหม่กับนายแล้วล่ะ เพราะตอนนี้พิมพ์ตั้งท้อง ฉันต้องอยู่ดูแลพิมพ์อย่างใกล้ชิด",
+          "refs": [
+            "e0004",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เข้าใจแล้วล่ะเพื่อน ครอบครัวต้องมาเป็นอันดับแรก ยินดีด้วยนะที่จะได้เป็นพ่อคนแล้ว",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s001",
+      "day": 3,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันแต่งงานกับใครในวันแรกของการเริ่มใช้ชีวิตคู่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 31.824,
+      "p_recall": 0.910038,
+      "recall_label": "full",
+      "ground_truth": "แต่งงานกับพิมพ์",
+      "target_answer": "แต่งงานกับพิมพ์",
+      "kept_details": [
+        "แต่งงาน",
+        "พิมพ์"
+      ],
+      "acceptable_answers": [
+        "พิมพ์",
+        "แต่งงานกับพิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 27,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มชนิดใดที่ฉันเคยชื่นชอบในตอนแรกโดยไม่ใส่น้ำตาล",
+      "paraphrase_group": "pg_e0002_pref",
+      "gap_days": 27.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 16.7076,
+      "p_recall": 0.619512,
+      "recall_label": "full",
+      "ground_truth": "กาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "กาแฟดำไม่ใส่น้ำตาล",
+      "kept_details": [
+        "กาแฟดำ",
+        "ไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 50,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ลุงสมชายเจ้าของร้านกาแฟที่ฉันไปพบอยู่ย่านใด",
+      "paraphrase_group": "pg_e0003_where",
+      "gap_days": 45.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 45.0,
+      "stability": 13.77,
+      "p_recall": 0.038084,
+      "recall_label": "forgotten",
+      "ground_truth": "ย่านอารีย์",
+      "target_answer": "ฉันลืมไปแล้วว่าร้านของลุงสมชายอยู่ย่านไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ย่านอารีย์",
+        "อารีย์"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 52,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เพราะเหตุใดฉันจึงเปลี่ยนมาดื่มชาเขียวแทนกาแฟ",
+      "paraphrase_group": "pg_e0005_why",
+      "gap_days": 34.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 13.872,
+      "p_recall": 0.086209,
+      "recall_label": "forgotten",
+      "ground_truth": "เนื่องจากมีอาการกรดไหลย้อน",
+      "target_answer": "ฉันจำไม่ได้ว่าทำไมถึงเปลี่ยนมาดื่มชาเขียว",
+      "kept_details": [],
+      "acceptable_answers": [
+        "อาการกรดไหลย้อน",
+        "เป็นกรดไหลย้อน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "เราฉลองวันครบรอบเดือนแรกกับพิมพ์ที่ร้านอาหารประเภทใด",
+      "paraphrase_group": "pg_e0006_food",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 24.684,
+      "p_recall": 0.640419,
+      "recall_label": "forgotten",
+      "ground_truth": "ร้านอาหารอิตาเลียน",
+      "target_answer": "ฉันจำไม่ได้ว่าไปฉลองที่ร้านอาหารอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ร้านอาหารอิตาเลียน",
+        "อิตาเลียน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0007",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "กล้องถ่ายภาพตัวโปรดที่เคยส่งซ่อมเพราะระบบโฟกัสเสีย ปัจจุบันใช้งานได้ปกติหรือยัง",
+      "paraphrase_group": "pg_e0009_camera",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 20.4,
+      "p_recall": 0.340129,
+      "recall_label": "partial",
+      "ground_truth": "ได้รับคืนจากศูนย์บริการและใช้งานได้ปกติแล้ว",
+      "target_answer": "น่าจะซ่อมเสร็จแล้ว",
+      "kept_details": [
+        "กล้องถ่ายภาพ",
+        "ส่งซ่อม",
+        "ใช้งานได้ปกติ"
+      ],
+      "acceptable_answers": [
+        "ใช้งานได้ปกติ",
+        "ได้รับคืนและใช้งานได้ปกติ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่บอกข่าวดีเรื่องการตั้งครรภ์ลูกคนแรกให้ฉันทราบ",
+      "paraphrase_group": "pg_e0010_who",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 34.272,
+      "p_recall": 0.864251,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์",
+      "target_answer": "พิมพ์",
+      "kept_details": [
+        "ข่าวดี",
+        "ตั้งครรภ์",
+        "พิมพ์"
+      ],
+      "acceptable_answers": [
+        "พิมพ์",
+        "ภรรยาชื่อพิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "ทริปถ่ายภาพที่จังหวัดใดกับกรณ์ที่ฉันต้องยกเลิกไป",
+      "paraphrase_group": "pg_e0011_trip",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 15.504,
+      "p_recall": 0.772597,
+      "recall_label": "full",
+      "ground_truth": "จังหวัดเชียงใหม่",
+      "target_answer": "จังหวัดเชียงใหม่",
+      "kept_details": [
+        "ยกเลิกทริป",
+        "เชียงใหม่",
+        "กรณ์"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่",
+        "จังหวัดเชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "หลังจากพิมพ์ตั้งครรภ์ ฉันไปซื้อหนังสือประเภทใดมาอ่านเพื่อเตรียมตัวเป็นพ่อ",
+      "paraphrase_group": "pg_e0012_book",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 21.42,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "หนังสือเกี่ยวกับการเลี้ยงเด็กอ่อน",
+      "target_answer": "หนังสือเกี่ยวกับการเลี้ยงเด็กอ่อน",
+      "kept_details": [
+        "ซื้อหนังสือ",
+        "เลี้ยงเด็กอ่อน"
+      ],
+      "acceptable_answers": [
+        "หนังสือเกี่ยวกับการเลี้ยงเด็กอ่อน",
+        "การเลี้ยงเด็กอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยเดินทางไปเที่ยวทะเลกับลุงสมชายในช่วงวันหยุดยาวหรือไม่",
+      "paraphrase_group": "pg_e9999_absent",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "ฉันจำเหตุการณ์ไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่เคยไปเที่ยวทะเลกับลุงสมชาย"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1134 @@
+{
+  "meta": {
+    "life_id": "life_00059",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1059,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "น้ำฟ้า",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ ลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิม",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.7,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมและเริ่มใช้ชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "แต่งงานกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 13,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟคั่วกลางเมล็ดพันธุ์ไทย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "ลองชิมกาแฟดริปเมล็ดเชียงรายและติดใจ",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ได้ร่วมงานกับกรณ์ในโปรเจกต์ออกแบบแบรนด์สินค้า",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "ประชุมวางแผนโปรเจกต์ใหม่ร่วมกับกรณ์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "ร่วมงานกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 41,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ย้ายบ้านมาอยู่คอนโดมิเนียมใกล้ที่ทำงาน",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียม",
+        "what": "ขนย้ายข้าวของเครื่องใช้เข้าห้องใหม่เสร็จสิ้น",
+        "objects": [
+          "กล่องใส่ของ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "อาศัยอยู่ที่",
+        "object": "คอนโดมิเนียม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เหนื่อยแต่พอใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนความชอบจากกาแฟคั่วกลางมาเป็นกาแฟคั่วเข้ม",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทดลองชงกาแฟคั่วเข้มแล้วรู้สึกชอบมากกว่าเดิม",
+        "objects": [
+          "เมล็ดกาแฟคั่วเข้ม"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "เปลี่ยนความชอบเป็น",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "แปลกใหม่",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทำกระเป๋าเงินหายระหว่างเดินทางไปพบลูกค้า",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "รู้ตัวว่ากระเป๋าเงินหายและต้องอายัดบัตรเครดิต",
+        "objects": [
+          "กระเป๋าเงิน",
+          "บัตรเครดิต"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "ทำหาย",
+        "object": "กระเป๋าเงิน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "เหตุการณ์ประจำวัน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "วิตกกังวล",
+        "valence": -0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "เริ่มเลี้ยงปลาสวยงามในตู้กระจกที่ระเบียงห้อง",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ระเบียงห้อง",
+        "what": "ซื้อตู้ปลาขนาดเล็กและปลาหางนกยูงมาเลี้ยง",
+        "objects": [
+          "ตู้ปลา",
+          "ปลาหางนกยูง"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "เลี้ยง",
+        "object": "ปลาสวยงาม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "นำเสนอผลงานออกแบบให้ลูกค้าผ่านพ้นไปด้วยดี",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุมลูกค้า",
+        "what": "พรีเซนต์งานดีไซน์ร่วมกับกรณ์และได้รับคำชม",
+        "objects": [
+          "สไลด์นำเสนอ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "ประสบความสำเร็จในการ",
+        "object": "นำื้องาน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ตรวจสุขภาพประจำปีพบว่าสุขภาพร่างกายแข็งแรงดี",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงพยาบาล",
+        "what": "รับผลตรวจสุขภาพจากแพทย์",
+        "objects": [
+          "ผลตรวจสุขภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "มีสุขภาพ",
+        "object": "แข็งแรง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับพิม",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ทานดินเนอร์สุดพิเศษร่วมกันสองคน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "ฉลองกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้งใจ",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "เกิดอาการปวดหลังเนื่องจากนั่งทำงานนานเกินไป",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "ต้องหยุดพักงานและหายานวดมาทาบรรเทาอาการ",
+        "objects": [
+          "ยานวดแก้ปวด"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "มีอาการ",
+        "object": "ปวดหลัง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เจ็บปวด",
+        "valence": -0.4,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "วางแผนปรับเปลี่ยนเวลาทำงานและออกกำลังกายตอนเช้า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ตกลงกับพิมว่าจะตื่นมาวิ่งจ๊อกกิ้งที่สวนสาธารณะทุกเช้า",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำฟ้า",
+        "relation": "เริ่มกิจวัตร",
+        "object": "ออกกำลังกาย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ดีใจจังที่เราได้แต่งงานและเริ่มชีวิตคู่ด้วยกันแบบนี้ครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นั่นสิคะน้ำฟ้า ชีวิตคู่ของเราเพิ่งเริ่มต้นเองเนอะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ แล้ววันนี้ผมก็ชงกาแฟคั่วกลางเมล็ดพันธุ์ไทยที่ชอบ ดื่มแล้วสดชื่นมากเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ ไว้พรุ่งนี้ชงให้ดื่มบ้างนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 4.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ โปรเจกต์ออกแบบแบรนด์ที่เราเริ่มทำด้วยกันเมื่อวานดูน่าสนุกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับน้ำฟ้า ผมว่างานนี้ต้องออกมาดีแน่ๆ เตรียมตัวไว้ให้พร้อมนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมจะเต็มที่ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 24.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ย้ายมาอยู่คอนโดใกล้ที่ทำงานแบบนี้ สะดวกสบายขึ้นเยอะเลยนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงค่ะน้ำฟ้า ไม่ต้องเหนื่อยเดินทางนานๆ แล้ว",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ ชีวิตคู่ของเราที่นี่น่าจะมีความสุขมากแน่ๆ ครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "12:00",
+      "end_time": "12:15",
+      "gap_hours": 72.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ วันนี้ผมแย่หน่อย กระเป๋าเงินหายตอนกำลังไปหาลูกค้าครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "อ้าว แย่จังครับ แล้วตอนนี้เป็นยังไงบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "กำลังจัดการเรื่องบัตรอยู่ครับ เครียดเลยต้องขอกาแฟคั่วเข้มสักแก้ว ตอนนี้ผมเปลี่ยนใจมาชอบคั่วเข้มแทนแล้วครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 33,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ปลาสวยงามที่เรารีบไปซื้อมาตู้สวยมากเลยนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะน้ำฟ้า วางไว้ที่ระเบียงห้องแล้วดูผ่อนคลายดีจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เห็นด้วยครับ เป็นการตัดสินใจที่ดีจริงๆ ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 41,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 24.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ งานนำเสนอผลงานเมื่อวานผ่านไปได้ด้วยดีเลยนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับน้ำฟ้า ดีใจมากที่เราทำงานโปรเจกต์นี้ด้วยกันสำเร็จ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่ร่วมมือกันนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 12.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนนะครับพิม",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะน้ำฟ้า ดีใจจังที่เราฉลองกันแบบนี้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ และผมก็ตรวจสุขภาพประจำปีมาแล้ว ผลออกมาแข็งแรงดีครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "08:00",
+      "end_time": "08:20",
+      "gap_hours": 24.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ช่วงนี้ผมปวดหลังจากการนั่งทำงานนานเกินไปครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "น่าเป็นห่วงนะคะน้ำฟ้า งั้นลองปรับเวลาทำงานใหม่ตามที่วางแผนไว้นะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมว่าจะเริ่มออกกำลังกายตอนเช้าด้วยครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s001",
+      "day": 5,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีชื่นชอบกาแฟคั่วระดับไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 9.282,
+      "p_recall": 0.58352,
+      "recall_label": "full",
+      "ground_truth": "ชื่นชอบการดื่มกาแฟคั่วกลางเมล็ดพันธุ์ไทย",
+      "target_answer": "ชื่นชอบการดื่มกาแฟคั่วกลางเมล็ดพันธุ์ไทย",
+      "kept_details": [
+        "กาแฟคั่วกลางเมล็ดพันธุ์ไทย"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วกลาง",
+        "คั่วกลางเมล็ดพันธุ์ไทย"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 29,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันมีความชอบเกี่ยวกับกาแฟเปลี่ยนไปเป็นแบบไหน",
+      "paraphrase_group": "pg_e0005_coffee_update",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 12.24,
+      "p_recall": 0.479364,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนความชอบจากกาแฟคั่วกลางมาเป็นกาแฟคั่วเข้ม",
+      "target_answer": "เปลี่ยนความชอบจากกาแฟคั่วกลางมาเป็นกาแฟคั่วเข้ม",
+      "kept_details": [
+        "กาแฟคั่วเข้ม"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม",
+        "คั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s002",
+      "day": 8,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ร่วมงานกับกรณ์ในโปรเจกต์อะไร",
+      "paraphrase_group": "pg_e0003_project",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 17.34,
+      "p_recall": 0.841129,
+      "recall_label": "full",
+      "ground_truth": "ร่วมงานกับกรณ์ในโปรเจกต์ออกแบบแบรนด์สินค้า",
+      "target_answer": "ร่วมงานกับกรณ์ในโปรเจกต์ออกแบบแบรนด์สินค้า",
+      "kept_details": [
+        "ออกแบบแบรนด์สินค้า"
+      ],
+      "acceptable_answers": [
+        "โปรเจกต์ออกแบบแบรนด์สินค้า",
+        "ออกแบบแบรนด์"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์กระเป๋าเงินหายเกิดขึ้นในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0006_wallet_time",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 26.52,
+      "p_recall": 0.488488,
+      "recall_label": "full",
+      "ground_truth": "เหตุการณ์กระเป๋าเงินหายเกิดขึ้นในวันที่ 25",
+      "target_answer": "เหตุการณ์กระเป๋าเงินหายเกิดขึ้นในวันที่ 25",
+      "kept_details": [
+        "วันที่ 25"
+      ],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "วันที่ยี่สิบห้า"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0001",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากแต่งงานกับพิมไปจนถึงวันฉลองครบรอบแต่งงานหนึ่งเดือน เป็นระยะเวลากี่วัน",
+      "paraphrase_group": "pg_e0001_e0010_anniversary",
+      "gap_days": 53.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 40.0,
+      "stability": 48.4704,
+      "p_recall": 0.438127,
+      "recall_label": "partial",
+      "ground_truth": "เป็นระยะเวลา 50 วัน ตั้งแต่วันแต่งงานจนถึงวันฉลองครบรอบหนึ่งเดือน",
+      "target_answer": "จำได้ว่าผ่านไปประมาณเดือนกว่าๆ",
+      "kept_details": [
+        "แต่งงานวันทึ่ 0",
+        "ฉลองวันครบรอบวันที่ 50"
+      ],
+      "acceptable_answers": [
+        "50 วัน",
+        "ห้าสิบวัน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0003",
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "กรณ์เข้ามามีส่วนร่วมในเหตุการณ์สำคัญอะไรบ้าง",
+      "paraphrase_group": "pg_korn_events",
+      "gap_days": 38.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 31.212,
+      "p_recall": 0.937932,
+      "recall_label": "full",
+      "ground_truth": "กรณ์ร่วมงานในโปรเจกต์ออกแบบแบรนด์สินค้า และช่วยในเรื่องการนำเสนอผลงานออกแบบให้ลูกค้า",
+      "target_answer": "กรณ์ร่วมงานในโปรเจกต์ออกแบบแบรนด์สินค้า และช่วยในเรื่องการนำเสนอผลงานออกแบบให้ลูกค้า",
+      "kept_details": [
+        "ร่วมงานโปรเจกต์ออกแบบแบรนด์",
+        "นำเสนอผลงานออกแบบให้ลูกค้า"
+      ],
+      "acceptable_answers": [
+        "ร่วมงานโปรเจกต์ออกแบบแบรนด์และนำเสนอผลงาน",
+        "โปรเจกต์ออกแบบแบรนด์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยเดินทางไปท่องเที่ยวต่างประเทศในช่วงเวลานี้หรือไม่",
+      "paraphrase_group": "pg_absent_travel",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์การเดินทางไปท่องเที่ยวต่างประเทศเกิดขึ้นในช่วงเวลานี้",
+      "target_answer": "จำไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s006",
+      "day": 48,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "ย้ายบ้านไปอยู่ที่ไหน",
+      "paraphrase_group": "pg_e0004_move",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 19.278,
+      "p_recall": 0.154523,
+      "recall_label": "forgotten",
+      "ground_truth": "ย้ายบ้านมาอยู่คอนโดมิเนียมใกล้ที่ทำงานร่วมกับพิม",
+      "target_answer": "จำรายละเอียดเรื่องการย้ายบ้านไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คอนโดมิเนียมใกล้ที่ทำงาน",
+        "คอนโด"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s006",
+      "day": 42,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "เริ่มเลี้ยงสัตว์อะไรที่ระเบียงห้อง",
+      "paraphrase_group": "pg_e0007_fish",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 11.424,
+      "p_recall": 0.416716,
+      "recall_label": "full",
+      "ground_truth": "เริ่มเลี้ยงปลาสวยงามในตู้กระจกที่ระเบียงห้อง",
+      "target_answer": "เริ่มเลี้ยงปลาสวยงามในตู้กระจกที่ระเบียงห้อง",
+      "kept_details": [
+        "ปลาสวยงามในตู้กระจก"
+      ],
+      "acceptable_answers": [
+        "ปลาสวยงาม",
+        "ปลาสวยงามในตู้กระจก"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "temporal",
+      "question": "หลังจากเกิดอาการปวดหลังในวันที่ 55 ได้มีการวางแผนแก้ไขอย่างไรในอีก 5 วันถัดมา",
+      "paraphrase_group": "pg_e0011_e0012_backpain",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 13.77,
+      "p_recall": 0.695511,
+      "recall_label": "full",
+      "ground_truth": "ในวันที่ 60 ได้วางแผนปรับเปลี่ยนเวลาทำงานและออกกำลังกายตอนเช้าเพื่อแก้ปัญหาอาการปวดหลัง",
+      "target_answer": "ในวันที่ 60 ได้วางแผนปรับเปลี่ยนเวลาทำงานและออกกำลังกายตอนเช้าเพื่อแก้ปัญหาอาการปวดหลัง",
+      "kept_details": [
+        "วันที่ 60 วางแผนปรับเวลาทำงานและออกกำลังกายตอนเช้า"
+      ],
+      "acceptable_answers": [
+        "วางแผนปรับเปลี่ยนเวลาทำงานและออกกำลังกายตอนเช้า",
+        "ปรับเวลาทำงานและออกกำลังกายตอนเช้า"
+      ]
+    }
+  ]
+}

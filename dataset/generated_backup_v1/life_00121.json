@@ -1,0 +1,1224 @@
+{
+  "meta": {
+    "life_id": "life_00121",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1121,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "พลอย",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ ลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "น้ำใส",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "หัวหน้ามานพ",
+        "relation": "หัวหน้างาน",
+        "closeness": 0.5,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "จดทะเบียนสมรสกับน้ำใส",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานเขตบางรัก",
+        "what": "จดทะเบียนสมรสเริ่มต้นชีวิตคู่",
+        "objects": [
+          "ทะเบียนสมรส"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "แต่งงานกับ",
+        "object": "น้ำใส"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 20,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วอ่อนเมล็ดเอธิโอเปีย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟโปรด",
+        "what": "ชื่นชอบกาแฟดริปเมล็ดเอธิโอเปียเพราะมีกลิ่นดอกไม้",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟเอธิโอเปีย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "เริ่มทำงานโปรเจกต์ใหม่กับหัวหน้ามานพ",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ออฟฟิศ",
+        "what": "ได้รับมอบหมายให้ทำรีแบรนด์สินค้า",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ทำงานร่วมกับ",
+        "object": "หัวหน้ามานพ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "งาน",
+        "โปรเจกต์"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.4,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปทานอาหารค่ำฉลองวันเกิดวิชัย",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ร่วมฉลองวันเกิดให้วิชัยเพื่อนสนิท",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "วิชัย",
+        "relation": "มีวันเกิดวันที่",
+        "object": "วันที่ 12"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "วันเกิด"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "แมวเปอร์เซียของน้ำใสชื่อน้ำตาล",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับแมวเปอร์เซียสีขาวมาเลี้ยงเพิ่มหนึ่งตัว",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "แมว",
+        "relation": "ชื่อ",
+        "object": "น้ำตาล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "บ้าน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มกาแฟคั่วกลางเมล็ดบราซิล",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนความชอบกาแฟมาเป็นคั่วกลางเพราะชอบรสชาติถั่วและช็อกโกแลต",
+        "objects": [
+          "เมล็ดกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟบราซิล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "episode",
+      "summary": "ทำกระเป๋าเงินหายระหว่างเดินทางไปพบลูกค้า",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "รถไฟฟ้าใต้ดิน",
+        "what": "ทำกระเป๋าเงินตกหายต้องทำบัตรประชาชนใหม่",
+        "objects": [
+          "กระเป๋าเงิน"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ทำหาย",
+        "object": "กระเป๋าเงิน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การเดินทาง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "relationship",
+      "summary": "ฉลองครบรอบแต่งงานหนึ่งเดือนกับน้ำใส",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานมื้อค่ำด้วยกันเพื่อฉลองครบรอบ",
+        "objects": [
+          "ดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "พลอยและน้ำใส",
+        "relation": "ฉลองครบรอบ",
+        "object": "หนึ่งเดือน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "วิชัยย้ายไปทำงานที่เชียงใหม่",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "วิชัยแจ้งข่าวการโยกย้ายงาน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "วิชัย",
+        "relation": "ย้ายไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การทำงาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ใจหาย",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "ซื้อกล้องถ่ายรูปฟิล์มมือสองมาสะสม",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้องโบราณ",
+        "what": "ตัดสินใจซื้อกล้องฟิล์มรุ่นเก่ามาลองถ่าย",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ซื้อ",
+        "object": "กล้องฟิล์ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "โปรเจกต์รีแบรนด์ผ่านการอนุมัติจากลูกค้า",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุม",
+        "what": "ลูกค้ายอมรับแบบกราฟิกที่ออกแบบทั้งหมด",
+        "objects": [
+          "เอกสารอนุมัติ"
+        ]
+      },
+      "triple": {
+        "subject": "โปรเจกต์",
+        "relation": "สถานะ",
+        "object": "ผ่านการอนุมัติ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ไปเดินเล่นถ่ายรูปที่สวนสาธารณะกับน้ำใส",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ทดลองใช้กล้องฟิล์มใหม่ถ่ายรูปภรรยา",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "ถ่ายรูป",
+        "object": "น้ำใส"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันหยุด",
+        "งานอดิเรก"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พลอยคะ กาแฟหมดหรือยังคะ เดี๋ยวเราไปซื้อเพิ่มกัน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยังพอมีครับ ผมชอบดื่มกาแฟคั่วอ่อนเมล็ดเอธิโอเปียอยู่แล้วครับ หอมอร่อยดี",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ตั้งแต่เราจดทะเบียนสมรสกันมา พลอยก็ติดกาแฟตัวนี้ตลอดเลยนะเนี่ย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ ตั้งแต่เราจดทะเบียนสมรสกัน ชีวิตก็มีความสุขดีครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 96.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "พลอย งานโปรเจกต์ใหม่ที่เราเริ่มทำด้วยกันเมื่อวานนี้ ไปถึงไหนแล้วล่ะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "กำลังดำเนินการตามแผนครับหัวหน้ามานพ เริ่มทำงานโปรเจกต์ใหม่กับหัวหน้ามานพแล้วน่าสนุกดีครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีมาก มีอะไรติดขัดก็บอกผมได้เสมอนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับหัวหน้า ผมจะตั้งใจทำเต็มที่ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 145.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พลอย กับน้ำใส ขอบคุณมากๆ นะที่มาทานอาหารค่ำฉลองวันเกิดให้ผมวันนี้",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยินดีมากครับวิชัย ดีใจที่เราได้มาไปทานอาหารค่ำฉลองวันเกิดวิชัยด้วยกันครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "อาหารอร่อยมาก บรรยากาศก็ดี ไว้เรานัดกันใหม่นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ไว้โอกาสหน้าเรามาทานกันอีกครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 190.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พลอย ดูเจ้าน้ำตาลสิคะ นอนขดอยู่บนโซฟา น่ารักจังเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "นั่นสิครับ แมวเปอร์เซียของน้ำใสชื่อน้ำตาลนี่ขี้ออ่นจริงๆ ครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ตั้งแต่เราแต่งงานกันมา เจ้าน้ำตาลก็มาอยู่เป็นเพื่อนเราตลอดเลยเนอะ",
+          "refs": [
+            "e0001",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม รักทั้งน้ำใสแล้วก็รักทั้งน้ำตาลเลยครับ",
+          "refs": [
+            "e0001",
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 133.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พลอยคะ กาแฟถุงใหม่ที่ซื้อมาเป็นยังไงบ้างคะ ถูกใจไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ถูกใจมากครับ ผมเปลี่ยนมาชอบดื่มกาแฟคั่วกลางเมล็ดบราซิลแล้วครับ หอมละมุนดี",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว จากเดิมที่ชอบเอธิโอเปียคั่วอ่อน ตอนนี้เปลี่ยนแนวแล้วเหรอคะ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ลองเปลี่ยนรสชาติดูบ้างก็อร่อยไปอีกแบบครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 41,
+      "start_time": "12:00",
+      "end_time": "12:20",
+      "gap_hours": 363.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบแต่งงานหนึ่งเดือนนะคะพลอย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับน้ำใส ดีใจที่เราได้ฉลองครบรอบแต่งงานหนึ่งเดือนด้วยกันครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ว่าแต่ช่วงนี้พลอยดูเครียดๆ มีอะไรหรือเปล่าคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "คือก่อนหน้านี้ผมทำกระเป๋าเงินหายระหว่างเดินทางไปพบลูกค้าน่ะครับ แต่ตอนนี้จัดการอายัดบัตรหมดแล้วครับไม่ต้องห่วง",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "19:30",
+      "end_time": "19:45",
+      "gap_hours": 127.17,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ฮัลโหลพลอย ช่วงนี้เป็นยังไงบ้าง ผมโทรมาจากที่ทำงานใหม่นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับวิชัย ตั้งแต่วินาทีที่วิชัยย้ายไปทำงานที่เชียงใหม่ บ้านเราก็ดูเงียบเหงาไปนิดนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "555 ไว้มีโอกาสขึ้นมาเที่ยวเชียงใหม่ส I'll show you around นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับวิชัย เดี๋ยวผมกับน้ำใสหาเวลาว่างไปเยี่ยมแน่นอนครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "16:00",
+      "end_time": "16:30",
+      "gap_hours": 332.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พลอยคะ วันนี้อากาศดีมากเลย ไปเดินเล่นถ่ายรูปที่สวนสาธารณะกันนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปเลยครับน้ำใส ผมเพิ่งไปซื้อกล้องถ่ายรูปฟิล์มมือสองมาสะสมด้วย เอามาลองถ่ายวันนี้พอดีเลยครับ",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ ช่วงนี้งานที่บริษัทของพลอยกับหัวหน้ามานพคงราบรื่นดีแล้วสินะคะถึงมีเวลาว่าง",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ราบรื่นมากครับ โปรเจกต์รีแบรนด์ผ่านการอนุมัติจากลูกค้าเรียบร้อยแล้วครับ ตอนนี้เลยโล่งใจมากครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 42,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "เราจดทะเบียนสมรสกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 42.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 52.8768,
+      "p_recall": 0.65964,
+      "recall_label": "full",
+      "ground_truth": "จดทะเบียนสมรสกับน้ำใส",
+      "target_answer": "จดทะเบียนสมรสกับน้ำใส",
+      "kept_details": [
+        "จดทะเบียนสมรส",
+        "คู่สมรส"
+      ],
+      "acceptable_answers": [
+        "น้ำใส"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ช่วงแรกเราชอบดื่มกาแฟแบบไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 51.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 16.7076,
+      "p_recall": 0.223952,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟคั่วอ่อนเมล็ดเอธิโอเปีย",
+      "target_answer": "จำไม่ได้ว่าชอบดื่มกาแฟอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วอ่อนเมล็ดเอธิโอเปีย",
+        "กาแฟคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s002",
+      "day": 10,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครคือหัวหน้าที่ร่วมงานโปรเจกต์ใหม่ด้วยกัน",
+      "paraphrase_group": "pg_e0003_boss",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 19.074,
+      "p_recall": 0.769406,
+      "recall_label": "full",
+      "ground_truth": "หัวหน้ามานพ",
+      "target_answer": "หัวหน้ามานพ",
+      "kept_details": [
+        "โปรเจกต์ใหม่",
+        "หัวหน้า"
+      ],
+      "acceptable_answers": [
+        "มานพ",
+        "หัวหน้ามานพ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 33,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้เราเปลี่ยนมาชอบดื่มกาแฟเมล็ดจากประเทศอะไร",
+      "paraphrase_group": "pg_e0006_update_coffee",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 9.996,
+      "p_recall": 0.449185,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนมาชอบดื่มกาแฟคั่วกลางเมล็ดบราซิล",
+      "target_answer": "เปลี่ยนมาชอบดื่มกาแฟคั่วกลางเมล็ดบราซิล",
+      "kept_details": [
+        "เปลี่ยน",
+        "กาแฟ",
+        "บราซิล"
+      ],
+      "acceptable_answers": [
+        "บราซิล",
+        "กาแฟคั่วกลางเมล็ดบราซิล"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 36,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอะไรขึ้นระหว่างเดินทางไปพบลูกค้าเมื่อวันที่ 32",
+      "paraphrase_group": "pg_e0007_lost",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 26.52,
+      "p_recall": 0.859994,
+      "recall_label": "full",
+      "ground_truth": "ทำกระเป๋าเงินหายระหว่างเดินทางไปพบลูกค้า",
+      "target_answer": "ทำกระเป๋าเงินหายระหว่างเดินทางไปพบลูกค้า",
+      "kept_details": [
+        "เดินทางไปพบลูกค้า",
+        "หาย"
+      ],
+      "acceptable_answers": [
+        "ทำกระเป๋าเงินหาย",
+        "กระเป๋าเงินหาย"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 49,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "วิชัยย้ายไปทำงานที่จังหวัดไหน",
+      "paraphrase_group": "pg_e0009_vichai",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 16.524,
+      "p_recall": 0.785,
+      "recall_label": "full",
+      "ground_truth": "วิชัยย้ายไปทำงานที่เชียงใหม่",
+      "target_answer": "วิชัยย้ายไปทำงานที่เชียงใหม่",
+      "kept_details": [
+        "วิชัย",
+        "ย้ายไปทำงาน"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "episode_detail",
+      "question": "เราซื้ออะไรมาสะสมเมื่อวันที่ 50",
+      "paraphrase_group": "pg_e0010_camera",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 17.952,
+      "p_recall": 0.846105,
+      "recall_label": "full",
+      "ground_truth": "ซื้อกล้องถ่ายรูปฟิล์มมือสองมาสะสม",
+      "target_answer": "ซื้อกล้องถ่ายรูปฟิล์มมือสองมาสะสม",
+      "kept_details": [
+        "ซื้อมาสะสม"
+      ],
+      "acceptable_answers": [
+        "กล้องถ่ายรูปฟิล์มมือสอง",
+        "กล้องฟิล์ม"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "แมวเปอร์เซียของน้ำใสมีชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0005_cat",
+      "gap_days": 26.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 26.0,
+      "stability": 12.24,
+      "p_recall": 0.119531,
+      "recall_label": "forgotten",
+      "ground_truth": "แมวเปอร์เซียของน้ำใสชื่อน้ำตาล",
+      "target_answer": "จำชื่อแมวไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0004",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ก่อนที่วิชัยจะย้ายไปเชียงใหม่ เราเคยไปทานอาหารค่ำฉลองวันเกิดกับใครบ้าง",
+      "paraphrase_group": "pg_e0004_vichai_dinner",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 22.287,
+      "p_recall": 0.116051,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปทานอาหารค่ำฉลองวันเกิดกับน้ำใสและวิชัย",
+      "target_answer": "นึกไม่ออกว่าไปกินข้าวกับใครบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "น้ำใสและวิชัย",
+        "น้ำใส, วิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เราเคยเลี้ยงสุนัขพันธุ์ชิวาวาด้วยใช่ไหม",
+      "paraphrase_group": "pg_e9999_dog",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น เราไม่เคยเลี้ยงสุนัขพันธุ์ชิวาวาในไทม์ไลน์นี้",
+      "target_answer": "จำไม่ได้ว่าเคยเลี้ยงไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเลี้ยง",
+        "ไม่มีเหตุการณ์นี้เกิดขึ้น"
+      ]
+    }
+  ]
+}

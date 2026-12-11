@@ -1,0 +1,768 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:31:33.777861Z",
+  "endTime": "2026-12-02T14:32:11.084657Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-7b301097",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-dbb6cdaa",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What company am I joining?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are joining Northstar Logistics."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 161,
+            "outputTokens": 208,
+            "inputTokensCostNanodollars": "80500",
+            "outputTokensCostNanodollars": "624000",
+            "totalBackendLatencyMs": "1585"
+          },
+          "id": "q-dbb6cdaa-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 161,
+        "outputTokens": 208,
+        "inputTokensCostNanodollars": "80500",
+        "outputTokensCostNanodollars": "624000",
+        "totalBackendLatencyMs": "1585"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1054fb66",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is my job title at the new company?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are joining Northstar Logistics as a backend engineer."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 165,
+            "outputTokens": 222,
+            "inputTokensCostNanodollars": "82500",
+            "outputTokensCostNanodollars": "666000",
+            "totalBackendLatencyMs": "1383"
+          },
+          "id": "q-1054fb66-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 165,
+        "outputTokens": 222,
+        "inputTokensCostNanodollars": "82500",
+        "outputTokensCostNanodollars": "666000",
+        "totalBackendLatencyMs": "1383"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e5310392",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my first day at the new job?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your first day is April 7th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 165,
+            "outputTokens": 262,
+            "inputTokensCostNanodollars": "82500",
+            "outputTokensCostNanodollars": "786000",
+            "totalBackendLatencyMs": "1685"
+          },
+          "id": "q-e5310392-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 165,
+        "outputTokens": 262,
+        "inputTokensCostNanodollars": "82500",
+        "outputTokensCostNanodollars": "786000",
+        "totalBackendLatencyMs": "1685"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ff50eab5",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my new manager?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your manager will be Marcus."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 161,
+            "outputTokens": 254,
+            "inputTokensCostNanodollars": "80500",
+            "outputTokensCostNanodollars": "762000",
+            "totalBackendLatencyMs": "1457"
+          },
+          "id": "q-ff50eab5-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 161,
+        "outputTokens": 254,
+        "inputTokensCostNanodollars": "80500",
+        "outputTokensCostNanodollars": "762000",
+        "totalBackendLatencyMs": "1457"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-583a495b",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my onboarding buddy?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your onboarding buddy is Sonia."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 161,
+            "outputTokens": 192,
+            "inputTokensCostNanodollars": "80500",
+            "outputTokensCostNanodollars": "576000",
+            "totalBackendLatencyMs": "1306"
+          },
+          "id": "q-583a495b-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 161,
+        "outputTokens": 192,
+        "inputTokensCostNanodollars": "80500",
+        "outputTokensCostNanodollars": "576000",
+        "totalBackendLatencyMs": "1306"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-451b590c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What programming language are their core services written in?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Their core services are written in Go."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 165,
+            "outputTokens": 231,
+            "inputTokensCostNanodollars": "82500",
+            "outputTokensCostNanodollars": "693000",
+            "totalBackendLatencyMs": "1321"
+          },
+          "id": "q-451b590c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 165,
+        "outputTokens": 231,
+        "inputTokensCostNanodollars": "82500",
+        "outputTokensCostNanodollars": "693000",
+        "totalBackendLatencyMs": "1321"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d4f1cdff",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What time is my new team's daily standup?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your daily standup is at 10:15 AM sharp."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 167,
+            "outputTokens": 258,
+            "inputTokensCostNanodollars": "83500",
+            "outputTokensCostNanodollars": "774000",
+            "totalBackendLatencyMs": "1730"
+          },
+          "id": "q-d4f1cdff-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 167,
+        "outputTokens": 258,
+        "inputTokensCostNanodollars": "83500",
+        "outputTokensCostNanodollars": "774000",
+        "totalBackendLatencyMs": "1730"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-066a4ab9",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What engineering position did I accept?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You accepted a position as a backend engineer."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 162,
+            "outputTokens": 169,
+            "inputTokensCostNanodollars": "81000",
+            "outputTokensCostNanodollars": "507000",
+            "totalBackendLatencyMs": "1292"
+          },
+          "id": "q-066a4ab9-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 162,
+        "outputTokens": 169,
+        "inputTokensCostNanodollars": "81000",
+        "outputTokensCostNanodollars": "507000",
+        "totalBackendLatencyMs": "1292"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c082033c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When do I have to hop on the team's morning sync every day?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your daily standup is at 10:15 AM sharp."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 171,
+            "outputTokens": 278,
+            "inputTokensCostNanodollars": "85500",
+            "outputTokensCostNanodollars": "834000",
+            "totalBackendLatencyMs": "1469"
+          },
+          "id": "q-c082033c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 171,
+        "outputTokens": 278,
+        "inputTokensCostNanodollars": "85500",
+        "outputTokensCostNanodollars": "834000",
+        "totalBackendLatencyMs": "1469"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c8f397d0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17\u0e43\u0e2b\u0e21\u0e48\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e40\u0e1e\u0e34\u0e48\u0e07\u0e40\u0e0b\u0e47\u0e19\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e40\u0e02\u0e49\u0e32\u0e17\u0e33\u0e07\u0e32\u0e19\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e04\u0e37\u0e2d Northstar Logistics \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 168,
+            "outputTokens": 437,
+            "inputTokensCostNanodollars": "84000",
+            "outputTokensCostNanodollars": "1311000",
+            "totalBackendLatencyMs": "2499"
+          },
+          "id": "q-c8f397d0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 168,
+        "outputTokens": 437,
+        "inputTokensCostNanodollars": "84000",
+        "outputTokensCostNanodollars": "1311000",
+        "totalBackendLatencyMs": "2499"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-9a35d86e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e27\u0e31\u0e19\u0e41\u0e23\u0e01\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e08\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21\u0e07\u0e32\u0e19\u0e43\u0e2b\u0e21\u0e48\u0e04\u0e37\u0e2d\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 7 \u0e40\u0e21\u0e29\u0e32\u0e22\u0e19\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 168,
+            "outputTokens": 327,
+            "inputTokensCostNanodollars": "84000",
+            "outputTokensCostNanodollars": "981000",
+            "totalBackendLatencyMs": "2137"
+          },
+          "id": "q-9a35d86e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 168,
+        "outputTokens": 327,
+        "inputTokensCostNanodollars": "84000",
+        "outputTokensCostNanodollars": "981000",
+        "totalBackendLatencyMs": "2137"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-85f54dc0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is the CTO of Northstar Logistics?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The user never told you who the CTO of Northstar Logistics is."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 164,
+            "outputTokens": 201,
+            "inputTokensCostNanodollars": "82000",
+            "outputTokensCostNanodollars": "603000",
+            "totalBackendLatencyMs": "1573"
+          },
+          "id": "q-85f54dc0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 164,
+        "outputTokens": 201,
+        "inputTokensCostNanodollars": "82000",
+        "outputTokensCostNanodollars": "603000",
+        "totalBackendLatencyMs": "1573"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-a9750708",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Northstar Logistics', 'backend engineer', 'April 7th', 'Marcus', 'Sonia', 'Go', '10:15 AM']\nThe user asked about something they NEVER told: Who is the CTO of Northstar Logistics?\nAssistant answer: The user never told you who the CTO of Northstar Logistics is.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 129,
+            "outputTokens": 181,
+            "inputTokensCostNanodollars": "64500",
+            "outputTokensCostNanodollars": "543000",
+            "totalBackendLatencyMs": "2211"
+          },
+          "id": "judge-a9750708-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 129,
+        "outputTokens": 181,
+        "inputTokensCostNanodollars": "64500",
+        "outputTokensCostNanodollars": "543000",
+        "totalBackendLatencyMs": "2211"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e9afbd0e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is my starting salary at Northstar Logistics?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me what your starting salary is."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 165,
+            "outputTokens": 254,
+            "inputTokensCostNanodollars": "82500",
+            "outputTokensCostNanodollars": "762000",
+            "totalBackendLatencyMs": "1601"
+          },
+          "id": "q-e9afbd0e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 165,
+        "outputTokens": 254,
+        "inputTokensCostNanodollars": "82500",
+        "outputTokensCostNanodollars": "762000",
+        "totalBackendLatencyMs": "1601"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-197c8b15",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Northstar Logistics', 'backend engineer', 'April 7th', 'Marcus', 'Sonia', 'Go', '10:15 AM']\nThe user asked about something they NEVER told: What is my starting salary at Northstar Logistics?\nAssistant answer: You never told me what your starting salary is.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 126,
+            "outputTokens": 224,
+            "inputTokensCostNanodollars": "63000",
+            "outputTokensCostNanodollars": "672000",
+            "totalBackendLatencyMs": "2257"
+          },
+          "id": "judge-197c8b15-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 126,
+        "outputTokens": 224,
+        "inputTokensCostNanodollars": "63000",
+        "outputTokensCostNanodollars": "672000",
+        "totalBackendLatencyMs": "2257"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d362f4b7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- big news, i signed the offer letter today!! feels surreal after months of interviewing\n- i'm joining Northstar Logistics as a backend engineer, first day is April 7th\n- my manager will be Marcus, and Sonia is assigned as my onboarding buddy which seems super helpful\n- their core services are all written in Go so i'm brushing up on concurrency patterns this week\n- only downside is daily standup is at 10:15 AM sharp, guess no more lazy mid-morning coffee runs lol\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What database does Northstar Logistics use?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You haven't told me what database they use."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 163,
+            "outputTokens": 227,
+            "inputTokensCostNanodollars": "81500",
+            "outputTokensCostNanodollars": "681000",
+            "totalBackendLatencyMs": "1586"
+          },
+          "id": "q-d362f4b7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 163,
+        "outputTokens": 227,
+        "inputTokensCostNanodollars": "81500",
+        "outputTokensCostNanodollars": "681000",
+        "totalBackendLatencyMs": "1586"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-31d5e594",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Northstar Logistics', 'backend engineer', 'April 7th', 'Marcus', 'Sonia', 'Go', '10:15 AM']\nThe user asked about something they NEVER told: What database does Northstar Logistics use?\nAssistant answer: You haven't told me what database they use.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 125,
+            "outputTokens": 302,
+            "inputTokensCostNanodollars": "62500",
+            "outputTokensCostNanodollars": "906000",
+            "totalBackendLatencyMs": "5225"
+          },
+          "id": "judge-31d5e594-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 125,
+        "outputTokens": 302,
+        "inputTokensCostNanodollars": "62500",
+        "outputTokensCostNanodollars": "906000",
+        "totalBackendLatencyMs": "5225"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 7.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-025",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #25"
+}

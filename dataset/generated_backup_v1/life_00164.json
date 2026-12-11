@@ -1,0 +1,1143 @@
+{
+  "meta": {
+    "life_id": "life_00164",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 41164,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เติ้ล",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "รักสัตว์"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่า ครับ ลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "สมชาย",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ทองม้วน",
+        "relation": "แมวเพศผู้",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เลี้ยงแมวชื่อทองม้วนมาตั้งแต่เด็ก",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "มีแมวชื่อทองม้วน",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "เติ้ล",
+        "relation": "เลี้ยง",
+        "object": "ทองม้วน"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับพิมพ์ชนกมาเป็นเวลาสามปีแล้ว",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่",
+        "what": "คบหาแฟน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "เติ้ล",
+        "relation": "คบกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.9,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 31,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วเข้มตอนเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ชอบกาแฟคั่วเข้ม",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "เติ้ล",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและถ่ายรูปเล่น",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ถ่ายรูป",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การพักผ่อน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "สมชายชวนไปทำโปรเจกต์ออกแบบเว็บไซต์ร่วมกัน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "คุยงานเว็บไซต์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "สมชาย",
+        "relation": "ชวนทำงาน",
+        "object": "เติ้ล"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้มเพราะรู้สึกนุ่มนวลกว่า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ชอบกาแฟคั่วอ่อน",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "เติ้ล",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ฉลองวันครบรอบสามปีที่คบกันกับพิมพ์ชนกที่ร้านอาหารริมน้ำ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานอาหารฉลอง",
+        "objects": [
+          "อาหาร"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 1.0,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ทองม้วนไม่สบายต้องพาไปหาหมอที่คลินิกสัตว์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกสัตว์",
+        "what": "รักษาแมว",
+        "objects": [
+          "ยา"
+        ]
+      },
+      "triple": {
+        "subject": "ทองม้วน",
+        "relation": "ป่วย",
+        "object": "คลินิก"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 50,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0009",
+      "day": 42,
+      "kind": "relationship",
+      "summary": "สมชายแนะนำลูกค้าใหม่ให้รู้จักเพื่อช่วยต่องานฟรีแลนซ์",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "แนะนำลูกค้า",
+        "objects": []
+      },
+      "triple": {
+        "subject": "สมชาย",
+        "relation": "ช่วย",
+        "object": "เติ้ล"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 49,
+      "kind": "episode",
+      "summary": "ทองม้วนหายป่วยและกลับมาวิ่งเล่นซนได้เหมือนเดิม",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เล่นกับแมว",
+        "objects": [
+          "ของเล่นแมว"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "เริ่มสนใจการปลูกต้นไม้ฟอกอากาศไว้ในห้องทำงาน",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ปลูกต้นไม้",
+        "objects": [
+          "ต้นไม้"
+        ]
+      },
+      "triple": {
+        "subject": "เติ้ล",
+        "relation": "ชอบ",
+        "object": "ต้นไม้ฟอกอากาศ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "พิมพ์ชนกมาทานมื้อค่ำที่บ้านและช่วยจัดกระถางต้นไม้ด้วยกัน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "จัดสวน",
+        "objects": [
+          "กระถางต้นไม้"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0007",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับพิมพ์ วันนี้เป็นยังไงบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สบายดีค่ะ เติ้ลล่ะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมก็สบายดีครับ นึกถึงตอนที่เราคบกันมาสามปีแล้ว เวลาผ่านไปเร็วจริงๆ เลยนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "จริงค่ะ เผลอแป๊บเดียวเอง",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สมชายครับ ช่วงเช้าแบบนี้ดื่มกาแฟคั่วเข้มสักแก้วสดชื่นดีจริงๆ นะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ชอบเหมือนกันเลยเพื่อน แต่บางวันผมก็อยากลองคั่วกลางบ้างนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ถ้ามีโอกาสคงต้องลองเปลี่ยนดูบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "17:00",
+      "end_time": "17:20",
+      "gap_hours": 176.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ รูปที่ไปถ่ายที่สวนสาธารณะด้วยกันเมื่อวาน สวยทุกรูปเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ชอบจังเลย บรรยากาศดีมาก",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "คราวหน้าไปเที่ยวที่อื่นกันอีกนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เติ้ล สนใจมาทำโปรเจกต์ออกแบบเว็บไซต์ด้วยกันไหม",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าสนใจมากครับสมชาย ยินดีเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีเลย เดี๋ยวรายละเอียดจะส่งไปให้นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ขอบคุณที่ชวนนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 31,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 288.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ เมื่อคืนนี้ที่ร้านอาหารริมน้ำประทับใจมากเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "พิมพ์ก็ประทับใจค่ะ ฉลองสามปีที่คบกันแบบนี้มีความสุขจัง",
+          "refs": [
+            "e0007",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ไปฉลองกันอีกบ่อยๆ นะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 216.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ทองม้วนครับ เป็นยังไงบ้างวันนี้ ดีขึ้นไหมครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "เมี๊ยว",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อดทนหน่อยนะ ผมเลี้ยงคุณมาตั้งแต่เด็ก ผมไม่ทิ้งคุณแน่นอนครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 240.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ทองม้วนวันนี้วิ่งเล่นได้แล้ว ดีใจจังเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "เมี๊ยว เมี๊ยว",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีใจที่เห็นคุณหายป่วยจากตอนที่พาไปหาหมอนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:00",
+      "end_time": "19:45",
+      "gap_hours": 240.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ขอบคุณที่มาทานมื้อค่ำและช่วยผมจัดกระถางต้นไม้ฟอกอากาศนะครับพิมพ์",
+          "refs": [
+            "e0012",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีค่ะ ต้นไม้พวกนี้ทำให้ห้องทำงานเติ้ลดูสดชื่นขึ้นเยอะเลย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ ผมสนใจการปลูกต้นไม้แบบนี้มาสักพักแล้วครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ไว้คราวหน้าเรามาหาพันธุ์ไม้ใหม่ๆ มาปลูกเพิ่มกันนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 12,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "แมวที่เลี้ยงไว้ตั้งแต่เด็กมีชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0001_name",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 19.278,
+      "p_recall": 0.536617,
+      "recall_label": "partial",
+      "ground_truth": "ทองม้วน",
+      "target_answer": "เลี้ยงแมวไว้ตัวหนึ่ง",
+      "kept_details": [
+        "ทองม้วน"
+      ],
+      "acceptable_answers": [
+        "ทองม้วน"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "temporal",
+      "question": "คบหากับพิมพ์ชนกมาเป็นเวลานานเท่าไหร่แล้วเมื่อเริ่มเรื่อง",
+      "paraphrase_group": "pg_e0002_duration",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 18.768,
+      "p_recall": 0.293614,
+      "recall_label": "forgotten",
+      "ground_truth": "สามปี",
+      "target_answer": "จำระยะเวลาที่คบหากับพิมพ์ชนกไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สามปี",
+        "3 ปี"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 16,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนเช้าชอบดื่มกาแฟประเภทไหน",
+      "paraphrase_group": "pg_e0003_coffee",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 9.282,
+      "p_recall": 0.305719,
+      "recall_label": "full",
+      "ground_truth": "กาแฟคั่วเข้ม",
+      "target_answer": "กาแฟคั่วเข้ม",
+      "kept_details": [
+        "กาแฟคั่วเข้ม"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม",
+        "คั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 29,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ไปเที่ยวที่ไหนกับพิมพ์ชนกและทำอะไรกัน",
+      "paraphrase_group": "pg_e0004_park",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 21.318,
+      "p_recall": 0.450477,
+      "recall_label": "full",
+      "ground_truth": "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและถ่ายรูปเล่น",
+      "target_answer": "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและถ่ายรูปเล่น",
+      "kept_details": [
+        "สวนสาธารณะ",
+        "ถ่ายรูปเล่น"
+      ],
+      "acceptable_answers": [
+        "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและถ่ายรูปเล่น",
+        "สวนสาธารณะ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s004",
+      "day": 27,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "สมชายชวนไปทำโปรเจกต์อะไรด้วยกัน",
+      "paraphrase_group": "pg_e0005_somchai",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 17.34,
+      "p_recall": 0.595097,
+      "recall_label": "full",
+      "ground_truth": "โปรเจกต์ออกแบบเว็บไซต์",
+      "target_answer": "โปรเจกต์ออกแบบเว็บไซต์",
+      "kept_details": [
+        "ออกแบบเว็บไซต์"
+      ],
+      "acceptable_answers": [
+        "ออกแบบเว็บไซต์",
+        "โปรเจกต์ออกแบบเว็บไซต์"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 36,
+      "target_events": [
+        "e0003",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเปลี่ยนมาชอบดื่มกาแฟแบบไหนและเพราะอะไร",
+      "paraphrase_group": "pg_e0006_coffee_update",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 9.282,
+      "p_recall": 0.035444,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนเพราะรู้สึกนุ่มนวลกว่า",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วอ่อน",
+        "คั่วอ่อนเพราะรู้สึกนุ่มนวลกว่า"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉลองวันครบรอบสามปีที่ร้านอาหารใด",
+      "paraphrase_group": "pg_e0007_anniversary",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 29.376,
+      "p_recall": 0.523726,
+      "recall_label": "full",
+      "ground_truth": "ร้านอาหารริมน้ำ",
+      "target_answer": "ร้านอาหารริมน้ำ",
+      "kept_details": [
+        "ร้านอาหารริมน้ำ"
+      ],
+      "acceptable_answers": [
+        "ร้านอาหารริมน้ำ",
+        "ร้านริมน้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0008",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "เกิดอะไรขึ้นกับทองม้วนหลังจากไม่สบายและต้องไปหาหมอ",
+      "paraphrase_group": "pg_e0008_e0010_cat",
+      "gap_days": 20.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 52.5096,
+      "p_recall": 0.858685,
+      "recall_label": "full",
+      "ground_truth": "ทองม้วนหายป่วยและกลับมาวิ่งเล่นซนได้เหมือนเดิม",
+      "target_answer": "ทองม้วนหายป่วยและกลับมาวิ่งเล่นซนได้เหมือนเดิม",
+      "kept_details": [
+        "หายป่วย",
+        "กลับมาวิ่งเล่นซน"
+      ],
+      "acceptable_answers": [
+        "ทองม้วนหายป่วยและกลับมาวิ่งเล่นซนได้เหมือนเดิม",
+        "หายป่วยและกลับมาวิ่งเล่นซน"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "พิมพ์ชนกมาทานมื้อค่ำและช่วยทำอะไรที่บ้าน",
+      "paraphrase_group": "pg_e0012_dinner",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 11.424,
+      "p_recall": 0.645536,
+      "recall_label": "full",
+      "ground_truth": "ช่วยจัดกระถางต้นไม้ด้วยกัน",
+      "target_answer": "ช่วยจัดกระถางต้นไม้ด้วยกัน",
+      "kept_details": [
+        "จัดกระถางต้นไม้"
+      ],
+      "acceptable_answers": [
+        "จัดกระถางต้นไม้ด้วยกัน",
+        "จัดกระถางต้นไม้"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยพาพิมพ์ชนกไปเที่ยวทะเลและนั่งเรือข้ามฟากหรือไม่",
+      "paraphrase_group": "pg_absent_sea",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "จำไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคยไป"
+      ]
+    }
+  ]
+}

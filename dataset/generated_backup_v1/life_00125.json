@@ -1,0 +1,1197 @@
+{
+  "meta": {
+    "life_id": "life_00125",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1125,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ลูฟี่",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "ตรงต่อเวลา"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ลูฟี่แต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 21,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ลูฟี่ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "สั่งกาแฟดำมารดชาติดั้งเดิม",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ลูฟี่ซื้อกล้องถ่ายรูปมือสองรุ่นใหม่",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ตัดสินใจซื้อกล้องดิจิทัลมือสองมาใช้งานถ่ายภาพรับปริญญา",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ซื้อ",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การทำงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 33,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ต้นเพื่อนสนิทของลูฟี่ย้ายไปทำงานที่เชียงใหม่",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สนามบิน",
+        "what": "ไปส่งต้นที่สนามบินเพื่อเดินทางไปทำงานต่างจังหวัด",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ย้ายไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเดินทาง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เศร้า",
+        "valence": -0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 52,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ลูฟี่และมะลิไปทานอาหารเย็นฉลองวันครบรอบหนึ่งเดือน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ทานพิซซ่าและพาสต้าด้วยกัน",
+        "objects": [
+          "พิซซ่า"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่และมะลิ",
+        "relation": "ฉลองที่",
+        "object": "ร้านอาหารอิตาเลียน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "ลูฟี่เปลี่ยนใจมาชอบดื่มลาเต้ใส่น้ำตาลน้อยแทนกาแฟดำ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟเดิม",
+        "what": "ลองเปลี่ยนเมนูเครื่องดื่มและพบว่าอร่อยกว่าเดิม",
+        "objects": [
+          "ลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ชอบดื่ม",
+        "object": "ลาเต้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "ลูฟี่ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาและเริ่มวางแผนการถ่ายภาพสินค้า",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ได้รับงาน",
+        "object": "ถ่ายภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "มะลิซื้อแมวเปอร์เซียมาเลี้ยงหนึ่งตัว",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับแมวตัวใหม่เข้ามาอยู่ในบ้านและตั้งชื่อว่าเจ้าสำลี",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ซื้อ",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ลูฟี่เริ่มมีอาการภูมิแพ้ขนแมวเล็กน้อย",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เริ่มจามและคันตาหลังจากเล่นกับเจ้าสำลี",
+        "objects": [
+          "ยาแก้แพ้"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "มีอาการ",
+        "object": "ภูมิแพ้ขนแมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "กังวลเล็กน้อย",
+        "valence": -0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ต้นโทรศัพท์มาพูดคุยและนัดหมายจะกลับมากรุงเทพฯ เดือนหน้า",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "พูดคุยสารทุกข์สุกดิบและนัดวันพบเจอ",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "จะกลับมา",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การนัดหมาย"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ลูฟี่ทำโปรเจกต์ถ่ายภาพสินค้าเสื้อผ้าเสร็จสิ้นลุล่วงด้วยดี",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "ส่งมอบงานทั้งหมดให้ลูกค้าและได้รับคำชม",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ทำงาน",
+        "object": "เสร็จสิ้น"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "ลูฟี่ตัดสินใจซื้อเครื่องฟอกอากาศมาไว้ในห้องนอนเพื่อลดอาการภูมิแพ้",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "ติดตั้งเครื่องฟอกอากาศเครื่องใหม่เพื่อสุขภาพที่ดีขึ้น",
+        "objects": [
+          "เครื่องฟอกอากาศ"
+        ]
+      },
+      "triple": {
+        "subject": "ลูฟี่",
+        "relation": "ซื้อ",
+        "object": "เครื่องฟอกอากาศ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "บ้าน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันนี้ตื่นเช้ามาผมชงกาแฟดำไม่ใส่น้ำตาลให้ดื่มเหมือนทุกวันนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะคุณ ตั้งแต่วันที่เราแต่งงานกันมา คุณชงกาแฟให้ดื่มตลอดเลยนะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ผมมีความสุขมากครับที่ได้ดูแลคุณทุกวันครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 129.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ดูนี่สิครับ ผมเพิ่งไปซื้อกล้องถ่ายรูปมือสองรุ่นใหม่มาครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อุ๊ย สภาพดูดีมากเลยค่ะคุณ เอาไว้ไปถ่ายรูปเล่นกันนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมจะพาคุณไปถ่ายรูปสวยๆ บ่อยๆ เลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 169.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ลูฟี่ เป็นไงบ้างเพื่อน ตอนนี้ฉันย้ายมาทำงานที่เชียงใหม่เรียบร้อยแล้วนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับต้น เดินทางปลอดภัยดีใช่ไหมครับ ขอให้สนุกกับการทำงานที่เชียงใหม่นะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ขอบใจมากเพื่อน ไว้ว่างๆ มาเที่ยวหาฉันนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ไว้มีโอกาสผมจะไปเยี่ยมแน่นอนครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 166.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ สุขสันต์วันครบรอบหนึ่งเดือนที่เราแต่งงานกันนะครับ",
+          "refs": [
+            "e0001",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะคุณ ดีใจจังที่เราได้มาทานอาหารเย็นอร่อยๆ ด้วยกันวันนี้",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม อาหารมื้อนี้อร่อยมาก และคุณก็สวยมากด้วยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 108.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันนี้ผมเปลี่ยนใจลองสั่งลาเต้ใส่น้ำตาลน้อยมาดื่มแทนกาแฟดำแล้วนะครับ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "แปลกจังเลยค่ะปกติเห็นดื่มแต่กาแฟดำ รสชาติเป็นยังไงบ้างคะ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อร่อยกลมกล่อมดีครับ หวานน้อยกำลังพอดีเลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 169.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ผมมีข่าวดีจะบอกครับ ผมได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดังแล้วนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงเหรอคะคุณ ยินดีด้วยนะคะ กล้องมือสองตัวใหม่ที่ซื้อมาได้ใช้งานคุ้มค่าเลยนะคะ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ผมจะตั้งใจทำงานชิ้นนี้ให้ออกมาดีที่สุดเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "21:00",
+      "end_time": "21:20",
+      "gap_hours": 310.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ เจ้าแมวเปอร์เซียที่เราเพิ่งรับมาเลี้ยงเมื่อไม่กี่วันก่อน น่ารักไหมคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น้องน่ารักมากครับ แต่ว่าช่วงนี้ผมเริ่มมีอาการภูมิแพ้ขนแมวเล็กน้อยแล้วครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "แย่จังเลยค่ะคุณ เดี๋ยวเราต้องช่วยกันดูแลความสะอาดในบ้านให้มากขึ้นนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมจัดการเองครับ ไม่ต้องเป็นห่วงนะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 52,
+      "start_time": "19:30",
+      "end_time": "19:50",
+      "gap_hours": 142.17,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ลูฟี่ จำฉันได้ไหม เมื่อกี้ฉันโทรมาคุยด้วยนะ เดี๋ยวเดือนหน้าฉันจะกลับมากรุงเทพฯ แล้วนะ",
+          "refs": [
+            "e0004",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จำได้ดีเลยครับต้น ดีใจจังครับที่จะได้เจอกันเดือนหน้านะครับ",
+          "refs": [
+            "e0004",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย ไว้เจอกันแล้วเราไปหาอะไรอร่อยๆ กินกันนะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ยินดีต้อนรับล่วงหน้าเลยครับเพื่อน",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 12,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ลูฟี่แต่งงานกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 28.152,
+      "p_recall": 0.652948,
+      "recall_label": "partial",
+      "ground_truth": "ลูฟี่แต่งงานกับมะลิ",
+      "target_answer": "ลูฟี่แต่งงานแล้วกับคนชื่อมะลิ",
+      "kept_details": [
+        "แต่งงานกับมะลิ"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 33,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "episode_detail",
+      "question": "ตอนแรกลูฟี่ชอบดื่มเครื่องดื่มอะไรและแบบไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 33.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 14.3208,
+      "p_recall": 0.613362,
+      "recall_label": "forgotten",
+      "ground_truth": "ลูฟี่ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "จำไม่ได้ว่าลูฟี่ชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 14,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่เท่าไหร่ที่ลูฟี่ซื้อกล้องถ่ายรูปมือสอง",
+      "paraphrase_group": "pg_e0003_when",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 21.318,
+      "p_recall": 0.655617,
+      "recall_label": "partial",
+      "ground_truth": "ลูฟี่ซื้อกล้องถ่ายรูปมือสองในวันที่ 5",
+      "target_answer": "ลูฟี่ซื้อกล้องในช่วงต้นๆ",
+      "kept_details": [
+        "วันที่ 5",
+        "ซื้อกล้องมือสอง"
+      ],
+      "acceptable_answers": [
+        "วันที่ 5",
+        "วันที่ห้า"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "ต้นเพื่อนสนิทของลูฟี่ย้ายไปทำงานที่ไหน",
+      "paraphrase_group": "pg_e0004_ton",
+      "gap_days": 45.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 24.9696,
+      "p_recall": 0.818531,
+      "recall_label": "full",
+      "ground_truth": "ต้นเพื่อนสนิทของลูฟี่ย้ายไปทำงานที่เชียงใหม่",
+      "target_answer": "ต้นเพื่อนสนิทของลูฟี่ย้ายไปทำงานที่เชียงใหม่",
+      "kept_details": [
+        "ย้ายไปเชียงใหม่"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 42,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันลูฟี่เปลี่ยนใจมาชอบดื่มกาแฟแบบไหน",
+      "paraphrase_group": "pg_e0006_latte",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 7.854,
+      "p_recall": 0.114807,
+      "recall_label": "forgotten",
+      "ground_truth": "ลูฟี่เปลี่ยนใจมาชอบดื่มลาเต้ใส่น้ำตาลน้อยแทนกาแฟดำ",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันลูฟี่ชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลาเต้ใส่น้ำตาลน้อย",
+        "ลาเต้"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากมะลิซื้อแมวเปอร์เซียมาเลี้ยง ลูฟี่เกิดอาการอะไรขึ้น",
+      "paraphrase_group": "pg_e0008_e0009_cat",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 24.684,
+      "p_recall": 0.666896,
+      "recall_label": "partial",
+      "ground_truth": "หลังจากมะลิซื้อแมวเปอร์เซียมาเลี้ยง ลูฟี่ก็เริ่มมีอาการภูมิแพ้ขนแมวเล็กน้อย",
+      "target_answer": "ลูฟี่แพ้แมวที่มะลิซื้อมา",
+      "kept_details": [
+        "มีอาการภูมิแพ้ขนแมว"
+      ],
+      "acceptable_answers": [
+        "มีอาการภูมิแพ้ขนแมวเล็กน้อย",
+        "ภูมิแพ้ขนแมว"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ลูฟี่เคยไปเที่ยวต่างประเทศกับมะลิไหม",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่ลูฟี่ไปเที่ยวต่างประเทศกับมะลิในบันทึก",
+      "target_answer": "จำไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยมีเหตุการณ์นี้",
+        "ไม่มีข้อมูลเรื่องนี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "single_fact",
+      "question": "ลูฟี่ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์อะไร",
+      "paraphrase_group": "pg_e0007_brand",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 22.44,
+      "p_recall": 0.428827,
+      "recall_label": "partial",
+      "ground_truth": "ลูฟี่ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "target_answer": "ลูฟี่ถ่ายภาพสินค้าเสื้อผ้า",
+      "kept_details": [
+        "แบรนด์เสื้อผ้าชื่อดัง"
+      ],
+      "acceptable_answers": [
+        "แบรนด์เสื้อผ้าชื่อดัง",
+        "แบรนด์เสื้อผ้า"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 53,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "ต้นนัดหมายว่าจะกลับมากรุงเทพฯ ในช่วงเวลาใด",
+      "paraphrase_group": "pg_e0010_return",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 15.606,
+      "p_recall": 0.825114,
+      "recall_label": "full",
+      "ground_truth": "ต้นนัดหมายว่าจะกลับมากรุงเทพฯ ในเดือนหน้า",
+      "target_answer": "ต้นนัดหมายว่าจะกลับมากรุงเทพฯ ในเดือนหน้า",
+      "kept_details": [
+        "เดือนหน้า"
+      ],
+      "acceptable_answers": [
+        "เดือนหน้า"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "เพราะเหตุใดลูฟี่จึงตัดสินใจซื้อเครื่องฟอกอากาศมาไว้ในห้องนอน",
+      "paraphrase_group": "pg_e0012_air_purifier",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 14.688,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ลูฟี่ซื้อเครื่องฟอกอากาศมาไว้ในห้องนอนเพื่อลดอาการภูมิแพ้ขนแมว",
+      "target_answer": "ลูฟี่ซื้อเครื่องฟอกอากาศมาไว้ในห้องนอนเพื่อลดอาการภูมิแพ้ขนแมว",
+      "kept_details": [
+        "ลดอาการภูมิแพ้"
+      ],
+      "acceptable_answers": [
+        "เพื่อลดอาการภูมิแพ้",
+        "ลดอาการภูมิแพ้ขนแมว"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1126 @@
+{
+  "meta": {
+    "life_id": "life_00118",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1118,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ผู้กล้า",
+    "age": 32,
+    "occupation": "นักพัฒนาซอฟต์แวร์",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักการอ่าน"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "วิภา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ก้อง",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "จดทะเบียนสมรสกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าแต่งงานกับวิภาอย่างเป็นทางการ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 48,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าดื่มกาแฟดำเป็นประจำทุกเช้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหาร",
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "เริ่มงานที่บริษัทใหม่และพบก้อง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าเข้าทำงานวันแรกและได้พบกับก้องที่โต๊ะทำงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 12,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s006",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "fact",
+      "summary": "ก้องย้ายไปอยู่คอนโดใกล้รถไฟฟ้า",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ก้องย้ายที่พักเพื่อความสะดวกในการเดินทาง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "ที่พัก"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "episode",
+      "summary": "ไปทานมื้อเย็นกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าและวิภาไปทานอาหารญี่ปุ่นที่ห้างสรรพสินค้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "เดต"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าตัดสินใจลดคาเฟอีนและเปลี่ยนมาดื่มชาเขียว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "fact",
+      "summary": "ก้องลาออกจากงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ก้องตัดสินใจลาออกไปทำธุรกิจส่วนตัว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "episode",
+      "summary": "ซื้อหนังสือเล่มใหม่มาอ่าน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าไปร้านหนังสือและได้นิยายมาหนึ่งเล่ม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ได้รับข่าวดีเรื่องเลื่อนตำแหน่ง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าได้รับการเลื่อนตำแหน่งเป็นหัวหน้าทีม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "episode",
+      "summary": "จัดงานฉลองเล็กๆ ที่บ้าน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าและวิภาทำอาหารฉลองการเลื่อนตำแหน่งที่บ้าน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ก้องส่งข้อความมาแสดงความยินดี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ก้องติดต่อผ่านข้อความเพื่อร่วมยินดีเรื่องงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "มิตรภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "วางแผนไปเที่ยวทะเลกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ผู้กล้าจองโรงแรมริมทะเลเพื่อพักผ่อนหลังทำงานหนัก",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับที่รัก วันนี้ตื่นมาทำกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจ่ะคุณ ตั้งแต่วันที่เราจดทะเบียนสมรสกันมา คุณก็ยังดื่มแบบนี้ตลอดเลยนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ รักษาความชอบไว้นะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "12:15",
+      "end_time": "12:30",
+      "gap_hours": 99.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สวัสดีครับพี่ผู้กล้า เป็นยังไงบ้างครับกับการเริ่มงานที่บริษัทใหม่เมื่อวานนี้",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับคุณก้อง ดีมากเลยครับ ได้พบเพื่อนร่วมงานที่ดีอย่างคุณด้วย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ยินดีด้วยครับพี่ มีอะไรให้ผมช่วยบอกได้เลยนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "18:00",
+      "end_time": "18:15",
+      "gap_hours": 149.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณก้องเป็นยังไงบ้างครับช่วงนี้",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ช่วงนี้ผมเพิ่งย้ายไปอยู่คอนโดใกล้รถไฟฟ้าครับพี่ สะดวกขึ้นเยอะเลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีเลยครับ จะได้เดินทางมาทำงานที่บริษัทเราสะดวกขึ้นครับ",
+          "refs": [
+            "e0003",
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 96.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มื้อเย็นวันนี้อร่อยมากเลยนะครับที่ได้ไปทานด้วยกัน",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ตั้งแต่วันที่เราแต่งงานกันมา เราไม่ได้ไปทานข้าวด้วยกันบรรยากาศแบบนี้นานแล้วนะ",
+          "refs": [
+            "e0001",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้เราไปกันอีกนะครับที่รัก",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 22,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 132.66,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟแล้วนะครับ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว แปลกจ่ะ ปกติเห็นชอบกาแฟดำมาตลอด ทำไมถึงเปลี่ยนใจล่ะคะ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ลองเปลี่ยนรสชาติบ้างครับ หอมอร่อยดีเหมือนกันครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 28,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 145.75,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003",
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณก้องครับ ได้ข่าวว่าลาออกจากงานแล้วเหรอครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับพี่ผู้กล้า ผมตัดสินใจลาออกแล้วครับ ถึงแม้จะเพิ่งย้ายไปอยู่คอนโดใกล้รถไฟฟ้าได้ไม่นาน",
+          "refs": [
+            "e0004",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "น่าเสียดายจังครับ แต่ก็ขอให้โชคดีกับเส้นทางใหม่นะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 48,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 477.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ผมมีข่าวดีเรื่องเลื่อนตำแหน่งมาบอกครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะคะคุณ เก่งที่สุดเลยค่ะ แบบนี้ต้องฉลองกันหน่อยแล้ว",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ เราจัดงานฉลองเล็กๆ ที่บ้านกันดีกว่าครับ และช่วงนี้ผมก็เพิ่งซื้อหนังสือเล่มใหม่มาอ่านด้วยนะ",
+          "refs": [
+            "e0008",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ ตั้งแต่เราอยู่ด้วยกันมา มีเรื่องดีๆ เกิดขึ้นตลอดเลยนะคะ",
+          "refs": [
+            "e0001",
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "17:30",
+      "end_time": "17:50",
+      "gap_hours": 285.16,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0007",
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณก้องที่เคยลาออกจากงานไป ส่งข้อความมาแสดงความยินดีเรื่องเลื่อนตำแหน่งด้วยนะครับ",
+          "refs": [
+            "e0007",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ น้องเขาน่ารักมากเลยนะ ว่าแต่เรื่องที่เราคุยกันว่าจะไปเที่ยวทะเลด้วยกันล่ะคะ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "วางแผนไว้เรียบร้อยแล้วครับ หลังจากจัดงานฉลองที่บ้านคราวก่อน เดี๋ยวเราไปเที่ยวทะเลกันครับที่รัก",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 17,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันได้จดทะเบียนสมรสกับใครในวันแรก?",
+      "paraphrase_group": "pg_e0001_spouse",
+      "gap_days": 17.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 1.0,
+      "stability": 57.2832,
+      "p_recall": 0.982694,
+      "recall_label": "full",
+      "ground_truth": "ฉันจดทะเบียนสมรสกับวิภา",
+      "target_answer": "ฉันจดทะเบียนสมรสกับวิภา",
+      "kept_details": [
+        "จดทะเบียนสมรส",
+        "วันแรก"
+      ],
+      "acceptable_answers": [
+        "วิภา",
+        "แต่งกับวิภา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ตอนที่เริ่มงานที่บริษัทใหม่ ฉันได้พบกับใคร?",
+      "paraphrase_group": "pg_e0003_meet",
+      "gap_days": 54.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 69.0703,
+      "p_recall": 0.638382,
+      "recall_label": "full",
+      "ground_truth": "ฉันได้พบกับก้องที่บริษัทใหม่",
+      "target_answer": "ฉันได้พบกับก้องที่บริษัทใหม่",
+      "kept_details": [
+        "เริ่มงานใหม่",
+        "บริษัท"
+      ],
+      "acceptable_answers": [
+        "ก้อง",
+        "เจอคุณก้อง"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 25,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้ฉันชอบดื่มอะไรมากที่สุด?",
+      "paraphrase_group": "pg_e0006_drink",
+      "gap_days": 25.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 12.1176,
+      "p_recall": 0.780693,
+      "recall_label": "partial",
+      "ground_truth": "ฉันเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟแล้ว",
+      "target_answer": "น่าจะเป็นชาหรือกาแฟนี่แหละ",
+      "kept_details": [
+        "เครื่องดื่ม",
+        "ความชอบ"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ดื่มชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 34,
+      "target_events": [
+        "e0004",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่ก้องย้ายไปอยู่คอนโดใกล้รถไฟฟ้า ก้องได้ทำอะไรต่อในวันที่ 25?",
+      "paraphrase_group": "pg_e0007_kong",
+      "gap_days": 24.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 16.7076,
+      "p_recall": 0.698292,
+      "recall_label": "forgotten",
+      "ground_truth": "ก้องลาออกจากงานในวันที่ 25",
+      "target_answer": "จำไม่ได้ว่าก้องทำอะไรหลังจากนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลาออกจากงาน",
+        "ก้องลาออก"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ฉลองเลื่อนตำแหน่งเกิดขึ้นหลังจากได้รับข่าวดีกี่วัน?",
+      "paraphrase_group": "pg_e0010_days",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 28.152,
+      "p_recall": 0.546695,
+      "recall_label": "full",
+      "ground_truth": "เกิดขึ้นหลังจากได้รับข่าวดี 5 วัน (จากวันที่ 40 ไป 45)",
+      "target_answer": "เกิดขึ้นหลังจากได้รับข่าวดี 5 วัน (จากวันที่ 40 ไป 45)",
+      "kept_details": [
+        "ฉลองเลื่อนตำแหน่ง",
+        "ข่าวดี"
+      ],
+      "acceptable_answers": [
+        "5 วัน",
+        "ห้าวัน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "ใครส่งข้อความมาแสดงความยินดีเรื่องเลื่อนตำแหน่งให้ฉัน?",
+      "paraphrase_group": "pg_e0011_congrats",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 10.608,
+      "p_recall": 0.753666,
+      "recall_label": "partial",
+      "ground_truth": "ก้องเป็นคนส่งข้อความมาแสดงความยินดี",
+      "target_answer": "มีคนส่งมาแสดงความยินดี น่าจะเป็นเพื่อนที่ทำงานเก่า",
+      "kept_details": [
+        "ข้อความแสดงความยินดี",
+        "เลื่อนตำแหน่ง"
+      ],
+      "acceptable_answers": [
+        "ก้อง",
+        "คุณก้อง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันได้ไปเที่ยวต่างประเทศกับวิภาเมื่อไหร่?",
+      "paraphrase_group": "pg_e0000_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นั้นไม่เคยเกิดขึ้น เพราะฉันมีเพียงแผนไปเที่ยวทะเลเท่านั้น",
+      "target_answer": "จำไม่ได้ว่าเคยไปเที่ยวไหนมาบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไป",
+        "ไม่มีเหตุการณ์นั้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s005",
+      "day": 24,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 15 ฉันได้ออกไปทำกิจกรรมอะไรกับวิภา?",
+      "paraphrase_group": "pg_e0005_dinner",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 17.34,
+      "p_recall": 0.595097,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปทานมื้อเย็นกับวิภา",
+      "target_answer": "จำไม่ได้ว่าวันที่ 15 ไปไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ทานมื้อเย็น",
+        "กินข้าวเย็น"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันได้ซื้ออะไรมาอ่านในวันที่ 35?",
+      "paraphrase_group": "pg_e0008_book",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 8.976,
+      "p_recall": 0.234968,
+      "recall_label": "partial",
+      "ground_truth": "ฉันซื้อหนังสือเล่มใหม่มาอ่าน",
+      "target_answer": "ซื้อหนังสือมา",
+      "kept_details": [
+        "วันที่ 35",
+        "อ่าน"
+      ],
+      "acceptable_answers": [
+        "หนังสือ",
+        "หนังสือเล่มใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "temporal",
+      "question": "ฉันวางแผนไปเที่ยวทะเลกับวิภาในวันที่เท่าไหร่?",
+      "paraphrase_group": "pg_e0012_date",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 29.988,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "วางแผนไว้ในวันที่ 60",
+      "target_answer": "วางแผนไว้ในวันที่ 60",
+      "kept_details": [
+        "เที่ยวทะเล",
+        "วิภา"
+      ],
+      "acceptable_answers": [
+        "วันที่ 60",
+        "วันที่หกสิบ"
+      ]
+    }
+  ]
+}

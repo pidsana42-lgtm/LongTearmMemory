@@ -1,0 +1,1191 @@
+{
+  "meta": {
+    "life_id": "life_00063",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1063,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "แพนด้า",
+    "age": 28,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักความสงบ",
+      "ชอบสะสมต้นไม้"
+    ],
+    "speaking_style": "สุภาพ เรียบร้อย เป็นกันเอง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "ธน ์",
+        "relation": "สามี",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "มะลิ",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ย้ายมาอยู่คอนโดกับธนย์",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายเข้ามาอยู่ร่วมกันในคอนโดมิเนียมย่านสุขุมวิท",
+        "objects": [
+          "กล่องใส่ของ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "อาศัยอยู่กับ",
+        "object": "ธนย์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การใช้ชีวิตคู่",
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟลาเต้ไม่หวาน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ใกล้คอนโด",
+        "what": "สั่งกาแฟลาเต้เย็นแบบไม่หวานเลย",
+        "objects": [
+          "กาแฟลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ชอบดื่ม",
+        "object": "ลาเต้ไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ซื้อมอนสเตอร่ามาปลูกเพิ่ม",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดต้นไม้",
+        "what": "ไปเดินซื้อต้นมอนสเตอร่ามาประดับห้องนั่งเล่น",
+        "objects": [
+          "ต้นมอนสเตอร่า"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ซื้อ",
+        "object": "ต้นมอนสเตอร่า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ต้นไม้"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "แพ้อาหารทะเลจำพวกกุ้ง",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ทานซูชิหน้ากุ้งแล้วมีอาการผื่นขึ้นเล็กน้อย",
+        "objects": [
+          "ซูชิ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "แพ้",
+        "object": "กุ้ง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหาร"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "มะลิมาเยี่ยมที่คอนโด",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียม",
+        "what": "เพื่อนสนิทมาหาที่ห้องและนำขนมเค้กมาฝาก",
+        "objects": [
+          "เค้กช็อกโกแลต"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "มาเยี่ยม",
+        "object": "กนกวรรณ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การพบปะ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ตัดสินใจเปลี่ยนพฤติกรรมการดื่มเนื่องจากคาเฟอีนในกาแฟทำให้ใจสั่น",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "episode",
+      "summary": "ฉลองวันครบรอบคบหากับธนย์",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารดินเนอร์",
+        "what": "ไปทานอาหารค่ำสุดหรูเพื่อฉลองครบรอบ 3 ปี",
+        "objects": [
+          "ดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณและธนย์",
+        "relation": "ฉลอง",
+        "object": "วันครบรอบ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ได้เลื่อนตำแหน่งเป็นหัวหน้าทีมกราฟิก",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ที่ทำงาน",
+        "what": "บริษัทประกาศแต่งตั้งให้ขึ้นเป็นหัวหน้าแผนกออกแบบ",
+        "objects": [
+          "จดหมายแต่งตั้ง"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ดำรงตำแหน่ง",
+        "object": "หัวหน้าทีมกราฟิก"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปตรวจสุขภาพประจำปี",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงพยาบาล",
+        "what": "เข้ารับการตรวจสุขภาพประจำปี ผลออกมาว่าร่างกายแข็งแรงดี",
+        "objects": [
+          "ผลตรวจสุขภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ตรวจ",
+        "object": "สุขภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "preference",
+      "summary": "ชอบออกกำลังกายด้วยโยคะตอนเย็น",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "เริ่มฝึกโยคะเพื่อคลายความเครียดจากการทำงาน",
+        "objects": [
+          "เสื่อโยคะ"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ",
+        "relation": "ชอบ",
+        "object": "โยคะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การออกกำลังกาย",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "ทะเลาะกับธนย์เรื่องงานบ้านแต่เคลียร์กันได้",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียม",
+        "what": "มีปากเสียงกันเรื่องการแบ่งหน้าที่ทำงานบ้านแต่สุดท้ายคุยกันเข้าใจ",
+        "objects": [
+          "เครื่องซักผ้า"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณและธนย์",
+        "relation": "คืนดีกัน",
+        "object": "หลังการพูดคุย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การสื่อสาร"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เข้าใจกัน",
+        "valence": 0.3,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "วางแผนไปเที่ยวทะเลกับมะลิและธนย์",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "นั่งปรึกษากันว่าจะไปเที่ยวทะเลช่วงวันหยุดยาวเดือนหน้า",
+        "objects": [
+          "แผนที่"
+        ]
+      },
+      "triple": {
+        "subject": "กนกวรรณ ธนย์ และมะลิ",
+        "relation": "วางแผน",
+        "object": "เที่ยวทะเล"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "วันหยุด"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0005",
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รัก ตื่นหรือยังครับ วันนี้เราย้ายมาอยู่คอนโดด้วยกันวันแรกแล้วนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ตื่นนานแล้วค่ะคุณธนย์ กานต์กำลังจัดของอยู่ค่ะ เดี๋ยวว่าจะชงกาแฟลาเต้ไม่หวานมาดื่มเติมพลังสักหน่อย",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "งั้นเดี๋ยวผมช่วยยกกล่องที่เหลือเองครับ จะได้รีบเสร็จแล้วไปหาอะไรอร่อยๆ กินกัน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณนะคะคุณธนย์ น่ารักที่สุดเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กานต์ครับ ต้นไม้พวกนี้มาจากไหนเหรอเต็มระเบียงเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ กานต์เพิ่งซื้อมอนสเตอร่ามาปลูกเพิ่มค่ะคุณธนย์ ช่วยให้ห้องดูสดชื่นขึ้นเยอะเลยนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สวยดีครับ ดูเข้ากับบรรยากาศห้องดีด้วย เดี๋ยวผมช่วยรดน้ำให้ก็ได้นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณค่ะคุณธนย์ ใจดีกับกานต์เสมอเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "12:00",
+      "end_time": "12:15",
+      "gap_hours": 161.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "มื้อเที่ยงนี้เราไปกินซีฟู้ดกันไหมครับ แถวนี้มีร้านเปิดใหม่อยู่",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เกรงว่าคงจะไม่สะดวกค่ะคุณธนย์ ช่วงนี้กานต์จำได้แม่นเลยว่าแพ้อาหารทะเลจำพวกกุ้งอยู่ กลัวทานไปแล้วจะแย่เอาน่ะค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "จริงด้วย ผมลืมไปสนิทเลย งั้นเราไปร้านอาหารญี่ปุ่นแทนดีกว่าเนอะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ดีเลยค่ะ ไปทานราเมนกันนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "15:00",
+      "end_time": "15:20",
+      "gap_hours": 194.75,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กานต์จ๋า คอนโดน่าอยู่มากเลยนะเนี่ย จัดห้องสวยจัง",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณนะมะลิ ดีใจจังที่วันนี้มะลิมาเยี่ยมที่คอนโดเรา มานั่งพักดื่มน้ำก่อนนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "บรรยากาศดีมาก อากาศที่ระเบียงก็ลมโชยดีจัง มีต้นไม้เต็มเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เ เดี๋ยวเราทำขนมอร่อยๆ ให้ทานด้วยนะ รอแป๊บหนึ่งจ้า",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "10:30",
+      "end_time": "10:45",
+      "gap_hours": 115.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้รับชาเขียวหรือกาแฟดีครับที่รัก",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "กานต์ขอเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟแล้วค่ะช่วงนี้ รู้สึกว่าละมุนคอดื่มง่ายกว่าค่ะ",
+          "refs": [
+            "e0006",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "รับทราบครับ เดี๋ยวผมชงชาเขียวอุ่นๆ ให้แก้วหนึ่งนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากนะคะคุณธนย์ น่ารักที่สุดเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 41,
+      "start_time": "19:00",
+      "end_time": "19:25",
+      "gap_hours": 368.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบนะครับกานต์ ขอบคุณที่อยู่เคียงข้างกันมาตลอดนะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณคุณธนย์เช่นกันค่ะสำหรับการฉลองวันครบรอบคบหากับธนย์ในวันนี้ โรแมนติกมากๆ เลยค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "นอกจากวันนี้จะครบรอบแล้ว ผมยังดีใจเรื่องที่กานต์ได้เลื่อนตำแหน่งเป็นหัวหน้าทีมกราฟิกด้วยนะ เก่งที่สุดเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณนะคะคุณธนย์ กานต์จะตั้งใจทำงานให้ดียิ่งขึ้นไปอีกค่ะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 240.58,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ผลตรวจสุขภาพประจำปีของกานต์เมื่อวาน หมอว่ายังไงบ้างครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "คุณหมอบอกว่าร่างกายแข็งแรงดีค่ะคุณธนย์ จากการไปตรวจสุขภาพประจำปีเมื่อวานนี้ ไม่มีอะไรร้ายแรงเลยค่ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "โล่งอกไปที งั้นแสดงว่าช่วงนี้ที่ชอบออกกำลังกายด้วยโยคะตอนเย็นได้ผลดีสินะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ค่ะ ช่วยให้ร่างกายยืดหยุ่นและผ่อนคลายความเครียดได้เยอะเลยค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:30",
+      "end_time": "19:50",
+      "gap_hours": 215.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กานต์ ทริปทะเลที่เราคุยกันไว้ตกลงว่ายังไงจ๊ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปแน่นอนจ้า มะลิ ตอนนี้เรากำลังวางแผนไปเที่ยวทะเลกับมะลิและธนย์อยู่เลย ตื่นเต้นจัง",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีงามมาก ช่วงนี้ธนย์เขาดูแลดีขึ้นไหมเนี่ย เห็นก่อนหน้านี้บ่นว่าทะเลาะกับธนย์เรื่องงานบ้าน",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เคลียร์กันได้เรียบร้อยแล้วจ้า ตอนนี้คุณธนย์น่ารักและช่วยทำงานบ้านดีขึ้นเยอะเลยค่ะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 15,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนนี้อาศัยอยู่ที่คอนโดกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 25.806,
+      "p_recall": 0.559193,
+      "recall_label": "full",
+      "ground_truth": "ย้ายมาอยู่คอนโดกับธนย์",
+      "target_answer": "ย้ายมาอยู่คอนโดกับธนย์",
+      "kept_details": [
+        "อาศัยอยู่ที่คอนโด",
+        "ธนย์"
+      ],
+      "acceptable_answers": [
+        "ธนย์",
+        "อยู่กับธนย์"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มโปรดปัจจุบันคืออะไร จากเดิมที่เคยชอบอะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 53.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 16.7076,
+      "p_recall": 0.198686,
+      "recall_label": "forgotten",
+      "ground_truth": "ปัจจุบันเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟลาเต้ไม่หวานที่เคยชอบดื่มในตอนแรก",
+      "target_answer": "จำไม่ได้ว่าชอบเครื่องดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชอบดื่มชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ต้นไม้ชนิดใดที่ซื้อมาปลูกเพิ่มที่ห้อง",
+      "paraphrase_group": "pg_e0003_plant",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 13.77,
+      "p_recall": 0.018422,
+      "recall_label": "forgotten",
+      "ground_truth": "ซื้อมอนสเตอร่ามาปลูกเพิ่ม",
+      "target_answer": "จำไม่ได้ว่าซื้อต้นไม้什么มา",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มอนสเตอร่า",
+        "ต้นมอนสเตอร่า"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "มีอาการแพ้อาหารทะเลจำพวกอะไร",
+      "paraphrase_group": "pg_e0004_allergy",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 25.704,
+      "p_recall": 0.154523,
+      "recall_label": "forgotten",
+      "ground_truth": "แพ้อาหารทะเลจำพวกกุ้ง",
+      "target_answer": "จำไม่ได้ว่าแพ้อะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กุ้ง",
+        "อาหารทะเลจำพวกกุ้ง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 38,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "ใครเคยมาเยี่ยมที่คอนโดในช่วงวันที่ 20",
+      "paraphrase_group": "pg_e0005_visitor",
+      "gap_days": 18.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 18.0,
+      "stability": 17.34,
+      "p_recall": 0.35414,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิมาเยี่ยมที่คอนโด",
+      "target_answer": "จำไม่ได้ว่าใครมาเยี่ยม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 47,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ฉลองวันครบรอบคบหากับธนย์เกิดขึ้นในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0007_date",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 31.824,
+      "p_recall": 0.624164,
+      "recall_label": "full",
+      "ground_truth": "ฉลองวันครบรอบคบหากับธนย์ในวันที่ 32",
+      "target_answer": "ฉลองวันครบรอบคบหากับธนย์ในวันที่ 32",
+      "kept_details": [
+        "ฉลองวันครบรอบ",
+        "ธนย์",
+        "วันที่ 32"
+      ],
+      "acceptable_answers": [
+        "วันที่ 32"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากได้เลื่อนตำแหน่งเป็นหัวหน้าทีมกราฟิกแล้ว ได้ไปทำกิจกรรมตรวจสุขภาพประจำปีในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0008_e0009_hop",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 29.325,
+      "p_recall": 0.560061,
+      "recall_label": "partial",
+      "ground_truth": "หลังจากได้เลื่อนตำแหน่งในวันที่ 40 ได้ไปตรวจสุขภาพประจำปีในวันที่ 45",
+      "target_answer": "วันที่ 45",
+      "kept_details": [
+        "หัวหน้าทีมกราฟิก",
+        "ตรวจสุขภาพประจำปี",
+        "วันที่ 45"
+      ],
+      "acceptable_answers": [
+        "วันที่ 45"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ชอบออกกำลังกายด้วยวิธีใดและเวลาใด",
+      "paraphrase_group": "pg_e0010_exercise",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 13.77,
+      "p_recall": 0.559354,
+      "recall_label": "full",
+      "ground_truth": "ชอบออกกำลังกายด้วยโยคะตอนเย็น",
+      "target_answer": "ชอบออกกำลังกายด้วยโยคะตอนเย็น",
+      "kept_details": [
+        "โยคะ",
+        "ตอนเย็น"
+      ],
+      "acceptable_answers": [
+        "โยคะตอนเย็น",
+        "เล่นโยคะตอนเย็น"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครบ้างที่จะร่วมวางแผนไปเที่ยวทะเลด้วยกัน",
+      "paraphrase_group": "pg_e0012_trip",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 21.318,
+      "p_recall": 0.790932,
+      "recall_label": "partial",
+      "ground_truth": "วางแผนไปเที่ยวทะเลกับมะลิและธนย์",
+      "target_answer": "ไปเที่ยวกับมะลิและธนย์",
+      "kept_details": [
+        "วางแผนไปเที่ยวทะเล",
+        "มะลิ",
+        "ธนย์"
+      ],
+      "acceptable_answers": [
+        "มะลิและธนย์",
+        "ตัวเอง ธนย์ และมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยไปเที่ยวต่างประเทศกับครอบครัวเมื่อเดือนที่แล้วหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "จำไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

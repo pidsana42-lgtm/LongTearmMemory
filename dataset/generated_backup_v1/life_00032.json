@@ -1,0 +1,957 @@
+{
+  "meta": {
+    "life_id": "life_00032",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11032,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ฟลุ๊ค",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักอิสระ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง มีหางเสียง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มาลี",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คแต่งงานกับมาลีหลังจากคบหาดูใจกันมานาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตส่วนตัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เริ่มงานที่บริษัทใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คเข้าทำงานในตำแหน่งนักออกแบบกราฟิกและได้พบกับวิชัย",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คค้นพบว่าตัวเองชอบดื่มกาแฟดำในตอนเช้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "ไปเที่ยวทะเลกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คและมาลีไปพักผ่อนที่ชายหาดช่วงวันหยุดสุดสัปดาห์",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "ซื้อคอมพิวเตอร์เครื่องใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คตัดสินใจซื้อคอมพิวเตอร์เพื่อใช้ทำงานออกแบบ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ประชุมงานกับวิชัย",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คและวิชัยหารือเรื่องโปรเจกต์ใหม่ของบริษัท",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.1,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เริ่มไม่ชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คเปลี่ยนใจไม่ชอบกาแฟดำแล้วหันมาดื่มชาแทน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.1,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "episode",
+      "summary": "วันเกิดของมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คเซอร์ไพรส์วันเกิดมาลีด้วยอาหารมื้อค่ำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "fact",
+      "summary": "เรียนคอร์สออนไลน์",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คลงทะเบียนเรียนคอร์สวาดภาพดิจิทัลเพิ่มเติม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ทะเลาะกับวิชัยเรื่องงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คมีความเห็นไม่ตรงกับวิชัยในงานออกแบบ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "คืนดีกับวิชัย",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คและวิชัยปรับความเข้าใจกันหลังจากเหตุการณ์ครั้งก่อน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "มิตรภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "วางแผนไปเที่ยวต่างประเทศ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฟลุ๊คและมาลีเริ่มวางแผนการเดินทางไปเที่ยวต่างประเทศปลายปี",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีครับ วันนี้ผมเหนื่อยจังเลยครับตั้งแต่แต่งงานกับคุณมาลีและเริ่มงานที่บริษัทใหม่เนี่ย",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะคุณฟลุ๊ค พักผ่อนเยอะๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:20",
+      "gap_hours": 97.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีครับ ผมขอตัวไปชงกาแฟดำดื่มก่อนนะครับช่วงเช้านี้",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะ ดื่มแต่พอดีนะคะคุณ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 142.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีจำตอนที่เราไปเที่ยวทะเลด้วยกันได้ไหมครับ สนุกมากๆ เลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จำได้สคะ ไว้เราไปเที่ยวกันอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "20:00",
+      "end_time": "20:25",
+      "gap_hours": 96.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีครับ ผมเพิ่งซื้อคอมพิวเตอร์เครื่องใหม่มาเมื่อวานนี้เองครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ จะได้เอาไว้ทำงานสะดวกขึ้นนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 21,
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "gap_hours": 111.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "คุณฟลุ๊คครับ เรื่องประชุมงานเมื่อวานนี้เรียบร้อยดีนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยดีครับคุณวิชัย ขอบคุณมากครับสำหรับการประชุมงานกับวิชัยเมื่อวานนี้",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 28,
+      "start_time": "09:00",
+      "end_time": "09:20",
+      "gap_hours": 164.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีครับ จากที่ผมเคยชอบดื่มกาแฟดำ ตอนนี้ผมเริ่มไม่ชอบดื่มกาแฟดำแล้วล่ะครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "แปลกจังเลยค่ะ งั้นเปลี่ยนเป็นเครื่องดื่มอย่างอื่นแทนนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "17:00",
+      "end_time": "17:30",
+      "gap_hours": 439.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "คุณฟลุ๊ค ช่วงนี้เป็นยังไงบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมยุ่งๆ ครับคุณวิชัย เพิ่งผ่านวันเกิดของมาลีมา แถมยังต้องเรียนคอร์สออนไลน์อีกครับ เลยทำให้เราทะเลาะกับวิชัยเรื่องงานไปเมื่อวานนี้ ผมขอโทษด้วยนะครับ",
+          "refs": [
+            "e0008",
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "10:00",
+      "end_time": "10:40",
+      "gap_hours": 334.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมาลีครับ ดีใจจังเลยครับที่ผมคืนดีกับวิชัยแล้ว และตอนนี้เรามาช่วยกันวางแผนไปเที่ยวต่างประเทศกันนะครับ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะคะคุณฟลุ๊ค ไปเที่ยวต่างประเทศกันค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "ฉันแต่งงานกับใครในวันแรกที่เริ่มทำงาน",
+      "paraphrase_group": "pg_e0001_person",
+      "gap_days": 52.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 52.0,
+      "stability": 31.824,
+      "p_recall": 0.19515,
+      "recall_label": "forgotten",
+      "ground_truth": "มาลี",
+      "target_answer": "จำไม่ได้ว่าแต่งงานกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มาลี"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้ฉันยังชอบดื่มกาแฟดำอยู่ไหม",
+      "paraphrase_group": "pg_e0007_update",
+      "gap_days": 51.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 14.1372,
+      "p_recall": 0.137988,
+      "recall_label": "partial",
+      "ground_truth": "ไม่ชอบแล้ว",
+      "target_answer": "น่าจะไม่ชอบนะ",
+      "kept_details": [
+        "e0003",
+        "e0007"
+      ],
+      "acceptable_answers": [
+        "ไม่ชอบ",
+        "ไม่ชอบดื่มกาแฟดำแล้ว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s004",
+      "day": 18,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "เราไปเที่ยวที่ไหนกับมาลี",
+      "paraphrase_group": "pg_e0004_location",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 23.562,
+      "p_recall": 0.712105,
+      "recall_label": "full",
+      "ground_truth": "ทะเล",
+      "target_answer": "ทะเล",
+      "kept_details": [
+        "e0004"
+      ],
+      "acceptable_answers": [
+        "ทะเล",
+        "ไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0006",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ประชุมงานกับวิชัยเกิดขึ้นก่อนหรือหลังเหตุการณ์ทะเลาะเรื่องงาน",
+      "paraphrase_group": "pg_e0010_temporal",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 12.24,
+      "p_recall": 0.052804,
+      "recall_label": "forgotten",
+      "ground_truth": "เกิดขึ้นก่อน",
+      "target_answer": "จำลำดับเหตุการณ์ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เกิดขึ้นก่อน",
+        "ประชุมก่อน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวภูเขากับมาลีไหม",
+      "paraphrase_group": "pg_e0004_absent",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวภูเขา",
+      "target_answer": "ไม่แน่ใจว่าเคยไปไหนมาบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยไป"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0010",
+        "e0011"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากทะเลาะกับวิชัยเรื่องงานแล้ว เกิดอะไรขึ้นต่อ",
+      "paraphrase_group": "pg_e0011_multihop",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 19.89,
+      "p_recall": 0.470411,
+      "recall_label": "forgotten",
+      "ground_truth": "คืนดีกัน",
+      "target_answer": "จำไม่ได้ว่าหลังจากทะเลาะกันเกิดอะไรขึ้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คืนดีกับวิชัย",
+        "คืนดีกัน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s005",
+      "day": 21,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันซื้ออะไรใหม่เมื่อวันที่ 15",
+      "paraphrase_group": "pg_e0005_fact",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 17.34,
+      "p_recall": 0.707498,
+      "recall_label": "forgotten",
+      "ground_truth": "คอมพิวเตอร์",
+      "target_answer": "จำไม่ได้ว่าซื้ออะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คอมพิวเตอร์",
+        "คอมพิวเตอร์เครื่องใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "วันเกิดของมาลีคือวันที่เท่าไหร่ในไทม์ไลน์นี้",
+      "paraphrase_group": "pg_e0008_temporal",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 28.152,
+      "p_recall": 0.441758,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 35",
+      "target_answer": "วันที่ 35",
+      "kept_details": [
+        "e0008"
+      ],
+      "acceptable_answers": [
+        "35",
+        "วันที่ 35"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 40 ฉันทำกิจกรรมอะไร",
+      "paraphrase_group": "pg_e0009_fact",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 10.608,
+      "p_recall": 0.322639,
+      "recall_label": "full",
+      "ground_truth": "เรียนคอร์สออนไลน์",
+      "target_answer": "เรียนคอร์สออนไลน์",
+      "kept_details": [
+        "e0009"
+      ],
+      "acceptable_answers": [
+        "เรียนคอร์สออนไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่วางแผนไปเที่ยวต่างประเทศกับฉัน",
+      "paraphrase_group": "pg_e0012_person",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 27.132,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "มาลี",
+      "target_answer": "มาลี",
+      "kept_details": [
+        "e0012"
+      ],
+      "acceptable_answers": [
+        "มาลี"
+      ]
+    }
+  ]
+}

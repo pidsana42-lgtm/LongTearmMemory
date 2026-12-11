@@ -1,0 +1,1216 @@
+{
+  "meta": {
+    "life_id": "life_00011",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11011,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "โดเรมอน",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "โดเรมอนแต่งงานกับมะลิเมื่อหลายปีก่อน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและใช้ชีวิตคู่ร่วมกัน",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "โดเรมอนชอบดื่มกาแฟคั่วเข้ม",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟเอสเพรสโซ่คั่วเข้มเป็นประจำ",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ต้นชวนโดเรมอนไปเที่ยวสวนสาธารณะ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินเล่นและพูดคุยเรื่องงานออกแบบ",
+        "objects": [
+          "ร่ม"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "ไปเที่ยวกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "พักผ่อน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 35,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "คอมพิวเตอร์ทำงานของโดเรมอนเกิดเสียกระทันหัน",
+      "time": "09:15",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงานที่บ้าน",
+        "what": "เมนบอร์ดพังต้องส่งซ่อมศูนย์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "คอมพิวเตอร์",
+        "relation": "สถานะ",
+        "object": "เสีย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "อุบัติเหตุ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.7,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 15,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "episode",
+      "summary": "มะลิซื้อเค้กช็อกโกแลตมาเซอร์ไพรส์โดเรมอน",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องรับแขก",
+        "what": "กินเค้กด้วยกันเพื่อลดความเครียดเรื่องคอมพิวเตอร์",
+        "objects": [
+          "เค้กช็อกโกแลต"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้",
+        "object": "เค้ก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสุข"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 22,
+      "kind": "preference",
+      "summary": "โดเรมอนเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้ม",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟเปิดใหม่",
+        "what": "ลองชิมกาแฟดริปเมล็ดเอธิโอเปียและชอบมาก",
+        "objects": [
+          "กาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ประหลาดใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 28,
+      "kind": "episode",
+      "summary": "โดเรมอนและมะลิไปทานอาหารฉลองวันครบรอบ",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "ทานดินเนอร์และพูดคุยถึงอนาคต",
+        "objects": [
+          "อาหารอิตาเลียน"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอนและมะลิ",
+        "relation": "ฉลอง",
+        "object": "วันครบรอบ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "fact",
+      "summary": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สนามบิน",
+        "what": "โดเรมอนไปส่งต้นที่สนามบินก่อนเดินทาง",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ย้ายไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเดินทาง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ใจหาย",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 42,
+      "kind": "episode",
+      "summary": "โดเรมอนเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้อง",
+      "time": "15:45",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดนัดต้นไม้",
+        "what": "ซื้อต้นมอนสเตรามาปลูกสองกระถาง",
+        "objects": [
+          "ต้นมอนสเตรา"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "ซื้อ",
+        "object": "ต้นไม้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "relationship",
+      "summary": "มะลิและโดเรมอนตกลงกันว่าจะเลี้ยงแมวเพิ่มหนึ่งตัว",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ดูรูปแมวหาบ้านในอินเทอร์เน็ต",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอนและมะลิ",
+        "relation": "วางแผนเลี้ยง",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 55,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "โดเรมอนไปรับลูกแมวพันธุ์ไทยมาเลี้ยงตามที่ตกลง",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ฟาร์มแมว",
+        "what": "พาแมวตัวน้อยกลับบ้านและตั้งชื่อว่าเจ้าถุงเงิน",
+        "objects": [
+          "กรงแมว"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "รับเลี้ยง",
+        "object": "ลูกแมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ความสุข"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "โดเรมอนรู้สึกสุขภาพร่างกายแข็งแรงขึ้นหลังปรับเปลี่ยนวิถีชีวิต",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "นอนหลับเพียงพอและดื่มกาแฟคั่วอ่อนตอนเช้าทุกวัน",
+        "objects": [
+          "แก้วกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "โดเรมอน",
+        "relation": "มีสุขภาพ",
+        "object": "แข็งแรง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ชีวิตประจำวัน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.7,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0006",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0001",
+        "e0002",
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โดเรมอน วันนี้ไปเที่ยวสวนสาธารณะกับผมไหมครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปได้เลยครับต้น ช่วงนี้ผมแต่งงานกับมะลิแล้วก็จริง แต่ขอปลีกตัวแป๊บหนึ่งนะครับ เดี๋ยวแวะซื้อกาแฟคั่วเข้มแป๊บ",
+          "refs": [
+            "e0001",
+            "e0002",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีเลยครับ งั้นเดี๋ยวเจอกันที่หน้าสวนนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ เดี๋ยวผมรีบไปครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 171.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ ทำอะไรอยู่หรอ สีหน้าเครียดจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "คอมพิวเตอร์ทำงานของผมเกิดเสียกระทันหันครับที่รัก กำลังหาวิธีซ่อมอยู่เลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่อยๆ คิดนะคะ ใจเย็นๆ ก่อนนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ขอบคุณที่เป็นห่วงนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 15,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 76.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันนี้นะคะ ฉันมีอะไรมาเซอร์ไพรส์ค่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มะลิซื้อเค้กช็อกโกแลตมาเซอร์ไพรส์ผมหรอครับเนี่ย น่ารักที่สุดเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ หวังว่าจะช่วยให้หายเครียดเรื่องคอมพิวเตอร์พังเมื่อไม่กี่วันก่อนนะคะ",
+          "refs": [
+            "e0004",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "หายเครียดเป็นปลิดทิ้งเลยครับ ขอบคุณมากครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "09:00",
+      "end_time": "09:12",
+      "gap_hours": 158.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ชงกาแฟอะไรหรอคะ กลิ่นหอมแปลกๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ โดเรมอนเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้มแล้วครับช่วงนี้ รู้สึกรสชาติละมุนดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีค่ะ ลองเปลี่ยนรสชาติดูบ้างก็สดชื่นดีนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ไว้ผมชงให้ลองชิมดูสักแก้วนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 142.8,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้มีความสุขจังเลยค่ะ ขอบคุณสำหรับดินเนอร์นะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับ โดเรมอนและมะลิไปทานอาหารฉลองวันครบรอบด้วยกันแบบนี้ ผมมีความสุขมากครับ",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ขอให้อยู่ด้วยกันไปนานๆ นะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับผม รักคุณเสมอนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "11:00",
+      "end_time": "11:15",
+      "gap_hours": 162.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โดเรมอน ช่วงนี้เป็นยังไงบ้างครับ ผมโทรมาบอกว่าตอนนี้ผมย้ายมาทำงานที่เชียงใหม่แล้วนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ้าว ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่แล้วหรอครับเนี่ย เร็วจังเลยครับ ตั้งแต่วันที่เราไปเที่ยวสวนกันไม่ได้เจอกันเลยนะครับ",
+          "refs": [
+            "e0003",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ใช่ครับ ไว้มีโอกาสขึ้นมาเที่ยวเชียงใหม่ แวะมาหาผมได้นะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับต้น เดินทางปลอดภัยและทำงานราบรื่นนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 48,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 311.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ ช่วงนี้เห็นสนใจต้นไม้ใหญ่เลยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับผม โดเรมอนเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้องมาสักพักแล้วครับ แล้วก็เรื่องที่เราคุยกันเมื่อกี้ มะลิและโดเรมอนตกลงกันว่าจะเลี้ยงแมวเพิ่มหนึ่งตัวด้วยนะครับ ดีใจจัง",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่ะ บ้านเราจะได้มีชีวิตชีวามากขึ้นไงคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เห็นด้วยที่สุดเลยครับผม",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 55,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 164.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "อุ๊ย ลูกแมวตัวนี้น่ารักจังเลยค่ะคุณ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ไหมครับ โดเรมอนไปรับลูกแมวพันธุ์ไทยมาเลี้ยงตามที่ตกลงกันไว้เรียบร้อยแล้วครับมะลิ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เก่งมากเลยค่ะ ตั้งแต่เราเลี้ยงสัตว์และปรับวิถีชีวิตนี่ คุณดูสุขภาพแข็งแรงขึ้นนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จริงครับ โดเรมอนรู้สึกสุขภาพร่างกายแข็งแรงขึ้นหลังปรับเปลี่ยนวิถีชีวิตจริงๆ ครับ มีความสุขมากเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 22,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีโดเรมอนชอบดื่มกาแฟคั่วระดับใด",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 7.956,
+      "p_recall": 0.062963,
+      "recall_label": "forgotten",
+      "ground_truth": "โดเรมอนชอบดื่มกาแฟคั่วเข้ม",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าโดเรมอนชอบกาแฟคั่วระดับไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คั่วเข้ม",
+        "กาแฟคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s002",
+      "day": 12,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครเป็นคนชวนโดเรมอนไปเที่ยวสวนสาธารณะเมื่อวันที่ 5",
+      "paraphrase_group": "pg_e0003_park",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 12.24,
+      "p_recall": 0.564455,
+      "recall_label": "full",
+      "ground_truth": "ต้นชวนโดเรมอนไปเที่ยวสวนสาธารณะ",
+      "target_answer": "ต้นชวนโดเรมอนไปเที่ยวสวนสาธารณะ",
+      "kept_details": [
+        "ชวนโดเรมอน",
+        "ไปเที่ยวสวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "คุณต้น"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 55,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "คอมพิวเตอร์ทำงานของโดเรมอนเกิดเสียกระทันหันในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0004_comp",
+      "gap_days": 43.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 40.0,
+      "stability": 46.2672,
+      "p_recall": 0.421244,
+      "recall_label": "forgotten",
+      "ground_truth": "คอมพิวเตอร์ทำงานของโดเรมอนเกิดเสียกระทันหันในวันที่ 12",
+      "target_answer": "ฉันจำวันที่แน่นอนที่คอมพิวเตอร์ของโดเรมอนเสียไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่สิบสอง"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันโดเรมอนเปลี่ยนมาชอบดื่มกาแฟคั่วระดับใดแทนคั่วเข้ม",
+      "paraphrase_group": "pg_e0006_coffee_update",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 12.24,
+      "p_recall": 0.057299,
+      "recall_label": "forgotten",
+      "ground_truth": "โดเรมอนเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้ม",
+      "target_answer": "ฉันไม่แน่ใจว่าตอนนี้โดเรมอนชอบกาแฟคั่วอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คั่วอ่อน",
+        "กาแฟคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "ต้นย้ายไปทำงานที่จังหวัดใดเมื่อวันที่ 35",
+      "paraphrase_group": "pg_e0008_ton",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 17.442,
+      "p_recall": 0.399586,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่",
+      "target_answer": "ฉันจำไม่ได้ว่าต้นย้ายไปทำงานที่จังหวัดไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เชียงใหม่",
+        "จังหวัดเชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0005",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "ก่อนที่จะไปทานอาหารฉลองวันครบรอบกับมะลิในวันที่ 28 มะลิเคยทำเซอร์ไพรส์โดเรมอนด้วยอะไรเมื่อวันที่ 15",
+      "paraphrase_group": "pg_e0005_e0007_surprise",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 15.606,
+      "p_recall": 0.166263,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิซื้อเค้กช็อกโกแลตมาเซอร์ไพรส์โดเรมอน",
+      "target_answer": "ฉันจำเหตุการณ์เซอร์ไพรส์ก่อนวันครบรอบไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เค้กช็อกโกแลต",
+        "ซื้อเค้กช็อกโกแลต"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "โดเรมอนไปรับลูกแมวพันธุ์อะไรมาเลี้ยงตามที่ตกลงกับมะลิ",
+      "paraphrase_group": "pg_e0011_cat",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 29.172,
+      "p_recall": 0.902273,
+      "recall_label": "full",
+      "ground_truth": "โดเรมอนไปรับลูกแมวพันธุ์ไทยมาเลี้ยงตามที่ตกลง",
+      "target_answer": "โดเรมอนไปรับลูกแมวพันธุ์ไทยมาเลี้ยงตามที่ตกลง",
+      "kept_details": [
+        "โดเรมอนรับลูกแมวมาเลี้ยง"
+      ],
+      "acceptable_answers": [
+        "พันธุ์ไทย",
+        "ไทย"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "โดเรมอนเริ่มสนใจการปลูกอะไรในห้องเมื่อวันที่ 42",
+      "paraphrase_group": "pg_e0009_plants",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 10.608,
+      "p_recall": 0.428092,
+      "recall_label": "partial",
+      "ground_truth": "โดเรมอนเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้อง",
+      "target_answer": "โดเรมอนสนใจปลูกต้นไม้",
+      "kept_details": [
+        "โดเรมอนเริ่มสนใจการปลูก",
+        "ในห้อง"
+      ],
+      "acceptable_answers": [
+        "ต้นไม้ฟอกอากาศ",
+        "ปลูกต้นไม้ฟอกอากาศ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ความรู้สึกเกี่ยวกับสุขภาพร่างกายของโดเรมอนเป็นอย่างไรหลังปรับเปลี่ยนวิถีชีวิต",
+      "paraphrase_group": "pg_e0012_health",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 10.71,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "โดเรมอนรู้สึกสุขภาพร่างกายแข็งแรงขึ้นหลังปรับเปลี่ยนวิถีชีวิต",
+      "target_answer": "โดเรมอนรู้สึกสุขภาพร่างกายแข็งแรงขึ้นหลังปรับเปลี่ยนวิถีชีวิต",
+      "kept_details": [
+        "สุขภาพร่างกายของโดเรมอน",
+        "หลังปรับเปลี่ยนวิถีชีวิต"
+      ],
+      "acceptable_answers": [
+        "แข็งแรงขึ้น",
+        "สุขภาพร่างกายแข็งแรงขึ้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "โดเรมอนเคยประสบอุบัติเหตุทางรถยนต์ในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_accident",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ โดเรมอนไม่ได้ประสบอุบัติเหตุทางรถยนต์ในช่วงเวลานั้น",
+      "target_answer": "ฉันไม่แน่ใจว่าเกิดอุบัติเหตุขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่ได้ประสบอุบัติเหตุ"
+      ]
+    }
+  ]
+}

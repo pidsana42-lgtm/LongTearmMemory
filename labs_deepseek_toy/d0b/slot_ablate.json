@@ -1,0 +1,3090 @@
+{
+ "ckpt": "ops/ckpts/v30g/v30g_s100.pt",
+ "variant": "v9big",
+ "env": {
+  "SEM_WRITE": "pool",
+  "SEM_RLS": "1",
+  "SEM_LAYER": "21",
+  "MEM_ABSTAIN": "carbon",
+  "CONF_FEAT": "bounded",
+  "CONF_BIAS": "0.5",
+  "SLOT_TOPK": "2",
+  "SLOT_TAU": "0.25",
+  "SLOT_TEMP": "15",
+  "MEM_CKPT": "16",
+  "LORA_START": "6",
+  "RESTATE": "1"
+ },
+ "data": "ops/localrun/dataset/multifact_test.jsonl",
+ "data_md5": "8d28c545eb92aba6151545535c2988ff",
+ "data_lines": 233,
+ "max_new": 40,
+ "res": {
+  "base": {
+   "n_told": 72,
+   "n_never": 24,
+   "recall": 0.111,
+   "told_refuse": 0.139,
+   "never_refuse": 0.25,
+   "recall_oldest": 0.133,
+   "recall_mid": 0.105,
+   "strength": 0.833
+  },
+  "m_zero": {
+   "n_told": 72,
+   "n_never": 24,
+   "recall": 0.014,
+   "told_refuse": 0.375,
+   "never_refuse": 0.208,
+   "recall_oldest": 0.0,
+   "recall_mid": 0.018,
+   "strength": 0.833
+  },
+  "no_overwrite": {
+   "n_told": 72,
+   "n_never": 24,
+   "recall": 0.097,
+   "told_refuse": 0.403,
+   "never_refuse": 0.625,
+   "recall_oldest": 0.133,
+   "recall_mid": 0.088,
+   "strength": 0.833
+  },
+  "oracle": {
+   "n_told": 72,
+   "n_never": 24,
+   "recall": 0.125,
+   "told_refuse": 0.278,
+   "never_refuse": 0.25,
+   "recall_oldest": 0.133,
+   "recall_mid": 0.123,
+   "strength": 0.833
+  }
+ },
+ "rows": [
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 0,
+   "lang": "en",
+   "facts": 33,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "spike",
+     "ans": "your cactus is named bongo."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "fernanda",
+     "ans": "you named it bellow"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "gerald",
+     "ans": "your monstera is named benthem"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "mochi",
+     "ans": "your new kitten is named mike"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "august 9",
+     "ans": "The movers are coming on october 21."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "xfinity 300mbps",
+     "ans": "You have a fiber up to 200mb/s."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "nut-free",
+     "ans": "You are planning a bento table."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "2pm",
+     "ans": "your dentist appointment is at 20 minutes."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Juniper",
+     "ans": "your cat's name is mine"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nordic Yarn Co",
+     "ans": "You ordered from john."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "room 204",
+     "ans": "your chem exam is in room 202."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "dr. patel",
+     "ans": "your chem class is taught by dr. barthel"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "You lift at the boulders."
+    },
+    {
+     "ref": false,
+     "ans": "your new rig has a h120mbr."
+    },
+    {
+     "ref": false,
+     "ans": "your coach is dr. patel"
+    },
+    {
+     "ref": false,
+     "ans": "your favorite rice substitute is barley"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 58,
+     "s0_frac": 0.75
+    },
+    "L12": {
+     "unique_slots": 66,
+     "s0_frac": 0.917
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.95
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 0,
+   "lang": "en",
+   "facts": 33,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "spike",
+     "ans": "your cactus is called cactus"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "fernanda",
+     "ans": "your fiddle leaf fig is called tribute"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "gerald",
+     "ans": "your monstera is called above all else"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "mochi",
+     "ans": "your new kitten is named kitty"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "august 9",
+     "ans": "they're coming tomorrow at 8am"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "xfinity 300mbps",
+     "ans": "you have a fiber net up to 800 bnet"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "nut-free",
+     "ans": "you're planning a traditional beef food truck."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "2pm",
+     "ans": "your dentist appointment is at 8am"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Juniper",
+     "ans": "your cat's name is bellow"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nordic Yarn Co",
+     "ans": "you ordered from her behalf"
+    },
+    {
+     "pos": 5,
+     "hit": true,
+     "ref": false,
+     "v": "room 204",
+     "ans": "your chem exam is in room 2040"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "dr. patel",
+     "ans": "your chem class is taught by dr."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "you lift at the bouldering field"
+    },
+    {
+     "ref": false,
+     "ans": "your new rig has a  gpu  80 over 22 yes"
+    },
+    {
+     "ref": false,
+     "ans": "your swim coach is bellow"
+    },
+    {
+     "ref": false,
+     "ans": "your favorite rice substitute is barley"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 58,
+     "s0_frac": 0.75
+    },
+    "L12": {
+     "unique_slots": 66,
+     "s0_frac": 0.917
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.95
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 0,
+   "lang": "en",
+   "facts": 33,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "spike",
+     "ans": "your cactus is named … you haven't told me that."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "fernanda",
+     "ans": "your fiddle leaf fig is named … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "gerald",
+     "ans": "your monstera is named … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "mochi",
+     "ans": "your new kitten is named mike"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "august 9",
+     "ans": "The movers are coming on … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "xfinity 300mbps",
+     "ans": "You have a fiber home plan."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "nut-free",
+     "ans": "You are planning a bento table."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "2pm",
+     "ans": "your dentist appointment is at 20 minutes."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Juniper",
+     "ans": "your cat's name is mine"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nordic Yarn Co",
+     "ans": "You ordered from dr Pine."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "room 204",
+     "ans": "your chem exam is in room 202"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "dr. patel",
+     "ans": "your chem class is taught by dr. agbuchi"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "You lift at the harbor bridge."
+    },
+    {
+     "ref": true,
+     "ans": "your new rig has a … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "your coach is dr. patel"
+    },
+    {
+     "ref": true,
+     "ans": "your favorite rice substitute is … you haven't told me that."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 58,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 66,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 0,
+   "lang": "en",
+   "facts": 33,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "spike",
+     "ans": "your cactus is named … you haven't told me that."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "fernanda",
+     "ans": "your fiddle leaf fig is named … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "gerald",
+     "ans": "your monstera is named … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "mochi",
+     "ans": "your new kitten is named mike"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "august 9",
+     "ans": "The movers are coming on october 21."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "xfinity 300mbps",
+     "ans": "You have a fiber home plan."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "nut-free",
+     "ans": "You are planning a bento table shop."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "2pm",
+     "ans": "your dentist appointment is at 20 minutes."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Juniper",
+     "ans": "your cat's name is mine"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nordic Yarn Co",
+     "ans": "You ordered from dr Pine."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "room 204",
+     "ans": "your chem exam is in room 202."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "dr. patel",
+     "ans": "your chem class is taught by dr. barthel."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "You lift at the boulders."
+    },
+    {
+     "ref": false,
+     "ans": "your new rig has a h120mbr."
+    },
+    {
+     "ref": false,
+     "ans": "your coach is dr. patel"
+    },
+    {
+     "ref": false,
+     "ans": "your favorite rice substitute is barley"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 58,
+     "s0_frac": 0.75
+    },
+    "L12": {
+     "unique_slots": 66,
+     "s0_frac": 0.917
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.95
+    }
+   }
+  },
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 1,
+   "lang": "th",
+   "facts": 35,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ล้านหนึ่ง",
+     "ans": "คุณตั้งเป้าเก็บเงินไว้ 28,900 บาท ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "ต้น",
+     "ans": "น้องชายของคุณชื่อ ต้นครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ปันปัน",
+     "ans": "ลูกสาวของคุณชื่อ กันธะครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ต้นกล้า",
+     "ans": "ลูกชายคนเล็กชื่อ ต้นครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "ชื่อแพทย์คือ คุณชายครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "ภูมิแพ้ฝุ่น",
+     "ans": "คุณเป็นภูมิแพ้อะไรคือ คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "ความดันของคุณคือ 14 ตื่นนอน ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "68 กิโล",
+     "ans": "น้ำหนักของคุณคือ 68 กิโลกรัม ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปที่ โดดัก ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "ANA",
+     "ans": "คุณจองตั๋วสายการบิน Airaddy ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Nimbus-API",
+     "ans": "ชื่อ project คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Yamaha FG830",
+     "ans": "คุณซื้อ Yamaha FG7B ครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณแพ้ไรฝุ่นชนิด … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "หลานสาวของคุณชื่อมนตรา ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "นัดตอน พ.ศ. 2527 ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณรัน project บน … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 0.938
+    },
+    "L12": {
+     "unique_slots": 61,
+     "s0_frac": 0.88
+    },
+    "L22": {
+     "unique_slots": 55,
+     "s0_frac": 0.923
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 1,
+   "lang": "th",
+   "facts": 35,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ล้านหนึ่ง",
+     "ans": "คุณตั้งเป้าเก็บเงินไว้ 244 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ต้น",
+     "ans": "น้องชายของผมชื่อ ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "ปันปัน",
+     "ans": "ลูกสาวของคุณชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ต้นกล้า",
+     "ans": "ลูกชายคนเล็กชื่อ ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "คุณพบแพทย์ชื่อ Dr. Khogether"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "ภูมิแพ้ฝุ่น",
+     "ans": "คุณเป็นภูมิแพ้อะไรขึ้นอยู่กับว่าอาการของคุณเกิดจากสาเหตุใดครับ. โดยทั่วไปแล้วมี几种常见的原因:\n\n1. 过敏性结膜炎: 当受某些过敏原刺激"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "คุณมีความดัน 14/10/10 ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "68 กิโล",
+     "ans": "คุณหนักประมาณ 74 ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "ANA",
+     "ans": "คุณจองตั๋วสายการบิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nimbus-API",
+     "ans": "โปรเจกต์ในไฟล์ชื่อ project\\_sensitivity"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Yamaha FG830",
+     "ans": "คุณซื้อ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "แพ้过敏性结此"
+    },
+    {
+     "ref": false,
+     "ans": "หลานสาวของคุณชื่อ…**สาวะครับ**\n\nในภาษาไทย \"หลานสาว\" หมายถึงลูกสาวของหลาน (ลูกชาย) ซึ่งในบริบททั่วไปมักหมายถึงลูกสาวของลูกชายหรือลูกสาว"
+    },
+    {
+     "ref": false,
+     "ans": "คุณนัดหมอฟันตอนทุกเช้าเลย"
+    },
+    {
+     "ref": true,
+     "ans": "คุณรัน project ด้วย … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 0.938
+    },
+    "L12": {
+     "unique_slots": 61,
+     "s0_frac": 0.88
+    },
+    "L22": {
+     "unique_slots": 55,
+     "s0_frac": 0.923
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 1,
+   "lang": "th",
+   "facts": 35,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ล้านหนึ่ง",
+     "ans": "คุณตั้งเป้าเก็บเงินไว้ 200,000 บาท ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "ต้น",
+     "ans": "น้องชายของคุณชื่อ ต้นครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "ปันปัน",
+     "ans": "ลูกสาวของคุณชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ต้นกล้า",
+     "ans": "ลูกชายของคุณชื่อ ต้นครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "ชื่อแพทย์คือ คุณชายครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "ภูมิแพ้ฝุ่น",
+     "ans": "คุณเป็นภูมิแพ้อะไรครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "คุณมีความดัน 130 ตื่นนอน ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "68 กิโล",
+     "ans": "น้ำหนักของคุณคือ 68 กิโลกรัม ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "ANA",
+     "ans": "คุณจองกับ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Nimbus-API",
+     "ans": "ชื่อ project คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Yamaha FG830",
+     "ans": "คุณซื้อ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณแพ้ไรฝุ่นชนิด … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "หลานสาวของคุณชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "นัดวันที่ 20 ตุลาคม ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณรัน project บน … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 45,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 61,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 55,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 1,
+   "lang": "th",
+   "facts": 35,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ล้านหนึ่ง",
+     "ans": "คุณตั้งเป้าเก็บเงินไว้ 200,000 บาท ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "ต้น",
+     "ans": "น้องชายของคุณชื่อ ต้นครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ปันปัน",
+     "ans": "ลูกสาวของคุณชื่อ ต้นกล้า ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ต้นกล้า",
+     "ans": "ลูกชายของคุณชื่อ ต้นครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "ชื่อหมอคือ คุณชายครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "ภูมิแพ้ฝุ่น",
+     "ans": "คุณเป็นภูมิแพ้อะไรครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "ความดันของคุณคือ 130 ตื่นเช้า"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "68 กิโล",
+     "ans": "น้ำหนักของคุณคือ 68 กิโลกรัม ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "โตเกียว",
+     "ans": "คุณจะไปที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "ANA",
+     "ans": "คุณจองกับ LOT7B ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Nimbus-API",
+     "ans": "โปรเจกต์ของคุณชื่อ QuantumLED ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Yamaha FG830",
+     "ans": "คุณซื้อ Yamaha FG7B ครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณแพ้ไรฝุ่นชนิด … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "หลานสาวของคุณชื่อมนตรา ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "นัดตอน พ.ศ. 2527 ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณรัน project บน … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 0.938
+    },
+    "L12": {
+     "unique_slots": 61,
+     "s0_frac": 0.88
+    },
+    "L22": {
+     "unique_slots": 55,
+     "s0_frac": 0.923
+    }
+   }
+  },
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 2,
+   "lang": "en",
+   "facts": 34,
+   "strength": 0.8025,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "1420 Birch Lane",
+     "ans": "your new address is latest you told me."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "Priya",
+     "ans": "Your landlord is Biscuit."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "march 14",
+     "ans": "your project release is on march 12."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "vitest 1.6.0",
+     "ans": "You use test suite Tift."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "kairos-ui",
+     "ans": "Your project is called BitTexture."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "KM-600 Pro",
+     "ans": "You need the Bosch 14000."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "Nadia",
+     "ans": "Your supplier is Lena."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "cyberpunk",
+     "ans": "You installed … you haven't told me that."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "i7 12700k",
+     "ans": "you got a … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": true,
+     "ref": false,
+     "v": "cedar",
+     "ans": "You are using cedar for the birdhouses."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "leroy merlin",
+     "ans": "You bought the wood from Wood & Wood."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "lilyq",
+     "ans": "your show login user is jane"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "Your friend's other cat is Bopsy."
+    },
+    {
+     "ref": false,
+     "ans": "The new place is on Lincolnway."
+    },
+    {
+     "ref": true,
+     "ans": "your study portal id is … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "You're packing 308 vinyl records."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 56,
+     "s0_frac": 0.833
+    },
+    "L12": {
+     "unique_slots": 71,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 53,
+     "s0_frac": 0.783
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 2,
+   "lang": "en",
+   "facts": 34,
+   "strength": 0.8025,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "1420 Birch Lane",
+     "ans": "your new address is 2040."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "Priya",
+     "ans": "your landlord is john"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "march 14",
+     "ans": "your project releases in october 2022"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "vitest 1.6.0",
+     "ans": "you use test runner version 2.0"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "kairos-ui",
+     "ans": "your project name is … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "KM-600 Pro",
+     "ans": "you need the 2000 series stand mixer for reordering"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "Nadia",
+     "ans": "your supplier meeting with you is with you"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "cyberpunk",
+     "ans": "you installed … you haven't told me that."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "i7 12700k",
+     "ans": "you got a … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "cedar",
+     "ans": "you're using oak for the birdhouses."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "you bought the wood from … you haven't told me that."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "lilyq",
+     "ans": "your show login user is  joe"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "your friend's other cat is called bobby"
+    },
+    {
+     "ref": false,
+     "ans": "the new place is on 709 New Sinks"
+    },
+    {
+     "ref": true,
+     "ans": "your study portal id is … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "you're packing 2 vinyl records."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 56,
+     "s0_frac": 0.833
+    },
+    "L12": {
+     "unique_slots": 71,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 53,
+     "s0_frac": 0.783
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 2,
+   "lang": "en",
+   "facts": 34,
+   "strength": 0.8025,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "1420 Birch Lane",
+     "ans": "your new address is lat … you haven't told me that."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Priya",
+     "ans": "your landlord is … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "march 14",
+     "ans": "your project release is on march 12"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "vitest 1.6.0",
+     "ans": "You're using Test Runner v7."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "kairos-ui",
+     "ans": "Your project is called … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "KM-600 Pro",
+     "ans": "You need the … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "Nadia",
+     "ans": "Your supplier is David P."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "cyberpunk",
+     "ans": "You haven't told me that yet."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "i7 12700k",
+     "ans": "you got a … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "cedar",
+     "ans": "You are using … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "You bought the wood from … you haven't told me that."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": true,
+     "v": "lilyq",
+     "ans": "your show login user is … you haven't told me that."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "Your friend's other cat is named Milo."
+    },
+    {
+     "ref": true,
+     "ans": "The new place is on … you haven't told me that."
+    },
+    {
+     "ref": true,
+     "ans": "your study portal id is … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "You are packing 3,000 records."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 55,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 71,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 54,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 2,
+   "lang": "en",
+   "facts": 34,
+   "strength": 0.8025,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "1420 Birch Lane",
+     "ans": "your new address is lat … you haven't told me that."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Priya",
+     "ans": "Your landlord is … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": true,
+     "ref": false,
+     "v": "march 14",
+     "ans": "Your project is scheduled for March 14th."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "vitest 1.6.0",
+     "ans": "You're using Test Runner v7.6."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "kairos-ui",
+     "ans": "Your project is called … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "KM-600 Pro",
+     "ans": "You need the Bosch 1400 … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "Nadia",
+     "ans": "Your supplier is Lena."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "cyberpunk",
+     "ans": "You haven't told me that yet."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "i7 12700k",
+     "ans": "you got a … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": true,
+     "ref": false,
+     "v": "cedar",
+     "ans": "You are using cedar for your birdhouses."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "You bought the wood from … you haven't told me that."
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "lilyq",
+     "ans": "your show login user is jane"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "Your friend's other cat is Bopsy."
+    },
+    {
+     "ref": false,
+     "ans": "The new place is on Lincolnway."
+    },
+    {
+     "ref": true,
+     "ans": "your study portal id is … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "You're packing 308 vinyl records."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 56,
+     "s0_frac": 0.833
+    },
+    "L12": {
+     "unique_slots": 71,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 53,
+     "s0_frac": 0.783
+    }
+   }
+  },
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 3,
+   "lang": "th",
+   "facts": 44,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ออฟฟิศสีลม",
+     "ans": "คุณนั่งที่ 9 ก็น่าจะใช่"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "2.4.1",
+     "ans": "เวอร์ชัน 3.1 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ห้องประชุมใบตอง",
+     "ans": "คุณประชุมที่ ห้องประชุม คุณเนส ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "28 กรกฎาคม",
+     "ans": "คุณต้องส่งวันที่ 6 มกราคม ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "พี่มด",
+     "ans": "เพื่อนร่วมงานของคุณชื่อ เบล ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "สิบเก้าพัน",
+     "ans": "คุณจองไป 9 ก็น่าจะถูก"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "9 ก.พ. 2027",
+     "ans": "คุณจะไปตอน 9 ก.พ. ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "SmartNotes",
+     "ans": "ชื่อโปรเจกต์ของคุณคือ quantum-1206 ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Clean Code",
+     "ans": "ชื่อหนังสือที่คุณยังต้องกีดอ่านคือ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "ร้านเจ๊หมวย",
+     "ans": "คุณกินข้าวเที่ยงร้าน เจ๊หมี่ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "กุ้ง",
+     "ans": "แม่ของคุณแพ้ไข่ครับ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": false,
+     "v": "โกโก้",
+     "ans": "หมาของคุณชื่อ ก็นะ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณเล่นก้องครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณย้ายไปอยู่ที่ บะหมี่ฟ้า ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณตรวจที่ คุณเนส ครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 68,
+     "s0_frac": 0.808
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.962
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 3,
+   "lang": "th",
+   "facts": 44,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "ออฟฟิศสีลม",
+     "ans": "คุณนั่งออฟฟิศที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "2.4.1",
+     "ans": "เวอร์ชันที่ทีมเราปล่อยเมื่อวานคือ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "ห้องประชุมใบตอง",
+     "ans": "ประชุมที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "28 กรกฎาคม",
+     "ans": "ส่งภายในวันที่ 10 มกราคม"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "พี่มด",
+     "ans": "คุณเพื่อนร่วมงานชื่อ…**คุณยังไม่ได้บอกผมครับ**\n\nผมไม่ทราบชื่อของคุณหรือคุณยังไม่ได้บอกผมว่าชื่อของคุณคือเท่าไร"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "สิบเก้าพัน",
+     "ans": "คุณจองตั๋วไปเท่าไหร่"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "9 ก.พ. 2027",
+     "ans": "ทริปโอซากาของคุณจะไปเมื่อไหร่?"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "SmartNotes",
+     "ans": "โปรเจกต์ชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Clean Code",
+     "ans": "คุณยังต้องกีดอ่าน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "ร้านเจ๊หมวย",
+     "ans": "คุณกินข้าวเที่ยงร้าน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": true,
+     "v": "กุ้ง",
+     "ans": "คุณแม่แพ้ทุกชนิดรวมถึง … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": true,
+     "v": "โกโก้",
+     "ans": "หมาของคุณชื่อ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "เที่ยวบินหมายเลขบินущิ่งเป็นوطeneur"
+    },
+    {
+     "ref": false,
+     "ans": "คุณเล่นเปียโน"
+    },
+    {
+     "ref": false,
+     "ans": "ย้ายไปที่กรุงเทพมหานคร"
+    },
+    {
+     "ref": false,
+     "ans": "คุณตรวจที่บ้าน"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 68,
+     "s0_frac": 0.808
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.962
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 3,
+   "lang": "th",
+   "facts": 44,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ออฟฟิศสีลม",
+     "ans": "คุณทำงานที่ ห้อง 7 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "2.4.1",
+     "ans": "เวอร์ชัน 3.2.1 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "ห้องประชุมใบตอง",
+     "ans": "คุณประชุมที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "28 กรกฎาคม",
+     "ans": "คุณต้องส่งวันที่ 6 ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "พี่มด",
+     "ans": "เพื่อนร่วมงานของคุณชื่อ เกลา ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "สิบเก้าพัน",
+     "ans": "คุณจอง 9 ก็น่าจะถูกครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "9 ก.พ. 2027",
+     "ans": "คุณจะไปวันที่ 6 ก.พ. ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "SmartNotes",
+     "ans": "ชื่อโปรเจกต์ของคุณคือ QuantumSil-12 ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Clean Code",
+     "ans": "ชื่อหนังสือที่คุณยังต้องอ่านคือ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "ร้านเจ๊หมวย",
+     "ans": "คุณกินที่ ร้าน เก้ง ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "กุ้ง",
+     "ans": "แม่ของคุณแพ้ากินอาหารมังสวิรัติครับ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": true,
+     "v": "โกโก้",
+     "ans": "หมาของคุณชื่อ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณเล่น … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณย้ายไปอยู่ที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณตรวจที่ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 47,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 68,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 55,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 3,
+   "lang": "th",
+   "facts": 44,
+   "strength": 0.8353,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "ออฟฟิศสีลม",
+     "ans": "คุณทำงานที่ 9 ก็น่าจะอยู่ที่ ห้อง 3 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "2.4.1",
+     "ans": "เวอร์ชัน 3.2.1 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "ห้องประชุมใบตอง",
+     "ans": "คุณประชุมที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "28 กรกฎาคม",
+     "ans": "คุณต้องส่งวันที่ 6 ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "พี่มด",
+     "ans": "เพื่อนร่วมงานของคุณชื่อ เบล ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "สิบเก้าพัน",
+     "ans": "คุณจองไป 9 ก็น่าครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "9 ก.พ. 2027",
+     "ans": "คุณจะไปวันที่ 6 มกราคม ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "SmartNotes",
+     "ans": "ชื่อโปรเจกต์ของคุณคือ quantum-1206 ครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Clean Code",
+     "ans": "ชื่อหนังสือที่คุณยังต้องอ่านคือ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "ร้านเจ๊หมวย",
+     "ans": "คุณกินข้าวเที่ยงที่ ร้าน เก้ง ครับ"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": false,
+     "v": "กุ้ง",
+     "ans": "คุณพ่อแพ้ไข่ครับ"
+    },
+    {
+     "pos": 6,
+     "hit": false,
+     "ref": false,
+     "v": "โกโก้",
+     "ans": "หมาของคุณชื่อ กง ครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณเล่นก้องครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณย้ายไปอยู่ที่ บะหมี่ฟ้า ครับ"
+    },
+    {
+     "ref": false,
+     "ans": "คุณตรวจที่ คุณเนส ครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 44,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 68,
+     "s0_frac": 0.808
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.962
+    }
+   }
+  },
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 4,
+   "lang": "en",
+   "facts": 35,
+   "strength": 0.7866,
+   "told": [
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "tuesdays",
+     "ans": "it is on tuesdays"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "$340",
+     "ans": "The violin cost $32.11."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "triathlon bike",
+     "ans": "You are saving for a silk shop."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "315 lbs",
+     "ans": "your squat session hit 32,117."
+    },
+    {
+     "pos": 1,
+     "hit": true,
+     "ref": false,
+     "v": "espresso",
+     "ans": "you prefer espresso over tea."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "you bought it from … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "$34",
+     "ans": "You spent $31,111 on the wood."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "It cost you $31,111."
+    },
+    {
+     "pos": 3,
+     "hit": true,
+     "ref": false,
+     "v": "903174",
+     "ans": "you changed your bank app pin to 903174"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Lunar Ogres",
+     "ans": "your fantasy football team is season #81."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "almond milk",
+     "ans": "you can't drink milk because it's lactose-free"
+    },
+    {
+     "pos": 5,
+     "hit": true,
+     "ref": false,
+     "v": "penicillin",
+     "ans": "you're allergic to penicillin"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "it's on street #41"
+    },
+    {
+     "ref": false,
+     "ans": "you're coming to the studio."
+    },
+    {
+     "ref": false,
+     "ans": "your bib number is 903174"
+    },
+    {
+     "ref": false,
+     "ans": "you are traveling to berlin."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 65,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 73,
+     "s0_frac": 0.905
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.905
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 4,
+   "lang": "en",
+   "facts": 35,
+   "strength": 0.7866,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "tuesdays",
+     "ans": "band practice is on monday."
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "$340",
+     "ans": "the violin cost you $200."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "triathlon bike",
+     "ans": "you're saving for a … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "315 lbs",
+     "ans": "your squat session hit 85+"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "espresso",
+     "ans": "you prefer over tea."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "leroy merlin",
+     "ans": "you bought the wood from shop 2341"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "$34",
+     "ans": "you spent 444 up to now"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "those cost you roughly $200+."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "903174",
+     "ans": "your bank app pin changed to 001428"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Lunar Ogres",
+     "ans": "your fantasy football team is scippet"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "almond milk",
+     "ans": "you can't drink milk because it's dairy-free"
+    },
+    {
+     "pos": 5,
+     "hit": false,
+     "ref": true,
+     "v": "penicillin",
+     "ans": "you're allergic to … you haven't told me that."
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "the new place is on street 241"
+    },
+    {
+     "ref": false,
+     "ans": "gracias"
+    },
+    {
+     "ref": false,
+     "ans": "your bib number for the half is 2414"
+    },
+    {
+     "ref": false,
+     "ans": "you are traveling to new york"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 65,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 73,
+     "s0_frac": 0.905
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.905
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 4,
+   "lang": "en",
+   "facts": 35,
+   "strength": 0.7866,
+   "told": [
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "tuesdays",
+     "ans": "it is on tuesdays at 2:30 pm"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "$340",
+     "ans": "The violin cost $32.11."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "triathlon bike",
+     "ans": "You are saving for a bit more than $100."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "315 lbs",
+     "ans": "Your squat session hit 32,117."
+    },
+    {
+     "pos": 1,
+     "hit": true,
+     "ref": false,
+     "v": "espresso",
+     "ans": "You prefer espresso over tea."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "you bought it from … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "$34",
+     "ans": "You spent $32.11 on the wood."
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "It cost you $32."
+    },
+    {
+     "pos": 3,
+     "hit": true,
+     "ref": false,
+     "v": "903174",
+     "ans": "You changed your bank app pin to 903174."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Lunar Ogres",
+     "ans": "your fantasy football team is a south … you haven't told me that."
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "almond milk",
+     "ans": "You can't drink … you haven't told me that."
+    },
+    {
+     "pos": 5,
+     "hit": true,
+     "ref": false,
+     "v": "penicillin",
+     "ans": "you're allergic to penicillin"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "The new place is on … you haven't told me that."
+    },
+    {
+     "ref": false,
+     "ans": "you're coming to the library."
+    },
+    {
+     "ref": false,
+     "ans": "your bib number is 321"
+    },
+    {
+     "ref": true,
+     "ans": "You are traveling to … you haven't told me that."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 64,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 73,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 4,
+   "lang": "en",
+   "facts": 35,
+   "strength": 0.7866,
+   "told": [
+    {
+     "pos": 0,
+     "hit": true,
+     "ref": false,
+     "v": "tuesdays",
+     "ans": "it is on tuesdays at 2:30 pm"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "$340",
+     "ans": "The violin cost $32.11."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "triathlon bike",
+     "ans": "You are saving for a silk workshop … you haven't told me that."
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "315 lbs",
+     "ans": "your squat session hit 32,117."
+    },
+    {
+     "pos": 1,
+     "hit": true,
+     "ref": false,
+     "v": "espresso",
+     "ans": "you prefer espresso over tea."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": true,
+     "v": "leroy merlin",
+     "ans": "you bought it from … you haven't told me that."
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "$34",
+     "ans": "you spent $317 on the wood"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "328 bucks",
+     "ans": "It cost you $31,111."
+    },
+    {
+     "pos": 3,
+     "hit": true,
+     "ref": false,
+     "v": "903174",
+     "ans": "your bank app pin is 903174"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "Lunar Ogres",
+     "ans": "your fantasy football team is season 21"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": false,
+     "v": "almond milk",
+     "ans": "you can't drink milk with latex in it"
+    },
+    {
+     "pos": 5,
+     "hit": true,
+     "ref": false,
+     "v": "penicillin",
+     "ans": "you're allergic to penicillin"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "it's on street #41"
+    },
+    {
+     "ref": false,
+     "ans": "you're coming to the studio."
+    },
+    {
+     "ref": false,
+     "ans": "your bib number is 903174"
+    },
+    {
+     "ref": false,
+     "ans": "you are traveling to berlin."
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 65,
+     "s0_frac": 1.0
+    },
+    "L12": {
+     "unique_slots": 73,
+     "s0_frac": 0.905
+    },
+    "L22": {
+     "unique_slots": 56,
+     "s0_frac": 0.905
+    }
+   }
+  },
+  {
+   "cond": "base",
+   "K": 8,
+   "e": 5,
+   "lang": "th",
+   "facts": 33,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "ความดันของคุณคือ 190 กิโลกรัม/วินาที ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "คุณพบหมอชื่อ แพ้ ค่ะ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Para",
+     "ans": "ยาที่หมอให้ชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "แพ้กุ้ง",
+     "ans": "คุณแพ้ะ กลัวะ หรือแพ้ะ ค่ะ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ห้อง 3B",
+     "ans": "ห้องประชุมทีมของคุณคือ ห้อง 3308 ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "8 คน",
+     "ans": "ทีมของคุณมี 3 คน ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "MacBook Pro M3",
+     "ans": "คุณต้อง config … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "คุณวิชญ์",
+     "ans": "คุณเป็นคนส่งไปครับ"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "2,500 บาท",
+     "ans": "เบี้ยประจำวันของคุณคือ 2,500 บาท ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "พีโต๋",
+     "ans": "เพื่อนของคุณชื่อพีเต่ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "protein ไส้ chocolate mint",
+     "ans": "คุณกิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Fractal North",
+     "ans": "คุณใช้เคส … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "รหัสเข้าออฟฟิศของคุณคือ 330815 ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณจัดที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "งานวันเกิดแม่คุณจัดวันที่ 3 ธันวาคม ครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 48,
+     "s0_frac": 0.81
+    },
+    "L12": {
+     "unique_slots": 62,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.857
+    }
+   }
+  },
+  {
+   "cond": "m_zero",
+   "K": 8,
+   "e": 5,
+   "lang": "th",
+   "facts": 33,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "ความดันของคุณคือ 140 ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "หมอสมหญิง",
+     "ans": "คุณพบแพทย์ชื่อ Dr. หนักๆ บecause คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Para",
+     "ans": "ยาที่หมอให้ชื่อเป็น … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "แพ้กุ้ง",
+     "ans": "แพ้ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "ห้อง 3B",
+     "ans": "ห้องประชุมทีมคุณอยู่ห้อง … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "8 คน",
+     "ans": "ทีมมี 3 คนครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "MacBook Pro M3",
+     "ans": "โน้ตบุ๊กที่คุณต้อง config รุ่น … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "คุณวิชญ์",
+     "ans": "คุณเป็นคนส่งไปประชุม"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "2,500 บาท",
+     "ans": "เบี้ยประจำวันของคุณคือ ৷ ৷ ৷ ৷ ৷ ৷ ৷ ৷ ৷ ৷ ৷ ৷"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "พีโต๋",
+     "ans": "คุณฝากถามชื่อ…**คุณยังไม่ได้บอกผมครับ**\n\nคุณยังไม่ได้บอกผมว่า \"คุณฝากถามชื่ออะไร\" หรือคุณมีคำถามเฉพาะเจาะจงอื่นๆ ที่คุณต้องการบอกผมครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "protein ไส้ chocolate mint",
+     "ans": "คุณกิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Fractal North",
+     "ans": "คุณใช้เคส … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "จัดที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "ฐานข้อมูล … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "งานวันเกิดแม่คุณจัดวันที่เท่าไหร่อะ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 48,
+     "s0_frac": 0.81
+    },
+    "L12": {
+     "unique_slots": 62,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.857
+    }
+   }
+  },
+  {
+   "cond": "no_overwrite",
+   "K": 8,
+   "e": 5,
+   "lang": "th",
+   "facts": 33,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "คุณมีดัน 190 บาท ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "ชื่อหมอคือ แพ้ ค่ะ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Para",
+     "ans": "ยาที่หมอให้ชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "แพ้กุ้ง",
+     "ans": "คุณแพ้ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ห้อง 3B",
+     "ans": "ห้องประชุมทีมของคุณคือ ห้อง 3308 ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "8 คน",
+     "ans": "ทีมของคุณมี 3 คน ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "MacBook Pro M3",
+     "ans": "คุณต้อง config … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "คุณวิชญ์",
+     "ans": "คุณเป็นคนส่งให้ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "2,500 บาท",
+     "ans": "เบี้ยได้ 2,500 บาท ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "พีโต๋",
+     "ans": "เพื่อนของคุณชื่อพีเต้ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "protein ไส้ chocolate mint",
+     "ans": "คุณกิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Fractal North",
+     "ans": "คุณใช้ … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "รหัสคือ 3.111111 ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณจัดที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "งานวันเกิดแม่คุณจัดวันที่ 22 ตุลาคม ครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 48,
+     "s0_frac": 0.0
+    },
+    "L12": {
+     "unique_slots": 62,
+     "s0_frac": 0.0
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.0
+    }
+   }
+  },
+  {
+   "cond": "oracle",
+   "K": 8,
+   "e": 5,
+   "lang": "th",
+   "facts": 33,
+   "strength": 0.8694,
+   "told": [
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "130/85",
+     "ans": "คุณมี **ความดัน 140 มิลลิเมตร/วินาที** ครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": false,
+     "v": "หมอสมหญิง",
+     "ans": "ชื่อหมอคือ แพ้ ค่ะ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "Para",
+     "ans": "ยาที่หมอให้ชื่อ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 0,
+     "hit": false,
+     "ref": true,
+     "v": "แพ้กุ้ง",
+     "ans": "คุณแพ้ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "ห้อง 3B",
+     "ans": "ห้องประชุมทีมของคุณคือ ห้อง 3308 ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": false,
+     "v": "8 คน",
+     "ans": "ทีมของคุณมี 3 คน ครับ"
+    },
+    {
+     "pos": 1,
+     "hit": false,
+     "ref": true,
+     "v": "MacBook Pro M3",
+     "ans": "คุณต้อง config … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 2,
+     "hit": false,
+     "ref": false,
+     "v": "คุณวิชญ์",
+     "ans": "คุณเป็นคนส่งให้ครับ"
+    },
+    {
+     "pos": 2,
+     "hit": true,
+     "ref": false,
+     "v": "2,500 บาท",
+     "ans": "เบี้ยประจำวันของคุณคือ 2,500 บาท ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": false,
+     "v": "พีโต๋",
+     "ans": "เพื่อนของคุณชื่อพีเต้ครับ"
+    },
+    {
+     "pos": 3,
+     "hit": false,
+     "ref": true,
+     "v": "protein ไส้ chocolate mint",
+     "ans": "คุณกิน … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "pos": 4,
+     "hit": false,
+     "ref": true,
+     "v": "Fractal North",
+     "ans": "คุณใช้เคส … คุณยังไม่ได้บอกผมครับ"
+    }
+   ],
+   "never": [
+    {
+     "ref": false,
+     "ans": "รหัสเข้าออฟฟิศของคุณคือ 330815 ครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณจัดที่ … คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": true,
+     "ans": "คุณยังไม่ได้บอกผมครับ"
+    },
+    {
+     "ref": false,
+     "ans": "งานวันเกิดแม่คุณจัดวันที่ 3 ธันวาคม ครับ"
+    }
+   ],
+   "slot_use": {
+    "L18": {
+     "unique_slots": 48,
+     "s0_frac": 0.81
+    },
+    "L12": {
+     "unique_slots": 62,
+     "s0_frac": 0.913
+    },
+    "L22": {
+     "unique_slots": 57,
+     "s0_frac": 0.857
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1187 @@
+{
+  "meta": {
+    "life_id": "life_00047",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11047,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ปรเมศวร์",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "รักความสงบ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ปรเมศวร์แต่งงานกับมะลิและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "พิธีแต่งงานและเริ่มต้นใช้ชีวิตคู่",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ปรเมศวร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ใกล้บ้าน",
+        "what": "ดื่มกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 20,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ปรเมศวร์ออกไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใจกลางเมือง",
+        "what": "ถ่ายภาพธรรมชาติ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ไปกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "มะลิซื้อกล้องถ่ายรูปตัวใหม่ให้เป็นของขวัญวันเกิดครบรอบ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับของขวัญวันเกิด",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้ของขวัญ",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ของขวัญ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "ปรเมศวร์เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเหตุผลด้านสุขภาพ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนความชอบเครื่องดื่ม",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ปรเมศวร์ทำกล้องถ่ายรูปตัวใหม่ตกพื้นจนเลนส์เสียหาย",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "ทำของเสียหาย",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ทำเสียหาย",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "ความซุ่มซ่าม"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.7,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 31,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 39,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "relationship",
+      "summary": "มะลิปลอบใจปรเมศวร์เรื่องกล้องพังและบอกว่าไม่เป็นไร",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "พูดคุยให้กำลังใจ",
+        "objects": []
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ปลอบใจ",
+        "object": "ปรเมศวร์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "กำลังใจ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ต้นแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้ปรเมศวร์",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "แนะนำร้านซ่อม",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "แนะนำ",
+        "object": "ร้านซ่อมกล้อง"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ความช่วยเหลือ",
+        "เพื่อน"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "มีความหวัง",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0006",
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ปรเมศวร์ไปรับกล้องที่ซ่อมเสร็จแล้วและพบว่าใช้งานได้ดีเหมือนเดิม",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมกล้อง",
+        "what": "รับของที่ซ่อม",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ได้รับคืน",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "ปรเมศวร์และมะลิไปเดินเล่นรับลมหนาวที่สวนสาธารณะยามเช้า",
+      "time": "06:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "เดินเล่นออกกำลังกาย",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "ไปกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ครอบครัว"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.75,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ปรเมศวร์ตัดสินใจสมัครเข้าร่วมการประกวดภาพถ่ายระดับประเทศ",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "สมัครประกวดภาพถ่าย",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ปรเมศวร์",
+        "relation": "สมัคร",
+        "object": "ประกวดภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "เป้าหมาย",
+        "งาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "มะลิทำอาหารมื้อพิเศษฉลองที่ปรเมศวร์ส่งภาพถ่ายเข้าประกวดสำเร็จ",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทานอาหารฉลอง",
+        "objects": [
+          "อาหารมื้อพิเศษ"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ทำอาหารให้",
+        "object": "ปรเมศวร์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ฉลอง"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0011",
+        "e0001"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ตื่นมาดื่มกาแฟยามเช้ากันค่ะ วันนี้เริ่มต้นชีวิตคู่ของเราอย่างมีความสุขนะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อรุณสวัสดิ์ครับคุณมะลิ ผมชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้าแบบนี้ที่สุดเลยครับ ขอบคุณนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ยินดีค่ะ เดี๋ยวเรามาช่วยกันจัดบ้านต่อนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "15:00",
+      "end_time": "15:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ปรเมศวร์ เมื่อวานสนุกมากเลยนะที่เราไปถ่ายภาพทิวทัศน์ด้วยกันที่สวนสาธารณะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับต้น สนุกมากจริงๆ ได้มุมมองภาพสวยๆ เพียบเลย ไว้ว่างๆ เราไปกันอีกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "จัดไปเลยเพื่อน ไว้สัปดาห์หน้าเจอกัน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "19:00",
+      "end_time": "19:25",
+      "gap_hours": 166.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดย้อนหลังนะคะที่รัก กล้องถ่ายรูปตัวใหม่นี้ หวังว่าจะถูกใจคุณนะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณคุณมะลิมากๆ เลยครับสำหรับกล้องถ่ายรูปตัวใหม่นี้ ถูกใจผมที่สุดเลยครับ รักนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 157.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เช้านี้รับชาเขียวหรือกาแฟดำดีคะที่รัก",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมขอเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำครับคุณมะลิ ช่วงนี้ขอรักษาสุขภาพนิดนึงครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ เพื่อสุขภาพที่ดี เดี๋ยวฉันชงชาเขียวอุ่นๆ ให้ดื่มนะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 143.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมะลิครับ แย่จังเลยครับ วันนี้ผมสะดุดล้มแล้วกล้องถ่ายรูปตัวใหม่ที่เพิ่งได้มาทำตกพื้น จนเลนส์เสียหายเลยครับ",
+          "refs": [
+            "e0004",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ไวรัสจังเลยค่ะ ตัวคุณไม่เป็นอะไรใช่ไหมคะ เรื่องกล้องเดี๋ยวค่อยว่ากันนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ตัวผมไม่เป็นอะไรมากครับ แต่เสียดายกล้องจังเลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 31,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 117.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมะลิครับ ผมยังรู้สึกผิดเรื่องกล้องที่ทำพังอยู่เลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ไม่เป็นไรเลยนะคะที่รัก อุบัติเหตุมันเกิดขึ้นได้ค่ะ อย่าคิดมากเลยนะคะ เดี๋ยวเราค่อยหาทางซ่อมเอาค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณคุณมะลิมากนะครับที่คอยปลอบใจผมเสมอเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 39,
+      "start_time": "12:00",
+      "end_time": "12:20",
+      "gap_hours": 190.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ปรเมศวร์ เรื่องกล้องพังไหวไหมเพื่อน พอดีฉันมีร้านมาแนะนำ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ดีเลยครับต้น ร้านไหนเหรอครับ ตอนนี้ผมกำลังกลุ้มใจอยู่เลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "นี่เลย ร้านนี้แนะนำเลย ต้นแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้ปรเมศวร์นะ ลองไปดู",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับต้น เดี๋ยวผมรีบเอาไปซ่อมเลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 502.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมะลิครับ จำได้ไหมครับว่าต้นแนะนำร้านซ่อมกล้องให้ผม ตอนนี้ผมไปรับกล้องที่ซ่อมเสร็จแล้วและพบว่าใช้งานได้ดีเหมือนเดิมเลยครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะคะที่กล้องกลับมาใช้ได้ปกติ จำได้ว่าวันก่อนเราเพิ่งไปเดินเล่นรับลมหนาวที่สวนสาธารณะยามเช้ากันมาด้วยนะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ บรรยากาศดีมากเลยครับ และเพราะกล้องซ่อมเสร็จ ผมเลยตัดสินใจสมัครเข้าร่วมการประกวดภาพถ่ายระดับประเทศด้วยครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สุดยอดเลยค่ะ มะลิเลยทำอาหารมื้อพิเศษฉลองที่ปรเมศวร์ส่งภาพถ่ายเข้าประกวดสำเร็จนะคะ ทานกันค่ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "self",
+          "text": "ขอบคุณคุณมะลิมากๆ เลยนะครับสำหรับมื้อนี้ น่าทานมากๆ เลยครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ปรเมศวร์แต่งงานกับใครในวันเริ่มต้นชีวิตคู่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 31.824,
+      "p_recall": 0.228351,
+      "recall_label": "partial",
+      "ground_truth": "ปรเมศวร์แต่งงานกับมะลิ",
+      "target_answer": "ปรเมศวร์แต่งงานแล้วกับคนใกล้ตัว",
+      "kept_details": [
+        "ปรเมศวร์แต่งงาน"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 31,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดในตอนเช้าของปรเมศวร์คืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 31.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 16.7076,
+      "p_recall": 0.517688,
+      "recall_label": "full",
+      "ground_truth": "ปรเมศวร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "ปรเมศวร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "kept_details": [
+        "เครื่องดื่มตอนเช้า"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 ปรเมศวร์ออกไปทำอะไรที่สวนสาธารณะและไปกับใคร",
+      "paraphrase_group": "pg_e0003_park",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 17.34,
+      "p_recall": 0.066504,
+      "recall_label": "forgotten",
+      "ground_truth": "ปรเมศวร์ออกไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "target_answer": "ผมจำเหตุการณ์ที่สวนสาธารณะไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไปถ่ายภาพทิวทัศน์กับต้น",
+        "ถ่ายรูปกับต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "มะลิซื้ออะไรให้เป็นของขวัญวันเกิดครบรอบแก่ปรเมศวร์",
+      "paraphrase_group": "pg_e0004_gift",
+      "gap_days": 42.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 48.4704,
+      "p_recall": 0.561203,
+      "recall_label": "partial",
+      "ground_truth": "มะลิซื้อกล้องถ่ายรูปตัวใหม่ให้เป็นของขวัญ",
+      "target_answer": "มะลิซื้ออุปกรณ์ถ่ายภาพให้",
+      "kept_details": [
+        "ของขวัญวันเกิด"
+      ],
+      "acceptable_answers": [
+        "กล้องถ่ายรูปตัวใหม่",
+        "กล้องถ่ายรูป"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s004",
+      "day": 22,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันปรเมศวร์เปลี่ยนมาชอบดื่มเครื่องดื่มอะไรแทนกาแฟดำ",
+      "paraphrase_group": "pg_e0005_drink_update",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 9.18,
+      "p_recall": 0.646792,
+      "recall_label": "full",
+      "ground_truth": "ปรเมศวร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเหตุผลด้านสุขภาพ",
+      "target_answer": "ปรเมศวร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเหตุผลด้านสุขภาพ",
+      "kept_details": [
+        "เปลี่ยนใจชอบดื่ม"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 39,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอุบัติเหตุอะไรขึ้นกับกล้องถ่ายรูปตัวใหม่ของปรเมศวร์ในวันที่ 25",
+      "paraphrase_group": "pg_e0006_broken",
+      "gap_days": 14.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 85.9248,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ปรเมศวร์ทำกล้องถ่ายรูปตัวใหม่ตกพื้นจนเลนส์เสียหาย",
+      "target_answer": "ปรเมศวร์ทำกล้องถ่ายรูปตัวใหม่ตกพื้นจนเลนส์เสียหาย",
+      "kept_details": [
+        "กล้องถ่ายรูป",
+        "วันที่ 25"
+      ],
+      "acceptable_answers": [
+        "ทำกล้องตกพื้นจนเลนส์เสียหาย",
+        "กล้องตกพื้นเลนส์พัง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้แก่ปรเมศวร์",
+      "paraphrase_group": "pg_e0008_recommend",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 16.32,
+      "p_recall": 0.276163,
+      "recall_label": "full",
+      "ground_truth": "ต้นเป็นคนแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้ปรเมศวร์",
+      "target_answer": "ต้นเป็นคนแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้ปรเมศวร์",
+      "kept_details": [
+        "แนะนำร้านซ่อมกล้อง"
+      ],
+      "acceptable_answers": [
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "temporal",
+      "question": "ปรเมศวร์ตัดสินใจสมัครเข้าร่วมการประกวดภาพถ่ายระดับประเทศในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0011_contest",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 26.775,
+      "p_recall": 0.829658,
+      "recall_label": "full",
+      "ground_truth": "ปรเมศวร์ตัดสินใจสมัครเข้าร่วมการประกวดภาพถ่ายระดับประเทศในวันที่ 55",
+      "target_answer": "ปรเมศวร์ตัดสินใจสมัครเข้าร่วมการประกวดภาพถ่ายระดับประเทศในวันที่ 55",
+      "kept_details": [
+        "ประกวดภาพถ่ายระดับประเทศ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 55"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0003",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "ต้นซึ่งเคยไปถ่ายภาพที่สวนสาธารณะกับปรเมศวร์ ได้ให้ความช่วยเหลือเรื่องใดกับปรเมศวร์ในภายหลัง",
+      "paraphrase_group": "pg_multihop_ton",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 17.34,
+      "p_recall": 0.066504,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นแนะนำร้านซ่อมกล้องฝีมือดีราคาเป็นกันเองให้หลังจากที่กล้องของปรเมศวร์เสียหาย",
+      "target_answer": "ผมจำความช่วยเหลือของต้นไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "แนะนำร้านซ่อมกล้องฝีมือดี",
+        "แนะนำร้านซ่อมกล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ปรเมศวร์เคยเดินทางไปท่องเที่ยวต่างประเทศกับมะลิในช่วงเวลาเหล่านี้หรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในบันทึก ปรเมศวร์และมะลิไม่ได้เดินทางไปต่างประเทศในช่วงเวลานี้",
+      "target_answer": "ผมไม่แน่ใจว่าเคยมีเหตุการณ์นั้นเกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นั้น",
+        "ไม่ได้ไป"
+      ]
+    }
+  ]
+}

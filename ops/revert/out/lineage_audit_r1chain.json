@@ -1,0 +1,204 @@
+{
+ "audits": [
+  {
+   "pair": "qwen25math",
+   "it": "Qwen/Qwen2.5-Math-1.5B",
+   "base": "Qwen/Qwen2.5-1.5B",
+   "verdict": "unrelated (sibling run)",
+   "shared_tensors": 338,
+   "only_it": 0,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 1543714304,
+   "global_rel": 1.0803,
+   "global_rel_2d": 1.5292,
+   "base_energy_share_1d": 0.55,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.1444,
+    "median_best_cos": 0.0784,
+    "frac_ge_099": 0.0
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      151936,
+      1536
+     ],
+     "cos": 0.2332,
+     "sorted_row_norm_rel": 0.1529,
+     "row_rel": 1.3312,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.1444,
+      "median_best_cos": 0.0784,
+      "frac_ge_099": 0.0
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.1001,
+     "sorted_row_norm_rel": 0.156,
+     "row_rel": 1.424,
+     "cos_transposed": -0.0004
+    },
+    "L0.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.0842,
+     "sorted_row_norm_rel": 0.3795,
+     "row_rel": 1.6341
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.3588,
+     "sorted_row_norm_rel": 0.4283,
+     "row_rel": 1.4066,
+     "cos_transposed": 0.0002
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.2262,
+     "sorted_row_norm_rel": 0.4644,
+     "row_rel": 1.5711
+    },
+    "Llast.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.1912,
+     "sorted_row_norm_rel": 0.4258,
+     "row_rel": 1.5566,
+     "cos_transposed": 0.0006
+    },
+    "Llast.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.1565,
+     "sorted_row_norm_rel": 0.4581,
+     "row_rel": 1.6332
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 2.88,
+    "delta_fp32_gib": 5.75,
+    "bitdelta_1bit_mib": 184.0
+   },
+   "elapsed_s": 56.4
+  },
+  {
+   "pair": "r1distill",
+   "it": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+   "base": "Qwen/Qwen2.5-Math-1.5B",
+   "verdict": "parent-child",
+   "shared_tensors": 338,
+   "only_it": 1,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 1543714304,
+   "global_rel": 0.1194,
+   "global_rel_2d": 0.174,
+   "base_energy_share_1d": 0.5299,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.994,
+    "median_best_cos": 0.9944,
+    "frac_ge_099": 0.7773
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      151936,
+      1536
+     ],
+     "cos": 0.9936,
+     "sorted_row_norm_rel": 0.0056,
+     "row_rel": 0.1135,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.994,
+      "median_best_cos": 0.9944,
+      "frac_ge_099": 0.7773
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.9951,
+     "sorted_row_norm_rel": 0.0259,
+     "row_rel": 0.101,
+     "cos_transposed": 0.0013
+    },
+    "L0.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.9895,
+     "sorted_row_norm_rel": 0.0272,
+     "row_rel": 0.1458
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.9786,
+     "sorted_row_norm_rel": 0.0327,
+     "row_rel": 0.206,
+     "cos_transposed": -0.0001
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.9868,
+     "sorted_row_norm_rel": 0.0258,
+     "row_rel": 0.1623
+    },
+    "Llast.q_proj": {
+     "shape": [
+      1536,
+      1536
+     ],
+     "cos": 0.9812,
+     "sorted_row_norm_rel": 0.0317,
+     "row_rel": 0.1933,
+     "cos_transposed": -0.0002
+    },
+    "Llast.up_proj": {
+     "shape": [
+      8960,
+      1536
+     ],
+     "cos": 0.9913,
+     "sorted_row_norm_rel": 0.0312,
+     "row_rel": 0.1332
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 2.88,
+    "delta_fp32_gib": 5.75,
+    "bitdelta_1bit_mib": 184.0
+   },
+   "elapsed_s": 67.6
+  }
+ ]
+}

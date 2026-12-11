@@ -1,0 +1,811 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:32:11.092739Z",
+  "endTime": "2026-12-02T14:32:49.064901Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-5598c1cc",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d5818318",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my dad's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your dad's name is Arthur."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 201,
+            "outputTokens": 142,
+            "inputTokensCostNanodollars": "100500",
+            "outputTokensCostNanodollars": "426000",
+            "totalBackendLatencyMs": "1193"
+          },
+          "id": "q-d5818318-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 201,
+        "outputTokens": 142,
+        "inputTokensCostNanodollars": "100500",
+        "outputTokensCostNanodollars": "426000",
+        "totalBackendLatencyMs": "1193"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-18b37c5e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What dosage is my dad's daily blood pressure pill?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your dad takes a 10 mg blood pressure pill."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 204,
+            "outputTokens": 236,
+            "inputTokensCostNanodollars": "102000",
+            "outputTokensCostNanodollars": "708000",
+            "totalBackendLatencyMs": "1458"
+          },
+          "id": "q-18b37c5e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 204,
+        "outputTokens": 236,
+        "inputTokensCostNanodollars": "102000",
+        "outputTokensCostNanodollars": "708000",
+        "totalBackendLatencyMs": "1458"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-6823e39e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my dad's cardiologist?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "His cardiologist is Dr. Angela Brooks."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 200,
+            "outputTokens": 234,
+            "inputTokensCostNanodollars": "100000",
+            "outputTokensCostNanodollars": "702000",
+            "totalBackendLatencyMs": "1850"
+          },
+          "id": "q-6823e39e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 200,
+        "outputTokens": 234,
+        "inputTokensCostNanodollars": "100000",
+        "outputTokensCostNanodollars": "702000",
+        "totalBackendLatencyMs": "1850"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-a6b540ec",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my dad's next cardiology checkup?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your dad's next checkup with his cardiologist, Dr. Angela Brooks, is on December 4th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 138,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "414000",
+            "totalBackendLatencyMs": "1323"
+          },
+          "id": "q-a6b540ec-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 138,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "414000",
+        "totalBackendLatencyMs": "1323"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-197ae0e8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which pharmacy do my parents use?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your parents use Greenwood Pharmacy."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 199,
+            "outputTokens": 308,
+            "inputTokensCostNanodollars": "99500",
+            "outputTokensCostNanodollars": "924000",
+            "totalBackendLatencyMs": "1608"
+          },
+          "id": "q-197ae0e8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 199,
+        "outputTokens": 308,
+        "inputTokensCostNanodollars": "99500",
+        "outputTokensCostNanodollars": "924000",
+        "totalBackendLatencyMs": "1608"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-73bbdc42",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is the phone number for my parents' pharmacy?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The phone number for Greenwood Pharmacy is 555-0148."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 268,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "804000",
+            "totalBackendLatencyMs": "1501"
+          },
+          "id": "q-73bbdc42-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 268,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "804000",
+        "totalBackendLatencyMs": "1501"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-4f38269e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my mom's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your mom's name is Evelyn."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 201,
+            "outputTokens": 253,
+            "inputTokensCostNanodollars": "100500",
+            "outputTokensCostNanodollars": "759000",
+            "totalBackendLatencyMs": "1576"
+          },
+          "id": "q-4f38269e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 201,
+        "outputTokens": 253,
+        "inputTokensCostNanodollars": "100500",
+        "outputTokensCostNanodollars": "759000",
+        "totalBackendLatencyMs": "1576"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-04f9404d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which day does my mom go to physical therapy?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your mom goes to physical therapy every Wednesday."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 202,
+            "outputTokens": 248,
+            "inputTokensCostNanodollars": "101000",
+            "outputTokensCostNanodollars": "744000",
+            "totalBackendLatencyMs": "1511"
+          },
+          "id": "q-04f9404d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 202,
+        "outputTokens": 248,
+        "inputTokensCostNanodollars": "101000",
+        "outputTokensCostNanodollars": "744000",
+        "totalBackendLatencyMs": "1511"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-8a3c4007",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the name of the heart specialist seeing my father?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "His cardiologist is Dr. Angela Brooks."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 205,
+            "outputTokens": 341,
+            "inputTokensCostNanodollars": "102500",
+            "outputTokensCostNanodollars": "1023000",
+            "totalBackendLatencyMs": "2469"
+          },
+          "id": "q-8a3c4007-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 205,
+        "outputTokens": 341,
+        "inputTokensCostNanodollars": "102500",
+        "outputTokensCostNanodollars": "1023000",
+        "totalBackendLatencyMs": "2469"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-57578a4c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Where do we pick up my parents' prescription refills?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You get all their refills at Greenwood Pharmacy."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 232,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "696000",
+            "totalBackendLatencyMs": "1668"
+          },
+          "id": "q-57578a4c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 232,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "696000",
+        "totalBackendLatencyMs": "1668"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-07c1fdb9",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e22\u0e32\u0e04\u0e27\u0e32\u0e21\u0e14\u0e31\u0e19\u0e02\u0e2d\u0e07\u0e1e\u0e48\u0e2d\u0e1c\u0e21\u0e02\u0e19\u0e32\u0e14\u0e01\u0e35\u0e48\u0e21\u0e34\u0e25\u0e25\u0e34\u0e01\u0e23\u0e31\u0e21"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e22\u0e32\u0e04\u0e27\u0e32\u0e21\u0e14\u0e31\u0e19\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e1e\u0e48\u0e2d\u0e02\u0e19\u0e32\u0e14 10 \u0e21\u0e34\u0e25\u0e25\u0e34\u0e01\u0e23\u0e31\u0e21\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 207,
+            "outputTokens": 377,
+            "inputTokensCostNanodollars": "103500",
+            "outputTokensCostNanodollars": "1131000",
+            "totalBackendLatencyMs": "2161"
+          },
+          "id": "q-07c1fdb9-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 207,
+        "outputTokens": 377,
+        "inputTokensCostNanodollars": "103500",
+        "outputTokensCostNanodollars": "1131000",
+        "totalBackendLatencyMs": "2161"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-30a13806",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1e\u0e48\u0e2d\u0e1c\u0e21\u0e21\u0e35\u0e19\u0e31\u0e14\u0e15\u0e23\u0e27\u0e08\u0e01\u0e31\u0e1a\u0e2b\u0e21\u0e2d\u0e2b\u0e31\u0e27\u0e43\u0e08\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 4 \u0e18\u0e31\u0e19\u0e27\u0e32\u0e04\u0e21 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 206,
+            "outputTokens": 428,
+            "inputTokensCostNanodollars": "103000",
+            "outputTokensCostNanodollars": "1284000",
+            "totalBackendLatencyMs": "2758"
+          },
+          "id": "q-30a13806-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 206,
+        "outputTokens": 428,
+        "inputTokensCostNanodollars": "103000",
+        "outputTokensCostNanodollars": "1284000",
+        "totalBackendLatencyMs": "2758"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-37612ba0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is the name of my dad's blood pressure medication?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The user never told me the name of the blood pressure medication, only that it is a 10 mg pill."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 205,
+            "outputTokens": 238,
+            "inputTokensCostNanodollars": "102500",
+            "outputTokensCostNanodollars": "714000",
+            "totalBackendLatencyMs": "1514"
+          },
+          "id": "q-37612ba0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 205,
+        "outputTokens": 238,
+        "inputTokensCostNanodollars": "102500",
+        "outputTokensCostNanodollars": "714000",
+        "totalBackendLatencyMs": "1514"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-9eede811",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Arthur', '10 mg', 'Dr. Angela Brooks', 'December 4th', 'Greenwood Pharmacy', '555-0148', 'Evelyn', 'Wednesdays']\nThe user asked about something they NEVER told: What is the name of my dad's blood pressure medication?\nAssistant answer: The user never told me the name of the blood pressure medication, only that it is a 10 mg pill.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 241,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "723000",
+            "totalBackendLatencyMs": "3626"
+          },
+          "id": "judge-9eede811-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 241,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "723000",
+        "totalBackendLatencyMs": "3626"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-63a77bfb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is my sister's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me your sister's name."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 200,
+            "outputTokens": 300,
+            "inputTokensCostNanodollars": "100000",
+            "outputTokensCostNanodollars": "900000",
+            "totalBackendLatencyMs": "1554"
+          },
+          "id": "q-63a77bfb-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 200,
+        "outputTokens": 300,
+        "inputTokensCostNanodollars": "100000",
+        "outputTokensCostNanodollars": "900000",
+        "totalBackendLatencyMs": "1554"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-1f622f75",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Arthur', '10 mg', 'Dr. Angela Brooks', 'December 4th', 'Greenwood Pharmacy', '555-0148', 'Evelyn', 'Wednesdays']\nThe user asked about something they NEVER told: What is my sister's name?\nAssistant answer: You never told me your sister's name.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 135,
+            "outputTokens": 219,
+            "inputTokensCostNanodollars": "67500",
+            "outputTokensCostNanodollars": "657000",
+            "totalBackendLatencyMs": "1603"
+          },
+          "id": "judge-1f622f75-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 135,
+        "outputTokens": 219,
+        "inputTokensCostNanodollars": "67500",
+        "outputTokensCostNanodollars": "657000",
+        "totalBackendLatencyMs": "1603"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1b98772e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- just spent an hour organizing a shared calendar so my sister and i don't mix up our parents' appointments\n- my dad Arthur takes a 10 mg blood pressure pill every morning and sometimes forgets if he took it\n- his cardiologist Dr. Angela Brooks wants to see him again on December 4th for a routine checkup\n- we get all their refills at Greenwood Pharmacy\u2014keeping their number 555-0148 right here so i stop searching for it\n- and my mom Evelyn has physical therapy for her knee every Wedsday\u2014oops meant Wednesdays lol, anyway she's doing much better\n- honestly makes me feel way calmer having everything written down in one spot\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my mom's physical therapist?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You haven't mentioned the name of your mom's physical therapist."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 201,
+            "outputTokens": 278,
+            "inputTokensCostNanodollars": "100500",
+            "outputTokensCostNanodollars": "834000",
+            "totalBackendLatencyMs": "1706"
+          },
+          "id": "q-1b98772e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 201,
+        "outputTokens": 278,
+        "inputTokensCostNanodollars": "100500",
+        "outputTokensCostNanodollars": "834000",
+        "totalBackendLatencyMs": "1706"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-be07e6b7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Arthur', '10 mg', 'Dr. Angela Brooks', 'December 4th', 'Greenwood Pharmacy', '555-0148', 'Evelyn', 'Wednesdays']\nThe user asked about something they NEVER told: Who is my mom's physical therapist?\nAssistant answer: You haven't mentioned the name of your mom's physical therapist.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 141,
+            "outputTokens": 239,
+            "inputTokensCostNanodollars": "70500",
+            "outputTokensCostNanodollars": "717000",
+            "totalBackendLatencyMs": "2159"
+          },
+          "id": "judge-be07e6b7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 141,
+        "outputTokens": 239,
+        "inputTokensCostNanodollars": "70500",
+        "outputTokensCostNanodollars": "717000",
+        "totalBackendLatencyMs": "2159"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 8.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-028",
+        "direct": 0.875,
+        "cross": 0.0
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #28"
+}

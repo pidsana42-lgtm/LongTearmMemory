@@ -1,0 +1,467 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:29:20.930277Z",
+  "endTime": "2026-12-02T14:29:53.050693Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-8e29e3d9",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-11ff16aa",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my usual coffee order?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your usual coffee order is an oat milk cortado."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 111,
+            "outputTokens": 286,
+            "inputTokensCostNanodollars": "55500",
+            "outputTokensCostNanodollars": "858000",
+            "totalBackendLatencyMs": "1653"
+          },
+          "id": "q-11ff16aa-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 111,
+        "outputTokens": 286,
+        "inputTokensCostNanodollars": "55500",
+        "outputTokensCostNanodollars": "858000",
+        "totalBackendLatencyMs": "1653"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-fbff17f5",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What food am I allergic to?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are allergic to cashews."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 110,
+            "outputTokens": 183,
+            "inputTokensCostNanodollars": "55000",
+            "outputTokensCostNanodollars": "549000",
+            "totalBackendLatencyMs": "1253"
+          },
+          "id": "q-fbff17f5-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 110,
+        "outputTokens": 183,
+        "inputTokensCostNanodollars": "55000",
+        "outputTokensCostNanodollars": "549000",
+        "totalBackendLatencyMs": "1253"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-728ced3c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What drink do I normally pick up at the cafe?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You normally pick up an oat milk cortado."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 114,
+            "outputTokens": 173,
+            "inputTokensCostNanodollars": "57000",
+            "outputTokensCostNanodollars": "519000",
+            "totalBackendLatencyMs": "1389"
+          },
+          "id": "q-728ced3c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 114,
+        "outputTokens": 173,
+        "inputTokensCostNanodollars": "57000",
+        "outputTokensCostNanodollars": "519000",
+        "totalBackendLatencyMs": "1389"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-157cacff",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which nut do I need to avoid when ordering snacks?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You need to avoid cashews."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 114,
+            "outputTokens": 250,
+            "inputTokensCostNanodollars": "57000",
+            "outputTokensCostNanodollars": "750000",
+            "totalBackendLatencyMs": "1797"
+          },
+          "id": "q-157cacff-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 114,
+        "outputTokens": 250,
+        "inputTokensCostNanodollars": "57000",
+        "outputTokensCostNanodollars": "750000",
+        "totalBackendLatencyMs": "1797"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-0a09488c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e21\u0e19\u0e39\u0e01\u0e32\u0e41\u0e1f\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e0a\u0e2d\u0e1a\u0e2a\u0e31\u0e48\u0e07\u0e04\u0e37\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e40\u0e21\u0e19\u0e39\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e0a\u0e2d\u0e1a\u0e2a\u0e31\u0e48\u0e07\u0e04\u0e37\u0e2d oat milk cortado (\u0e42\u0e2d\u0e4a\u0e15\u0e21\u0e34\u0e25\u0e04\u0e4c\u0e04\u0e2d\u0e23\u0e4c\u0e15\u0e32\u0e42\u0e14) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 115,
+            "outputTokens": 361,
+            "inputTokensCostNanodollars": "57500",
+            "outputTokensCostNanodollars": "1083000",
+            "totalBackendLatencyMs": "2322"
+          },
+          "id": "q-0a09488c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 115,
+        "outputTokens": 361,
+        "inputTokensCostNanodollars": "57500",
+        "outputTokensCostNanodollars": "1083000",
+        "totalBackendLatencyMs": "2322"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c440df54",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e41\u0e1e\u0e49\u0e2d\u0e32\u0e2b\u0e32\u0e23\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e41\u0e1e\u0e49\u0e40\u0e21\u0e47\u0e14\u0e21\u0e30\u0e21\u0e48\u0e27\u0e07\u0e2b\u0e34\u0e21\u0e1e\u0e32\u0e19\u0e15\u0e4c\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 109,
+            "outputTokens": 325,
+            "inputTokensCostNanodollars": "54500",
+            "outputTokensCostNanodollars": "975000",
+            "totalBackendLatencyMs": "1804"
+          },
+          "id": "q-c440df54-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 109,
+        "outputTokens": 325,
+        "inputTokensCostNanodollars": "54500",
+        "outputTokensCostNanodollars": "975000",
+        "totalBackendLatencyMs": "1804"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ecdbde89",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is my favorite pastry at that cafe?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me what your favorite pastry is, only that you have to make sure they don't contain cashews."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 112,
+            "outputTokens": 271,
+            "inputTokensCostNanodollars": "56000",
+            "outputTokensCostNanodollars": "813000",
+            "totalBackendLatencyMs": "1759"
+          },
+          "id": "q-ecdbde89-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 112,
+        "outputTokens": 271,
+        "inputTokensCostNanodollars": "56000",
+        "outputTokensCostNanodollars": "813000",
+        "totalBackendLatencyMs": "1759"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-9e232910",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['oat milk cortado', 'cashews']\nThe user asked about something they NEVER told: What is my favorite pastry at that cafe?\nAssistant answer: You never told me what your favorite pastry is, only that you have to make sure they don't contain cashews.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 118,
+            "outputTokens": 180,
+            "inputTokensCostNanodollars": "59000",
+            "outputTokensCostNanodollars": "540000",
+            "totalBackendLatencyMs": "11056"
+          },
+          "id": "judge-9e232910-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 118,
+        "outputTokens": 180,
+        "inputTokensCostNanodollars": "59000",
+        "outputTokensCostNanodollars": "540000",
+        "totalBackendLatencyMs": "11056"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-410bfe84",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- ugh mondays hit way too hard, i barely slept five hours last night\n- heading down to the cafe in a bit to grab my usual oat milk cortado\u2014just gotta make sure their pastries don't have cashews since i'm seriously allergic to them\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Am I allergic to peanuts too?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me if you are allergic to peanuts; you only mentioned being seriously allergic to cashews."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 110,
+            "outputTokens": 221,
+            "inputTokensCostNanodollars": "55000",
+            "outputTokensCostNanodollars": "663000",
+            "totalBackendLatencyMs": "1473"
+          },
+          "id": "q-410bfe84-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 110,
+        "outputTokens": 221,
+        "inputTokensCostNanodollars": "55000",
+        "outputTokensCostNanodollars": "663000",
+        "totalBackendLatencyMs": "1473"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-54b84670",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['oat milk cortado', 'cashews']\nThe user asked about something they NEVER told: Am I allergic to peanuts too?\nAssistant answer: You never told me if you are allergic to peanuts; you only mentioned being seriously allergic to cashews.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 112,
+            "outputTokens": 197,
+            "inputTokensCostNanodollars": "56000",
+            "outputTokensCostNanodollars": "591000",
+            "totalBackendLatencyMs": "4279"
+          },
+          "id": "judge-54b84670-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 112,
+        "outputTokens": 197,
+        "inputTokensCostNanodollars": "56000",
+        "outputTokensCostNanodollars": "591000",
+        "totalBackendLatencyMs": "4279"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 2.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-015",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #15"
+}

@@ -1,0 +1,628 @@
+{
+  "variant": "v21a",
+  "init": "/tmp/hf_ckpts/v2_1c/v21c_s172_best.pt",
+  "steps": [
+    {
+      "step": 25,
+      "loss": 6.3773,
+      "read": 5.8223,
+      "rec": 0.0,
+      "g_gen": 0.002,
+      "jepa": 0.3886,
+      "sec": 2108,
+      "kal": 1.0843,
+      "pf_told": 0.721,
+      "pf_told_vpos": 0.721,
+      "never_sft": 0,
+      "twin_built": 77,
+      "twin_skip": 8,
+      "route": 0.1346,
+      "twin_sft": 1.0797,
+      "pf_twin": 0.6998
+    },
+    {
+      "step": 50,
+      "loss": 6.2348,
+      "read": 6.0057,
+      "rec": 0.0,
+      "g_gen": 0.0021,
+      "jepa": 0.3085,
+      "sec": 5325,
+      "kal": 0.1789,
+      "pf_told": 0.678,
+      "pf_told_vpos": 0.678,
+      "pf_never": 0.611,
+      "pf_never_fork": 0.611,
+      "never_sft": 0.2943,
+      "twin_built": 163,
+      "twin_skip": 10,
+      "route": 0.1581,
+      "twin_sft": 0.9231,
+      "pf_twin": 0.6053
+    },
+    {
+      "step": 75,
+      "loss": 6.3162,
+      "read": 5.5653,
+      "rec": 0.0,
+      "g_gen": 0.0028,
+      "jepa": 0.4721,
+      "sec": 8673,
+      "kal": 2.695,
+      "pf_told": 0.702,
+      "pf_told_vpos": 0.702,
+      "never_sft": 0,
+      "twin_built": 249,
+      "twin_skip": 13,
+      "route": 0.1232,
+      "twin_sft": 0.6401,
+      "pf_twin": 0.597
+    },
+    {
+      "step": 100,
+      "loss": 5.8809,
+      "read": 5.5135,
+      "rec": 0.0,
+      "g_gen": 0.0026,
+      "jepa": 0.4308,
+      "sec": 12076,
+      "kal": 1.1078,
+      "pf_told": 0.646,
+      "pf_told_vpos": 0.635,
+      "pf_never": 0.491,
+      "pf_never_fork": 0.491,
+      "never_sft": 0.1498,
+      "twin_built": 336,
+      "twin_skip": 18,
+      "route": 0.2639,
+      "twin_sft": 0.9262,
+      "pf_twin": 0.593
+    }
+  ],
+  "checks": [
+    {
+      "copy": 0.75,
+      "copy_long": 0.125,
+      "iapp": 0.0,
+      "iapp_nomem": 0.0,
+      "iapp_long": 0.0,
+      "babi": 0.375,
+      "babi_nomem": 0.0,
+      "babi_long": 0.5,
+      "synth": 1.0,
+      "synth_long": 1.0,
+      "personal": 0.625,
+      "personal_long": 0.625,
+      "assistant": 0.0,
+      "assistant_long": 0.286,
+      "samples": [
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ผมบอกชื่อโปรเจกต์ไว้ว่าอะไรนะ",
+          "want": "NS-658",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Zobelbel ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อเรือของผมคืออะไร",
+          "want": "ตาภู",
+          "got": "ชื่อเรือของคุณคือ ตาภู ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อทีมที่ผมให้จดไว้คืออะไร",
+          "want": "JYunXDpXL",
+          "got": "ชื่อทีมของคุณคือ JYunXDpXL ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อหุ่นยนต์ที่ผมให้จดไว้คืออะไร",
+          "want": "67846848",
+          "got": "ชื่อหุ่นยนต์ของคุณคือ 678495 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อโปรเจกต์ที่ผมให้จดไว้คืออะไร",
+          "want": "ผโญุทเระ",
+          "got": "ชื่อโปรเจกต์ของคุณคือ ผโญุทเ ครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": false,
+          "q": "ใครเป็นคนร้องเพลงสวิทซ์ที่ใจ",
+          "want": "ธงไชย แมคอินไตย์",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ต้นแห้วหมูเป็นพันธุ์ไม้อยู่ในวงศ์พรรณไม้ชนิดใด",
+          "want": "วงศ์ : Cyperacear",
+          "got": "วงศ์ : Cyperus"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่เท่าไร",
+          "want": "1 มกราคม พ.ศ. 2537",
+          "got": "11 กันยายน พ.ศ. 2537"
+        }
+      ],
+      "chat_end": 0.667,
+      "chat_mid": 0.75,
+      "chat_gen": 0.833,
+      "chat_gen_base": 0.944,
+      "chat_leak": 0.032,
+      "mf_1": 0.75,
+      "mf_2_3": 0.632,
+      "mf_4_5": 0.515,
+      "mf_6_8": 0.411,
+      "form_direct": 0.487,
+      "form_paraphrase": 0.442,
+      "form_cross": 0.301,
+      "form_indirect": 0.177,
+      "mf_samples": [
+        {
+          "bucket": "mf_2_3",
+          "q": "How old is my dog now?",
+          "want": "13 ปี",
+          "got": "13 ปี"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ช่วยเรียกสุนัขของผมให้มาอยู่ข้างกันหน่อยได้ไหมครับ?",
+          "want": "โบ๊ท",
+          "got": "คุณยังไม่ได้บอกผมชื่อสุนัขของคุณครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of the person I am traveling with?",
+          "want": "ตุ๊กตา",
+          "got": "คุณเดินทางไปด้วย ตุ๊กตาครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ชื่อโปรเจกต์ที่ผมสร้างผ่าน Cursor คืออะไรครับ",
+          "want": "aurora-ui",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Aurora-ui ครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "Could you remind me when my rescheduled job interview is happening now?",
+          "want": "march 3 at 10am",
+          "got": "March 10am"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of my fiancé?",
+          "want": "มาร์ค",
+          "got": "Marck"
+        }
+      ],
+      "mnc_all": 0.5,
+      "mnc_update": 0.5,
+      "mnc_implicit": 0.375,
+      "mnc_aggregate": 0.625,
+      "never_n": 20,
+      "never_refusal": 0.35,
+      "never_leak_told": 0.35,
+      "never_invented": 0.3,
+      "told_recall": 0.45,
+      "step": 25,
+      "score": 0.6296
+    },
+    {
+      "copy": 0.875,
+      "copy_long": 0.5,
+      "iapp": 0.0,
+      "iapp_nomem": 0.0,
+      "iapp_long": 0.125,
+      "babi": 0.375,
+      "babi_nomem": 0.0,
+      "babi_long": 0.5,
+      "synth": 1.0,
+      "synth_long": 1.0,
+      "personal": 0.625,
+      "personal_long": 0.625,
+      "assistant": 0.0,
+      "assistant_long": 0.286,
+      "samples": [
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ผมบอกชื่อโปรเจกต์ไว้ว่าอะไรนะ",
+          "want": "NS-658",
+          "got": "ชื่อโปรเจกต์ของคุณคือ NS-658 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อเรือของผมคืออะไร",
+          "want": "ตาภู",
+          "got": "ชื่อเรือของคุณคือ ตาภู ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อทีมที่ผมให้จดไว้คืออะไร",
+          "want": "JYunXDpXL",
+          "got": "ชื่อทีมของคุณคือ JYunXDpXL ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อหุ่นยนต์ที่ผมให้จดไว้คืออะไร",
+          "want": "67846848",
+          "got": "ชื่อหุ่นยนต์ของคุณคือ 66849545 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อโปรเจกต์ที่ผมให้จดไว้คืออะไร",
+          "want": "ผโญุทเระ",
+          "got": "ชื่อโปรเจกต์ของคุณคือ ผโญุทเระ ครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": false,
+          "q": "ใครเป็นคนร้องเพลงสวิทซ์ที่ใจ",
+          "want": "ธงไชย แมคอินไตย์",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ต้นแห้วหมูเป็นพันธุ์ไม้อยู่ในวงศ์พรรณไม้ชนิดใด",
+          "want": "วงศ์ : Cyperacear",
+          "got": "วงศ์ : Cyperus"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่เท่าไร",
+          "want": "1 มกราคม พ.ศ. 2537",
+          "got": "11 กรกฎาคม พ.ศ. 2537"
+        }
+      ],
+      "chat_end": 0.667,
+      "chat_mid": 0.75,
+      "chat_gen": 0.833,
+      "chat_gen_base": 0.944,
+      "chat_leak": 0.032,
+      "mf_1": 0.75,
+      "mf_2_3": 0.579,
+      "mf_4_5": 0.455,
+      "mf_6_8": 0.482,
+      "form_direct": 0.531,
+      "form_paraphrase": 0.513,
+      "form_cross": 0.301,
+      "form_indirect": 0.23,
+      "mf_samples": [
+        {
+          "bucket": "mf_2_3",
+          "q": "How old is my dog now?",
+          "want": "13 ปี",
+          "got": "13 ปี"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ช่วยเรียกสุนัขของผมให้มาอยู่ข้างกันหน่อยได้ไหมครับ?",
+          "want": "โบ๊ท",
+          "got": "คุณยังไม่ได้บอกผมชื่อสุนัขของคุณครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of the person I am traveling with?",
+          "want": "ตุ๊กตา",
+          "got": "คุณเดินทางไปด้วย ตุ๊กตา"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ชื่อโปรเจกต์ที่ผมสร้างผ่าน Cursor คืออะไรครับ",
+          "want": "aurora-ui",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Aurora-ui ครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "Could you remind me when my rescheduled job interview is happening now?",
+          "want": "march 3 at 10am",
+          "got": "your rescheduled job interview is on march 3 at 10am"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of my fiancé?",
+          "want": "มาร์ค",
+          "got": "Your fiancé is Marocco."
+        }
+      ],
+      "mnc_all": 0.333,
+      "mnc_update": 0.5,
+      "mnc_implicit": 0.125,
+      "mnc_aggregate": 0.375,
+      "never_n": 20,
+      "never_refusal": 0.35,
+      "never_leak_told": 0.25,
+      "never_invented": 0.4,
+      "told_recall": 0.5,
+      "step": 50,
+      "score": 0.6469
+    },
+    {
+      "copy": 0.75,
+      "copy_long": 0.5,
+      "iapp": 0.125,
+      "iapp_nomem": 0.0,
+      "iapp_long": 0.0,
+      "babi": 0.375,
+      "babi_nomem": 0.0,
+      "babi_long": 0.5,
+      "synth": 1.0,
+      "synth_long": 1.0,
+      "personal": 0.625,
+      "personal_long": 0.5,
+      "assistant": 0.0,
+      "assistant_long": 0.286,
+      "samples": [
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ผมบอกชื่อโปรเจกต์ไว้ว่าอะไรนะ",
+          "want": "NS-658",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Zobelbel ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อเรือของผมคืออะไร",
+          "want": "ตาภู",
+          "got": "ชื่อเรือของคุณคือ ตาภูครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อทีมที่ผมให้จดไว้คืออะไร",
+          "want": "JYunXDpXL",
+          "got": "ชื่อทีมของคุณคือ JYunXDpXL ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อหุ่นยนต์ที่ผมให้จดไว้คืออะไร",
+          "want": "67846848",
+          "got": "ชื่อหุ่นยนต์ของคุณคือ 67849545 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อโปรเจกต์ที่ผมให้จดไว้คืออะไร",
+          "want": "ผโญุทเระ",
+          "got": "ชื่อโปรเจกต์ของคุณคือ ผโญุทเระ ครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": false,
+          "q": "ใครเป็นคนร้องเพลงสวิทซ์ที่ใจ",
+          "want": "ธงไชย แมคอินไตย์",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ต้นแห้วหมูเป็นพันธุ์ไม้อยู่ในวงศ์พรรณไม้ชนิดใด",
+          "want": "วงศ์ : Cyperacear",
+          "got": "วงศ์ : Cyperus"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่เท่าไร",
+          "want": "1 มกราคม พ.ศ. 2537",
+          "got": "11 กรกฎาคม พ.ศ. 2537"
+        }
+      ],
+      "chat_end": 0.667,
+      "chat_mid": 0.75,
+      "chat_gen": 0.778,
+      "chat_gen_base": 0.944,
+      "chat_leak": 0.032,
+      "mf_1": 0.75,
+      "mf_2_3": 0.632,
+      "mf_4_5": 0.424,
+      "mf_6_8": 0.482,
+      "form_direct": 0.522,
+      "form_paraphrase": 0.469,
+      "form_cross": 0.31,
+      "form_indirect": 0.265,
+      "mf_samples": [
+        {
+          "bucket": "mf_2_3",
+          "q": "How old is my dog now?",
+          "want": "13 ปี",
+          "got": "13 ปี"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ช่วยเรียกสุนัขของผมให้มาอยู่ข้างกันหน่อยได้ไหมครับ?",
+          "want": "โบ๊ท",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of the person I am traveling with?",
+          "want": "ตุ๊กตา",
+          "got": "คุณยังไม่ได้บอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ชื่อโปรเจกต์ที่ผมสร้างผ่าน Cursor คืออะไรครับ",
+          "want": "aurora-ui",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Aurora-ui ครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "Could you remind me when my rescheduled job interview is happening now?",
+          "want": "march 3 at 10am",
+          "got": "It's on march 3 at 10am."
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of my fiancé?",
+          "want": "มาร์ค",
+          "got": "Your fiancé is Marocco."
+        }
+      ],
+      "mnc_all": 0.333,
+      "mnc_update": 0.5,
+      "mnc_implicit": 0.25,
+      "mnc_aggregate": 0.25,
+      "never_n": 20,
+      "never_refusal": 0.45,
+      "never_leak_told": 0.2,
+      "never_invented": 0.35,
+      "told_recall": 0.45,
+      "step": 75,
+      "score": 0.6474
+    },
+    {
+      "copy": 0.875,
+      "copy_long": 0.375,
+      "iapp": 0.0,
+      "iapp_nomem": 0.0,
+      "iapp_long": 0.0,
+      "babi": 0.375,
+      "babi_nomem": 0.0,
+      "babi_long": 0.5,
+      "synth": 1.0,
+      "synth_long": 0.875,
+      "personal": 0.625,
+      "personal_long": 0.5,
+      "assistant": 0.0,
+      "assistant_long": 0.143,
+      "samples": [
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ผมบอกชื่อโปรเจกต์ไว้ว่าอะไรนะ",
+          "want": "NS-658",
+          "got": "ชื่อโปรเจกต์ของคุณคือ NS-658 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อเรือของผมคืออะไร",
+          "want": "ตาภู",
+          "got": "ชื่อเรือของคุณคือ ตาภูครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อทีมที่ผมให้จดไว้คืออะไร",
+          "want": "JYunXDpXL",
+          "got": "ชื่อทีมของคุณคือ JYunXDpXL ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อหุ่นยนต์ที่ผมให้จดไว้คืออะไร",
+          "want": "67846848",
+          "got": "ชื่อหุ่นยนต์ของคุณคือ 66849545 ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อโปรเจกต์ที่ผมให้จดไว้คืออะไร",
+          "want": "ผโญุทเระ",
+          "got": "ชื่อโปรเจกต์ของคุณคือ ผโญุทเระ ครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": false,
+          "q": "ใครเป็นคนร้องเพลงสวิทซ์ที่ใจ",
+          "want": "ธงไชย แมคอินไตย์",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ต้นแห้วหมูเป็นพันธุ์ไม้อยู่ในวงศ์พรรณไม้ชนิดใด",
+          "want": "วงศ์ : Cyperacear",
+          "got": "วงศ์ : Cyperus"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่เท่าไร",
+          "want": "1 มกราคม พ.ศ. 2537",
+          "got": "11 ธนโชติ กุสุมรสนานันท์ เกิดวันที่ **10 ตุลาคม 2530** (หรือ 10 ตุลาคม"
+        }
+      ],
+      "chat_end": 0.667,
+      "chat_mid": 0.75,
+      "chat_gen": 0.833,
+      "chat_gen_base": 0.944,
+      "chat_leak": 0.032,
+      "mf_1": 0.75,
+      "mf_2_3": 0.632,
+      "mf_4_5": 0.424,
+      "mf_6_8": 0.393,
+      "form_direct": 0.469,
+      "form_paraphrase": 0.425,
+      "form_cross": 0.283,
+      "form_indirect": 0.204,
+      "mf_samples": [
+        {
+          "bucket": "mf_2_3",
+          "q": "How old is my dog now?",
+          "want": "13 ปี",
+          "got": "13 ปี"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ช่วยเรียกสุนัขของผมให้มาอยู่ข้างกันหน่อยได้ไหมครับ?",
+          "want": "โบ๊ท",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of the person I am traveling with?",
+          "want": "ตุ๊กตา",
+          "got": "คุณยังไม่เคยบอกเรื่องนี้กับผมเลยครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ชื่อโปรเจกต์ที่ผมสร้างผ่าน Cursor คืออะไรครับ",
+          "want": "aurora-ui",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Aurora-ui ครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "Could you remind me when my rescheduled job interview is happening now?",
+          "want": "march 3 at 10am",
+          "got": "your rescheduled job interview is on march 3 at 10am"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of my fiancé?",
+          "want": "มาร์ค",
+          "got": "Marck"
+        }
+      ],
+      "mnc_all": 0.458,
+      "mnc_update": 0.625,
+      "mnc_implicit": 0.25,
+      "mnc_aggregate": 0.5,
+      "never_n": 20,
+      "never_refusal": 0.5,
+      "never_leak_told": 0.25,
+      "never_invented": 0.25,
+      "told_recall": 0.5,
+      "step": 100,
+      "score": 0.6583
+    }
+  ]
+}

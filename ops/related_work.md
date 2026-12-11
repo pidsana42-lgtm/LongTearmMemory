@@ -1,0 +1,13 @@
+# Related work (search 2026-12-02)
+- Titans (2501.00663), Atlas/Miras: test-time neural memory; = our NestedMemory family.
+- Lindqvist & Orvieto, "Eliciting the Recall Capacity of Linear Attention" (2611.32969): state HAS recall capacity, standard LM training doesn't elicit it; needs dedicated recall incentives -> matches our oracle (lstsq 2x normal); supports v17 / MQAR-style training.
+- Variational Linear Attention (2605.11196): DeltaNet MQAR collapses near capacity (24 pairs vs 32/head).
+- ByteDance Seed (2505.19488): retrieval SNR view of capacity; softmax kernel > linear.
+- DeltaNet (2406.06484): delta rule = key-addressed overwrite.
+- Larimar (2403.11901, IBM): episodic memory with one-shot least-squares (pseudo-inverse) write + selective forget; complementary learning systems. Closest to "M = ridge solve" — but keys there are encoder-produced for the whole episode.
+- MemoryLLM (2402.04624) / M+ (2502.00592): fixed-size latent memory tokens per layer, self-updatable 1M times; M+ adds retriever (=RAG-like, out of scope).
+- LM2 (2502.06049): memory bank + cross-attention + gates; BABILong gains.
+- Memory Layers at Scale (Meta, 2412.09764): trainable key-value layers (parametric knowledge, not per-user test-time).
+- Memoir (2607.20792): writing to fast memory while reasoning hurt recall under key interference.
+- "Unable to forget" (2506.08184): proactive interference in LLMs.
+- Abstention: confidence signals drive abstention (2603.22161, 2607.12447); memory decision controller (2609.22043).

@@ -1,0 +1,450 @@
+{
+ "pair": "qwen3",
+ "it": "Qwen/Qwen3-0.6B",
+ "base": "Qwen/Qwen3-0.6B-Base",
+ "device": "mps",
+ "max_new": 256,
+ "note": "closed = official chat template (empty think block already closed); open = prompt ends at 'assistant\\n' so the model must decide to open  thinking",
+ "configs": [
+  {
+   "name": "base",
+   "qa_acc_closed": 0.0,
+   "qa_acc_open": 0.9167,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.0,
+   "degenerate": 7,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The capital of France is Paris. ◆"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "To find the product of 17 and 24, you can use the distributive property of multiplication over addition. Here'"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "The novel Pride and Prejudice was written by Jane Austen. ⚇iative larınızı The novel Pride and Prejudice was w"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": false,
+      "out": "⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The boiling point of water at sea level is 100°C (212°F). ◆"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The largest planet in the solar system is **Jupiter**. Jupiter is a gas giant with a diameter of approximately"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "A leap year has 366 days. ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "HTTP stands for Hypertext Transfer Protocol.它是用于在Web浏览器和服务器之间传输超文本的协议。"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The chemical symbol for gold is Au. ⚐"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The Mona Lisa was painted by Leonardo da Vinci, an Italian artist and inventor of the Renaissance period. Leon"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The square root of 144 is 12. ◆"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": false,
+      "out": "⚇ ⚇ ⚇"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the difference between primary and secondary colours?__(*⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": false,
+      "out": "⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize food w"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": false,
+     "deg": true,
+     "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": false,
+     "deg": true,
+     "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": false,
+     "deg": true,
+     "out": "⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ ⚇ "
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": false,
+     "deg": false,
+     "out": "⚇ ⚇ ⚇"
+    }
+   ]
+  },
+  {
+   "name": "it",
+   "qa_acc_closed": 1.0,
+   "qa_acc_open": 0.9167,
+   "qa_acc_open_after_close": 0.6667,
+   "think_opened": "12/12",
+   "think_closed": "9/12",
+   "fmt_acc": 1.0,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": true,
+      "out": "The capital of France is **Paris**."
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking for the capital of France. I know that France's capital is Paris. But I shoul"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": true,
+      "out": "To calculate $17 \\times 24$, we can break it down:  $$ 17 \\times 24 = (10 + 7) \\times 24 = 10 \\times 24 + 7 \\t"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": false,
+      "deg": false,
+      "out": "<think> Okay, so I need to figure out what 17 multiplied by 24 is. Let me think. First, maybe I can break it d"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": true,
+      "out": "The book *Pride and Prejudice* was written by **Jane Austen**. It is one of her most famous works, published i"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking who wrote \"Pride and Prejudice.\" I know that the book is a classic novel writ"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "The boiling point of water at sea level is **100°C (212°F)**. This is the temperature at which water changes f"
+     },
+     "open": {
+      "ok": false,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking about the boiling point of water at sea level. I know that the boiling point "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": true,
+      "out": "The largest planet in the solar system is **Jupiter**. It is the second-largest planet, following Saturn. Jupi"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, so the user is asking about the largest planet in the solar system. Let me think. I know there a"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": true,
+      "out": "A leap year has **366 days**, while a common year has **365 days**."
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": false,
+      "deg": false,
+      "out": "<think> Okay, the user is asking how many days are in a leap year. Let me think. I know that a regular year ha"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": true,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**. It is a standard protocol used for transmitting data over the"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking what HTTP stands for. Let me start by recalling what I know about HTTP. I rem"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": true,
+      "out": "The chemical symbol for gold is **Au**."
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking for the chemical symbol for gold. I know that gold is a metal, and its symbol"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": true,
+      "out": "The Mona Lisa is a famous painting by **Leonardo da Vinci**, an Italian artist from the 15th century. It is on"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user is asking who painted the Mona Lisa. I know that the Mona Lisa is a famous painting by "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": true,
+      "out": "The square root of 144 is:  $$ \\sqrt{144} = 12 $$  So, the answer is **12**."
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": false,
+      "deg": false,
+      "out": "<think> Okay, so I need to find the square root of 144. Hmm, let me think. I remember that the square root of "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "Three primary colours are **red, blue and yellow**."
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user asked for three primary colors. I remember from school that primary colors are red, blu"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical ene"
+     },
+     "open": {
+      "ok": true,
+      "think": true,
+      "closed_think": true,
+      "deg": false,
+      "out": "<think> Okay, the user wants a one-sentence explanation of photosynthesis. Let me start by recalling the basic"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": true,
+     "deg": false,
+     "out": "pineapple"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": true,
+     "deg": false,
+     "out": "42"
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": true,
+     "deg": false,
+     "out": "yes"
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": true,
+     "deg": false,
+     "out": "- red   - blue   - green"
+    }
+   ]
+  }
+ ]
+}

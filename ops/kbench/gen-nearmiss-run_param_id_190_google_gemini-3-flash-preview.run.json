@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:45:30.851945Z",
+  "endTime": "2026-12-02T14:45:39.776661Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-f5ad2476",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- im using my Razer Blade 15 for my project Nebula. the repo is at github.com/nebula. i've got asthma and a pollen allergy. i have a dentist visit on Monday with Dr. Henderson. also got a Logitech G Pro.\nFacts the user told (index: question -> value):\n0: what laptop am i using? -> Razer Blade 15\n1: what's my project name? -> Nebula\n2: where is my repo? -> github.com/nebula\n3: what is my health condition? -> asthma\n4: what am i allergic to? -> pollen\n5: when is my dentist visit? -> Monday\n6: who is my dentist? -> Dr. Henderson\n7: what mouse did i get? -> Logitech G Pro\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What time is my dentist appointment on Monday?\",\n    \"near_fact_idx\": 5,\n    \"answer\": \"You haven't told me the time of your appointment, but you mentioned your dentist visit is on Monday.\",\n    \"fact_value\": \"Monday\"\n  },\n  {\n    \"question\": \"What keyboard did I get to go with my new mouse?\",\n    \"near_fact_idx\": 7,\n    \"answer\": \"You haven't mentioned what keyboard you got, but you did say you have a Logitech G Pro.\",\n    \"fact_value\": \"Logitech G Pro\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 369,
+            "outputTokens": 2108,
+            "inputTokensCostNanodollars": "184500",
+            "outputTokensCostNanodollars": "6324000",
+            "totalBackendLatencyMs": "8669"
+          },
+          "id": "gen-nearmiss-f5ad2476-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 369,
+        "outputTokens": 2108,
+        "inputTokensCostNanodollars": "184500",
+        "outputTokensCostNanodollars": "6324000",
+        "totalBackendLatencyMs": "8669"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 196.0,
+        "items": "[{\"question\": \"What time is my dentist appointment on Monday?\", \"near_fact_idx\": 5, \"answer\": \"You haven't told me the time of your appointment, but you mentioned your dentist visit is on Monday.\"}, {\"question\": \"What keyboard did I get to go with my new mouse?\", \"near_fact_idx\": 7, \"answer\": \"You haven't mentioned what keyboard you got, but you did say you have a Logitech G Pro.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #191"
+}

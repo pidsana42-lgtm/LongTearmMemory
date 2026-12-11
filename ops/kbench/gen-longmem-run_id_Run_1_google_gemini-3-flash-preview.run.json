@@ -1,0 +1,44 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-longmem",
+    "description": "Render one chat session of the LongMem test set."
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+  "startTime": "2026-12-05T06:28:38.936750Z",
+  "endTime": "2026-12-05T06:28:40.073439Z",
+  "conversations": [
+    {
+      "id": "gen-longmem-6c7a724a",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You write realistic chat messages that ONE user sends to their AI assistant during one chat session.\nLanguage: Thai. Natural Thai as typed by a real Thai man (uses \u0e1c\u0e21 / \u0e04\u0e23\u0e31\u0e1a / \u0e19\u0e30 / \u0e2d\u0e30 casually).\nWrite exactly 7 messages, in this order, one per item:\n1. FACT: \u0e1c\u0e21\u0e01\u0e23\u0e38\u0e4a\u0e1b\u0e40\u0e25\u0e37\u0e2d\u0e14<<\u0e40\u0e2d\u0e1a\u0e35>>\n2. FACT: \u0e1c\u0e21\u0e43\u0e0a\u0e49\u0e21\u0e37\u0e2d\u0e16\u0e37\u0e2d<<\u0e44\u0e2d\u0e42\u0e1f\u0e19 15>>\n3. FACT: \u0e1c\u0e21\u0e43\u0e0a\u0e49\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23<<\u0e01\u0e23\u0e38\u0e07\u0e44\u0e17\u0e22>>\n4. CHAT about: exercise advice\n5. FACT: \u0e1c\u0e21\u0e27\u0e32\u0e07\u0e41\u0e1c\u0e19\u0e08\u0e30\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27<<\u0e2a\u0e27\u0e34\u0e15\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e41\u0e25\u0e19\u0e14\u0e4c>>\n6. CHAT about: productivity tips\n7. CHAT about: cooking tips\nRules: each message 1-2 sentences, casual and natural, varied wording, not all starting the same way.\nFor FACT items: convey that fact naturally (you may add a small feeling or detail), the message MUST contain the exact text in\n<<...>> unchanged (without the brackets), and must not ask about it. For UPDATE items: make clear it changed / is new now.\nFor CHAT items: a message about the topic that mentions NO personal facts (no names, pets, family, job, city, numbers about the user).\nReturn ONLY a JSON list of 7 strings."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            }
+          ],
+          "id": "gen-longmem-6c7a724a-req-1"
+        }
+      ],
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "booleanResult": false
+    }
+  ],
+  "pyRunId": "gen-longmem-Run #1",
+  "errorMessage": "Traceback (most recent call last):\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/tasks.py\", line 174, in run\n    run.result = self.func(*args, **kwargs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 43, in render\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 237, in prompt\n    response = self.respond(schema=schema, **kwargs, **extra)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/chats.py\", line 124, in wrapper\n    result = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 304, in respond\n    invoke_response = self.invoke(\n                      ^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 147, in invoke\n    return self._call_api(raw_messages, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 198, in _call_api\n    response = method(\n               ^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_utils/_utils.py\", line 286, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 1192, in create\n    return self._post(\n           ^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1259, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1047, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.AuthenticationError: Error code: 401 - {'code': '', 'message': 'Authorization failed: expired token', 'param': '', 'type': 'authentication_error'}\n"
+}

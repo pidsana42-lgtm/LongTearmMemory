@@ -1,0 +1,1217 @@
+{
+  "meta": {
+    "life_id": "life_00002",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1002,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "แพรว",
+    "age": 28,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสันโดษ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายว่า ครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "น้ำใส",
+        "relation": "แฟน",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "พี่ต้น",
+        "relation": "หัวหน้างาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "หมอแม็ค",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับน้ำใสอย่างเป็นทางการ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "คาเฟ่ย่านอารีย์",
+        "what": "ตกลงเริ่มต้นสถานะแฟนกับน้ำใส",
+        "objects": [
+          "แหวนเงินคู่"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "เป็นแฟนกับ",
+        "object": "p01"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 31,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วกลางเมล็ดเอธิโอเปีย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ค้นพบว่าชอบรสชาติกาแฟเอธิโอเปียมากที่สุด",
+        "objects": [
+          "เมล็ดกาแฟ",
+          "ดริปเปอร์"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "ชอบกาแฟ",
+        "object": "เอธิโอเปียคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กาแฟ",
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 19,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ประชุมโปรเจกต์ใหญ่กับพี่ต้น",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "ห้องประชุมบริษัท",
+        "what": "ได้รับมอบหมายให้ออกแบบเรบรันด์สินค้าใหม่",
+        "objects": [
+          "แล็ปท็อป",
+          "สไลด์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "p02",
+        "relation": "มอบหมายงานให้",
+        "object": "self"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "โปรเจกต์"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตึงเครียด",
+        "valence": -0.2,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "แพ้อาหารทะเลจำพวกกุ้งและปู",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารซีฟู้ด",
+        "what": "มีอาการผื่นขึ้นหลังจากทานกุ้งเผา",
+        "objects": [
+          "ยาแก้แพ้"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "แพ้",
+        "object": "อาหารทะเล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหาร"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตกใจ",
+        "valence": -0.5,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบกาแฟคั่วเข้มแทนคั่วกลาง",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เปลี่ยนใจจากเดิมที่ชอบเอธิโอเปีย มาชอบเมล็ดบราซิลคั่วเข้ม",
+        "objects": [
+          "กาแฟคั่วเข้ม"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "เปลี่ยนความชอบเป็น",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กาแฟ",
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ไปทานข้าวกับหมอแม็คเพื่อปรึกษาเรื่องสุขภาพ",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self",
+          "p03"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ปรึกษาเรื่องอาการนอนไม่หลับจากความเครียดงาน",
+        "objects": [
+          "เมนูอาหาร"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "ปรึกษา",
+        "object": "p03"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สบายใจ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "relationship",
+      "summary": "ฉลองครบรอบ 1 เดือนกับน้ำใส",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "ร้านอาหารดินเนอร์",
+        "what": "ทานอาหารค่ำด้วยกันและมอบดอกไม้ให้",
+        "objects": [
+          "ช่อดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "ฉลองกับ",
+        "object": "p01"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "วันสำคัญ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.95,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ย้ายคอนโดมาอยู่แถวลาดพร้าว",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดใหม่ลาดพร้าว",
+        "what": "ย้ายสัมภาระเข้าที่พักแห่งใหม่ใกล้ที่ทำงาน",
+        "objects": [
+          "กล่องพัสดุ",
+          "กุญแจห้อง"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "อาศัยอยู่ที่",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "การเปลี่ยนแปลง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "เหนื่อยแต่ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 42,
+      "kind": "episode",
+      "summary": "นำเสนองانรีبراندing ให้พี่ต้น",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "ห้องทำงานพี่ต้น",
+        "what": "งานออกแบบผ่านการอนุมัติโดยไม่มีข้อแก้ไข",
+        "objects": [
+          "แท็บเล็ต",
+          "ไฟล์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "p02",
+        "relation": "อนุมัติงานให้",
+        "object": "self"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "preference",
+      "summary": "เริ่มงานอดิเรกใหม่คือการปลูกต้นไม้ในห้อง",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ระเบียงห้อง",
+        "what": "ซื้อต้นไม้มอนสเตรามาประดับห้องนอน",
+        "objects": [
+          "ต้นมอนสเตรา",
+          "กระถาง"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "ชอบปลูก",
+        "object": "ต้นไม้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ต้นไม้"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปเที่ยวสวนสาธารณะกับน้ำใส",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "สวนจตุจักร",
+        "what": "เดินเล่นถ่ายรูปและนั่งปิกนิกกันช่วงบ่าย",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เสื่อปิกนิก"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "เดทกับ",
+        "object": "p01"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "เดท",
+        "พักผ่อน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "วางแผนลาพักร้อนไปเที่ยวทะเลภาคใต้เดือนหน้า",
+      "time": "22:00",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "บ้าน",
+        "what": "จองตั๋วเครื่องบินและโรงแรมสำหรับทริปทะเลกับน้ำใส",
+        "objects": [
+          "ตั๋วเครื่องบิน"
+        ]
+      },
+      "triple": {
+        "subject": "self",
+        "relation": "วางแผนเที่ยวกับ",
+        "object": "p01"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว",
+        "อนาคต"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "น้ำใสครับ วันนี้เราคบกันอย่างเป็นทางการวันแรก ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจเหมือนกันค่ะกรณ์ แล้ววันนี้ได้ดื่มกาแฟโปรดหรือยังเอ่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เรียบร้อยแล้วครับ ดื่มกาแฟคั่วกลางเมล็ดเอธิโอเปียที่ชอบเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เยี่ยมเลยค่ะ ไว้พรุ่งนี้เราไปทานด้วยกันอีกนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 122.75,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กรณ์ เรื่องประชุมโปรเจกต์ใหญ่เมื่อวานนี้ ทำได้ดีมากเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับพี่ต้น ผมตั้งใจทำเต็มที่เลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีแล้ว รักษามาตรฐานนี้ไว้นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "รับทราบครับพี่ต้น",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "12:30",
+      "end_time": "12:45",
+      "gap_hours": 170.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "น้ำใสครับ ช่วงนี้ผมต้องระวังตัวเรื่องอาหารเป็นพิเศษเลยครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ทำไมเหรอคะกรณ์ เกิดอะไรขึ้นหรือเปล่า",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "พอดีเพิ่งรู้ตัวว่าผมแพ้อาหารทะเลจำพวกกุ้งและปูครับ ต้องระวังเวลาทานข้าวนอกบ้าน",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "งั้นเดี๋ยวเวลานجเราไปทานข้าวด้วยกัน ฉันจะช่วยดูเมนูให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 139.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กรณ์ วันนี้รับกาแฟเหมือนเดิมไหมคะ เอธิโอเปียคั่วกลาง",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ เปลี่ยนแล้วครับน้ำใส ช่วงนี้ผมเปลี่ยนมาชอบกาแฟคั่วเข้มแทนคั่วกลางแล้วครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อุ๊ย เปลี่ยนแนวเหรอคะ เดี๋ยวจัดให้ตามใจเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับน้ำใส",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 165.25,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "กรณ์ ขอบใจนะที่วันก่อนมาทานข้าวและปรึกษาเรื่องสุขภาพกัน",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับหมอแม็ค ได้คำแนะนำดีๆ เพียบเลย สบายใจขึ้นเยอะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีแล้วล่ะ หมั่นดูแลตัวเองตามที่บอกนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จะปฏิบัติตามอย่างเคร่งครัดเลยครับหมอ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 31,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 121.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "น้ำใสครับ สุขสันต์วันครบรอบ 1 เดือนนะครับ ตั้งแต่วันที่เราคบกันจนถึงวันนี้ ผมมีความสุขมากๆ เลยครับ",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะกรณ์ เวลาผ่านไปเร็วมากเลยเนอะ อยู่ด้วยกันแบบนี้ไปนานๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอนครับ ผมจะดูแลน้ำใสให้ดีที่สุดเลยครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "น่ารักที่สุดเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 43,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 281.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กรณ์ งานนำเสนอรีبراندing เมื่อวานนี้ทำได้น่าประทับใจมากเลยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับพี่ต้น ผมเพิ่งย้ายคอนโดมาอยู่แถวลาดพร้าว บรรยากาศเงียบสงบทำให้มีสมาธิทำงานนี้100% เลยครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "มิน่าล่ะ งานออกมาดีเยี่ยมเลย พักผ่อนเยอะๆ นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับพี่ต้น ขอบคุณสำหรับคำชมครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "16:00",
+      "end_time": "16:25",
+      "gap_hours": 357.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กรณ์ ต้นไม้ที่ห้องเติบโตดีจังเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ไหมครับ ตั้งแต่เริ่มงานอดิเรกใหม่คือการปลูกต้นไม้ในห้อง ผมรู้สึกสดชื่นขึ้นเยอะเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ตั้งแต่ไปเที่ยวสวนสาธารณะด้วยกันวันนั้น กรณ์ก็ดูอินกับต้นไม้ใบหญ้าใหญ่เลยนะคะ แล้วก็ตื่นเต้นกับทริปทะเลเดือนหน้าด้วยเนี่ย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ ตื่นเต้นมากที่จะได้ไปเที่ยวทะเลภาคใต้กับน้ำใสครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "วันแรกที่เราคบหากับน้ำใสอย่างเป็นทางการคือวันอะไร",
+      "paraphrase_group": "pg_e0001_when",
+      "gap_days": 36.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 52.8768,
+      "p_recall": 0.909774,
+      "recall_label": "full",
+      "ground_truth": "เราคบหากับน้ำใสอย่างเป็นทางการตั้งแต่วันที่ 0",
+      "target_answer": "เราคบหากับน้ำใสอย่างเป็นทางการตั้งแต่วันที่ 0",
+      "kept_details": [
+        "คบหากับน้ำใส",
+        "อย่างเป็นทางการ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 0",
+        "วันแรก",
+        "วันที่เริ่มต้น"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนแรกสุดเลย ฉันชอบดื่มกาแฟคั่วแบบไหนและเมล็ดจากที่ไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 60.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 16.7076,
+      "p_recall": 0.085951,
+      "recall_label": "partial",
+      "ground_truth": "ตอนแรกชอบดื่มกาแฟคั่วกลางเมล็ดเอธิโอเปีย",
+      "target_answer": "จำได้ว่าชอบกาแฟเอธิโอเปีย",
+      "kept_details": [
+        "ชอบดื่มกาแฟ",
+        "ตอนแรก"
+      ],
+      "acceptable_answers": [
+        "คั่วกลางเมล็ดเอธิโอเปีย",
+        "กาแฟคั่วกลาง เอธิโอเปีย"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 16,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 มีเหตุการณ์สำคัญอะไรเกิดขึ้นกับพี่ต้น",
+      "paraphrase_group": "pg_e0003_episode",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 23.562,
+      "p_recall": 0.626972,
+      "recall_label": "full",
+      "ground_truth": "ในวันที่ 5 มีการประชุมโปรเจกต์ใหญ่กับพี่ต้น",
+      "target_answer": "ในวันที่ 5 มีการประชุมโปรเจกต์ใหญ่กับพี่ต้น",
+      "kept_details": [
+        "วันที่ 5",
+        "พี่ต้น"
+      ],
+      "acceptable_answers": [
+        "ประชุมโปรเจกต์ใหญ่กับพี่ต้น",
+        "ประชุมโปรเจกต์ใหญ่"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "อาหารทะเลประเภทไหนบ้างที่ฉันแพ้",
+      "paraphrase_group": "pg_e0004_allergy",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 25.194,
+      "p_recall": 0.646222,
+      "recall_label": "full",
+      "ground_truth": "แพ้อาหารทะเลจำพวกกุ้งและปู",
+      "target_answer": "แพ้อาหารทะเลจำพวกกุ้งและปู",
+      "kept_details": [
+        "แพ้อาหารทะเล"
+      ],
+      "acceptable_answers": [
+        "กุ้งและปู",
+        "กุ้ง ปู"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "หลังจากวันที่ 18 ความชอบเรื่องกาแฟของฉันเปลี่ยนไปอย่างไร",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 60.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 16.7076,
+      "p_recall": 0.085951,
+      "recall_label": "partial",
+      "ground_truth": "เปลี่ยนจากกาแฟคั่วกลางมาชอบกาแฟคั่วเข้มแทน",
+      "target_answer": "จำได้ว่าเปลี่ยนไปกินคั่วเข้ม",
+      "kept_details": [
+        "วันที่ 18",
+        "ความชอบเรื่องกาแฟ"
+      ],
+      "acceptable_answers": [
+        "เปลี่ยนมาชอบกาแฟคั่วเข้มแทนคั่วกลาง",
+        "ชอบกาแฟคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0006",
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "ระหว่างวันที่ไปปรึกษาสุขภาพกับหมอแม็ค กับวันที่ฉลองครบรอบ 1 เดือนกับน้ำใส เหตุการณ์ไหนเกิดขึ้นก่อนกัน",
+      "paraphrase_group": "pg_e0006_e0007_temporal",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 13.872,
+      "p_recall": 0.220063,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปพบหมอแม็ค (วันที่ 25) เกิดขึ้นก่อนวันฉลองครบรอบ 1 เดือนกับน้ำใส (วันที่ 30)",
+      "target_answer": "เรียงลำดับสองเหตุการณ์นี้ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไปทานข้าวกับหมอแม็คเกิดขึ้นก่อน",
+        "พบหมอแม็คก่อนฉลองครบรอบ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 38 ฉันย้ายคอนโดไปอยู่แถวไหน",
+      "paraphrase_group": "pg_e0008_condo",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 24.48,
+      "p_recall": 0.664649,
+      "recall_label": "full",
+      "ground_truth": "ย้ายคอนโดมาอยู่แถวลาดพร้าว",
+      "target_answer": "ย้ายคอนโดมาอยู่แถวลาดพร้าว",
+      "kept_details": [
+        "วันที่ 38",
+        "ย้ายคอนโด"
+      ],
+      "acceptable_answers": [
+        "ลาดพร้าว",
+        "แถวลาดพร้าว"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0003",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ก่อนที่จะนำเสนองานรีบรاندing ให้พี่ต้นในวันที่ 42 เราเคยร่วมงานประชุมอะไรกับพี่ต้นมาก่อนหน้านั้น",
+      "paraphrase_group": "pg_e0009_multihop",
+      "gap_days": 41.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 23.562,
+      "p_recall": 0.175505,
+      "recall_label": "forgotten",
+      "ground_truth": "เคยประชุมโปรเจกต์ใหญ่ร่วมกับพี่ต้นมาก่อนในวันที่ 5",
+      "target_answer": "จำประวัติการทำงานร่วมกับพี่ต้นไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ประชุมโปรเจกต์ใหญ่",
+        "ประชุมโปรเจกต์ใหญ่กับพี่ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0001",
+        "e0007",
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "น้ำใสมีส่วนร่วมในเหตุการณ์สำคัญอะไรบ้างตามไทม์ไลน์นี้",
+      "paraphrase_group": "pg_namsoai_person",
+      "gap_days": 60.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 29.0,
+      "stability": 52.8768,
+      "p_recall": 0.577848,
+      "recall_label": "partial",
+      "ground_truth": "น้ำใสมีส่วนร่วมในการคบหาอย่างเป็นทางการในวันแรก ฉลองครบรอบ 1 เดือน ไปเที่ยวสวนสาธารณะ และร่วมวางแผนลาพักร้อนไปเที่ยวทะเล",
+      "target_answer": "จำได้ว่าน้ำใสเป็นแฟนและไปเที่ยวด้วยกัน",
+      "kept_details": [
+        "น้ำใส"
+      ],
+      "acceptable_answers": [
+        "คบกัน ฉลองครบรอบ ไปสวนสาธารณะ และวางแผนไปเที่ยวทะเล",
+        "คบหากัน ฉลอง 1 เดือน เที่ยวสวนสาธารณะ วางแผนไปทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวประเทศญี่ปุ่นกับน้ำใสในช่วงวันที่อยู่ในไทม์ไลน์นี้หรือไม่",
+      "paraphrase_group": "pg_absent_japan",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์",
+      "target_answer": "จำไม่ได้ว่าเคยไปไหนมาบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่ได้ไปเที่ยวญี่ปุ่น",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1187 @@
+{
+  "meta": {
+    "life_id": "life_00007",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1007,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "บีม",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "รักธรรมชาติ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 32,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอยู่คอนโดมิเนียมย่านสุขุมวิท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายสัมภาระเข้าคอนโดมิเนียมแห่งใหม่",
+        "objects": [
+          "กล่องกระดาษ"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "อาศัยอยู่ที่",
+        "object": "คอนโดมิเนียมย่านสุขุมวิท"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 32,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟลาเต้ไม่ใส่น้ำตาล",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้คอนโด",
+        "what": "สั่งกาแฟลาเต้ไม่ใส่น้ำตาลเป็นประจำ",
+        "objects": [
+          "กาแฟลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟลาเต้ไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 22,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s005",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพรับปริญญาให้เพื่อนสนิทชื่อต้น",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "มหาวิทยาลัยชื่อดัง",
+        "what": "ถ่ายภาพรับปริญญาให้ต้น",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ถ่ายภาพให้",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "ซื้อเลนส์กล้องใหม่ราคาแพง",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้อเลนส์กล้องรุ่นใหม่เพื่อใช้ในการทำงาน",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุปกรณ์"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มอเมริกาโน่เย็นแทนลาเต้",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้คอนโด",
+        "what": "เปลี่ยนใจสั่งอเมริกาโน่เย็นเพราะต้องการลดน้ำตาล",
+        "objects": [
+          "อเมริกาโน่เย็น"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ชอบดื่ม",
+        "object": "อเมริกาโน่เย็น"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ฉลองวันครบรอบหนึ่งเดือนกับมะลิที่ร้านอาหารริมแม่น้ำ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำเจ้าพระยา",
+        "what": "ทานอาหารค่ำฉลองครบรอบหนึ่งเดือน",
+        "objects": [
+          "อาหารค่ำ",
+          "ดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอถ่ายภาพ",
+        "what": "เซ็นสัญญาและเริ่มถ่ายภาพสินค้า",
+        "objects": [
+          "เสื้อผ้า",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ทำงานให้กับ",
+        "object": "แบรนด์เสื้อผ้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปเที่ยวพักผ่อนหย่อนใจที่สวนสาธารณะกับมะลิ",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใจกลางเมือง",
+        "what": "เดินเล่นถ่ายภาพวิวธรรมชาติและนก",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ไปเที่ยวกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "พักผ่อน",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ตกลงกับมะลิว่าจะเลี้ยงแมวเพิ่มหนึ่งตัว",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียมย่านสุขุมวิท",
+        "what": "พูดคุยและตัดสินใจรับเลี้ยงแมว",
+        "objects": [
+          "กรงแมว"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "ตกลงเลี้ยงแมวกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.55
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปรับแมวพันธุ์ไทยแท้มาจากศูนย์พักพิงสัตว์",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์พักพิงสัตว์",
+        "what": "รับแมวเพศผู้สีส้มมาเลี้ยงและตั้งชื่อว่าส้มจี๊ด",
+        "objects": [
+          "แมว",
+          "ตะกร้าสัตว์เลี้ยง"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "รับเลี้ยง",
+        "object": "แมวชื่อส้มจี๊ด"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.9,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "จัดมุมทำงานใหม่ในห้องนั่งเล่นเพื่อให้ถ่ายภาพสะดวกขึ้น",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียมย่านสุขุมวิท",
+        "what": "จัดโต๊ะและติดตั้งไฟสตูดิโอขนาดเล็กที่มุมห้อง",
+        "objects": [
+          "โต๊ะทำงาน",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "บีม",
+        "relation": "จัดมุมทำงานที่",
+        "object": "ห้องนั่งเล่น"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "บ้าน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.65,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002",
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณบีมคะ วันนี้เราย้ายมาอยู่คอนโดมิเนียมกันเรียบร้อยแล้วนะคะ ตื่นเต้นจังค่ะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงด้วยครับที่รัก ตั้งแต่วันที่เราแต่งงานกันเมื่อวานจนถึงวันนี้ ทุกอย่างผ่านไปด้วยดีมากเลยครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่ะ เดี๋ยวเราค่อยๆ ช่วยกันจัดห้องนะคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 147.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณบีมคะ เดี๋ยวฉันชงกาแฟให้นะคะ วันนี้รับลาเต้เหมือนเดิมไหมคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับผม ขอเป็นกาแฟลาเต้ไม่ใส่น้ำตาลเหมือนเดิมครับ ขอบคุณมากครับที่รัก",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ด้วยความยินดีค่ะคุณ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "18:30",
+      "end_time": "18:50",
+      "gap_hours": 124.16,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "บีม ขอบคุณมากนะที่มาช่วยถ่ายภาพรับปริญญาให้เราเมื่อวานนี้ รูปสวยมากๆ เลยว่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ด้วยความยินดีเลยครับต้น เพื่อนกันทั้งที ผมมีความสุขมากครับที่ได้ไปร่วมงาน",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้ว่างๆ เราไปหาอะไรอร่อยๆ กินกันนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "20:00",
+      "end_time": "20:25",
+      "gap_hours": 217.16,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณบีมคะ กล่องพัสดุอะไรมาส่งเหรอคะ ใหญ่จัง",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ เป็นเลนส์กล้องใหม่ราคาแพงที่ผมเพิ่งตัดสินใจซื้อครับ เอาไว้ใช้ทำงานครับผม",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ๋อค่ะ ขอให้คุ้มค่ากับเงินที่เสียไปนะคะ ระหว่างนี้ดื่มลาเต้ร้อนๆ พักผ่อนก่อนนะคะ",
+          "refs": [
+            "e0003",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณครับที่รัก",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "16:00",
+      "end_time": "16:30",
+      "gap_hours": 139.58,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ช่วงนี้เห็นคุณเปลี่ยนมาดื่มอเมริกาโน่เย็นแทนลาเต้บ่อยขึ้น มีเหตุผลอะไรพิเศษหรือเปล่าคะ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับ พอดีผมลองเปลี่ยนมาชอบดื่มอเมริกาโน่เย็นแทนลาเต้ดูครับ รู้สึกสดชื่นแล้วก็ตื่นตัวดีครับผม",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เข้าใจแล้วค่ะ ดีต่อสุขภาพด้วยนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 32,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 98.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนของเรานะคะคุณบีม บรรยากาศที่ร้านอาหารริมแม่น้ำวันนี้โรแมนติกมากๆ เลยค่ะ",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ตั้งแต่เราแต่งงานกันและย้ายมาอยู่คอนโดด้วยกัน ผมมีความสุขทุกวันเลยครับ",
+          "refs": [
+            "e0001",
+            "e0002",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ฉันก็มีความสุขมากค่ะ ขอบคุณสำหรับดินเนอร์นี้นะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 40,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 183.33,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณบีมคะ มีข่าวดีอะไรหรือเปล่าคะ ยิ้มไม่หุบเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มีข่าวดีครับ ผมเพิ่งได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดังครับ ดีใจมากๆ เลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะคะคุณ เก่งที่สุดเลยค่ะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 52,
+      "start_time": "15:00",
+      "end_time": "15:45",
+      "gap_hours": 279.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณบีมจำได้ไหมคะที่เราเคยไปเที่ยวสวนสาธารณะด้วยกัน แล้วก็คุยกันเรื่องเลี้ยงแมว",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จำได้แม่นเลยครับ ที่เราตกลงกันว่าจะเลี้ยงแมวเพิ่มหนึ่งตัว แล้วผมก็เพิ่งไปรับแมวพันธุ์ไทยแท้มาจากศูนย์พักพิงสัตว์มาเมื่อไม่นานนี้เองครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "น้องน่ารักมากเลยค่ะ แล้วเห็นคุณจัดมุมทำงานใหม่ในห้องนั่งเล่นเพื่อให้ถ่ายภาพสะดวกขึ้นด้วยนี่คะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ครับผม จัดมุมใหม่เรียบร้อยแล้ว ถ่ายรูปแมวหรือทำงานก็สะดวกขึ้นเยอะเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันแต่งงานกับใครในวันแรก",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 57.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 57.2832,
+      "p_recall": 0.646341,
+      "recall_label": "full",
+      "ground_truth": "คุณแต่งงานกับมะลิ",
+      "target_answer": "คุณแต่งงานกับมะลิ",
+      "kept_details": [
+        "แต่งงาน"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "แต่งงานกับมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s008",
+      "day": 56,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "episode_detail",
+      "question": "ตอนที่ย้ายไปอยู่คอนโดมิเนียมเมื่อวันแรก เป็นคอนโดแถวไหน",
+      "paraphrase_group": "pg_e0002_where",
+      "gap_days": 56.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 34.884,
+      "p_recall": 0.502583,
+      "recall_label": "partial",
+      "ground_truth": "ย้ายมาอยู่คอนโดมิเนียมย่านสุขุมวิท",
+      "target_answer": "อยู่แถวสุขุมวิทมั้ง",
+      "kept_details": [
+        "คอนโดมิเนียม"
+      ],
+      "acceptable_answers": [
+        "สุขุมวิท",
+        "ย่านสุขุมวิท"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันฉันเปลี่ยนมาชอบดื่มเครื่องดื่มอะไรแทนลาเต้",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 9.282,
+      "p_recall": 0.093464,
+      "recall_label": "forgotten",
+      "ground_truth": "คุณเปลี่ยนมาชอบดื่มอเมริกาโน่เย็นแทนลาเต้",
+      "target_answer": "ฉันจำไม่ได้ว่าตอนนี้ชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "อเมริกาโน่เย็น",
+        "อเมริกาโน่"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 26,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "เพื่อนสนิทที่ฉันไปถ่ายภาพรับปริญญาให้ชื่ออะไร",
+      "paraphrase_group": "pg_e0004_friend",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 19.074,
+      "p_recall": 0.479993,
+      "recall_label": "full",
+      "ground_truth": "เพื่อนสนิทของคุณชื่อต้น",
+      "target_answer": "เพื่อนสนิทของคุณชื่อต้น",
+      "kept_details": [
+        "เพื่อนสนิท",
+        "ถ่ายภาพรับปริญญา"
+      ],
+      "acceptable_answers": [
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 34,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "เราไปฉลองวันครบรอบหนึ่งเดือนกับมะลิที่ร้านอาหารริมแม่น้ำในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_when",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 21.42,
+      "p_recall": 0.829658,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 30",
+      "target_answer": "วันที่ 30",
+      "kept_details": [
+        "ฉลองวันครบรอบหนึ่งเดือน",
+        "ร้านอาหารริมแม่น้ำ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "30"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 53,
+      "target_events": [
+        "e0009",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากไปเที่ยวสวนสาธารณะกับมะลิแล้ว เราได้ตกลงกันเรื่องสัตว์เลี้ยงว่าอย่างไร",
+      "paraphrase_group": "pg_e0010_multihop",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 12.24,
+      "p_recall": 0.520173,
+      "recall_label": "full",
+      "ground_truth": "ตกลงกันว่าจะเลี้ยงแมวเพิ่มหนึ่งตัว",
+      "target_answer": "ตกลงกันว่าจะเลี้ยงแมวเพิ่มหนึ่งตัว",
+      "kept_details": [
+        "สวนสาธารณะ",
+        "มะลิ"
+      ],
+      "acceptable_answers": [
+        "เลี้ยงแมวเพิ่มหนึ่งตัว",
+        "จะเลี้ยงแมวเพิ่มหนึ่งตัว",
+        "เลี้ยงแมว"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับมะลิในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_sea",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น คุณไม่เคยไปเที่ยวทะเลกับมะลิในช่วงเวลานั้น",
+      "target_answer": "ฉันจำไม่ได้ว่าเคยไปทะเลไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 41,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 20 ฉันได้ซื้ออุปกรณ์ถ่ายภาพอะไรใหม่",
+      "paraphrase_group": "pg_e0005_item",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 13.77,
+      "p_recall": 0.217609,
+      "recall_label": "forgotten",
+      "ground_truth": "ซื้อเลนส์กล้องใหม่ราคาแพง",
+      "target_answer": "ฉันจำไม่ได้ว่าซื้ออะไรในวันนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เลนส์กล้องใหม่",
+        "เลนส์กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "แมวพันธุ์ไทยแท้ที่ไปรับมาจากศูนย์พักพิงสัตว์ เป็นแมวพันธุ์อะไรและไปรับมาวันไหน",
+      "paraphrase_group": "pg_e0011_cat",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 29.325,
+      "p_recall": 0.843241,
+      "recall_label": "full",
+      "ground_truth": "ไปรับแมวพันธุ์ไทยแท้มาจากศูนย์พักพิงสัตว์ในวันที่ 55",
+      "target_answer": "ไปรับแมวพันธุ์ไทยแท้มาจากศูนย์พักพิงสัตว์ในวันที่ 55",
+      "kept_details": [
+        "ศูนย์พักพิงสัตว์",
+        "แมว"
+      ],
+      "acceptable_answers": [
+        "แมวพันธุ์ไทยแท้ วันที่ 55",
+        "วันที่ 55 แมวไทย"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันจัดมุมทำงานใหม่ในส่วนไหนของบ้านเพื่อให้ถ่ายภาพสะดวกขึ้น",
+      "paraphrase_group": "pg_e0012_workspace",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 15.606,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "จัดมุมทำงานใหม่ในห้องนั่งเล่น",
+      "target_answer": "จัดมุมทำงานใหม่ในห้องนั่งเล่น",
+      "kept_details": [
+        "จัดมุมทำงานใหม่",
+        "ถ่ายภาพ"
+      ],
+      "acceptable_answers": [
+        "ห้องนั่งเล่น",
+        "ในห้องนั่งเล่น"
+      ]
+    }
+  ]
+}

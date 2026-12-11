@@ -1,0 +1,106 @@
+# secrets
+.env
+*.env
+**/token*
+**/*credentials*
+**/kaggle.json
+# python
+__pycache__/
+*.pyc
+.DS_Store
+# model weights / checkpoints / archives (keep on HF private, never in git)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.tgz
+*.tar.gz
+*.zip
+ckpt_local/
+ckpt_backup/
+checkpoints_*/
+base_model/
+pulled_v5/
+hf_release/
+ops/ckpts/
+ops/*_out/
+ops/kaggle_out*/
+ops/localrun/
+ops/localrun_bak_*/
+ops/kaggle_code/
+ops/v1[0-9]*/
+ops/v2[0-9]*/
+ops/v9*/
+# third-party data (license: keep out of the repo)
+ext_data/
+# bulky logs
+ops/logs/*.log
+*.tgz.bak
+# bulky / regenerable / third-party data
+dataset/fusion_rounds/
+dataset/external/
+dataset/long/
+dataset/generated/
+dataset/fusion_train_all.jsonl
+dataset/*.raw.jsonl
+dataset/fusion_train_v2*.jsonl
+# synthetic dialogs containing fake token-like strings (would trip secret scanning)
+dataset/multifact_train_more.jsonl
+dataset/multifact_train_v11x.jsonl
+dataset/multifact_train_v11xc.jsonl
+dataset/multifact_train_v8.jsonl
+dataset/multifact_train_v8_nearmiss.jsonl
+
+# --- added 2026-12-11 cleanup ---
+# backups / scratch
+*.bak
+*.bak_*
+*.bak.*
+**/tmp/
+ops/revert/out/*.pt
+ops/revert/out/*.npz
+ops/revert/tmp/
+ops/colab_v2c/work/
+ops/colab_out_*/
+ops/lightning_out_*/
+ops/wheels/
+ops/hf_archive/*.out
+*.log
+*.parquet
+*.ttf
+*.npy
+# large regenerable datasets (>10 MB)
+dataset/longstory_multisession*.jsonl
+dataset/longmem_test.jsonl
+# local tooling
+.freebuff/
+handoff/.gemini*
+handoff/.last_gemini.json
+handoff/bridge.log
+
+# synthetic dialogs with fake API-key-like strings (trip GitHub push protection); regenerate with dataset/gen_*.py
+/dataset/fusion_test_all.jsonl
+/dataset/fusion_test_v2.jsonl
+/dataset/fusion_train.jsonl
+/dataset/multifact_train.jsonl
+/dataset/multifact_train_forms.jsonl
+/dataset/multifact_train_nearmiss.jsonl
+/dataset/multifact_train_r1.jsonl
+/dataset/multifact_train_r2.jsonl
+/dataset/multifact_train_retell.jsonl
+/dataset/multifact_train_v11x2.jsonl
+/dataset/nearmiss_parts/part4.jsonl
+
+# paper text and drafts (kept local only)
+/paper/
+/ops/revert/PAPER_*
+/ops/revert/latex/
+/ops/revert/ADDENDUM_DRAFT.md
+/ops/revert/build_paper_docx.py
+/ops/revert/polish_*.py
+/ops/revert/split_paper.py
+/ops/revert/md2tex.py
+/handoff/paper*_draft*
+*.docx
+*.pdf

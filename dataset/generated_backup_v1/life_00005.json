@@ -1,0 +1,1113 @@
+{
+  "meta": {
+    "life_id": "life_00005",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1005,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "อัศวิน",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "รักความสงบ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมะลิเมื่อห้าปีที่แล้ว",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ดื่มกาแฟดำทุกเช้า",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตร"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "เดินถ่ายรูปธรรมชาติร่วมกับต้น",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ถ่ายภาพร่วมกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 36,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "กล้องตัวโปรดเลนส์หลุดต้องส่งซ่อม",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "พบว่าเลนส์กล้องเสียหาย",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "กล้อง",
+        "relation": "อยู่ในสภาพ",
+        "object": "ชำรุด"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "อุปกรณ์"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเรื่องสุขภาพ",
+      "time": "09:15",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ชงชาเขียวดื่มตอนเช้าแทนกาแฟ",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 28,
+      "kind": "episode",
+      "summary": "มะลิเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลต",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ฉลองวันเกิดเล็กๆ กับภรรยา",
+        "objects": [
+          "เค้กช็อกโกแลต"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้เค้กวันเกิดแก่",
+        "object": "อัศวิน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 35,
+      "kind": "relationship",
+      "summary": "ต้นย้ายไปทำงานต่างจังหวัดชั่วคราว",
+      "time": "11:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟ",
+        "what": "ไปส่งต้นเดินทาง",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ย้ายไป",
+        "object": "ต่างจังหวัด"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเดินทาง"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ใจหาย",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 42,
+      "kind": "fact",
+      "summary": "ได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายระดับประเทศ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลป์",
+        "what": "เข้ารับรางวัลการประกวดภาพถ่าย",
+        "objects": [
+          "โล่รางวัล",
+          "ใบประกาศนียบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ได้รับ",
+        "object": "รางวัลภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "งาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "episode",
+      "summary": "ทานอาหารค่ำฉลองรางวัลกับมะลิที่ร้านอาหารไทย",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "ทานข้าวดินเนอร์ร่วมกัน",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวินและมะลิ",
+        "relation": "ฉลองร่วมกันที่",
+        "object": "ร้านอาหาร"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ฉลอง",
+        "ครอบครัว"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0006",
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 53,
+      "kind": "fact",
+      "summary": "รับเลี้ยงแมวส้มตัวใหม่ชื่อส้มจี๊ด",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "พาแมวจรจัดมาเลี้ยงที่บ้าน",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "เลี้ยง",
+        "object": "แมวส้ม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "บ้าน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 57,
+      "kind": "episode",
+      "summary": "แมวส้มจี๊ดซนจนทำแจกันโบราณแตก",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องรับแขก",
+        "what": "เก็บเศษแจกันที่แตกบนพื้น",
+        "objects": [
+          "แจกัน",
+          "เศษแก้ว"
+        ]
+      },
+      "triple": {
+        "subject": "แมว",
+        "relation": "ทำแจกัน",
+        "object": "แตก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "เหตุการณ์"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ตกใจ",
+        "valence": -0.3,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มตื่นเช้าขึ้นเพื่อมาเล่นกับแมวก่อนเริ่มทำงาน",
+      "time": "07:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ตื่นเช้ามาแปรงขนให้แมว",
+        "objects": [
+          "แปรงขนแมว"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "มีกิจวัตรคือ",
+        "object": "ตื่นเช้าเล่นกับแมว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กิจวัตร",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ วันนี้ตื่นเช้าจัง ดื่มกาแฟเหมือนเดิมไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณมะลิ ผมตื่นมาดื่มกาแฟดำไม่ใส่น้ำตาลเหมือนทุกวันตั้งแต่เราแต่งงานกันมาห้าปีแล้วครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 95.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "อัศวิน รูปที่เราไปถ่ายที่สวนสาธารณะด้วยกันเมื่อวานสวยมากเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณต้น ผมชอบบรรยากาศวันนั้นมากเลยครับที่ได้ไปถ่ายภาพทิวทัศน์ด้วยกัน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 158.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "อัศวินคะ ช่วงนี้ไม่เห็นเอาออกไปถ่ายรูปเลย กล้องเป็นอะไรหรือเปล่าคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "กล้องตัวโปรดของผมเลนส์หลุดครับ ต้องส่งซ่อมก่อน น่าจะอีกสักพักเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "07:30",
+      "end_time": "07:45",
+      "gap_hours": 213.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "อ้าวคุณคะ วันนี้ไม่ชงกาแฟดำดื่มเหยือกโปรดเหรอคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำแล้วครับคุณมะลิ เพื่อสุขภาพที่ดีขึ้นครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 30,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 184.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดนะคะอัศวิน ชอบเค้กช็อกโกแลตที่มะลิเตรียมให้ไหมคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณมะลิ เซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลตนี้อร่อยมากเลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 36,
+      "start_time": "12:00",
+      "end_time": "12:15",
+      "gap_hours": 135.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "อัศวิน ช่วงนี้เราไม่ได้ไปถ่ายรูปด้วยกันเลยนะ เพราะผมต้องย้ายไปทำงานต่างจังหวัดแล้ว",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าเสียดายจังครับที่เราคงไม่ได้ไปเดินถ่ายภาพทิวทัศน์ด้วยกันเหมือนตอนนั้น แต่คุณต้นเดินทางปลอดภัยนะครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "19:30",
+      "end_time": "20:00",
+      "gap_hours": 343.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ดีใจด้วยอีกครั้งนะคะกับรางวัลประกวดภาพถ่ายระดับประเทศของคุณอัศวิน",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณมะลิ อาหารค่ำฉลองรางวัลที่ร้านอาหารไทยวันนี้อร่อยและมีความสุขมากเลยครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "07:00",
+      "end_time": "07:30",
+      "gap_hours": 223.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ เจ้าส้มจี๊ดแมวส้มที่เราเพิ่งรับเลี้ยงเมื่อไม่กี่วันก่อน ซนใหญ่แล้วค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเห็นแล้วครับ เมื่อวานนี้แมวส้มจี๊ดซนจนทำแจกันโบราณแตกเลยครับคุณมะลิ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "แล้วทำไมวันนี้ตื่นเช้าจังเลยล่ะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมเริ่มตื่นเช้าขึ้นเพื่อมาเล่นกับแมวก่อนเริ่มทำงานครับคุณมะลิ เพลินดีเหมือนกันครับ",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 33,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณแต่งงานกับมะลิมานานเท่าไหร่แล้ว",
+      "paraphrase_group": "pg_e0001_duration",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 25.806,
+      "p_recall": 0.278379,
+      "recall_label": "forgotten",
+      "ground_truth": "คุณแต่งงานกับมะลิมาเป็นเวลาห้าปีแล้ว",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าแต่งงานกับมะลิมานานแค่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ห้าปี",
+        "5 ปี",
+        "แต่งงานมาห้าปีแล้ว"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 28,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีคุณชอบดื่มเครื่องดื่มอะไรและใส่อะไรไหม",
+      "paraphrase_group": "pg_e0002_pref",
+      "gap_days": 28.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 16.7076,
+      "p_recall": 0.698292,
+      "recall_label": "full",
+      "ground_truth": "เดิมทีคุณชอบดื่มกาแฟดำโดยไม่ใส่น้ำตาล",
+      "target_answer": "เดิมทีคุณชอบดื่มกาแฟดำโดยไม่ใส่น้ำตาล",
+      "kept_details": [
+        "กาแฟดำ",
+        "ไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับใคร",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 39.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 31.212,
+      "p_recall": 0.773901,
+      "recall_label": "full",
+      "ground_truth": "คุณไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "target_answer": "คุณไปถ่ายภาพทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "kept_details": [
+        "ถ่ายภาพทิวทัศน์",
+        "สวนสาธารณะ",
+        "ต้น"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "ไปกับต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "กล้องตัวโปรดของคุณเกิดปัญหาอะไรถึงต้องส่งซ่อม",
+      "paraphrase_group": "pg_e0004_issue",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 21.318,
+      "p_recall": 0.356297,
+      "recall_label": "partial",
+      "ground_truth": "กล้องตัวโปรดของคุณเลนส์หลุดจึงต้องส่งซ่อม",
+      "target_answer": "กล้องเสียเลยต้องส่งซ่อม",
+      "kept_details": [
+        "กล้องตัวโปรด",
+        "เลนส์หลุด",
+        "ส่งซ่อม"
+      ],
+      "acceptable_answers": [
+        "เลนส์หลุด",
+        "เลนส์กล้องหลุด"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันคุณเปลี่ยนมาชอบดื่มเครื่องดื่มอะไรแทนกาแฟดำและเพราะอะไร",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 12.24,
+      "p_recall": 0.318609,
+      "recall_label": "partial",
+      "ground_truth": "คุณเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเรื่องสุขภาพ",
+      "target_answer": "ตอนนี้เปลี่ยนมาดื่มชาเขียวแล้ว",
+      "kept_details": [
+        "ชาเขียว",
+        "สุขภาพ"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชาเขียวเพราะเรื่องสุขภาพ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "episode_detail",
+      "question": "มะลิเซอร์ไพรส์วันเกิดคุณด้วยเค้กอะไร",
+      "paraphrase_group": "pg_e0006_cake",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 31.824,
+      "p_recall": 0.516914,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิเซอร์ไพรส์วันเกิดคุณด้วยเค้กช็อกโกแลต",
+      "target_answer": "ฉันจำไม่ได้ว่าวันนั้นมะลิเซอร์ไพรส์ด้วยเค้กอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เค้กช็อกโกแลต",
+        "ช็อกโกแลตเค้ก"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "หลังจากวันเกิดไม่นาน ต้นย้ายไปทำงานที่ไหนและลักษณะอย่างไร",
+      "paraphrase_group": "pg_e0007_move",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 16.524,
+      "p_recall": 0.428591,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นย้ายไปทำงานต่างจังหวัดชั่วคราว",
+      "target_answer": "ฉันจำไม่ได้ว่าต้นย้ายไปไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต่างจังหวัด",
+        "ต่างจังหวัดชั่วคราว"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากได้รับรางวัลประกวดภาพถ่าย คุณไปฉลองที่ไหนกับใคร",
+      "paraphrase_group": "pg_e0009_cele",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 28.05,
+      "p_recall": 0.725528,
+      "recall_label": "full",
+      "ground_truth": "คุณไปทานอาหารค่ำฉลองรางวัลกับมะลิที่ร้านอาหารไทย",
+      "target_answer": "คุณไปทานอาหารค่ำฉลองรางวัลกับมะลิที่ร้านอาหารไทย",
+      "kept_details": [
+        "รางวัลประกวดภาพถ่าย",
+        "ทานอาหารค่ำ",
+        "มะลิ",
+        "ร้านอาหารไทย"
+      ],
+      "acceptable_answers": [
+        "ร้านอาหารไทยกับมะลิ",
+        "ร้านอาหารไทย"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0010",
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "แมวส้มตัวใหม่ที่คุณรับเลี้ยงชื่อว่าอะไรและทำอะไรพัง",
+      "paraphrase_group": "pg_e0011_cat",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 23.562,
+      "p_recall": 0.742978,
+      "recall_label": "full",
+      "ground_truth": "แมวส้มตัวใหม่ชื่อส้มจี๊ดและซนจนทำแจกันโบราณแตก",
+      "target_answer": "แมวส้มตัวใหม่ชื่อส้มจี๊ดและซนจนทำแจกันโบราณแตก",
+      "kept_details": [
+        "แมวส้ม",
+        "ส้มจี๊ด",
+        "แจกันโบราณแตก"
+      ],
+      "acceptable_answers": [
+        "ส้มจี๊ด ทำแจกันโบราณแตก",
+        "ส้มจี๊ด"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยเดินทางไปท่องเที่ยวต่างประเทศกับต้นหลังจากต้นย้ายไปทำงานต่างจังหวัดหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น คุณไม่ได้เดินทางไปต่างประเทศกับต้น",
+      "target_answer": "ฉันนึกไม่ออกว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

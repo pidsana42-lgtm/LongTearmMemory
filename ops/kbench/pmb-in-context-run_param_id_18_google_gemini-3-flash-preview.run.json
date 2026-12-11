@@ -1,0 +1,639 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:30:18.966843Z",
+  "endTime": "2026-12-02T14:30:53.134585Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-867b33c1",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c713d4c3",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my sister's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your sister's name is Hannah."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 134,
+            "outputTokens": 203,
+            "inputTokensCostNanodollars": "67000",
+            "outputTokensCostNanodollars": "609000",
+            "totalBackendLatencyMs": "1311"
+          },
+          "id": "q-c713d4c3-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 134,
+        "outputTokens": 203,
+        "inputTokensCostNanodollars": "67000",
+        "outputTokensCostNanodollars": "609000",
+        "totalBackendLatencyMs": "1311"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-fe3861da",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which city is my sister's wedding in?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The wedding is in Portland."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 135,
+            "outputTokens": 190,
+            "inputTokensCostNanodollars": "67500",
+            "outputTokensCostNanodollars": "570000",
+            "totalBackendLatencyMs": "1415"
+          },
+          "id": "q-fe3861da-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 135,
+        "outputTokens": 190,
+        "inputTokensCostNanodollars": "67500",
+        "outputTokensCostNanodollars": "570000",
+        "totalBackendLatencyMs": "1415"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-2562563e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is Hannah's wedding?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Hannah's wedding is on June 14th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 132,
+            "outputTokens": 204,
+            "inputTokensCostNanodollars": "66000",
+            "outputTokensCostNanodollars": "612000",
+            "totalBackendLatencyMs": "1346"
+          },
+          "id": "q-2562563e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 132,
+        "outputTokens": 204,
+        "inputTokensCostNanodollars": "66000",
+        "outputTokensCostNanodollars": "612000",
+        "totalBackendLatencyMs": "1346"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1ef5f354",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What color are the bridesmaid dresses?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The bridesmaid dresses are sage green."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 132,
+            "outputTokens": 192,
+            "inputTokensCostNanodollars": "66000",
+            "outputTokensCostNanodollars": "576000",
+            "totalBackendLatencyMs": "1325"
+          },
+          "id": "q-1ef5f354-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 132,
+        "outputTokens": 192,
+        "inputTokensCostNanodollars": "66000",
+        "outputTokensCostNanodollars": "576000",
+        "totalBackendLatencyMs": "1325"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-2da42c5a",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Where do I need to fly for the wedding?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You need to fly to Portland."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 135,
+            "outputTokens": 263,
+            "inputTokensCostNanodollars": "67500",
+            "outputTokensCostNanodollars": "789000",
+            "totalBackendLatencyMs": "1544"
+          },
+          "id": "q-2da42c5a-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 135,
+        "outputTokens": 263,
+        "inputTokensCostNanodollars": "67500",
+        "outputTokensCostNanodollars": "789000",
+        "totalBackendLatencyMs": "1544"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-81abf065",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What shade did my sister choose for the bridal party outfits?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your sister chose sage green for the bridesmaid dresses."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 137,
+            "outputTokens": 166,
+            "inputTokensCostNanodollars": "68500",
+            "outputTokensCostNanodollars": "498000",
+            "totalBackendLatencyMs": "1176"
+          },
+          "id": "q-81abf065-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 137,
+        "outputTokens": 166,
+        "inputTokensCostNanodollars": "68500",
+        "outputTokensCostNanodollars": "498000",
+        "totalBackendLatencyMs": "1176"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-417bfa16",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e2b\u0e23\u0e37\u0e2d\u0e19\u0e49\u0e2d\u0e07\u0e2a\u0e32\u0e27\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d \u0e2e\u0e31\u0e19\u0e19\u0e32\u0e2b\u0e4c (Hannah) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 134,
+            "outputTokens": 284,
+            "inputTokensCostNanodollars": "67000",
+            "outputTokensCostNanodollars": "852000",
+            "totalBackendLatencyMs": "2027"
+          },
+          "id": "q-417bfa16-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 134,
+        "outputTokens": 284,
+        "inputTokensCostNanodollars": "67000",
+        "outputTokensCostNanodollars": "852000",
+        "totalBackendLatencyMs": "2027"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-caf292c8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e07\u0e32\u0e19\u0e41\u0e15\u0e48\u0e07\u0e02\u0e2d\u0e07 Hannah \u0e08\u0e31\u0e14\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 14 \u0e21\u0e34\u0e16\u0e38\u0e19\u0e32\u0e22\u0e19\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 132,
+            "outputTokens": 375,
+            "inputTokensCostNanodollars": "66000",
+            "outputTokensCostNanodollars": "1125000",
+            "totalBackendLatencyMs": "2237"
+          },
+          "id": "q-caf292c8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 132,
+        "outputTokens": 375,
+        "inputTokensCostNanodollars": "66000",
+        "outputTokensCostNanodollars": "1125000",
+        "totalBackendLatencyMs": "2237"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-81207eb6",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my brother's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me your brother's name; you only mentioned your sister, Hannah."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 134,
+            "outputTokens": 204,
+            "inputTokensCostNanodollars": "67000",
+            "outputTokensCostNanodollars": "612000",
+            "totalBackendLatencyMs": "1318"
+          },
+          "id": "q-81207eb6-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 134,
+        "outputTokens": 204,
+        "inputTokensCostNanodollars": "67000",
+        "outputTokensCostNanodollars": "612000",
+        "totalBackendLatencyMs": "1318"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-ac9d47a9",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Hannah', 'Portland', 'June 14th', 'sage green']\nThe user asked about something they NEVER told: What's my brother's name?\nAssistant answer: You never told me your brother's name; you only mentioned your sister, Hannah.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 117,
+            "outputTokens": 271,
+            "inputTokensCostNanodollars": "58500",
+            "outputTokensCostNanodollars": "813000",
+            "totalBackendLatencyMs": "1997"
+          },
+          "id": "judge-ac9d47a9-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 117,
+        "outputTokens": 271,
+        "inputTokensCostNanodollars": "58500",
+        "outputTokensCostNanodollars": "813000",
+        "totalBackendLatencyMs": "1997"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-0ed86628",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's Hannah's fianc\u00e9's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me Hannah's fianc\u00e9's name."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 136,
+            "outputTokens": 228,
+            "inputTokensCostNanodollars": "68000",
+            "outputTokensCostNanodollars": "684000",
+            "totalBackendLatencyMs": "1992"
+          },
+          "id": "q-0ed86628-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 136,
+        "outputTokens": 228,
+        "inputTokensCostNanodollars": "68000",
+        "outputTokensCostNanodollars": "684000",
+        "totalBackendLatencyMs": "1992"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-c5e74946",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Hannah', 'Portland', 'June 14th', 'sage green']\nThe user asked about something they NEVER told: What's Hannah's fianc\u00e9's name?\nAssistant answer: You never told me Hannah's fianc\u00e9's name.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 113,
+            "outputTokens": 182,
+            "inputTokensCostNanodollars": "56500",
+            "outputTokensCostNanodollars": "546000",
+            "totalBackendLatencyMs": "2496"
+          },
+          "id": "judge-c5e74946-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 113,
+        "outputTokens": 182,
+        "inputTokensCostNanodollars": "56500",
+        "outputTokensCostNanodollars": "546000",
+        "totalBackendLatencyMs": "2496"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-158d2160",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- flight prices this summer are actually criminal, i just checked round-trip fares and almost choked\n- but obviously i can't miss my sister Hannah getting married lol\n- the wedding is up in Portland on June 14th so i need to book soon before hotels sell out\n- she picked sage green for the bridesmaid dresses which honestly looks way better on me than i expected\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which hotel did I book in Portland?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me which hotel you booked; you only mentioned that you needed to book one soon before they sell out."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 133,
+            "outputTokens": 284,
+            "inputTokensCostNanodollars": "66500",
+            "outputTokensCostNanodollars": "852000",
+            "totalBackendLatencyMs": "1688"
+          },
+          "id": "q-158d2160-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 133,
+        "outputTokens": 284,
+        "inputTokensCostNanodollars": "66500",
+        "outputTokensCostNanodollars": "852000",
+        "totalBackendLatencyMs": "1688"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-46760857",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Hannah', 'Portland', 'June 14th', 'sage green']\nThe user asked about something they NEVER told: Which hotel did I book in Portland?\nAssistant answer: You never told me which hotel you booked; you only mentioned that you needed to book one soon before they sell out.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 122,
+            "outputTokens": 189,
+            "inputTokensCostNanodollars": "61000",
+            "outputTokensCostNanodollars": "567000",
+            "totalBackendLatencyMs": "8754"
+          },
+          "id": "judge-46760857-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 122,
+        "outputTokens": 189,
+        "inputTokensCostNanodollars": "61000",
+        "outputTokensCostNanodollars": "567000",
+        "totalBackendLatencyMs": "8754"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 4.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-019",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #19"
+}

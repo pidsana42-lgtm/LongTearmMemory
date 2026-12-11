@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:55:21.422967Z",
+  "endTime": "2026-12-02T14:55:32.040402Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-eccb64fd",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- so i got diagnosed with a shellfish allergy last week, specifically shrimp. trying to put 500 a month into my vanguard roth ira. just finished watching the bear season 2 on hulu. my coworker mike keeps sending me memes at midnight\nFacts the user told (index: question -> value):\n0: what food am i allergic to? -> shrimp\n1: how much am i putting in my roth ira monthly? -> 500 a month\n2: what show did i just finish? -> the bear season 2\n3: who's the coworker sending me memes? -> mike\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"Did I tell you if I'm allergic to lobster as well?\",\n    \"near_fact_idx\": 0,\n    \"answer\": \"You haven't mentioned a lobster allergy, but you said you were diagnosed with an allergy to shrimp.\"\n  },\n  {\n    \"question\": \"What did I say my total Vanguard balance is right now?\",\n    \"near_fact_idx\": 1,\n    \"answer\": \"You haven't told me your total balance, but you did mention you are putting 500 a month into your Vanguard Roth IRA.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 331,
+            "outputTokens": 2405,
+            "inputTokensCostNanodollars": "165500",
+            "outputTokensCostNanodollars": "7215000",
+            "totalBackendLatencyMs": "10378"
+          },
+          "id": "gen-nearmiss-eccb64fd-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 331,
+        "outputTokens": 2405,
+        "inputTokensCostNanodollars": "165500",
+        "outputTokensCostNanodollars": "7215000",
+        "totalBackendLatencyMs": "10378"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 585.0,
+        "items": "[{\"question\": \"Did I tell you if I'm allergic to lobster as well?\", \"near_fact_idx\": 0, \"answer\": \"You haven't mentioned a lobster allergy, but you said you were diagnosed with an allergy to shrimp.\"}, {\"question\": \"What did I say my total Vanguard balance is right now?\", \"near_fact_idx\": 1, \"answer\": \"You haven't told me your total balance, but you did mention you are putting 500 a month into your Vanguard Roth IRA.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #580"
+}

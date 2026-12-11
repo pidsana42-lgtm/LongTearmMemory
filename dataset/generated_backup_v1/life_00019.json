@@ -1,0 +1,1157 @@
+{
+  "meta": {
+    "life_id": "life_00019",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11019,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "โอลิเวอร์",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "ใส่ใจรายละเอียด"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณยายสมود",
+        "relation": "ย่า",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "โอลิเวอร์แต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "โอลิเวอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาล",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "fact",
+      "summary": "โอลิเวอร์ซื้อกล้องถ่ายรูปรุ่นใหม่",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องฟูลเฟรมตัวใหม่เพื่อใช้ทำงาน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "เป็นเจ้าของ",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "การทำงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 14,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "โอลิเวอร์ไปเที่ยวทะเลกับต้น",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ชายหาดพัทยา",
+        "what": "เดินทางไปถ่ายภาพวิวทะเลกับต้นเพื่อนสนิท",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ไปเที่ยวกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ท่องเที่ยว",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "โอลิเวอร์ย้ายสตูดิโอถ่ายภาพไปที่ใหม่",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ย่านลาดพร้าว",
+        "what": "ย้ายสถานที่ทำงานมาอยู่ใกล้บ้านมากขึ้น",
+        "objects": [
+          "สตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ทำงานที่",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เหนื่อยแต่พอใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "โอลิเวอร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เริ่มลดการดื่มกาแฟและหันมาดื่มชาเขียวแทนเพื่อสุขภาพ",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "โอลิเวอร์ไปเยี่ยมคุณยายสมودที่ต่างจังหวัด",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "จังหวัดอยุธยา",
+        "what": "เดินทางไปเยี่ยมย่าและทานอาหารร่วมกัน",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "เยี่ยม",
+        "object": "คุณยายสมود"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "โอลิเวอร์ได้รับรางวัลการประกวดภาพถ่าย",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "ภาพถ่ายวิวเมืองกรุงเทพฯ ได้รับรางวัลรองชนะเลิศ",
+        "objects": [
+          "โล่รางวัล",
+          "ใบประกาศ"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ได้รับ",
+        "object": "รางวัลภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "การทำงาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "โอลิเวอร์และมะลิเลี้ยงแมวตัวใหม่",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับแมวพันธุ์ไทยเพศเมียมาเลี้ยง ตั้งชื่อว่าถุงทอง",
+        "objects": [
+          "แมว",
+          "อาหารแมว"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "เลี้ยง",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "โอลิเวอร์เริ่มสนใจการเขียนโปรแกรมคอมพิวเตอร์",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ลงเรียนคอร์สออนไลน์เกี่ยวกับการพัฒนาเว็บไซต์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ศึกษา",
+        "object": "การเขียนโปรแกรม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้",
+        "งานอดิเรก"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "โอลิเวอร์และต้นร่วมมือกันทำโปรเจกต์ถ่ายภาพสินค้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "รับงานถ่ายภาพโฆษณาสินค้าร่วมกับต้นเพื่อนสนิท",
+        "objects": [
+          "สินค้า",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ร่วมงานกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "เพื่อน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.7,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "โอลิเวอร์ฉลองวันครบรอบแต่งงานกับมะลิ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "ทานดินเนอร์สุดพิเศษกับมะลิเพื่อฉลองครบรอบ",
+        "objects": [
+          "อาหารค่ำ",
+          "ดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "โอลิเวอร์",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับที่รัก วันนี้อากาศดีจังเลยนะ ตั้งแต่วันที่เราแต่งงานกันมา ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นั่นสินะคะคุณ เดี๋ยวฉันชงกาแฟให้ดื่มดีกว่าค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับที่รัก รู้ใจผมที่สุดเลย ผมชอบดื่มกาแฟดำไม่ใส่น้ำตาลที่สุดแล้วครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 99.75,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เฮ้ยโอลิเวอร์ ได้ข่าวว่าไปสมาชิกร้านกล้องมาใหม่เหรอวะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่แล้วครับเพื่อน ผมเพิ่งซื้อกล้องถ่ายรูปรุ่นใหม่มาเมื่อวานนี้เอง ถ่ายภาพออกมาสวยคมชัดมากเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "น่าอิจฉาจริงๆ วันหลังเอามาให้ลองถ่ายบ้างนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ไม่มีปัญหาอยู่แล้ว",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 14,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 186.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับต้น ทริปที่เราไปเที่ยวทะเลด้วยกันเมื่อไม่กี่วันก่อน สนุกมากเลยเนอะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "สนุกโคตรๆ เลยหว่ะ แกได้เอากล้องรุ่นใหม่ไปถ่ายรูปวิวทะเลสวยๆ เพียบเลยสิ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ถ่ายมาเยอะมากครับ ไว้ว่างๆ ผมจะส่งรูปทั้งหมดให้ดูนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 137.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ตอนนี้ผมย้ายสตูดิโอถ่ายภาพไปที่ใหม่เรียบร้อยแล้วนะ กว้างขวางและเดินทางสะดวกกว่าเดิมเยอะเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะคุณ เดี๋ยววันหยุดนี้ฉันจะแวะเอาข้าวไปส่งที่สตูดิโอนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ยินดีต้อนรับเสมอนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 196.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ฉันซื้อกาแฟมาฝากค่ะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับที่รัก แต่ว่าช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟแล้วล่ะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าวเหรอคะ เพิ่งรู้เลย งั้นเดี๋ยวคราวหน้าฉันซื้อชาเขียวมาให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "น่ารักที่สุดเลยครับ ขอบคุณล่วงหน้านะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "15:00",
+      "end_time": "15:30",
+      "gap_hours": 118.67,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับคุณย่ายังสบายดีไหมครับ เมื่อไม่กี่วันก่อนตอนที่ผมไปเยี่ยมคุณยายที่ต่างจังหวัด ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ย่าสบายดีจ้าหลานชาย ขอบใจนะที่อุตส่าห์เดินทางมาเยี่ยมย่าถึงต่างจังหวัด ดีใจมากๆ เลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ว่างๆ ผมจะไปหาอีกแน่นอนครับ รักษสุขภาพด้วยนะครับคุณยาย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "13:00",
+      "end_time": "13:30",
+      "gap_hours": 313.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ มีข่าวดีจะบอก ผมเพิ่งได้รับรางวัลการประกวดภาพถ่ายมาด้วยล่ะครับ ดีใจจังเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "โอ้โห ยินดีด้วยนะคะคุณ เก่งที่สุดเลยค่ะ สมกับที่ตั้งใจทำงานมาตลอด",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ แล้วก็อีกเรื่องคือเราเพิ่งรับเลี้ยงแมวตัวใหม่มาด้วยกัน น่ารักน่าเอ็นดูมากเลยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ เจ้าเหมียวตัวนี้น่ารักจริงๆ ทำให้บ้านเรามีชีวิตชีวาขึ้นเยอะเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 282.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับต้น ช่วงนี้ผมเริ่มสนใจการเขียนโปรแกรมคอมพิวเตอร์ด้วยนะ กำลังศึกษาใหม่อยู่เลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โห เก่งจังวะแก เดี๋ยวก็เอามาต่อยอดกับงานถ่ายภาพได้แน่ๆ ว่าแต่โปรเจกต์ถ่ายภาพสินค้าที่เราสองคนร่วมมือกันทำไปถึงไหนแล้วล่ะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใกล้เสร็จสมบูรณ์แล้วครับเพื่อน ใกล้เคียงกับช่วงที่ผมเพิ่งฉลองวันครบรอบแต่งงานกับมะลิพอดีเลย ช่วงนี้เลยยุ่งๆ นิดหน่อยครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "สุดยอดเลยแก สู้ๆ นะวะ เดี๋ยวว่างๆ เรามาคุยงานกันต่อ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 14,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "โอลิเวอร์แต่งงานกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 31.824,
+      "p_recall": 0.644088,
+      "recall_label": "full",
+      "ground_truth": "โอลิเวอร์แต่งงานกับมะลิ",
+      "target_answer": "โอลิเวอร์แต่งงานกับมะลิ",
+      "kept_details": [
+        "แต่งงาน"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s003",
+      "day": 17,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดดั้งเดิมของโอลิเวอร์คืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 9.282,
+      "p_recall": 0.160173,
+      "recall_label": "forgotten",
+      "ground_truth": "โอลิเวอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "ผมจำไม่ได้แล้วครับว่าเครื่องดื่มโปรดเดิมคืออะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "โอลิเวอร์ซื้ออุปกรณ์อะไรใหม่เมื่อช่วงแรกๆ",
+      "paraphrase_group": "pg_e0003_buy",
+      "gap_days": 55.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 46.0,
+      "stability": 41.8608,
+      "p_recall": 0.333244,
+      "recall_label": "full",
+      "ground_truth": "โอลิเวอร์ซื้อกล้องถ่ายรูปรุ่นใหม่",
+      "target_answer": "โอลิเวอร์ซื้อกล้องถ่ายรูปรุ่นใหม่",
+      "kept_details": [
+        "ซื้ออุปกรณ์"
+      ],
+      "acceptable_answers": [
+        "กล้องถ่ายรูป",
+        "กล้องถ่ายรูปรุ่นใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "โอลิเวอร์ไปเที่ยวทะเลกับใคร",
+      "paraphrase_group": "pg_e0004_sea",
+      "gap_days": 40.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 40.0,
+      "stability": 19.074,
+      "p_recall": 0.122813,
+      "recall_label": "forgotten",
+      "ground_truth": "โอลิเวอร์ไปเที่ยวทะเลกับต้น",
+      "target_answer": "ผมจำไม่ได้แล้วครับว่าไปเที่ยวทะเลกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "กับต้น"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 29,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันโอลิเวอร์เปลี่ยนมาชอบดื่มอะไรแทนกาแฟ",
+      "paraphrase_group": "pg_e0006_update_drink",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 12.24,
+      "p_recall": 0.72123,
+      "recall_label": "full",
+      "ground_truth": "โอลิเวอร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "target_answer": "โอลิเวอร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "kept_details": [
+        "เปลี่ยน",
+        "ชอบดื่ม"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "โอลิเวอร์ไปเยี่ยมคุณยายที่ต่างจังหวัดในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_when",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 20.196,
+      "p_recall": 0.24997,
+      "recall_label": "forgotten",
+      "ground_truth": "โอลิเวอร์ไปเยี่ยมคุณยายที่ต่างจังหวัดในวันที่ 30",
+      "target_answer": "ผมจำไม่ได้ครับว่าไปเยี่ยมคุณยายวันไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "วันที่สามสิบ",
+        "30"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "โอลิเวอร์ได้รับรางวัลจากการประกวดอะไร",
+      "paraphrase_group": "pg_e0008_award",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 31.671,
+      "p_recall": 0.827416,
+      "recall_label": "full",
+      "ground_truth": "โอลิเวอร์ได้รับรางวัลการประกวดภาพถ่าย",
+      "target_answer": "โอลิเวอร์ได้รับรางวัลการประกวดภาพถ่าย",
+      "kept_details": [
+        "รางวัล"
+      ],
+      "acceptable_answers": [
+        "การประกวดภาพถ่าย",
+        "ภาพถ่าย"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0009",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "สัตว์เลี้ยงที่โอลิเวอร์และมะลิเลี้ยงร่วมกันคือสัตว์อะไร และเลี้ยงในเหตุการณ์ช่วงวันใกล้เคียงกับอะไร",
+      "paraphrase_group": "pg_e0009_e0012_multi",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 25.704,
+      "p_recall": 0.557905,
+      "recall_label": "partial",
+      "ground_truth": "โอลิเวอร์และมะลิเลี้ยงแมวตัวใหม่ โดยเหตุการณ์เกิดขึ้นก่อนวันฉลองครบรอบแต่งงานไม่นาน",
+      "target_answer": "จำได้ว่าเลี้ยงแมวด้วยกัน",
+      "kept_details": [
+        "สัตว์เลี้ยง",
+        "โอลิเวอร์และมะลิ"
+      ],
+      "acceptable_answers": [
+        "แมว",
+        "แมวตัวใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่มาร่วมมือกับโอลิเวอร์ทำโปรเจกต์ถ่ายภาพสินค้า",
+      "paraphrase_group": "pg_e0011_partner",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 23.46,
+      "p_recall": 0.843241,
+      "recall_label": "full",
+      "ground_truth": "ต้นเป็นคนที่มาร่วมมือกับโอลิเวอร์ทำโปรเจกต์ถ่ายภาพสินค้า",
+      "target_answer": "ต้นเป็นคนที่มาร่วมมือกับโอลิเวอร์ทำโปรเจกต์ถ่ายภาพสินค้า",
+      "kept_details": [
+        "โปรเจกต์ถ่ายภาพสินค้า"
+      ],
+      "acceptable_answers": [
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "โอลิเวอร์เคยไปเที่ยวภูเขากับมะลิเมื่อไหร่",
+      "paraphrase_group": "pg_absent_mountain",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น โอลิเวอร์ไม่เคยไปเที่ยวภูเขากับมะลิในบันทึก",
+      "target_answer": "ผมจำไม่ได้ว่าเคยมีเหตุการณ์นี้เกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคยไป"
+      ]
+    }
+  ]
+}

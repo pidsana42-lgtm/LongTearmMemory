@@ -1,0 +1,1189 @@
+{
+  "meta": {
+    "life_id": "life_00134",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 21134,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เบจิต้า",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักธรรมชาติ",
+      "ใจเย็น",
+      "ชอบสะสมกล้องฟิล์ม"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณแม่",
+        "relation": "มารดา",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "เบจิต้าแต่งงานกับมะลิ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เบจิต้าย้ายมาอยู่บ้านหลังใหม่กับมะลิ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านลาดพร้าว",
+        "what": "ย้ายเข้าบ้านหลังใหม่",
+        "objects": [
+          "บ้าน"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "อาศัยอยู่ที่",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "เบจิต้าชอบดื่มกาแฟลาเต้ไม่หวาน",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟลาเต้ไม่หวาน",
+        "objects": [
+          "กาแฟลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟลาเต้ไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ต้นชวนเบจิต้าไปถ่ายภาพที่สวนสาธารณะ",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ไปเดินถ่ายภาพนกและธรรมชาติกับเพื่อน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ทำกิจกรรมร่วมกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "เบจิต้าเปลี่ยนมาชอบดื่มอเมริกาโน่เย็นแทนลาเต้",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟเดิม",
+        "what": "เปลี่ยนรสชาติกาแฟที่ชอบ",
+        "objects": [
+          "อเมริกาโน่เย็น"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ชอบดื่ม",
+        "object": "อเมริกาโน่เย็น"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "เบจิต้าและมะลิฉลองวันครบรอบหนึ่งเดือนที่แต่งงาน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ทานอาหารค่ำด้วยกัน",
+        "objects": [
+          "อาหารอิตาเลียน"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันพิเศษ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "เบจิต้าซื้อกล้องฟิล์มรุ่นโบราณมาสะสมเพิ่ม",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้องมือสอง",
+        "what": "ซื้อกล้องฟิล์มสะสม",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "สะสม",
+        "object": "กล้องฟิล์ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "คุณแม่โทรศัพท์มาหาและแนะนำสูตรอาหารไทย",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านลาดพร้าว",
+        "what": "คุยโทรศัพท์เรื่องสูตรอาหารกับคุณแม่",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "คุณแม่",
+        "relation": "แนะนำให้แก่",
+        "object": "เบจิต้า"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "เบจิต้าไปเยี่ยมคุณแม่ที่บ้านเกิด",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "จังหวัดนนทบุรี",
+        "what": "เดินทางไปเยี่ยมคุณแม่พร้อมมะลิ",
+        "objects": [
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ไปเยี่ยม",
+        "object": "คุณแม่"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "เบจิต้าทำกระเป๋ากล้องหายระหว่างเดินทาง",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ลืมกระเป๋ากล้องไว้บนที่นั่ง",
+        "objects": [
+          "กระเป๋ากล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ทำหาย",
+        "object": "กระเป๋ากล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "ความซุ่มซ่าม"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.5,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "เบจิต้าได้รับกระเป๋ากล้องคืนจากเจ้าหน้าที่สถานี",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ไปรับกระเป๋ากล้องที่สูญหายคืน",
+        "objects": [
+          "กระเป๋ากล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "ได้รับคืน",
+        "object": "กระเป๋ากล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "โชคดี"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เบจิต้าเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในบ้าน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านลาดพร้าว",
+        "what": "ซื้อต้นไม้มาปลูกแต่งบ้าน",
+        "objects": [
+          "ต้นไม้ฟอกอากาศ"
+        ]
+      },
+      "triple": {
+        "subject": "เบจิต้า",
+        "relation": "สนใจ",
+        "object": "การปลูกต้นไม้"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "บ้าน"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ผมดีใจจริงๆ ที่เราแต่งงานกันและได้ย้ายมาอยู่บ้านหลังใหม่ด้วยกันแบบนี้ครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ฉันก็ดีใจเหมือนกันค่ะเบจิต้า บ้านของเราน่าอยู่มากเลยเนอะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมมีความสุขมากที่ได้เริ่มต้นชีวิตคู่ที่นี่กับคุณครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "งั้นเรามาช่วยกันจัดบ้านกันเถอะค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 7,
+      "start_time": "08:00",
+      "end_time": "08:10",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ เช้านี้ไปหาอะไรดื่มกันไหม ผมชอบลาเต้ไม่หวานครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ได้เลยเบจิต้า แต่ช่วงนี้เห็นนายดูชอบกาแฟเป็นพิเศษนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ มันช่วยให้ผมสดชื่นดีครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "โอเค ไปร้านเจ้าประจำกันเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 14,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เบจิต้า วันก่อนที่ไปถ่ายรูปที่สวนสาธารณะสนุกมากเลยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนุกมากครับต้น ขอบคุณที่ชวนไปนะครับ ภาพสวยถูกใจผมมากเลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้ว่างๆ เราไปหาที่ถ่ายรูปใหม่ๆ กันอีกนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมชอบการถ่ายภาพมากครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 288.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ สุขสันต์วันครบรอบหนึ่งเดือนที่เราแต่งงานกันนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะเบจิต้า เร็วมากเลยนะคะเผลอแป๊บเดียวเดือนนึงแล้ว",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมมีความสุขทุกวันที่ได้อยู่กับคุณครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ฉันก็เหมือนกันค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 35,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 216.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ผมเพิ่งได้กล้องฟิล์มรุ่นโบราณมาเพิ่มสะสมครับ สวยมากเลย",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โห น่าสนใจมากเลยเบจิต้า เอามาลองถ่ายดูหรือยัง",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ยังเลยครับ เดี๋ยวรอวันหยุดจะลองเอาไปถ่ายดูครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ถ้าได้รูปแล้วเอามาอวดกันบ้างนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 46,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ ขอบคุณมากเลยครับที่คอยแนะนำสูตรอาหารไทยให้ผมเสมอ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ไม่เป็นไรจ้ะเบจิต้า ไว้คราวหน้ามาเยี่ยมแม่ที่บ้านอีกนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ เมื่อวานที่ผมกับมะลิไปเยี่ยมคุณแม่ที่บ้านเกิด สนุกและอบอุ่นมากครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "แม่ก็ดีใจที่พวกเรามาหาจ้ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 56,
+      "start_time": "11:00",
+      "end_time": "11:15",
+      "gap_hours": 240.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ผมโล่งใจมากเลย ตอนที่ทำกระเป๋ากล้องหายระหว่างเดินทางผมตกใจแทบแย่",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โชคดีนะที่ตามคืนมาได้ แล้วไปได้คืนมายังไงล่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เจ้าหน้าที่สถานีเก็บไว้ให้ครับ ผมได้รับกระเป๋ากล้องคืนเรียบร้อยแล้วครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ดีใจด้วยนะ ต่อไปต้องระวังให้ดีกว่านี้นะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ช่วงนี้ผมสนใจเรื่องการปลูกต้นไม้ฟอกอากาศในบ้าน เรามาลองหามาปลูกกันไหมครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะเบจิต้า บ้านเราจะได้ดูสดชื่นขึ้นด้วย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ เดี๋ยววันหยุดเราไปเลือกซื้อต้นไม้กันนะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ตกลงค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 17,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "เบจิต้าแต่งงานกับใครในวันแรกที่ย้ายเข้าบ้านใหม่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 31.824,
+      "p_recall": 0.586145,
+      "recall_label": "forgotten",
+      "ground_truth": "เบจิต้าแต่งงานกับมะลิ",
+      "target_answer": "ผมจำไม่ได้ว่าเบจิต้าแต่งงานกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มะลิ",
+        "แต่งงานกับมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 30,
+      "target_events": [
+        "e0003",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เบจิต้าเปลี่ยนความชอบเรื่องเครื่องดื่มอย่างไรบ้าง",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 9.282,
+      "p_recall": 0.067652,
+      "recall_label": "forgotten",
+      "ground_truth": "จากเดิมที่ชอบดื่มกาแฟลาเต้ไม่หวาน เบจิต้าเปลี่ยนมาชอบดื่มอเมริกาโน่เย็นแทน",
+      "target_answer": "ไม่แน่ใจว่าเบจิต้าชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชอบอเมริกาโน่เย็น",
+        "เปลี่ยนจากลาเต้มาเป็นอเมริกาโน่เย็น"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 43,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครเป็นคนชวนเบจิต้าไปถ่ายภาพที่สวนสาธารณะ",
+      "paraphrase_group": "pg_e0004_who",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 17.34,
+      "p_recall": 0.167332,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเป็นคนชวนเบจิต้าไปถ่ายภาพที่สวนสาธารณะ",
+      "target_answer": "นึกไม่ออกว่าใครชวนไป",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 46,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "เบจิต้าฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมะลิเมื่อไหร่",
+      "paraphrase_group": "pg_e0006_when",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 24.684,
+      "p_recall": 0.427093,
+      "recall_label": "full",
+      "ground_truth": "เบจิต้าฉลองวันครบรอบแต่งงานหนึ่งเดือนในวันที่ 25",
+      "target_answer": "เบจิต้าฉลองวันครบรอบแต่งงานหนึ่งเดือนในวันที่ 25",
+      "kept_details": [
+        "ฉลอง",
+        "ครบรอบ",
+        "แต่งงาน"
+      ],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "วันที่ 25 ของเดือนแรก"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "เบจิต้าไปเยี่ยมคุณแม่ที่บ้านเกิดหลังจากโทรศัพท์คุยเรื่องอะไร",
+      "paraphrase_group": "pg_e0008_0009_multi",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 13.77,
+      "p_recall": 0.312877,
+      "recall_label": "partial",
+      "ground_truth": "เบจิต้าไปเยี่ยมคุณแม่หลังจากที่คุณแม่โทรมาแนะนำสูตรอาหารไทย",
+      "target_answer": "หลังจากคุณแม่โทรมาเรื่องสูตรอาหาร",
+      "kept_details": [
+        "เยี่ยมคุณแม่",
+        "บ้านเกิด"
+      ],
+      "acceptable_answers": [
+        "สูตรอาหารไทย",
+        "แนะนำสูตรอาหารไทย"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "ใครเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในบ้านพร้อมกับเบจิต้า",
+      "paraphrase_group": "pg_e0012_who",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 11.424,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "มะลิเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในบ้านพร้อมกับเบจิต้า",
+      "target_answer": "มะลิเริ่มสนใจการปลูกต้นไม้ฟอกอากาศในบ้านพร้อมกับเบจิต้า",
+      "kept_details": [
+        "ปลูกต้นไม้",
+        "ฟอกอากาศ"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "ภรรยาของเบจิต้า"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เบจิต้าเคยไปเที่ยวทะเลกับเพื่อนเมื่อไหร่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เบจิต้าไม่เคยไปเที่ยวทะเลตามข้อมูลที่มี",
+      "target_answer": "ไม่แน่ใจเหมือนกัน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีข้อมูลเรื่องนี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "single_fact",
+      "question": "เบจิต้าซื้ออะไรมาสะสมเพิ่มในวันที่ 32",
+      "paraphrase_group": "pg_e0007_what",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 18.36,
+      "p_recall": 0.256236,
+      "recall_label": "partial",
+      "ground_truth": "เบจิต้าซื้อกล้องฟิล์มรุ่นโบราณมาสะสม",
+      "target_answer": "กล้องฟิล์ม",
+      "kept_details": [
+        "เบจิต้า",
+        "วันที่ 32"
+      ],
+      "acceptable_answers": [
+        "กล้องฟิล์ม",
+        "กล้องฟิล์มรุ่นโบราณ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0010",
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "เบจิต้าได้กระเป๋ากล้องที่ทำหายคืนมาจากที่ไหน",
+      "paraphrase_group": "pg_e0011_where",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 24.225,
+      "p_recall": 0.689687,
+      "recall_label": "forgotten",
+      "ground_truth": "เบจิต้าได้รับกระเป๋ากล้องคืนจากเจ้าหน้าที่สถานี",
+      "target_answer": "ไม่รู้ว่าได้คืนจากใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เจ้าหน้าที่สถานี",
+        "สถานี"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s003",
+      "day": 18,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เบจิต้าย้ายมาอยู่บ้านหลังใหม่กับใคร",
+      "paraphrase_group": "pg_e0002_who",
+      "gap_days": 18.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 18.0,
+      "stability": 23.562,
+      "p_recall": 0.465827,
+      "recall_label": "forgotten",
+      "ground_truth": "เบจิต้าย้ายมาอยู่บ้านหลังใหม่กับมะลิ",
+      "target_answer": "จำไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มะลิ",
+        "กับมะลิ"
+      ]
+    }
+  ]
+}

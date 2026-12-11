@@ -1,0 +1,50 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "qwen/qwen3-next-80b-a3b-instruct"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+  "startTime": "2026-12-02T14:42:06.413972Z",
+  "endTime": "2026-12-02T14:42:06.870513Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-867215a0",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1a6682fb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e40\u0e2a\u0e35\u0e22\u0e27\u0e1f\u0e31\u0e19\u0e01\u0e23\u0e32\u0e21\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e17\u0e38\u0e01\u0e17\u0e35\u0e40\u0e27\u0e25\u0e32\u0e14\u0e37\u0e48\u0e21\u0e01\u0e32\u0e41\u0e1f\u0e40\u0e22\u0e47\u0e19\u0e40\u0e25\u0e22 \u0e19\u0e48\u0e32\u0e23\u0e33\u0e04\u0e32\u0e0d\u0e0a\u0e30\u0e21\u0e31\u0e14\n- \u0e40\u0e25\u0e22\u0e42\u0e17\u0e23\u0e44\u0e1b\u0e08\u0e2d\u0e07\u0e04\u0e34\u0e27\u0e17\u0e33\u0e1f\u0e31\u0e19\u0e44\u0e27\u0e49\u0e41\u0e25\u0e49\u0e27 \u0e44\u0e14\u0e49\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 18 \u0e40\u0e21\u0e29\u0e32\u0e22\u0e19 \u0e01\u0e31\u0e1a \u0e2b\u0e21\u0e2d\u0e1b\u0e23\u0e34\u0e21 \u0e04\u0e19\u0e40\u0e14\u0e34\u0e21\u0e17\u0e35\u0e48\u0e40\u0e04\u0e22\u0e02\u0e39\u0e14\u0e2b\u0e34\u0e19\u0e1b\u0e39\u0e19\u0e43\u0e2b\u0e49\n- \u0e40\u0e08\u0e49\u0e32\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e04\u0e23\u0e48\u0e32\u0e27\u0e46 \u0e27\u0e48\u0e32\u0e02\u0e39\u0e14\u0e2b\u0e34\u0e19\u0e1b\u0e39\u0e19\u0e01\u0e31\u0e1a\u0e2d\u0e38\u0e14\u0e1f\u0e31\u0e19\u0e19\u0e48\u0e32\u0e08\u0e30\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 2,800 \u0e1a\u0e32\u0e17 \u0e41\u0e2d\u0e1a\u0e41\u0e1e\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e19\u0e30\u0e41\u0e15\u0e48\u0e01\u0e47\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e33\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e21\u0e35\u0e19\u0e31\u0e14\u0e2b\u0e21\u0e2d\u0e1f\u0e31\u0e19\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            }
+          ],
+          "id": "q-1a6682fb-req-1"
+        }
+      ],
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "booleanResult": false
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #83",
+  "errorMessage": "Traceback (most recent call last):\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/tasks.py\", line 174, in run\n    run.result = self.func(*args, **kwargs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/phonsirithabunsri/LongTearmMemory/ops/kbench/pmb_task.py\", line 27, in pmb\n    a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n        ^^^^^^^^^^^^^^^^^^\n  File \"/Users/phonsirithabunsri/LongTearmMemory/ops/kbench/pmb_task.py\", line 25, in ask\n    return llm.prompt(SYS.format(msgs=msgs, q=q))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 237, in prompt\n    response = self.respond(schema=schema, **kwargs, **extra)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/chats.py\", line 124, in wrapper\n    result = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 304, in respond\n    invoke_response = self.invoke(\n                      ^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 147, in invoke\n    return self._call_api(raw_messages, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 198, in _call_api\n    response = method(\n               ^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_utils/_utils.py\", line 286, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 1192, in create\n    return self._post(\n           ^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1259, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1047, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.NotFoundError: Error code: 404 - {'code': '', 'message': 'The requested model \"qwen/qwen3-next-80b-a3b-instruct\" was not found.', 'param': '', 'type': 'not_found_error'}\n"
+}

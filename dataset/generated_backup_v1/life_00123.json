@@ -1,0 +1,1114 @@
+{
+  "meta": {
+    "life_id": "life_00123",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1123,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "วายุ",
+    "age": 30,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพและเป็นกันเอง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "ธิดา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอาศัยอยู่ร่วมกับภรรยาที่บ้านใหม่ในกรุงเทพฯ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายเข้าบ้านใหม่",
+        "objects": [
+          "บ้าน",
+          "กล่องใส่ของ"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "อาศัยอยู่กับ",
+        "object": "ธิดา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วเข้มยามบ่ายทุกวัน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มกาแฟคั่วเข้ม",
+        "objects": [
+          "กาแฟ",
+          "แก้วกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "เครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 30,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปซื้อเมล็ดกาแฟชนิดใหม่กับวิชัยที่ร้านกาแฟย่านอารีย์",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "ซื้อเมล็ดกาแฟ",
+        "objects": [
+          "เมล็ดกาแฟ",
+          "เงิน"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ซื้อของร่วมกับ",
+        "object": "วิชัย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กาแฟ",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "ฉลองครบรอบวันแต่งงานปีที่สามกับธิดาที่ร้านอาหารริมน้ำ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานอาหารฉลองวันแต่งงาน",
+        "objects": [
+          "อาหาร",
+          "แหวน"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "รัก",
+        "object": "ธิดา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันครบรอบ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "เปลี่ยนมาทำงานแบบอิสระเต็มตัวที่ห้องทำงานที่บ้าน",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทำงานอิสระ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ทำงานเป็น",
+        "object": "นักออกแบบอิสระ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มั่นใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 28,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มชาเขียวมัทฉะแทนกาแฟคั่วเข้มในยามบ่าย",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มชาเขียว",
+        "objects": [
+          "ผงชาเขียว",
+          "แก้วชา"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "เครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 35,
+      "kind": "episode",
+      "summary": "วิชัยแวะมาเยี่ยมที่บ้านพร้อมนำต้นไม้ฟอกอากาศมาให้เป็นของขวัญ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับมอบต้นไม้",
+        "objects": [
+          "ต้นไม้",
+          "กระถาง"
+        ]
+      },
+      "triple": {
+        "subject": "วิชัย",
+        "relation": "มอบให้",
+        "object": "ต้นไม้"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "ของขวัญ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 42,
+      "kind": "relationship",
+      "summary": "พูดคุยและวางแผนอนาคตร่วมกันกับธิดาเรื่องการซื้อรถยนต์คันใหม่",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "วางแผนซื้อรถ",
+        "objects": [
+          "โบรชัวร์รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์และธิดา",
+        "relation": "วางแผน",
+        "object": "ซื้อรถยนต์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การเงิน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความหวัง",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "episode",
+      "summary": "เกิดเหตุน้ำรั่วซึมในห้องครัว ต้องรีบติดต่อช่างมาซ่อมแซมอย่างเร่งด่วน",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องครัว",
+        "what": "ซ่อมท่อน้ำ",
+        "objects": [
+          "ประแจ",
+          "ท่อน้ำ"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "แก้ไขปัญหา",
+        "object": "ท่อน้ำรั่ว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ซ่อมแซมบ้าน",
+        "เหตุฉุกเฉิน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.4,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 53,
+      "kind": "fact",
+      "summary": "เสร็จสิ้นโครงการออกแบบโลโก้ครั้งใหญ่ให้กับลูกค้าต่างประเทศ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "ส่งงานออกแบบ",
+        "objects": [
+          "ไฟล์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ทำงานสำเร็จ",
+        "object": "โปรเจกต์โลโก้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 57,
+      "kind": "episode",
+      "summary": "ทานมื้อค่ำฉลองความสำเร็จกับธิดาที่ร้านอาหารญี่ปุ่นใกล้บ้าน",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ทานอาหารญี่ปุ่น",
+        "objects": [
+          "ซูชิ",
+          "ตะเกียบ"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์และธิดา",
+        "relation": "เฉลิมฉลอง",
+        "object": "มื้อค่ำ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "อาหาร",
+        "การฉลอง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มมีงานอดิเรกใหม่คือการอ่านหนังสือนิยายแนวสืบสวนก่อนนอนทุกคืน",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "อ่านหนังสือ",
+        "objects": [
+          "หนังสือ",
+          "โคมไฟ"
+        ]
+      },
+      "triple": {
+        "subject": "กรวิชญ์",
+        "relation": "ชอบอ่าน",
+        "object": "นิยายสืบสวน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การอ่าน"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธิดาจ๋า บ้านใหม่เราที่กรุงเทพฯ นี่บรรยากาศดีจริงๆ เลยนะ ผมมีความสุขมากเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะคุณกรวิชญ์ อยู่แล้วรู้สึกสบายใจดีจัง เดี๋ยวบ่ายนี้ฉันชงกาแฟคั่วเข้มให้ดื่มนะคะ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีเลยครับคุณ ขอบคุณมากนะ ผมชอบดื่มกาแฟคั่วเข้มยามบ่ายทุกวันอยู่แล้ว",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "15:30",
+      "end_time": "15:45",
+      "gap_hours": 97.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กรวิชญ์ เมื่อวานที่เราไปร้านกาแฟย่านอารีย์ด้วยกัน เมล็ดกาแฟชนิดใหม่ที่ซื้อมา ถูกใจไหมเพื่อน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ถูกใจมากเลยวิชัย กลิ่นหอมละมุนดีจริงๆ ขอบคุณมากนะที่พาไปวันนั้น",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 163.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธิดาครับ ครบรอบวันแต่งงานปีที่สามของเราที่ร้านอาหารริมน้ำเมื่อวานนี้ น่าประทับใจจังเนอะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะคุณ อาหารอร่อยแล้วก็บรรยากาศโรแมนติกมากๆ เลย ดีใจที่เราได้ฉลองด้วยกันนะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 216.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณกรวิชญ์คะ ตั้งแต่เปลี่ยนมาทำงานแบบอิสระเต็มตัวที่ห้องทำงานที่บ้าน เป็นยังไงบ้างคะ สะดวกขึ้นไหม",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สะดวกมากเลยครับธิดา ไม่ต้องเดินทาง ประหยัดเวลาไปได้เยอะเลย มีสมาธิทำงานดีด้วยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 30,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 197.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธิดาครับ ช่วงนี้ผมเปลี่ยนใจมาชอบดื่มชาเขียวมัทฉะแทนกาแฟคั่วเข้มในยามบ่ายแล้วล่ะ",
+          "refs": [
+            "e0006",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว แปลกจังค่ะ ปกติเห็นดื่มกาแฟทุกวัน เดี๋ยวพรุ่งนี้ฉันจัดชาเขียวมัทฉะหอมๆ มาให้ลองนะคะ",
+          "refs": [
+            "e0006",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 36,
+      "start_time": "13:30",
+      "end_time": "13:50",
+      "gap_hours": 141.1,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กรวิชญ์ ต้นไม้ฟอกอากาศที่เอามาให้เมื่อวาน จัดวางเข้ามุมห้องทำงานเรียบร้อยดีไหมเพื่อน",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยดีมากเลยวิชัย ขอบใจมากๆ นะ ช่วยให้ห้องทำงานดูสดชื่นขึ้นเยอะเลย",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 45,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 210.1,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธิดาเรื่องที่เราคุยและวางแผนอนาคตร่วมกันเกี่ยวกับการซื้อรถยนต์คันใหม่เมื่อไม่กี่วันก่อน ผมลองคิดดูแล้ว ดีเหมือนกันนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะคุณ มีรถยนต์คันใหม่น่าจะสะดวกเวลาเดินทางไปไหนมาไหนด้วยกันเยอะเลยค่ะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 59,
+      "start_time": "18:30",
+      "end_time": "19:00",
+      "gap_hours": 334.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณกรวิชญ์คะ โครงการออกแบบโลโก้ครั้งใหญ่ให้กับลูกค้าต่างประเทศที่เพิ่งเสร็จสิ้นไปเมื่อไม่กี่วันก่อน ผลงานออกมาดีเยี่ยมเลยนะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับธิดา เหนื่อยเอาการเหมือนกันนะ แต่พอนึกถึงมื้อค่ำฉลองความสำเร็จที่เราไปทานด้วยกันที่ร้านอาหารญี่ปุ่นใกล้บ้านแล้วชื่นใจจริงๆ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ สมควรแก่การฉลองแล้วล่ะ ว่าแต่ช่วงนี้เห็นอ่านหนังสือนิยายแนวสืบสวนก่อนนอนทุกคืน สนุกมากเหรอคะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "สนุกมากเลยครับ กลายเป็นงานอดิเรกใหม่ก่อนนอนไปซะแล้ว อ่านเพลินจนวางไม่ลงเลยล่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 20,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ในช่วงเริ่มต้น ฉันและภรรยาได้ย้ายไปอาศัยอยู่ที่บ้านใหม่ในจังหวัดใด",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 20.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 20.0,
+      "stability": 19.278,
+      "p_recall": 0.354356,
+      "recall_label": "full",
+      "ground_truth": "กรุงเทพฯ",
+      "target_answer": "กรุงเทพฯ",
+      "kept_details": [
+        "บ้านใหม่",
+        "กรุงเทพฯ"
+      ],
+      "acceptable_answers": [
+        "กรุงเทพมหานคร",
+        "กรุงเทพฯ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 40,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันไปซื้อเมล็ดกาแฟชนิดใหม่กับใครที่ร้านกาแฟย่านอารีย์",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 17.34,
+      "p_recall": 0.132861,
+      "recall_label": "forgotten",
+      "ground_truth": "วิชัย",
+      "target_answer": "จำไม่ได้ว่าไปกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิชัย",
+        "คุณวิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "การฉลองครบรอบวันแต่งงานปีที่สามกับธิดาจัดขึ้นในวันที่เท่าไรนับจากวันแรก",
+      "paraphrase_group": "pg_e0004_when",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 26.928,
+      "p_recall": 0.272597,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 12",
+      "target_answer": "วันที่ 12",
+      "kept_details": [
+        "ครบรอบแต่งงานสามปี",
+        "ร้านอาหารริมน้ำ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่ 12 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มโปรดในยามบ่ายที่ฉันเปลี่ยนใจมาชอบคืออะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 56.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 26.0,
+      "stability": 16.7076,
+      "p_recall": 0.210941,
+      "recall_label": "partial",
+      "ground_truth": "ชาเขียวมัทฉะ",
+      "target_answer": "เครื่องดื่มชา",
+      "kept_details": [
+        "เครื่องดื่มยามบ่าย",
+        "เปลี่ยนใจ"
+      ],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "มัทฉะ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0007",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่วิชัยนำต้นไม้ฟอกอากาศมาให้เป็นของขวัญที่บ้านแล้ว เหตุการณ์ถัดมาที่ได้พูดคุยและวางแผนกับธิดาคือเรื่องอะไร",
+      "paraphrase_group": "pg_e0007_e0008_multihop",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 18.36,
+      "p_recall": 0.54929,
+      "recall_label": "full",
+      "ground_truth": "การซื้อรถยนต์คันใหม่",
+      "target_answer": "การซื้อรถยนต์คันใหม่",
+      "kept_details": [
+        "วิชัยนำต้นไม้มาให้",
+        "พูดคุยกับธิดา"
+      ],
+      "acceptable_answers": [
+        "เรื่องการซื้อรถยนต์คันใหม่",
+        "การซื้อรถคันใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0004",
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "ธิดาคือใครและมีความเกี่ยวข้องกับเหตุการณ์สำคัญใดบ้างในชีวิตช่วงที่ผ่านมา",
+      "paraphrase_group": "pg_p01_person",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 26.928,
+      "p_recall": 0.168212,
+      "recall_label": "full",
+      "ground_truth": "ธิดาคือภรรยาที่ร่วมฉลองครบรอบแต่งงานปีที่สามและร่วมทานมื้อค่ำฉลองความสำเร็จด้วยกัน",
+      "target_answer": "ธิดาคือภรรยาที่ร่วมฉลองครบรอบแต่งงานปีที่สามและร่วมทานมื้อค่ำฉลองความสำเร็จด้วยกัน",
+      "kept_details": [
+        "ธิดา",
+        "ภรรยา"
+      ],
+      "acceptable_answers": [
+        "ธิดาคือภรรยา",
+        "ภรรยาที่ร่วมฉลองครบรอบแต่งงานและทานมื้อค่ำด้วยกัน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยเดินทางไปท่องเที่ยวต่างประเทศกับวิชัยในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์",
+      "target_answer": "จำไม่ได้ว่าเคยไปเที่ยวไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้ในความทรงจำ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดเหตุการณ์ขัดข้องอะไรขึ้นในห้องครัวที่ต้องรีบติดต่อช่างมาซ่อมแซม",
+      "paraphrase_group": "pg_e0009_detail",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 25.194,
+      "p_recall": 0.788083,
+      "recall_label": "full",
+      "ground_truth": "น้ำรั่วซึมในห้องครัว",
+      "target_answer": "น้ำรั่วซึมในห้องครัว",
+      "kept_details": [
+        "ห้องครัว",
+        "ติดต่อช่าง"
+      ],
+      "acceptable_answers": [
+        "น้ำรั่วซึม",
+        "น้ำรั่วซึมในห้องครัว"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "งานอดิเรกใหม่ก่อนนอนที่ฉันเริ่มทำทุกคืนคืออะไร",
+      "paraphrase_group": "pg_e0012_hobby",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 9.996,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "อ่านหนังสือนิยายแนวสืบสวน",
+      "target_answer": "อ่านหนังสือนิยายแนวสืบสวน",
+      "kept_details": [
+        "ก่อนนอนทุกคืน",
+        "งานอดิเรกใหม่"
+      ],
+      "acceptable_answers": [
+        "การอ่านหนังสือนิยายแนวสืบสวน",
+        "อ่านนิยายสืบสวน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0005",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่เปลี่ยนมาทำงานแบบอิสระเต็มตัวที่บ้าน งานชิ้นใหญ่ชิ้นแรกที่เสร็จสิ้นลงคือโครงการอะไรและให้กับใคร",
+      "paraphrase_group": "pg_e0005_e0010_multihop",
+      "gap_days": 40.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 40.0,
+      "stability": 18.36,
+      "p_recall": 0.113194,
+      "recall_label": "forgotten",
+      "ground_truth": "โครงการออกแบบโลโก้ครั้งใหญ่ให้กับลูกค้าต่างประเทศ",
+      "target_answer": "จำรายละเอียดงานที่ทำเสร็จไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "โครงการออกแบบโลโก้ให้กับลูกค้าต่างประเทศ",
+        "ออกแบบโลโก้ให้ลูกค้าต่างประเทศ"
+      ]
+    }
+  ]
+}

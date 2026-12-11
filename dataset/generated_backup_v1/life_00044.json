@@ -1,0 +1,1099 @@
+{
+  "meta": {
+    "life_id": "life_00044",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1044,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ต้า",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักอิสระ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ภาษาไทยที่เป็นทางการน้อยและดูเป็นธรรมชาติ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มาลี",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "จดทะเบียนสมรสกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "จดทะเบียนสมรส",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 42,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาทำงานที่บริษัทกราฟิกในกรุงเทพฯ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เริ่มงานใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาชีพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 6,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำในตอนเช้า",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ดื่มกาแฟดำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "ไปทานมื้อเย็นกับวิชัยที่ร้านอาหารญี่ปุ่น",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ทานมื้อเย็น",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สังคม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "วิชัยลาออกจากงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "วิชัยลาออก",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "อาชีพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ซื้อกล้องถ่ายรูปใหม่เพื่อใช้ทำงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ซื้อกล้อง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 35,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนจากกาแฟดำมาเป็นชาเขียว",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ดื่มชาเขียว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ทำโปรเจกต์งานออกแบบกราฟิกชิ้นใหญ่เสร็จ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ปิดโปรเจกต์",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ไปเที่ยวทะเลกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เที่ยวทะเล",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "เริ่มเรียนภาษาญี่ปุ่นเพื่อพัฒนาตัวเอง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เรียนภาษา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ทักษะ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ได้รับคำชมจากหัวหน้าเรื่องงานออกแบบ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ได้รับคำชม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มชอบการตื่นเช้ามาวาดรูปก่อนเริ่มงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "กิจวัตรใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ วันนี้งานที่บริษัทกราฟิกสนุกดีนะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะจ๊ะ ตั้งแต่เราจดทะเบียนสมรสกันมา งานคุณดูราบรื่นขึ้นเยอะเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นั่นสิครับ รู้สึกชีวิตลงตัวขึ้นมากเลยที่ได้มาทำงานที่นี่",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "งั้นเย็นนี้เราฉลองความสำเร็จเล็กๆ น้อยๆ กันดีไหมคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ช่วงนี้ผมชอบดื่มกาแฟดำตอนเช้ามากเลย รู้สึกสดชื่นดี",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีแล้วล่ะจ้ะ จะได้ตื่นตัวทำงานที่บริษัทได้เต็มที่",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ กาแฟดำแก้วนี้ทำให้เช้าที่สดใสขึ้นเยอะเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิชัย มื้อเย็นที่ร้านอาหารญี่ปุ่นวันก่อนอร่อยมากเลยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "นั่นสิครับ นานๆ ทีได้ออกไปทานข้าวนอกบ้านแบบนั้นก็ดีเหมือนกันนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้รอบหน้าเราไปหาอะไรอร่อยๆ ทานกันอีกนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 18,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิชัย ผมเพิ่งทราบข่าวว่าคุณลาออกจากงานแล้ว เป็นไงบ้างครับตอนนี้",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ก็กำลังวางแผนชีวิตใหม่อยู่ครับ ขอบคุณที่เป็นห่วงนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไม่ว่าอย่างไรก็ขอให้โชคดีกับทางเดินใหม่นะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ผมซื้อกล้องใหม่มาใช้ทำงานแล้วนะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ แล้วเรื่องกาแฟดำล่ะ ยังดื่มอยู่ไหม",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ช่วงนี้เปลี่ยนมาดื่มชาเขียวแทนแล้วครับ สดชื่นไปอีกแบบ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ถ้าคุณชอบแบบไหนก็เอาที่สบายใจเลยจ้ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "17:00",
+      "end_time": "17:30",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลี ในที่สุดผมก็ทำโปรเจกต์งานออกแบบกราฟิกเสร็จแล้วนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะ เห็นคุณเหนื่อยกับงานมานาน",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้กล้องตัวใหม่ช่วยงานไว้เยอะเลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "งั้นเราไปฉลองกันหน่อยไหม",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 42,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ทริปทะเลกับมาลีสนุกมากเลยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่จ้ะ ตั้งแต่จดทะเบียนสมรสกันมา เราไม่ค่อยได้ไปเที่ยวกันเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "สัญญาเลยว่าจะหาเวลาพาไปเที่ยวอีกนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "21:00",
+      "end_time": "21:40",
+      "gap_hours": 384.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มาลีครับ ผมเรียนภาษาญี่ปุ่นมาสักพักแล้วนะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจัง แล้วเรื่องงานล่ะ เป็นไงบ้าง",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "หัวหน้าเพิ่งชมเรื่องงานออกแบบเมื่อวันก่อนด้วยนะ แถมผมยังเริ่มตื่นมาวาดรูปตอนเช้าด้วย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เก่งมากเลยจ้ะ เป็นคนขยันจริงๆ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "self",
+          "text": "ขอบคุณนะที่คอยเป็นกำลังใจให้เสมอ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "ฉันได้จดทะเบียนสมรสกับใคร",
+      "paraphrase_group": "pg_e0001_person",
+      "gap_days": 54.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 57.2832,
+      "p_recall": 0.811001,
+      "recall_label": "full",
+      "ground_truth": "จดทะเบียนสมรสกับมาลี",
+      "target_answer": "จดทะเบียนสมรสกับมาลี",
+      "kept_details": [
+        "จดทะเบียนสมรส"
+      ],
+      "acceptable_answers": [
+        "มาลี",
+        "จดทะเบียนสมรสกับมาลี"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนเช้าฉันชอบดื่มเครื่องดื่มอะไรเป็นประจำในตอนแรก",
+      "paraphrase_group": "pg_e0003_drink",
+      "gap_days": 31.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 14.1372,
+      "p_recall": 0.492947,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟดำในตอนเช้า",
+      "target_answer": "ฉันจำไม่ได้ว่าตอนเช้าชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 41,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันไปทานมื้อเย็นกับใครที่ร้านอาหารญี่ปุ่น",
+      "paraphrase_group": "pg_e0004_dinner",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 13.77,
+      "p_recall": 0.105265,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปทานมื้อเย็นกับวิชัยที่ร้านอาหารญี่ปุ่น",
+      "target_answer": "ฉันจำไม่ได้ว่าไปทานอาหารญี่ปุ่นกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิชัย",
+        "ไปกับวิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 30,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มยามเช้าที่ฉันเปลี่ยนมาชอบดื่มคืออะไร",
+      "paraphrase_group": "pg_e0007_update",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 5.508,
+      "p_recall": 0.403423,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนจากกาแฟดำมาเป็นชาเขียว",
+      "target_answer": "ฉันจำไม่ได้ว่าเปลี่ยนไปชอบเครื่องดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "โปรเจกต์งานออกแบบกราฟิกชิ้นใหญ่ทำเสร็จประมาณวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0008_date",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 28.152,
+      "p_recall": 0.411463,
+      "recall_label": "full",
+      "ground_truth": "ทำโปรเจกต์งานออกแบบกราฟิกชิ้นใหญ่เสร็จในวันที่ 30",
+      "target_answer": "ทำโปรเจกต์งานออกแบบกราฟิกชิ้นใหญ่เสร็จในวันที่ 30",
+      "kept_details": [
+        "งานออกแบบกราฟิกชิ้นใหญ่เสร็จ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "วันที่ 30 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 26,
+      "target_events": [
+        "e0004",
+        "e0005"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่ฉันไปทานมื้อเย็นกับวิชัยที่ร้านอาหารญี่ปุ่น ไม่นานนักวิชัยเกิดเหตุการณ์อะไรขึ้นกับงาน",
+      "paraphrase_group": "pg_e0004_e0005_hop",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 13.77,
+      "p_recall": 0.312877,
+      "recall_label": "forgotten",
+      "ground_truth": "วิชัยลาออกจากงานหลังจากนั้นไม่นาน",
+      "target_answer": "ฉันจำเหตุการณ์หลังจากนั้นไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิชัยลาออกจากงาน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันเดินทางไปเที่ยวทะเลกับใคร",
+      "paraphrase_group": "pg_e0009_trip",
+      "gap_days": 18.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 18.0,
+      "stability": 24.684,
+      "p_recall": 0.482286,
+      "recall_label": "partial",
+      "ground_truth": "ไปเที่ยวทะเลกับมาลี",
+      "target_answer": "น่าจะไปเที่ยวทะเลกับมาลีนะ",
+      "kept_details": [
+        "ไปเที่ยวทะเล"
+      ],
+      "acceptable_answers": [
+        "มาลี",
+        "ไปกับมาลี"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ภาษาต่างประเทศอะไรที่ฉันเริ่มเรียนเพื่อพัฒนาตัวเอง",
+      "paraphrase_group": "pg_e0010_language",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 17.34,
+      "p_recall": 0.841129,
+      "recall_label": "partial",
+      "ground_truth": "เริ่มเรียนภาษาญี่ปุ่น",
+      "target_answer": "คุ้นๆ ว่าเรียนภาษาญี่ปุ่น",
+      "kept_details": [
+        "เริ่มเรียนภาษา",
+        "พัฒนาตัวเอง"
+      ],
+      "acceptable_answers": [
+        "ภาษาญี่ปุ่น",
+        "ญี่ปุ่น"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "ใครเป็นผู้กล่าวคำชมเรื่องงานออกแบบให้กับฉัน",
+      "paraphrase_group": "pg_e0011_praise",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 17.442,
+      "p_recall": 0.795065,
+      "recall_label": "partial",
+      "ground_truth": "ได้รับคำชมจากหัวหน้า",
+      "target_answer": "น่าจะเป็นหัวหน้าที่ชมเรื่องงาน",
+      "kept_details": [
+        "ได้รับคำชมเรื่องงานออกแบบ"
+      ],
+      "acceptable_answers": [
+        "หัวหน้า",
+        "หัวหน้างาน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวประเทศญี่ปุ่นกับวิชัยมาแล้วใช่หรือไม่",
+      "paraphrase_group": "pg_absent_japan",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ ฉันไม่เคยไปเที่ยวประเทศญี่ปุ่นกับวิชัย",
+      "target_answer": "ฉันจำเรื่องนี้ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่เคยไปเที่ยวประเทศญี่ปุ่นกับวิชัย",
+        "ไม่เคย"
+      ]
+    }
+  ]
+}

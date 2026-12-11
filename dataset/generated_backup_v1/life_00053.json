@@ -1,0 +1,1147 @@
+{
+  "meta": {
+    "life_id": "life_00053",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1053,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ชาไทย",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "รักความสงบ",
+      "ตรงต่อเวลา"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่า ครับ ลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มีנה",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ลุงป้อม",
+        "relation": "เจ้าของร้านกาแฟ",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมีนาและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "แต่งงานกับ",
+        "object": "มีนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทดลองชงกาแฟดริปดื่มเองที่บ้าน",
+        "objects": [
+          "เครื่องชงกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "พบกับลุงป้อมเจ้าของร้านกาแฟย่านอารีย์",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "ไปนั่งถ่ายภาพและพูดคุยเรื่องเมล็ดกาแฟกับลุงป้อม",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "รู้จักกับ",
+        "object": "ลุงป้อม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การพบปะ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เป็นกันเอง",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "กล้องถ่ายรูปตัวโปรดเกิดอาการเสียที่เลนส์",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เลนส์หลักขัดข้องระหว่างถ่ายงาน",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "กล้องถ่ายรูป",
+        "relation": "มีสถานะ",
+        "object": "ชำรุด"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุบัติเหตุ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "ไปเที่ยวสวนสาธารณะกับมีนาเพื่อพักผ่อน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินเล่นถ่ายรูปดอกไม้และธรรมชาติ",
+        "objects": [
+          "กล้องสำรอง"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ไปเที่ยวกับ",
+        "object": "มีนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันหยุด",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนความชอบหันมาดื่มชามะนาวแทนกาแฟดำในช่วงเย็น",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "สั่งชามะนาวมาดื่มเพื่อลดอาการใจสั่น",
+        "objects": [
+          "แก้วชามะนาว"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ชอบดื่ม",
+        "object": "ชามะนาว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "ต้นเพื่อนสนิทชวนไปร่วมหุ้นทำธุรกิจร้านกาแฟ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "พูดคุยรายละเอียดโปรเจกต์เปิดร้านกาแฟ",
+        "objects": [
+          "แผนธุรกิจ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ชวนทำธุรกิจ",
+        "object": "ชาไทย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "อนาคต"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพรับปริญญาให้ลูกค้านอกสถานที่",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "มหาวิทยาลัยชื่อดัง",
+        "what": "รับงานถ่ายภาพนอกรอบ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ทำงาน",
+        "object": "ถ่ายภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เหนื่อยล้า",
+        "valence": 0.2,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมีนา",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทำอาหารทานกันเองสองต่อสอง",
+        "objects": [
+          "เค้ก",
+          "เทียน"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ฉลองกับ",
+        "object": "มีนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ตัดสินใจซื้อเลนส์กล้องตัวใหม่มาทดแทนตัวที่เสีย",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "จ่ายเงินซื้อเลนส์รุ่นใหม่ล่าสุด",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การใช้จ่าย",
+        "งานอดิเรก"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปเยี่ยมลุงป้อมที่ร้านกาแฟและนำเมล็ดกาแฟสูตรใหม่ไปฝาก",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "นำเมล็ดกาแฟมาแลกเปลี่ยนความรู้กัน",
+        "objects": [
+          "ถุงเมล็ดกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "เยี่ยมเยียน",
+        "object": "ลุงป้อม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "เพื่อนบ้าน",
+        "กาแฟ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "ปรึกษากับมีนาเรื่องการร่วมลงทุนทำธุรกิจกับต้น",
+      "time": "17:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "พูดคุยข้อดีข้อเสียของการเปิดร้านกาแฟร่วมกับเพื่อน",
+        "objects": [
+          "เอกสาร"
+        ]
+      },
+      "triple": {
+        "subject": "ชาไทย",
+        "relation": "ปรึกษา",
+        "object": "มีนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ธุรกิจ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "จริงจัง",
+        "valence": 0.5,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0007",
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ ตั้งแต่เราแต่งงานกันมา ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "หนูก็มีความสุขค่ะ ว่าแต่วันนี้คุณไปทานกาแฟมาหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ทานแล้วครับ ปกติผมชอบกาแฟดำไม่ใส่น้ำตาลอยู่แล้ว สบายใจดีครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 96.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงป้อม ผมดีใจมากที่ได้พบกับลุงที่ร้านกาแฟย่านอารีย์เมื่อวานนี้ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ยินดีเช่นกันครับชาไทย แวะมาคุยกันได้บ่อยๆ นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมชอบบรรยากาศร้านของลุงป้อมมากครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ แย่จังเลยครับกล้องตัวโปรดของผมเลนส์เสียแล้วครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เสียตอนไหนคะคุณ ไม่เป็นไรนะคะเดี๋ยวค่อยซ่อมค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่เป็นห่วงครับ ผมคงต้องหาทางจัดการครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "17:00",
+      "end_time": "17:45",
+      "gap_hours": 144.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วันนี้ที่ไปเดินสวนสาธารณะกับมีนามา ผมรู้สึกผ่อนคลายมากเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ อากาศดีมากเลย ไว้ไปพักผ่อนกันอีกนะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอนครับ ขอบคุณที่ไปด้วยกันนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ ช่วงนี้ผมเปลี่ยนมาดื่มชามะนาวแทนกาแฟดำตอนเย็นแล้วนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เปลี่ยนแนวบ้างก็ดีนะคะคุณสดชื่นดีค่ะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ผมว่ารสชาติมันเข้ากับช่วงเย็นดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 31,
+      "start_time": "14:00",
+      "end_time": "14:40",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ เรื่องที่ชวนผมร่วมหุ้นเปิดร้านกาแฟเมื่อวาน ผมขอกลับไปคิดก่อนนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ได้เลยชาไทย ไม่ต้องรีบนะ ลองพิจารณาดูก่อน",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับที่ไว้ใจผมให้ร่วมธุรกิจด้วยกัน",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 360.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ สุขสันต์วันครบรอบแต่งงานหนึ่งเดือนนะครับ ผมดีใจที่มีคุณอยู่ข้างๆ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะชาไทย หนูมีความสุขมากค่ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เราจะฉลองกันให้เต็มที่เลยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "10:00",
+      "end_time": "10:45",
+      "gap_hours": 336.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0007"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ ผมอยากปรึกษาเรื่องที่ต้นชวนไปลงทุนทำร้านกาแฟครับ",
+          "refs": [
+            "e0007",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ได้เลยค่ะคุณ ลองเล่ารายละเอียดให้ฟังหน่อยนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมอยากได้ความเห็นของคุณครับว่าควรตัดสินใจอย่างไรดี",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันแต่งงานกับใครในวันเริ่มต้นชีวิตคู่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 51.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 51.0,
+      "stability": 29.376,
+      "p_recall": 0.176204,
+      "recall_label": "partial",
+      "ground_truth": "แต่งงานกับมีนาและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "target_answer": "น่าจะแต่งงานกับมีนา",
+      "kept_details": [
+        "แต่งงาน",
+        "มีนา"
+      ],
+      "acceptable_answers": [
+        "มีนา",
+        "แต่งงานกับมีนา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 45,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดเดิมที่ฉันชอบดื่มคืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 45.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 45.0,
+      "stability": 9.282,
+      "p_recall": 0.007843,
+      "recall_label": "forgotten",
+      "ground_truth": "ชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าชอบดื่มอะไรเป็นพิเศษ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 49,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "person",
+      "question": "ลุงป้อมเป็นเจ้าของร้านอะไรและอยู่ที่ไหน",
+      "paraphrase_group": "pg_e0003_person",
+      "gap_days": 44.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 44.0,
+      "stability": 13.77,
+      "p_recall": 0.040952,
+      "recall_label": "forgotten",
+      "ground_truth": "ลุงป้อมเป็นเจ้าของร้านกาแฟย่านอารีย์",
+      "target_answer": "ฉันจำรายละเอียดเกี่ยวกับลุงป้อมไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ร้านกาแฟย่านอารีย์",
+        "ร้านกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 37,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "อุปกรณ์ถ่ายรูปชิ้นไหนที่เกิดอาการเสีย",
+      "paraphrase_group": "pg_e0004_camera",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 21.318,
+      "p_recall": 0.309525,
+      "recall_label": "forgotten",
+      "ground_truth": "กล้องถ่ายรูปตัวโปรดเกิดอาการเสียที่เลนส์",
+      "target_answer": "ฉันลืมไปแล้วว่าอุปกรณ์ตัวไหนเสีย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เลนส์กล้อง",
+        "กล้องถ่ายรูปตัวโปรด"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มที่ฉันเปลี่ยนมาชอบดื่มในช่วงเย็นแทนกาแฟดำคืออะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 12.24,
+      "p_recall": 0.15273,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนความชอบหันมาดื่มชามะนาวแทนกาแฟดำในช่วงเย็น",
+      "target_answer": "ฉันจำไม่ได้ว่าเปลี่ยนไปชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชามะนาว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0007",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากต้นชวนร่วมหุ้นธุรกิจร้านกาแฟ ฉันได้ปรึกษาเรื่องนี้กับใคร",
+      "paraphrase_group": "pg_e0007_e0012_multihop",
+      "gap_days": 30.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 50.1228,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ปรึกษากับมีนาเรื่องการร่วมลงทุนทำธุรกิจกับต้น",
+      "target_answer": "ปรึกษากับมีนาเรื่องการร่วมลงทุนทำธุรกิจกับต้น",
+      "kept_details": [
+        "ต้นชวนร่วมหุ้น",
+        "ปรึกษากับมีนา"
+      ],
+      "acceptable_answers": [
+        "มีนา"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ฉลองวันครบรอบแต่งงานกับมีนาเกิดขึ้นในวันที่เท่าไรนับจากวันเริ่มต้น",
+      "paraphrase_group": "pg_e0009_temporal",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 25.806,
+      "p_recall": 0.890251,
+      "recall_label": "full",
+      "ground_truth": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมีนาในวันที่ 45",
+      "target_answer": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมีนาในวันที่ 45",
+      "kept_details": [
+        "ครบรอบแต่งงาน",
+        "วันที่ 45"
+      ],
+      "acceptable_answers": [
+        "วันที่ 45",
+        "45"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันตัดสินใจซื้ออะไรมาทดแทนตัวที่เสียไป",
+      "paraphrase_group": "pg_e0010_fact",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 16.524,
+      "p_recall": 0.785,
+      "recall_label": "full",
+      "ground_truth": "ตัดสินใจซื้อเลนส์กล้องตัวใหม่มาทดแทนตัวที่เสีย",
+      "target_answer": "ตัดสินใจซื้อเลนส์กล้องตัวใหม่มาทดแทนตัวที่เสีย",
+      "kept_details": [
+        "ซื้อใหม่",
+        "เลนส์กล้อง"
+      ],
+      "acceptable_answers": [
+        "เลนส์กล้องตัวใหม่",
+        "เลนส์กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "เมื่อไปเยี่ยมลุงป้อมที่ร้านกาแฟ ฉันได้นำอะไรไปฝาก",
+      "paraphrase_group": "pg_e0011_episode",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 12.24,
+      "p_recall": 0.72123,
+      "recall_label": "full",
+      "ground_truth": "ไปเยี่ยมลุงป้อมที่ร้านกาแฟและนำเมล็ดกาแฟสูตรใหม่ไปฝาก",
+      "target_answer": "ไปเยี่ยมลุงป้อมที่ร้านกาแฟและนำเมล็ดกาแฟสูตรใหม่ไปฝาก",
+      "kept_details": [
+        "เยี่ยมลุงป้อม",
+        "เมล็ดกาแฟสูตรใหม่"
+      ],
+      "acceptable_answers": [
+        "เมล็ดกาแฟสูตรใหม่",
+        "เมล็ดกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยเดินทางไปท่องเที่ยวต่างประเทศกับมีนาในช่วงสามสิบวันแรกหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

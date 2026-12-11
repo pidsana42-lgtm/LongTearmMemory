@@ -1,0 +1,1208 @@
+{
+  "meta": {
+    "life_id": "life_00003",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1003,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ซิน",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "ใจเย็น"
+    ],
+    "speaking_style": "สุภาพเรียบร้อย ใช้คำพูดที่เป็นทางการปนกันเองกับคนสนิท",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "นิด",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ซินแต่งงานกับนิดและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "แต่งงานกับ",
+        "object": "นิด"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 32,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ซินตัดสินใจเลี้ยงแมวเปอร์เซียหนึ่งตัวชื่อส้มจี๊ด",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "รับแมวมาเลี้ยงที่บ้าน",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "เลี้ยง",
+        "object": "แมวเปอร์เซีย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ซินชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟปากซอย",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นไม่หวาน",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 27,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ซินออกไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำ",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ริมแม่น้ำเจ้าพระยา",
+        "what": "ไปถ่ายภาพทิวทัศน์ร่วมกับกรณ์",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ถ่ายภาพร่วมกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "ซินเริ่มรับงานถ่ายภาพสินค้าให้กับบริษัทโฆษณา",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาทำงานฟรีلานซ์ระยะยาว",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ทำงานเป็น",
+        "object": "ช่างภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "ซินเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟเนื่องจากเรื่องสุขภาพ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ชงชาเขียวดื่มตอนเช้า",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ใส่ใจสุขภาพ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ซินและนิดไปรับประทานอาหารฉลองวันครบรอบหนึ่งเดือนที่ร้านอาหารไทย",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ทานอาหารร่วมกันเพื่อฉลอง",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "ซินและนิด",
+        "relation": "ฉลองที่",
+        "object": "ร้านอาหารไทย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "วันสำคัญ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ซินซื้อเลนส์กล้องถ่ายภาพราคาแพงมาใหม่เพื่อใช้ทำงาน",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้อเลนส์รุ่นใหม่",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ซินช่วยกรณ์ซ่อมกล้องถ่ายภาพตัวเก่าที่เสีย",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านซิน",
+        "what": "ซ่อมแซมอุปกรณ์ร่วมกัน",
+        "objects": [
+          "ไขควง",
+          "กล้องถ่ายภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ช่วยเหลือ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การช่วยเหลือ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เป็นมิตร",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "นิดและซินวางแผนจะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในเดือนหน้า",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "วางแผนการเดินทางท่องเที่ยว",
+        "objects": [
+          "แผนที่"
+        ]
+      },
+      "triple": {
+        "subject": "ซินและนิด",
+        "relation": "วางแผนเที่ยว",
+        "object": "ต่างจังหวัด"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "ครอบครัว"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "คาดหวัง",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ซินสมัครเข้าร่วมชมรมถ่ายภาพธรรมชาติเพื่อหาแรงบันดาลใจใหม่ๆ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ออนไลน์",
+        "what": "ลงทะเบียนเป็นสมาชิกชมรม",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "เข้าร่วม",
+        "object": "ชมรมถ่ายภาพธรรมชาติ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "สังคม"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ซินถ่ายภาพดอกไม้ในสวนหน้าบ้านยามเย็นและรู้สึกสงบสุขใจ",
+      "time": "17:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนหน้าบ้าน",
+        "what": "ถ่ายภาพดอกไม้",
+        "objects": [
+          "ดอกไม้",
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ซิน",
+        "relation": "ถ่ายภาพ",
+        "object": "ดอกไม้ในสวน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสงบสุข",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.8,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณครับ เจ้าส้มจี๊ดแมวของเราวันนี้ซนมากเลยนะ วิ่งไล่จับผีเสื้อทั่วบ้านเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "นั่นสินะครับ ตั้งแต่เราแต่งงานกันมาแล้วเริ่มชีวิตคู่ด้วยการเลี้ยงเจ้าส้มจี๊ด บ้านเราก็มีชีวิตชีวาขึ้นเยอะเลย",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "จริงด้วยค่ะ ดีใจจังที่เราตัดสินใจรับมันมาเลี้ยงในวันนั้น",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมก็มีความสุขมากครับที่มีคุณและส้มจี๊ดอยู่ด้วยกันแบบนี้",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:25",
+      "gap_hours": 94.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ กาแฟดำร้อนๆ ที่ชงไว้ได้ที่แล้วค่ะ ดื่มตอนเช้าแบบนี้สดชื่นดีไหมคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ผมชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้าแบบนี้ที่สุดเลย ช่วยให้สมองปลอดโปร่งดีจริงๆ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังค่ะที่ชงถูกใจคุณ งั้นเดี๋ยวฉันไปเตรียมอาหารเช้าต่อนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ขอบคุณนะครับสำหรับมื้อเช้า",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "17:30",
+      "end_time": "18:10",
+      "gap_hours": 153.1,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไอ้ซิน เมื่อวานซืนเห็นแกไปเดินแถวริมแม่น้ำ ได้ภาพพระอาทิตย์ตกดินสวยๆ มาบ้างไหมวะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ได้มาเพียบเลยล่ะกรณ์ วันนั้นฉันออกไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำ แสงกำลังสวยงามสมบูรณ์แบบมาก บรรยากาศดีสุดๆ เลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "น่าอิจฉาจริงๆ วันหลังว่างๆ ต้องชวนฉันไปแจมด้วยนะ อยากเห็นฝีมือแกกับตาตัวเอง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยเพื่อน ไว้โอกาสหน้าถ้าไปถ่ายอีก เดี๋ยวฉันโทรชวนล่วงหน้าแน่นอน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 168.8,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ งานถ่ายภาพสินค้าให้กับบริษัทโฆษณาที่เพิ่งรับมาช่วงนี้ เป็นอย่างไรบ้างคะ เหนื่อยไหม",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ก็ค่อนข้างท้าทายดีครับที่รัก การที่ผมเริ่มรับงานถ่ายภาพสินค้าให้กับบริษัทโฆษณาทำให้ได้ฝึกฝนฝีมือการจัดแสงเยอะเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะ ฉันคอยเป็นกำลังใจให้เสมอ มีอะไรให้ฉันช่วยบอกได้เลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับ แค่มีคุณคอยสนับสนุนผมก็มีแรงทำงานต่อแล้วครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 27,
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "gap_hours": 164.8,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เอ๊ะ วันนี้ไม่เห็นคุณดื่มกาแฟดำเหมือนทุกทีเลยนะคะ เปลี่ยนใจเหรอคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่แล้วครับคุณ ช่วงนี้ผมเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟเนื่องจากเรื่องสุขภาพแล้วล่ะครับ อยากดูแลตัวเองให้ดีขึ้น",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เป็นความคิดที่ดีมากเลยค่ะ ชาเขียวมีประโยชน์ต่อสุขภาพแถมช่วยผ่อนคลายด้วยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "นั่นสิครับ ดื่มแล้วรู้สึกสบายท้องและสดชื่นดีทีเดียว",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 32,
+      "start_time": "20:00",
+      "end_time": "20:50",
+      "gap_hours": 131.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ อาหารที่ร้านไทยเมื่อวานซืนอร่อยมากเลยนะคะ ขอบคุณสำหรับมื้อค่ำวันครบรอบนะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมต่างหากที่ต้องขอบคุณคุณสำหรับทุกอย่างที่เราผ่านกันมา ตั้งแต่เราแต่งงานกันจนถึงวันที่เราไปรับประทานอาหารฉลองวันครบรอบหนึ่งเดือนที่ร้านอาหารไทยด้วยกัน ผมมีความสุขมากครับ",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ฉันก็มีความสุขและรักคุณมากนะคะ หวังว่าเราจะมีช่วงเวลาดีๆ แบบนี้ด้วยกันไปนานๆ ค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับที่รัก ผมสัญญาว่าจะดูแลคุณให้ดีที่สุดเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "14:00",
+      "end_time": "14:45",
+      "gap_hours": 325.2,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไอ้ซิน ขอบใจแกอีกทีนะเว้ยที่วันก่อนช่วยฉันซ่อมกล้องถ่ายภาพตัวเก่าที่เสียจนกลับมาใช้งานได้ปกติเนี่ย ฝีมือแกยังเฉียบเหมือนเดิมเลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยินดีมากเลยเพื่อน เรื่องเล็กน้อยน่า ประกอบกับช่วงนี้ฉันเพิ่งซื้อเลนส์กล้องถ่ายภาพราคาแพงมาใหม่เพื่อใช้ทำงานด้วย เลยพอมีอุปกรณ์และมือไม้คล่องขึ้นในการรื้อซ่อมของพวกนี้",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โห เลนส์ตัวใหม่แกคงแพงหูฉี่เลยสิ ไว้เอามาลองถ่ายให้ฉันดูมั่งนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยเพื่อน เอาไว้คราวหน้าเราออกไปถ่ายรูปกัน แล้วฉันจะเอาเลนส์ตัวนี้ไปให้แกทดลองใช้ดู",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "18:30",
+      "end_time": "19:15",
+      "gap_hours": 281.8,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณครับ เย็นวันนี้ตอนที่ผมออกไปถ่ายภาพดอกไม้ในสวนหน้าบ้านยามเย็นและรู้สึกสงบสุขใจจังเลย แถมยังนึกถึงทริปที่เราวางแผนไว้ด้วย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงด้วยค่ะ นึกถึงเรื่องที่เราสองคนวางแผนจะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในเดือนหน้าแล้วตื่นเต้นจังเลยค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นั่นสิครับ ยิ่งช่วงนี้ผมสมัครเข้าร่วมชมรมถ่ายภาพธรรมชาติเพื่อหาแรงบันดาลใจใหม่ๆ มาด้วย ได้ไปเที่ยวต่างจังหวัดคงได้ภาพสวยๆ กลับมาฝากเพียบแน่ๆ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ ฉันจะเตรียมจัดกระเป๋าแต่งตัวรอรับรองว่าทริปนี้ต้องสนุกและมีความสุขมากแน่ๆ ค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 34,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ซินแต่งงานกับใครในวันเริ่มต้นชีวิตคู่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 34.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 57.2832,
+      "p_recall": 0.965688,
+      "recall_label": "full",
+      "ground_truth": "ซินแต่งงานกับนิดและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "target_answer": "ซินแต่งงานกับนิดและเริ่มต้นชีวิตคู่ร่วมกัน",
+      "kept_details": [
+        "แต่งงาน",
+        "นิด"
+      ],
+      "acceptable_answers": [
+        "นิด",
+        "แต่งงานกับนิด"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s003",
+      "day": 17,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ซินเลี้ยงสัตว์อะไรและชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0002_pet",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 17.442,
+      "p_recall": 0.377321,
+      "recall_label": "forgotten",
+      "ground_truth": "ซินเลี้ยงแมวเปอร์เซียหนึ่งตัวชื่อส้มจี๊ด",
+      "target_answer": "ผมจำไม่ได้ว่าซินเลี้ยงสัตว์อะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "แมวเปอร์เซีย ชื่อส้มจี๊ด",
+        "แมว ชื่อส้มจี๊ด",
+        "ส้มจี๊ด"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่ 5 ซินชอบดื่มเครื่องดื่มอะไรในตอนเช้า",
+      "paraphrase_group": "pg_e0003_drink",
+      "gap_days": 31.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 16.7076,
+      "p_recall": 0.58352,
+      "recall_label": "full",
+      "ground_truth": "ซินชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "ซินชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "kept_details": [
+        "วันที่ 5",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 40,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ซินออกไปถ่ายภาพวิวอะไรที่ริมแม่น้ำเมื่อวันที่ 12",
+      "paraphrase_group": "pg_e0004_photo",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 17.34,
+      "p_recall": 0.198938,
+      "recall_label": "full",
+      "ground_truth": "ซินออกไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำ",
+      "target_answer": "ซินออกไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำ",
+      "kept_details": [
+        "วันที่ 12",
+        "พระอาทิตย์ตกดิน",
+        "ริมแม่น้ำ"
+      ],
+      "acceptable_answers": [
+        "พระอาทิตย์ตกดิน",
+        "วิวพระอาทิตย์ตกดินที่ริมแม่น้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 49,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ซินเปลี่ยนใจมาชอบดื่มอะไรแทนกาแฟเนื่องจากเรื่องสุขภาพ",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 24.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 12.24,
+      "p_recall": 0.140748,
+      "recall_label": "full",
+      "ground_truth": "ซินเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟเนื่องจากเรื่องสุขภาพ",
+      "target_answer": "ซินเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟเนื่องจากเรื่องสุขภาพ",
+      "kept_details": [
+        "เปลี่ยนใจ",
+        "ชาเขียว"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่ซินช่วยซ่อมกล้องถ่ายภาพตัวเก่าที่เสียให้",
+      "paraphrase_group": "pg_e0009_person",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 15.606,
+      "p_recall": 0.494179,
+      "recall_label": "full",
+      "ground_truth": "ซินช่วยกรณ์ซ่อมกล้องถ่ายภาพตัวเก่าที่เสีย",
+      "target_answer": "ซินช่วยกรณ์ซ่อมกล้องถ่ายภาพตัวเก่าที่เสีย",
+      "kept_details": [
+        "ช่วยซ่อมกล้อง",
+        "กรณ์"
+      ],
+      "acceptable_answers": [
+        "กรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0005",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่ซินเริ่มรับงานถ่ายภาพสินค้าให้กับบริษัทโฆษณา เขาได้ซื้ออุปกรณ์อะไรราคาแพงมาใหม่เพื่อใช้ทำงาน",
+      "paraphrase_group": "pg_e0005_e0008_hop",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 23.562,
+      "p_recall": 0.346099,
+      "recall_label": "forgotten",
+      "ground_truth": "ซินซื้อเลนส์กล้องถ่ายภาพราคาแพงมาใหม่เพื่อใช้ทำงานหลังจากเริ่มรับงานถ่ายภาพสินค้า",
+      "target_answer": "ผมจำเชื่อมโยงเรื่องนี้ไม่ได้แล้วครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เลนส์กล้องถ่ายภาพราคาแพง",
+        "เลนส์กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "ซินและนิดไปรับประทานอาหารฉลองวันครบรอบหนึ่งเดือนที่ไหน",
+      "paraphrase_group": "pg_e0007_anniversary",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 26.928,
+      "p_recall": 0.328216,
+      "recall_label": "partial",
+      "ground_truth": "ซินและนิดไปรับประทานอาหารฉลองวันครบรอบหนึ่งเดือนที่ร้านอาหารไทย",
+      "target_answer": "ไปกินข้าวที่ร้านอาหารไทยกัน",
+      "kept_details": [
+        "วันครบรอบหนึ่งเดือน",
+        "ร้านอาหารไทย"
+      ],
+      "acceptable_answers": [
+        "ร้านอาหารไทย"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่สมัครเข้าร่วมชมรมถ่ายภาพธรรมชาติ ซินได้ไปถ่ายภาพอะไรในสวนหน้าบ้านยามเย็น",
+      "paraphrase_group": "pg_e0011_e0012_hop",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 16.32,
+      "p_recall": 0.736112,
+      "recall_label": "full",
+      "ground_truth": "ซินได้ถ่ายภาพดอกไม้ในสวนหน้าบ้านยามเย็นหลังจากสมัครเข้าชมรมถ่ายภาพธรรมชาติ",
+      "target_answer": "ซินได้ถ่ายภาพดอกไม้ในสวนหน้าบ้านยามเย็นหลังจากสมัครเข้าชมรมถ่ายภาพธรรมชาติ",
+      "kept_details": [
+        "ชมรมถ่ายภาพธรรมชาติ",
+        "ถ่ายภาพดอกไม้ในสวนหน้าบ้าน"
+      ],
+      "acceptable_answers": [
+        "ดอกไม้ในสวนหน้าบ้าน",
+        "ดอกไม้"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ซินเคยเลี้ยงสุนัขพันธุ์พุดเดิ้ลหรือไม่",
+      "paraphrase_group": "pg_absent_dog",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น ซินไม่ได้เลี้ยงสุนัขพุดเดิ้ลแต่เลี้ยงแมวเปอร์เซีย",
+      "target_answer": "ผมไม่แน่ใจว่าเขาเคยเลี้ยงไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเกิดขึ้น",
+        "ไม่ได้เลี้ยง"
+      ]
+    }
+  ]
+}

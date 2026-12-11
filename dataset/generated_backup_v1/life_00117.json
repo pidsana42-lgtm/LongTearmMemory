@@ -1,0 +1,1176 @@
+{
+  "meta": {
+    "life_id": "life_00117",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1117,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ศุภชัย",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักธรรมชาติ",
+      "รอบคอบ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ศุภชัยคบหากับมะลิครบสามปี",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ฉลองวันครบรอบคบกันสามปีกับมะลิ",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "เป็นแฟนกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "วันครบรอบ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ศุภชัยชอบดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งอเมริกาโน่เย็นไม่หวานเพื่อความสดชื่น",
+        "objects": [
+          "กาแฟอเมริกาโน่"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟอเมริกาโน่ไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ศุภชัยไปเที่ยวคาเฟ่กับต้นเพื่อนสนิท",
+      "time": "09:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ย่านอารีย์",
+        "what": "พูดคุยเรื่องโปรเจกต์ถ่ายภาพใหม่กับต้น",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "พูดคุยกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "เพื่อน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ศุภชัยย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านลาดพร้าว",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ลาดพร้าว",
+        "what": "ย้ายอุปกรณ์ถ่ายภาพเข้าสตูดิโอแห่งใหม่",
+        "objects": [
+          "อุปกรณ์สตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "มีสตูดิโอที่",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "ศุภชัยเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนนมอเมริกาโน่",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอลาดพร้าว",
+        "what": "ชงชาเขียวมัทฉะดื่มตอนเช้า",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ศุภชัยและมะลิไปทานอาหารญี่ปุ่นด้วยกัน",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้างสรรพสินค้าใจกลางเมือง",
+        "what": "ฉลองวันเกิดย้อนหลังให้มะลิ",
+        "objects": [
+          "ซูชิ",
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "วันเกิด"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "ศุภชัยซื้อกล้องถ่ายภาพรุ่นใหม่มาใช้งาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องฟูลเฟรมรุ่นล่าสุดเพื่อใช้รับงานถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ซื้อ",
+        "object": "กล้องฟูลเฟรม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "อุปกรณ์"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ต้นชวนศุภชัยไปออกกำลังกายที่สวนสาธารณะ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนจตุจักร",
+        "what": "วิ่งออกกำลังกายตอนเช้ากับต้น",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ออกกำลังกายกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "เพื่อน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ศุภชัยและมะลิวางแผนจะไปเที่ยวทะเลด้วยกันเดือนหน้า",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "จองตั๋วเครื่องบินและโรงแรมที่ภูเก็ต",
+        "objects": [
+          "ตั๋วเครื่องบิน"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "วางแผนเที่ยวกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "ความรัก"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ศุภชัยได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "เข้าร่วมพิธีรับรางวัลภาพถ่ายยอดเยี่ยม",
+        "objects": [
+          "โล่รางวัล",
+          "ใบประกาศนียบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ได้รับ",
+        "object": "รางวัลภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ศุภชัยฉลองความสำเร็จเรื่องรางวัลกับครอบครัวและเพื่อน",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานอาหารร่วมกันเพื่อฉลองรางวัลการประกวดภาพถ่าย",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "ฉลองกับ",
+        "object": "มะลิและต้น"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "การฉลอง",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.85,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "ศุภชัยเริ่มสนใจการถ่ายภาพใต้น้ำเพื่อเตรียมไปเที่ยวทะเล",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอลาดพร้าว",
+        "what": "ศึกษาข้อมูลเคสกันน้ำสำหรับกล้องถ่ายรูป",
+        "objects": [
+          "เคสกันน้ำกล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ศุภชัย",
+        "relation": "สนใจ",
+        "object": "การถ่ายภาพใต้น้ำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ศุภชัย วันนี้ว่างไหม ไปเที่ยวคาเฟ่กันเถอะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปได้ครับ ต้น เดี๋ยวผมเตรียมตัวแป๊บเดียวนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค เจอกันที่ร้านเดิมนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ไว้เจอกันครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "13:00",
+      "end_time": "13:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ศุภชัย วันนี้ย้ายสตูดิโอเรียบร้อยดีไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยดีครับมะลิ ย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านลาดพร้าวเรียบร้อยแล้วครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ ไว้ว่างๆ มะลิแวะไปหานะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ด้วยความยินดีเลยครับมะลิ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 20,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ศุภชัย สั่งอเมริกาโน่เหมือนเดิมไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนนมอเมริกาโน่แล้วครับมะลิ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว แปลกจังค่ะ ปกติเห็นชอบกาแฟนี่นา",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ลองเปลี่ยนรสชาติบ้างก็อร่อยดีครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 25,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ศุภชัยคะ วันนี้ไปทานอาหารญี่ปุ่นกันนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ได้เลยครับมะลิ ผมอยากทานอาหารญี่ปุ่นอยู่พอดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เย้ งั้นเจอกันที่ร้านโปรดของเรานะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมรีบไปนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 32,
+      "start_time": "11:00",
+      "end_time": "11:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ศุภชัย ได้ข่าวว่าได้ของเล่นใหม่เหรอ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับต้น ผมเพิ่งซื้อกล้องถ่ายภาพรุ่นใหม่มาใช้งานครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "น่าอิจฉาจัง ไว้เอามาให้ดูบ้างนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ไว้ไปถ่ายรูปกันครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "16:00",
+      "end_time": "16:15",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ศุภชัย เย็นนี้ไปออกกำลังกายที่สวนสาธารณะกัน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ดีเลยครับต้น ต้นชวนศุภชัยไปออกกำลังกายที่สวนสาธารณะพอดี ผมกำลังอยากยืดเส้นยืดสายอยู่ครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค เจอกันห Jโมงเย็นนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม แล้วเจอกันครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 45,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่ศุภชัยคะ เรื่องเที่ยวทะเลเดือนหน้า ตกลงไปไหนดีคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ศุภชัยและมะลิวางแผนจะไปเที่ยวทะเลด้วยกันเดือนหน้าอยู่แล้วครับ เลือกที่พักตามใจมะลิได้เลยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เย้ ดีใจจังค่ะ เดี๋ยวแค็ตตาล็อกที่พักส่งให้ดูนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับมะลิ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 360.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ยินดีกับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติด้วยนะคะพี่ศุภชัย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับมะลิ ดีใจมากเลยครับที่เราฉลองความสำเร็จเรื่องรางวัลกับครอบครัวและเพื่อนกันไปเมื่อวาน",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สม and แล้วเรื่องเที่ยวทะเลล่ะคะ เตรียมตัวถึงไหนแล้ว",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมเริ่มสนใจการถ่ายภาพใต้น้ำเพื่อเตรียมไปเที่ยวทะเลด้วยครับมะลิ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "p01",
+          "text": "ขยันจริงๆ เลยนะคะเนี่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 6,
+          "speaker": "self",
+          "text": "เพื่อทริปที่ดีที่สุดของเราครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ศุภชัยคบหากับมะลิมาเป็นระยะเวลานานเท่าใดแล้วเมื่อเริ่มต้นเรื่องราว",
+      "paraphrase_group": "pg_e0001_duration",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 25.806,
+      "p_recall": 0.289378,
+      "recall_label": "forgotten",
+      "ground_truth": "ศุภชัยคบหากับมะลิครบสามปีแล้ว",
+      "target_answer": "ผมจำไม่ได้แล้วครับว่าคบกันมานานเท่าไหร่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สามปี",
+        "ครบสามปีแล้ว"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดที่ศุภชัยชอบดื่มในช่วงแรกคืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 46.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 46.0,
+      "stability": 7.956,
+      "p_recall": 0.003083,
+      "recall_label": "forgotten",
+      "ground_truth": "ศุภชัยชอบดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาล",
+      "target_answer": "ผมจำไม่ได้แล้วว่าชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟอเมริกาโน่ไม่ใส่น้ำตาล",
+        "อเมริกาโน่ไม่ใส่น้ำตาล",
+        "อเมริกาโน่"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครคือเพื่อนสนิทที่ไปเที่ยวคาเฟ่กับศุภชัยในช่วงแรกๆ",
+      "paraphrase_group": "pg_e0003_cafe",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 13.77,
+      "p_recall": 0.032935,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเพื่อนสนิทเป็นคนที่ไปเที่ยวคาเฟ่กับศุภชัย",
+      "target_answer": "ผมจำไม่ได้ว่าใครไปกับศุภชัย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนสนิทชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "ศุภชัยย้ายสตูดิโอถ่ายภาพไปอยู่ที่ย่านลาดพร้าวเมื่อวันที่เท่าไหร่ของไทม์ไลน์",
+      "paraphrase_group": "pg_e0004_studio",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 19.38,
+      "p_recall": 0.088462,
+      "recall_label": "forgotten",
+      "ground_truth": "ศุภชัยย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านลาดพร้าวในวันที่ 12",
+      "target_answer": "ผมจำวันที่ย้ายไม่ได้แล้วครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่สิบสอง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มโปรดของศุภชัยเปลี่ยนแปลงไปจากเดิมอย่างไร",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 59.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 59.0,
+      "stability": 7.956,
+      "p_recall": 0.000602,
+      "recall_label": "forgotten",
+      "ground_truth": "ศุภชัยเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนนมอเมริกาโน่แล้ว",
+      "target_answer": "ผมจำการเปลี่ยนแปลงไม่ได้แล้วครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เปลี่ยนมาชอบชาเขียวมัทฉะ",
+        "ชาเขียวมัทฉะ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากย้ายสตูดิโอไปย่านลาดพร้าวแล้ว ศุภชัยไปทานอาหารประเภทใดกับมะลิ",
+      "paraphrase_group": "pg_e0006_food",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 26.928,
+      "p_recall": 0.304722,
+      "recall_label": "full",
+      "ground_truth": "ศุภชัยและมะลิไปทานอาหารญี่ปุ่นด้วยกันหลังจากย้ายสตูดิโอ",
+      "target_answer": "ศุภชัยและมะลิไปทานอาหารญี่ปุ่นด้วยกันหลังจากย้ายสตูดิโอ",
+      "kept_details": [
+        "ไปกับมะลิ",
+        "อาหารญี่ปุ่น"
+      ],
+      "acceptable_answers": [
+        "อาหารญี่ปุ่น"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0008",
+        "e0003"
+      ],
+      "q_type": "person",
+      "question": "ต้นซึ่งเป็นเพื่อนสนิทของศุภชัยได้ชวนไปทำกิจกรรมใดที่สวนสาธารณะ",
+      "paraphrase_group": "pg_e0008_park",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 15.3,
+      "p_recall": 0.520173,
+      "recall_label": "full",
+      "ground_truth": "ต้นชวนศุภชัยไปออกกำลังกายที่สวนสาธารณะ",
+      "target_answer": "ต้นชวนศุภชัยไปออกกำลังกายที่สวนสาธารณะ",
+      "kept_details": [
+        "ต้น",
+        "สวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "ออกกำลังกาย",
+        "ไปออกกำลังกาย"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ศุภชัยได้รับรางวัลอะไรจากการประกวดภาพถ่ายธรรมชาติ",
+      "paraphrase_group": "pg_e0010_award",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 33.048,
+      "p_recall": 0.761602,
+      "recall_label": "partial",
+      "ground_truth": "ศุภชัยได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ",
+      "target_answer": "จำได้ว่าได้รางวัลการประกวดภาพถ่าย",
+      "kept_details": [
+        "ประกวดภาพถ่ายธรรมชาติ",
+        "รางวัล"
+      ],
+      "acceptable_answers": [
+        "รางวัลรองชนะเลิศ",
+        "รางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "เพราะเหตุใดศุภชัยจึงเริ่มสนใจการถ่ายภาพใต้น้ำในช่วงท้ายของไทม์ไลน์",
+      "paraphrase_group": "pg_e0012_underwater",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 17.34,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ศุภชัยเริ่มสนใจการถ่ายภาพใต้น้ำเพื่อเตรียมตัวไปเที่ยวทะเลกับมะลิ",
+      "target_answer": "ศุภชัยเริ่มสนใจการถ่ายภาพใต้น้ำเพื่อเตรียมตัวไปเที่ยวทะเลกับมะลิ",
+      "kept_details": [
+        "สนใจถ่ายภาพใต้น้ำ",
+        "เที่ยวทะเล"
+      ],
+      "acceptable_answers": [
+        "เตรียมไปเที่ยวทะเล",
+        "เพื่อเตรียมไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ศุภชัยเคยเดินทางไปเที่ยวต่างประเทศกับต้นเพื่อนสนิทในช่วงไทม์ไลน์นี้หรือไม่",
+      "paraphrase_group": "pg_absent_foreign",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ ศุภชัยไม่ได้ไปเที่ยวต่างประเทศกับต้น",
+      "target_answer": "ผมไม่แน่ใจเรื่องนี้เลยครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+        "ไม่ได้ไป"
+      ]
+    }
+  ]
+}

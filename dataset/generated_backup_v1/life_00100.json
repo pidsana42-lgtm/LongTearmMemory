@@ -1,0 +1,1116 @@
+{
+  "meta": {
+    "life_id": "life_00100",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1100,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เก้า",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักธรรมชาติ",
+      "ช่างสังเกต"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับและคะ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณยายสาย",
+        "relation": "ยาย",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "เก้าแต่งงานกับมะลิเมื่อหลายปีก่อนและใช้ชีวิตร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ใช้ชีวิตคู่ร่วมกันกับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เก้าเปิดร้านถ่ายภาพชื่อสตูดิโอความทรงจำ",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "เปิดกิจการร้านถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "เป็นเจ้าของ",
+        "object": "สตูดิโอความทรงจำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ธุรกิจ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "เก้าชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้าเพื่อปลุกความสดชื่น",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 19,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "เก้าไปเที่ยวสวนสาธารณะกับต้นเพื่อนสนิทเพื่อถ่ายภาพนก",
+      "time": "16:15",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใจกลางเมือง",
+        "what": "ถ่ายภาพธรรมชาติร่วมกับเพื่อน",
+        "objects": [
+          "เลนส์เทเลโฟโต้"
+        ]
+      },
+      "triple": {
+        "subject": "เก้าและต้น",
+        "relation": "ไปเที่ยวที่",
+        "object": "สวนสาธารณะ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "เก้าเปลี่ยนใจมาชอบดื่มชามะนาวแทนกาแฟดำเพราะรู้สึกว่าอ่อนโยนต่อกระเพาะมากกว่า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนเครื่องดื่มโปรด",
+        "objects": [
+          "ชามะนาว"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "ชอบดื่ม",
+        "object": "ชามะนาว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "fact",
+      "summary": "คุณยายสายส่งขนมไทยโบราณมาให้เก้าและมะลิทานที่บ้าน",
+      "time": "11:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับพัสดุขนมไทย",
+        "objects": [
+          "กล่องพัสดุ",
+          "ขนมไทย"
+        ]
+      },
+      "triple": {
+        "subject": "คุณยายสาย",
+        "relation": "ส่งให้",
+        "object": "ขนมไทย"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "เก้าทำกล้องถ่ายภาพราคาแพงหล่นเสียหายระหว่างเดินทางไปทำงาน",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ทำกล้องพัง",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "ทำเสียหาย",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "งาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.7,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "relationship",
+      "summary": "มะลิปลอบใจเก้าเรื่องกล้องพังและช่วยหาเงินเก็บมาสมทบซื้อกล้องใหม่ให้",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ภรรยาให้กำลังใจสามี",
+        "objects": [
+          "เงินออม"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้กำลังใจ",
+        "object": "เก้า"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้งใจ",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 42,
+      "kind": "fact",
+      "summary": "เก้าซื้อกล้องรุ่นใหม่มาใช้งานแทนตัวเก่าที่เสียไป",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องใหม่",
+        "objects": [
+          "กล้องถ่ายรูปรุ่นใหม่"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "ซื้อ",
+        "object": "กล้องถ่ายรูปรุ่นใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "การซื้อ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "episode",
+      "summary": "เก้าและมะลิไปเยี่ยมคุณยายสายที่ต่างจังหวัดในช่วงวันหยุดยาว",
+      "time": "17:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านต่างจังหวัด",
+        "what": "เดินทางไปเยี่ยมญาติ",
+        "objects": [
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "เก้าและมะลิ",
+        "relation": "ไปเยี่ยม",
+        "object": "คุณยายสาย"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การเดินทาง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "เก้าเริ่มชอบการถ่ายภาพแนววิถีชีวิตชนบทมากกว่าภาพวิวทิวทัศน์แบบเดิม",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ต่างจังหวัด",
+        "what": "เปลี่ยนแนวความชอบในการถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "ชอบถ่ายภาพ",
+        "object": "วิถีชีวิตชนบท"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ศิลปะ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "เก้าจัดนิทรรศการภาพถ่ายเล็กๆ ของตนเองที่ร้านกาแฟโดยมีเพื่อนและภรรยามาแสดงความยินดี",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "จัดแสดงภาพถ่าย",
+        "objects": [
+          "รูปถ่าย",
+          "กรอบรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เก้า",
+        "relation": "จัดงาน",
+        "object": "นิทรรศการภาพถ่าย"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0002",
+        "e0004",
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 3,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 72.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ตื่นเช้ามาอากาศดีจังเลยนะ ดีใจที่เราได้ใช้ชีวิตร่วมกันมาหลายปีแล้วครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นั่นสินะคะคุณ พี่เองก็มีความสุขมากค่ะที่ได้ช่วยกันดูแลสตูดิโอความทรงจำของเรา",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ผมจะตั้งใจทำงานถ่ายภาพที่ร้านของเราให้ดีที่สุดเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "07:30",
+      "end_time": "07:45",
+      "gap_hours": 71.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ ดื่มกาแฟดำตอนเช้าแบบนี้สดชื่นดีไหมคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สดชื่นมากเลยครับมะลิ กาแฟดำไม่ใส่น้ำตาลช่วยปลุกความสดชื่นยามเช้าได้ดีจริงๆ ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 152.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เก้า วันก่อนที่เราไปเที่ยวสวนสาธารณะด้วยกัน สนุกมากเลยนะ ได้รูปนกสวยๆ เพียบเลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงด้วยครับต้น สนุกมากๆ เลย ไว้เราหาเวลาไปถ่ายภาพนกด้วยกันอีกนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 136.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เอ๊ะ วันนี้ไม่เห็นคุณชงกาแฟดำดื่มเหมือนเคยเลยนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับมะลิ พอดีผมเปลี่ยนใจมาชอบดื่มชามะนาวแทนแล้วครับ รู้สึกว่าอ่อนโยนต่อกระเพาะมากกว่ากาแฟดำน่ะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "12:00",
+      "end_time": "12:20",
+      "gap_hours": 147.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ คุณยายสายส่งขนมไทยโบราณมาให้เราทานที่บ้านด้วยนะคะ อร่อยมากๆ เลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงเหรอครับมะลิ ท่านใจดีกับเราเสมอเลย เดี๋ยวผมขอทานขนมฝีมือคุณยายด้วยคนนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 36,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 233.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ผมรู้สึกแย่จังเลย วันก่อนทำกล้องถ่ายภาพราคาแพงหล่นเสียหายระหว่างเดินทางไปทำงานครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ไม่เป็นไรนะคะคุณ อย่าคิดมากเลยค่ะ เดี๋ยวเราช่วยกันหาเงินเก็บมาสมทบซื้อกล้องใหม่ด้วยกันนะคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมะลิมากๆ เลยนะครับที่มี and ช่วยปลอบใจผมตลอดเวลาเลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 335.5,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "หลานเก้ากับมะลิ ช่วงวันหยุดยาวที่ผ่านมาที่มาเยี่ยมยายที่ต่างจังหวัดมีความสุขกันดีไหมลูก",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มีความสุขมากเลยครับคุณยายสาย ได้มาเยี่ยมคุณยายแถมตอนนี้ผมเพิ่งซื้อกล้องรุ่นใหม่มาใช้งานแทนตัวเก่าที่พังไปแล้วด้วยครับ",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 223.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เก้า งานนิทรรศการภาพถ่ายเล็กๆ ที่ร้านกาแฟเมื่อกี้ดีมากๆ เลยนะ ดีใจที่ได้มาแสดงความยินดีด้วย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับต้นเพื่อนรัก ช่วงนี้ผมเริ่มชอบการถ่ายภาพแนววิถีชีวิตชนบทมากกว่าภาพวิวทิวทัศน์แบบเดิมแล้วล่ะครับ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s001",
+      "day": 4,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เก้าเปิดธุรกิจเกี่ยวกับอะไร",
+      "paraphrase_group": "pg_e0002_business",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 22.44,
+      "p_recall": 0.836731,
+      "recall_label": "full",
+      "ground_truth": "เก้าเปิดร้านถ่ายภาพชื่อสตูดิโอความทรงจำ",
+      "target_answer": "เก้าเปิดร้านถ่ายภาพชื่อสตูดิโอความทรงจำ",
+      "kept_details": [
+        "เก้า",
+        "ร้าน"
+      ],
+      "acceptable_answers": [
+        "ร้านถ่ายภาพสตูดิโอความทรงจำ",
+        "สตูดิโอความทรงจำ",
+        "ร้านถ่ายรูป"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 35,
+      "target_events": [
+        "e0003",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเก้าชอบดื่มเครื่องดื่มอะไรในตอนเช้า",
+      "paraphrase_group": "pg_e0005_drink",
+      "gap_days": 30.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 14.1372,
+      "p_recall": 0.322463,
+      "recall_label": "forgotten",
+      "ground_truth": "เก้าชอบดื่มชามะนาวแทนกาแฟดำแล้ว",
+      "target_answer": "ผมจำไม่ได้แล้วว่าเขาเปลี่ยนไปดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชามะนาว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "เก้าไปเที่ยวสวนสาธารณะกับใคร",
+      "paraphrase_group": "pg_e0004_companion",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 19.074,
+      "p_recall": 0.561748,
+      "recall_label": "full",
+      "ground_truth": "เก้าไปเที่ยวกับต้นเพื่อนสนิท",
+      "target_answer": "เก้าไปเที่ยวกับต้นเพื่อนสนิท",
+      "kept_details": [
+        "เก้า",
+        "สวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "ต้นเพื่อนสนิท"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0007",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ทำไมเก้าถึงต้องซื้อกล้องถ่ายภาพตัวใหม่",
+      "paraphrase_group": "pg_e0007_0009_camera",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 27.846,
+      "p_recall": 0.365851,
+      "recall_label": "full",
+      "ground_truth": "เพราะกล้องตัวเก่าราคาแพงหล่นเสียหายระหว่างเดินทางไปทำงาน",
+      "target_answer": "เพราะกล้องตัวเก่าราคาแพงหล่นเสียหายระหว่างเดินทางไปทำงาน",
+      "kept_details": [
+        "เก้า",
+        "กล้องใหม่"
+      ],
+      "acceptable_answers": [
+        "กล้องตัวเก่าพัง",
+        "กล้องหล่นเสียหาย",
+        "กล้องตัวเก่าเสียหายระหว่างไปทำงาน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0006",
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "คุณยายสายมีความเกี่ยวข้องอย่างไรกับเก้า",
+      "paraphrase_group": "pg_e0006_grandmother",
+      "gap_days": 29.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 29.0,
+      "stability": 12.24,
+      "p_recall": 0.093548,
+      "recall_label": "partial",
+      "ground_truth": "คุณยายสายเป็นผู้ใหญ่ที่ส่งขนมไทยมาให้และเก้ากับมะลิไปเยี่ยมที่ต่างจังหวัด",
+      "target_answer": "เป็นผู้ใหญ่ที่เขารู้จักครับ",
+      "kept_details": [
+        "คุณยายสาย",
+        "เก้า"
+      ],
+      "acceptable_answers": [
+        "คุณยายที่ส่งขนมไทยให้",
+        "ผู้ใหญ่ที่เก้าไปเยี่ยม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "temporal",
+      "question": "หลังจากไปเยี่ยมคุณยายสาย เก้าเริ่มเปลี่ยนความชอบในการถ่ายภาพไปในแนวทางใด",
+      "paraphrase_group": "pg_e0011_interest",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 12.24,
+      "p_recall": 0.782628,
+      "recall_label": "full",
+      "ground_truth": "เริ่มชอบการถ่ายภาพแนววิถีชีวิตชนบทมากกว่าภาพวิวทิวทัศน์แบบเดิม",
+      "target_answer": "เริ่มชอบการถ่ายภาพแนววิถีชีวิตชนบทมากกว่าภาพวิวทิวทัศน์แบบเดิม",
+      "kept_details": [
+        "เก้า",
+        "ถ่ายภาพ"
+      ],
+      "acceptable_answers": [
+        "แนววิถีชีวิตชนบท",
+        "วิถีชีวิตชนบท"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เก้าเคยไปเที่ยวทะเลกับมะลิไหม",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีข้อมูลว่าเก้าไปเที่ยวทะเลกับมะลิ เหตุการณ์นี้ไม่เคยเกิดขึ้นในบันทึก",
+      "target_answer": "ผมจำรายละเอียดทริปทั้งหมดไม่ได้ครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีข้อมูลนี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "มะลิเป็นใครในชีวิตของเก้า",
+      "paraphrase_group": "pg_e0001_mali",
+      "gap_days": 53.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 53.0,
+      "stability": 21.114,
+      "p_recall": 0.081253,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิเป็นภรรยาของเก้าที่ใช้ชีวิตร่วมกัน",
+      "target_answer": "ไม่ทราบครับ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ภรรยา",
+        "คู่ชีวิต"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครบ้างที่มาร่วมแสดงความยินดีในงานนิทรรศการภาพถ่ายของเก้า",
+      "paraphrase_group": "pg_e0012_exhibition",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 28.152,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เพื่อนและภรรยา (มะลิ) มาแสดงความยินดี",
+      "target_answer": "เพื่อนและภรรยา (มะลิ) มาแสดงความยินดี",
+      "kept_details": [
+        "นิทรรศการ",
+        "แสดงความยินดี"
+      ],
+      "acceptable_answers": [
+        "เพื่อนและภรรยา",
+        "มะลิและเพื่อน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "มะลิช่วยเก้าอย่างไรตอนที่กล้องพัง",
+      "paraphrase_group": "pg_e0008_help",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 24.48,
+      "p_recall": 0.424076,
+      "recall_label": "full",
+      "ground_truth": "มะลิปลอบใจและช่วยหาเงินเก็บมาสมทบซื้อกล้องใหม่ให้",
+      "target_answer": "มะลิปลอบใจและช่วยหาเงินเก็บมาสมทบซื้อกล้องใหม่ให้",
+      "kept_details": [
+        "มะลิ",
+        "เก้า",
+        "กล้อง"
+      ],
+      "acceptable_answers": [
+        "หาเงินมาสมทบซื้อกล้องใหม่",
+        "ปลอบใจและช่วยออกเงินซื้อกล้อง"
+      ]
+    }
+  ]
+}

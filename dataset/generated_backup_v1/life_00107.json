@@ -1,0 +1,1157 @@
+{
+  "meta": {
+    "life_id": "life_00107",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1107,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ติวเตอร์",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบความเงียบสงบ"
+    ],
+    "speaking_style": "พูดจาสสุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ติวเตอร์ย้ายมาอาศัยอยู่ในกรุงเทพมหานครกับมะลิภรรยา",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายที่อยู่อาศัยมาเริ่มต้นชีวิตคู่",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "อาศัยอยู่ที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การใช้ชีวิต",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ติวเตอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 5,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s004",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ติวเตอร์ออกไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะใจกลางเมือง",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ถ่ายภาพนกและต้นไม้",
+        "objects": [
+          "กล้องถ่ายภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "ไปที่",
+        "object": "สวนสาธารณะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "ต้นเพื่อนสนิทโทรมาปรึกษาเรื่องการเปิดร้านอาหาร",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "พูดคุยทางโทรศัพท์",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เป็นเพื่อนของ",
+        "object": "ติวเตอร์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "ธุรกิจ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 52,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ติวเตอร์ได้รับงานถ่ายภาพสินค้าให้กับบริษัทเสื้อผ้าแห่งหนึ่ง",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "รับงานถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายภาพ",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "ทำงานเป็น",
+        "object": "ช่างภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "รายได้"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "ติวเตอร์เปลี่ยนใจมาชอบดื่มชาเขียวเย็นมากกว่ากาแฟดำเนื่องจากปัญหาสุขภาพ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านคาเฟ่",
+        "what": "สั่งชาเขียวเย็น",
+        "objects": [
+          "ชาเขียวเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียวเย็น"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "สุขภาพ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ติวเตอร์และมะลิฉลองครบรอบแต่งงานด้วยการทานอาหารค่ำที่บ้าน",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทานอาหารร่วมกัน",
+        "objects": [
+          "อาหารค่ำ",
+          "เทียนหอม"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์และมะลิ",
+        "relation": "ฉลองวัน",
+        "object": "ครบรอบแต่งงาน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ติวเตอร์ซื้อเลนส์กล้องถ่ายภาพตัวใหม่เพื่อใช้ในงานมืออาชีพ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้อเลนส์กล้อง",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "เป็นเจ้าของ",
+        "object": "เลนส์กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "อุปกรณ์"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ติวเตอร์เดินทางไปเยี่ยมพ่อแม่ที่ต่างจังหวัดในช่วงวันหยุดยาว",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ต่างจังหวัด",
+        "what": "เดินทางเยี่ยมครอบครัว",
+        "objects": [
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "เดินทางไป",
+        "object": "บ้านเกิด"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การเดินทาง"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.85,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ต้นชวนติวเตอร์ไปร่วมงานเปิดร้านอาหารแห่งใหม่ในสัปดาห์หน้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารของต้น",
+        "what": "พูดคุยเรื่องงานเปิดร้าน",
+        "objects": [
+          "การ์ดเชิญ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เชิญติวเตอร์ไป",
+        "object": "งานเปิดร้าน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "กิจצกรรม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ยินดี",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ติวเตอร์ทำกระเป๋าเงินหายระหว่างเดินทางไปตลาดสดแต่มีพลเมืองดีเก็บมาคืน",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดสด",
+        "what": "ทำกระเป๋าเงินหายและได้คืน",
+        "objects": [
+          "กระเป๋าเงิน"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "ได้รับ",
+        "object": "กระเป๋าเงินคืน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "เหตุการณ์ประจำวัน",
+        "ความโชคดี"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "โล่งอก",
+        "valence": 0.6,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ติวเตอร์เริ่มวางแผนเขียนหนังสือรวมภาพถ่ายวิวธรรมชาติเล่มแรกของตนเอง",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "วางแผนทำหนังสือ",
+        "objects": [
+          "สมุดบันทึก",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ติวเตอร์",
+        "relation": "กำลังวางแผนทำ",
+        "object": "หนังสือภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความฝัน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.85,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 24.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ตื่นมาสูดอากาศกรุงเทพฯ ยามเช้ากันครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "บรรยากาศดีนะคะ เดี๋ยวฉันไปชงกาแฟให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับ ขอเป็นกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 5,
+      "start_time": "17:30",
+      "end_time": "17:45",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณติวเตอร์วันนี้ไปเที่ยวไหนมาคะ หน้าตาดูสดชื่นจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเพิ่งกลับมาจากสวนสาธารณะใจกลางเมืองครับ ไปถ่ายภาพวิวมาสนุกมากเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เหนื่อยไหมคะ ดื่มกาแฟร้อนๆ สักแก้วไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เฮ้ย ติวเตอร์ ช่วงนี้เป็นไงบ้างวะ พอดีฉันมีเรื่องอยากปรึกษาว่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับคุณต้น สบายดีครับ มีเรื่องอะไรให้ผมช่วยปรึกษาหรือเปล่าครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "พอดีฉันกำลังสนใจเรื่องเปิดร้านอาหารน่ะ อยากฟังความเห็นแกหน่อย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "18:00",
+      "end_time": "18:15",
+      "gap_hours": 240.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณติวเตอร์คะ ทำไมช่วงนี้ไม่ดื่มกาแฟดำตอนเช้าแล้วล่ะคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ พอดีช่วงนี้ผมเปลี่ยนใจมาชอบดื่มชาเขียวเย็นแทนแล้วครับ เนื่องจากปัญหาสุขภาพครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ แล้วงานถ่ายภาพสินค้าที่เพิ่งได้มาเป็นยังไงบ้างคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ราบรื่นดีครับ กำลังตั้งใจทำเต็มที่เลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 30,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ สุขสันต์วันครบรอบแต่งงานนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะ อาหารค่ำฝีมือคุณวันนี้อร่อยมากเลยค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีใจที่ชอบนะครับ ผมตั้งใจทำเพื่อวันสำคัญของเราเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 39,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณติวเตอร์คะ กล่องพัสดุอะไรมาส่งเหรอคะ ใหญ่จัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ เลนส์กล้องถ่ายภาพตัวใหม่ที่ผมเพิ่งซื้อมาครับ เอาไว้ใช้ในงานมืออาชีพโดยเฉพาะเลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ ขอให้ถ่ายงานออกมาสวยๆ นะคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "09:00",
+      "end_time": "09:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ เตรียมกระเป๋าเดินทางเสร็จเรียบร้อยดีไหมครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เรียบร้อยดีค่ะ พร้อมเดินทางไปเยี่ยมคุณพ่อคุณแม่ที่ต่างจังหวัดแล้วค่ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีเลยครับ ช่วงวันหยุดยาวแบบนี้จะได้ไปพักผ่อนกันด้วยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 52,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ติวเตอร์ แกจำร้านอาหารที่ฉันเคยปรึกษาได้ไหมวะ ในที่สุดสัปดาห์หน้าจะเปิดร้านแล้วนะ",
+          "refs": [
+            "e0004",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จำได้ดีครับคุณต้น ยินดีด้วยล่วงหน้าเลยนะครับ และขอบคุณมากครับที่ชวนผมไปร่วมงาน",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ต้องมาให้ได้นะเว้ย เออ ช่วงนี้ชีวิตแกเป็นไงบ้างวะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ก็มีเรื่องตื่นเต้นครับ ผมเพิ่งทำกระเป๋าเงินหายตอนไปตลาดสด แต่โชคดีมีพลเมืองดีเก็บมาคืนครับ ตอนนี้เลยเริ่มวางแผนเขียนหนังสือรวมภาพถ่ายวิวธรรมชาติเล่มแรกของตัวเองด้วยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 45,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ติวเตอร์ย้ายมาอาศัยอยู่ที่ไหนกับมะลิภรรยา",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 45.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 45.0,
+      "stability": 25.806,
+      "p_recall": 0.174858,
+      "recall_label": "forgotten",
+      "ground_truth": "ติวเตอร์ย้ายมาอาศัยอยู่ในกรุงเทพมหานครกับมะลิภรรยา",
+      "target_answer": "ฉันจำไม่ได้ว่าติวเตอร์ย้ายไปอยู่ที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กรุงเทพมหานคร",
+        "กรุงเทพฯ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s002",
+      "day": 11,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนเช้า ติวเตอร์ชอบดื่มเครื่องดื่มอะไรในตอนแรก",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 11.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 16.7076,
+      "p_recall": 0.698292,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "ติวเตอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "kept_details": [
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 52,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ติวเตอร์ออกไปถ่ายภาพวิวทิวทัศน์ที่ไหนเมื่อวันที่ 5",
+      "paraphrase_group": "pg_e0003_park",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 17.34,
+      "p_recall": 0.066504,
+      "recall_label": "forgotten",
+      "ground_truth": "ติวเตอร์ออกไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะใจกลางเมือง",
+      "target_answer": "ฉันจำรายละเอียดไม่ได้ว่าติวเตอร์ไปถ่ายภาพที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สวนสาธารณะ",
+        "สวนสาธารณะใจกลางเมือง"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 25,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "ใครคือเพื่อนสนิทที่โทรมาปรึกษาเรื่องการเปิดร้านอาหาร",
+      "paraphrase_group": "pg_e0004_ton",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 21.318,
+      "p_recall": 0.543452,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเพื่อนสนิทโทรมาปรึกษาเรื่องการเปิดร้านอาหาร",
+      "target_answer": "ฉันไม่แน่ใจว่าเป็นใครที่โทรมาปรึกษา",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันติวเตอร์เปลี่ยนมาชอบดื่มเครื่องดื่มอะไรเนื่องจากปัญหาสุขภาพ",
+      "paraphrase_group": "pg_e0006_green_tea",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 12.24,
+      "p_recall": 0.564455,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์เปลี่ยนใจมาชอบดื่มชาเขียวเย็นมากกว่ากาแฟดำเนื่องจากปัญหาสุขภาพ",
+      "target_answer": "ติวเตอร์เปลี่ยนใจมาชอบดื่มชาเขียวเย็นมากกว่ากาแฟดำเนื่องจากปัญหาสุขภาพ",
+      "kept_details": [
+        "ชาเขียวเย็น"
+      ],
+      "acceptable_answers": [
+        "ชาเขียวเย็น",
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "ติวเตอร์และมะลิฉลองครบรอบแต่งงานด้วยการทานอาหารค่ำที่บ้านในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_date",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 24.48,
+      "p_recall": 0.564455,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์และมะลิฉลองครบรอบแต่งงานในวันที่ 30",
+      "target_answer": "ติวเตอร์และมะลิฉลองครบรอบแต่งงานในวันที่ 30",
+      "kept_details": [
+        "วันที่ 30"
+      ],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "วันที่ 30 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 54,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ในช่วงวันหยุดยาวที่ติวเตอร์เดินทางไปเยี่ยมพ่อแม่ที่ต่างจังหวัด เขาเดินทางไปกับใคร",
+      "paraphrase_group": "pg_e0009_parents",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 20.196,
+      "p_recall": 0.640419,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์เดินทางไปเยี่ยมพ่อแม่ที่ต่างจังหวัดกับมะลิภรรยา",
+      "target_answer": "ติวเตอร์เดินทางไปเยี่ยมพ่อแม่ที่ต่างจังหวัดกับมะลิภรรยา",
+      "kept_details": [
+        "มะลิ"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "ภรรยา",
+        "มะลิภรรยา"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอะไรขึ้นกับติวเตอร์ระหว่างเดินทางไปตลาดสดในวันที่ 55",
+      "paraphrase_group": "pg_e0011_wallet",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 27.54,
+      "p_recall": 0.833973,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์ทำกระเป๋าเงินหายระหว่างเดินทางไปตลาดสดแต่มีพลเมืองดีเก็บมาคืน",
+      "target_answer": "ติวเตอร์ทำกระเป๋าเงินหายระหว่างเดินทางไปตลาดสดแต่มีพลเมืองดีเก็บมาคืน",
+      "kept_details": [
+        "ทำกระเป๋าเงินหาย",
+        "พลเมืองดีเก็บมาคืน"
+      ],
+      "acceptable_answers": [
+        "ทำกระเป๋าเงินหายแต่มีพลเมืองดีเก็บมาคืน",
+        "ทำกระเป๋าหาย"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ติวเตอร์เริ่มวางแผนเขียนหนังสือรวมภาพถ่ายอะไรเป็นเล่มแรก",
+      "paraphrase_group": "pg_e0012_book",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 28.152,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ติวเตอร์เริ่มวางแผนเขียนหนังสือรวมภาพถ่ายวิวธรรมชาติเล่มแรกของตนเอง",
+      "target_answer": "ติวเตอร์เริ่มวางแผนเขียนหนังสือรวมภาพถ่ายวิวธรรมชาติเล่มแรกของตนเอง",
+      "kept_details": [
+        "ภาพถ่ายวิวธรรมชาติ"
+      ],
+      "acceptable_answers": [
+        "ภาพถ่ายวิวธรรมชาติ",
+        "วิวธรรมชาติ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ติวเตอร์เคยไปเที่ยวทะเลกับเพื่อนๆ ในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่ติวเตอร์ไปเที่ยวทะเลกับเพื่อนๆ ในช่วงเวลาดังกล่าว",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยมีเหตุการณ์นั้นเกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยมีเหตุการณ์นี้",
+        "ไม่มีข้อมูลเรื่องนี้",
+        "ไม่เคยไปเที่ยวทะเล"
+      ]
+    }
+  ]
+}

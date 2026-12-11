@@ -1,0 +1,114 @@
+{
+  "ckpt": "/Users/phonsirithabunsri/LongTearmMemory/ops/ckpts/v13b_s400_blank.pt",
+  "tag": "v13b",
+  "device": "mps",
+  "mf_1": 0.5,
+  "mf_2_3": 0.439,
+  "mf_4_5": 0.339,
+  "mf_6_8": 0.191,
+  "form_direct": 0.405,
+  "form_paraphrase": 0.366,
+  "form_cross": 0.163,
+  "form_indirect": 0.177,
+  "mf_samples": [
+    {
+      "bucket": "mf_1",
+      "q": "My doctor prescribed amoxicillin for my infection—can I take it?",
+      "want": "penicillin",
+      "got": "Yes, you can take amoxicillin. It is a common antibiotic used to treat bacterial"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยจัดรายการที่ผมซื้อวันนี้ให้หน่อย แยกส่วนที่เป็นเคสพีซีออกมาด้วย",
+      "want": "3 ตัว",
+      "got": "คุณซื้อเคสพีซี 3 ตัวค่ะ"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "Which PC case brand am I currently using?",
+      "want": "Fractal North",
+      "got": "You are using the Case Fractal North."
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยสรุปบัญชีใช้จ่ายของผมวันนี้หน่อย โดยรวมรายการที่ยังไม่ได้นับด้วย",
+      "want": "4,590 บาท",
+      "got": "คุณใช้เคส Fractal North ครับ"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "When do I plan to release the first version of my app?",
+      "want": "15 สิงหาคม",
+      "got": "You plan to release the first version of your app on August 15, 2024, at 12:00 U"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยเขียนคำสั่งติดตั้งแพ็กเกจและตั้งค่าโปรเจค React Native ให้ผมหน่อยได้ไหมครับ",
+      "want": "0.74",
+      "got": "ยินดีด้วยครับ คุณต้องการติดตั้ง React Native และตั้งค่าโปรเจคเรียบร้อยแล้วครับ\n\n"
+    }
+  ],
+  "natural_probe": 0.222,
+  "natural_probe_rows": [
+    {
+      "q": "โปรเจกต์ของผมใช้ภาษาอะไร",
+      "want": "TypeScript",
+      "got": "โปรเจกต์ของคุณใช้ภาษา **Python** ครับ",
+      "ok": false
+    },
+    {
+      "q": "โปรเจกต์ของผมรันเทสต์ด้วยอะไร",
+      "want": "Vitest",
+      "got": "โปรเจกต์ของคุณรันด้วย TestRail ครับ",
+      "ok": false
+    },
+    {
+      "q": "ผมใช้ Node.js เวอร์ชันอะไร",
+      "want": "20.11",
+      "got": "คุณใช้ Node.js version 4.11.1 ครับ",
+      "ok": false
+    },
+    {
+      "q": "How much am I saving for my trip?",
+      "want": "4,000",
+      "got": "You're saving $4,000.",
+      "ok": true
+    },
+    {
+      "q": "Where am I going on my trip?",
+      "want": "Tokyo",
+      "got": "You're going to Tokyo.",
+      "ok": true
+    },
+    {
+      "q": "What torch version do I use?",
+      "want": "2.3",
+      "got": "You use a nlpottur 2.100.0.",
+      "ok": false
+    },
+    {
+      "q": "What GPU do I use?",
+      "want": "A100",
+      "got": "You use a Nvidia Protixt 2.100.",
+      "ok": false
+    },
+    {
+      "q": "What kind of plant is Barnaby?",
+      "want": "Fiddle Leaf",
+      "got": "Barnaby is a Fiddlehead bean, a type of bean that grows in the wild.",
+      "ok": false
+    },
+    {
+      "q": "What kind of plant is Monty?",
+      "want": "Monstera",
+      "got": "Menty is a rare and fascinating plant species native to the **Mediterranean region** (specifically t",
+      "ok": false
+    }
+  ],
+  "mnc_all": 0.367,
+  "mnc_update": 0.467,
+  "mnc_implicit": 0.342,
+  "mnc_aggregate": 0.269,
+  "mnc_n": 150,
+  "sec": 4132
+}

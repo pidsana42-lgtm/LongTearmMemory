@@ -1,0 +1,1159 @@
+{
+  "meta": {
+    "life_id": "life_00052",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1052,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "นักรบ",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณแม่",
+        "relation": "แม่",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "นักรบแต่งงานกับมะลิเมื่อหลายปีก่อน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "นักรบจดทะเบียนสมรสและใช้ชีวิตคู่ร่วมกับมะลิ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "นักรบชอบดื่มกาแฟคั่วเข้มทุกเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "นักรบชงกาแฟคั่วเข้มดื่มเพื่อปลุกความสดชื่น",
+        "objects": [
+          "เมล็ดกาแฟ",
+          "แก้วกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "นักรบไปเที่ยวคาเฟ่กับต้นเพื่อนสนิท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ย่านอารีย์",
+        "what": "นักรบและต้นนัดพบกันเพื่อพูดคุยเรื่องกล้องรุ่นใหม่",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "พบกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "งานอดิเรก"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "นักรบพาคุณแม่ไปตรวจสุขภาพประจำปี",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงพยาบาล",
+        "what": "นักรบทำหน้าที่พาแม่ไปพบแพทย์ตามนัด",
+        "objects": [
+          "ใบนัดแพทย์"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ดูแล",
+        "object": "คุณแม่"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "สุขภาพ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เป็นห่วง",
+        "valence": 0.3,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "นักรบได้รับงานถ่ายภาพสินค้าชิ้นใหญ่",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "นักรบรับงานถ่ายภาพโฆษณาให้กับบริษัทแห่งหนึ่ง",
+        "objects": [
+          "ไฟสตูดิโอ",
+          "กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ทำงาน",
+        "object": "ถ่ายภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "นักรบเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้ม",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "นักรบลองชิมกาแฟคั่วอ่อนแล้วติดใจรสชาติผลไม้ จึงเปลี่ยนใจ",
+        "objects": [
+          "เมล็ดกาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ประหลาดใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "นักรบและมะลิฉลองครบรอบวันแต่งงาน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "นักรบพาภรรยาไปทานดินเนอร์เพื่อเฉลิมฉลอง",
+        "objects": [
+          "ดอกไม้",
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "นักรบซื้อเลนส์กล้องมือสองตัวใหม่",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "นักรบตัดสินใจซื้อเลนส์เทเลโฟโต้เพื่อใช้ถ่ายภาพนก",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "อุปกรณ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "นักรบไปถ่ายภาพพระอาทิตย์ขึ้นที่สวนสาธารณะกับต้น",
+      "time": "06:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "นักรบทดสอบเลนส์ใหม่โดยการถ่ายภาพนกและวิวเช้า",
+        "objects": [
+          "กล้อง",
+          "ขาตั้งกล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ถ่ายภาพกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "นักรบโทรศัพท์คุยยาวกับคุณแม่เรื่องสูตรอาหารโบราณ",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "นักรบโทรหาแม่เพื่อถามวิธีทำแกงเขียวหวาน",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "คุยกับ",
+        "object": "คุณแม่"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "นักรบเริ่มวางแผนจัดนิทรรศการภาพถ่ายของตัวเอง",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "นักรบคัดเลือกรูปถ่ายธรรมชาติเพื่อเตรียมจัดแสดงงาน",
+        "objects": [
+          "คอมพิวเตอร์",
+          "ไฟล์ภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "วางแผน",
+        "object": "นิทรรศการภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความฝัน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "คาดหวัง",
+        "valence": 0.75,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "มะลิช่วยนักรบเลือกภาพสำหรับนิทรรศการ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "มะลิให้คำแนะนำเรื่องการจัดวางภาพถ่ายให้นักรบ",
+        "objects": [
+          "ภาพถ่าย",
+          "โต๊ะทำงาน"
+        ]
+      },
+      "triple": {
+        "subject": "นักรบ",
+        "relation": "ทำงานร่วมกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "งานศิลปะ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0007",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "นักรบ วันนี้ไปลองคาเฟ่เปิดใหม่แถวบ้านกันไหม",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปได้เลยครับเพื่อน ผมตื่นมาดื่มกาแฟคั่วเข้มเรียบร้อยแล้ว พร้อมลุยครับ",
+          "refs": [
+            "e0002",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย งั้นเดี๋ยวฉันไปรับนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 169.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ เดี๋ยวอีกสักครู่ผมพาไปตรวจสุขภาพประจำปีตามนัดนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "จ้า ดีแล้วลูก แม่เตรียมเอกสารเรียบร้อยแล้ว",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "งั้นเราไปกันเลยครับคุณแม่ เดี๋ยวผมขับรถให้เองครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 18,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 147.8,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ วันนี้เห็นบอกว่ามีงานถ่ายภาพชิ้นใหญ่เข้ามา เป็นยังไงบ้างคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่แล้วครับที่รัก เป็นงานถ่ายภาพสินค้าชิ้นใหญ่ครับ น่าท้าทายมากเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะ พี่นักรบทำได้อยู่แล้วค่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 25,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 162.1,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันนี้ผมลองชงกาแฟคั่วอ่อนดื่มดู แปลกดีเหมือนกันครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ไหนบอกว่าชอบคั่วเข้มตลอดไม่ใช่เหรอคะ ทำไมเปลี่ยนใจล่ะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนแล้วครับ หอมสดชื่นดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 30,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 118.2,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบแต่งงานนะคะพี่นักรบ เร็วจังเลยนะคะที่เราแต่งงานกันมาหลายปีแล้ว",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบเช่นกันครับที่รัก ขอบคุณนะครับที่อยู่เคียงข้างกันมาตลอด",
+          "refs": [
+            "e0001",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ทานอาหารกันเถอะค่ะ อาหารมื้อนี้ตั้งใจทำเพื่อฉลองวันนี้นะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 45,
+      "start_time": "06:00",
+      "end_time": "06:30",
+      "gap_hours": 364.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "นักรบ เลนส์กล้องมือสองตัวใหม่ที่เพิ่งซื้อมา ได้เอามาลองถ่ายพระอาทิตย์ขึ้นวันนี้ไหม",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เอามาลองเลยครับเพื่อน บรรยากาศที่สวนสาธารณะเช้านี้สวยมากครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "แสงสวยจริงๆ ด้วย นักรบถ่ายมุมนั้นสิ สวยแน่ๆ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 124.5,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ วันนี้ผมโทรมาคุยยาวเลย อยากถามสูตรอาหารโบราณของคุณแม่ครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ดีจ้าลูก อยากทำเมนูไหนล่ะ เดี๋ยวแม่สอนสูตรโบราณให้",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณแม่ จดสูตรไว้หมดแล้วครับ เดี๋ยวไว้ทำให้ทานนะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "13:00",
+      "end_time": "13:30",
+      "gap_hours": 233.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ตอนนี้ผมเริ่มวางแผนจัดนิทรรศการภาพถ่ายของตัวเองแล้วนะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะคะ งั้นเรามาช่วยกันเลือกภาพสำหรับงานนิทรรศการกันเถอะค่ะ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่ช่วยผมเลือกภาพ ขอบคุณครับที่รัก",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 12,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีนักรบชอบดื่มกาแฟประเภทไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 9.282,
+      "p_recall": 0.274494,
+      "recall_label": "forgotten",
+      "ground_truth": "นักรบชอบดื่มกาแฟคั่วเข้มทุกเช้า",
+      "target_answer": "ฉันจำไม่ได้แล้วว่านักรบชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม",
+        "คั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s002",
+      "day": 15,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 นักรบไปเที่ยวคาเฟ่กับใคร",
+      "paraphrase_group": "pg_e0003_cafe",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 19.074,
+      "p_recall": 0.591985,
+      "recall_label": "full",
+      "ground_truth": "นักรบไปเที่ยวคาเฟ่กับต้นเพื่อนสนิทในวันที่ 5",
+      "target_answer": "นักรบไปเที่ยวคาเฟ่กับต้นเพื่อนสนิทในวันที่ 5",
+      "kept_details": [
+        "ต้น",
+        "เพื่อนสนิท"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนสนิทชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0006",
+        "e0002"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันนักรบเปลี่ยนมาชอบดื่มกาแฟชนิดใดแทนคั่วเข้ม",
+      "paraphrase_group": "pg_e0006_update_coffee",
+      "gap_days": 34.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 13.77,
+      "p_recall": 0.084658,
+      "recall_label": "forgotten",
+      "ground_truth": "นักรบเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแทนคั่วเข้มแล้ว",
+      "target_answer": "ฉันลืมไปแล้วว่านักรบเปลี่ยนไปชอบกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วอ่อน",
+        "คั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0004",
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "คุณแม่ของนักรบมีส่วนร่วมในเหตุการณ์ใดบ้างตามความทรงจำ",
+      "paraphrase_group": "pg_mother_events",
+      "gap_days": 45.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 45.0,
+      "stability": 22.44,
+      "p_recall": 0.134613,
+      "recall_label": "full",
+      "ground_truth": "นักรบพาคุณแม่ไปตรวจสุขภาพประจำปี และโทรศัพท์คุยเรื่องสูตรอาหารโบราณกับคุณแม่",
+      "target_answer": "นักรบพาคุณแม่ไปตรวจสุขภาพประจำปี และโทรศัพท์คุยเรื่องสูตรอาหารโบราณกับคุณแม่",
+      "kept_details": [
+        "ตรวจสุขภาพ",
+        "คุยเรื่องสูตรอาหาร"
+      ],
+      "acceptable_answers": [
+        "พาไปตรวจสุขภาพและคุยเรื่องสูตรอาหาร",
+        "ตรวจสุขภาพประจำปีและคุยโทรศัพท์เรื่องอาหาร"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 38,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "นักรบและมะลิฉลองครบรอบวันแต่งงานในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_anniversary",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 31.824,
+      "p_recall": 0.777725,
+      "recall_label": "full",
+      "ground_truth": "นักรบและมะลิฉลองครบรอบวันแต่งงานในวันที่ 30",
+      "target_answer": "นักรบและมะลิฉลองครบรอบวันแต่งงานในวันที่ 30",
+      "kept_details": [
+        "วันที่ 30"
+      ],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "วันที่ 30 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0005",
+        "e0008",
+        "e0011"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากนักรบได้รับงานถ่ายภาพสินค้าชิ้นใหญ่ เขาได้ซื้ออุปกรณ์อะไรและเริ่มวางแผนทำอะไรต่อ",
+      "paraphrase_group": "pg_photography_journey",
+      "gap_days": 42.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 42.0,
+      "stability": 23.256,
+      "p_recall": 0.164312,
+      "recall_label": "forgotten",
+      "ground_truth": "หลังจากได้รับงานถ่ายภาพสินค้า นักรบได้ซื้อเลนส์กล้องมือสองตัวใหม่ และต่อมาได้เริ่มวางแผนจัดนิทรรศการภาพถ่ายของตัวเอง",
+      "target_answer": "ฉันจำลำดับเรื่องงานถ่ายภาพและเลนส์กล้องของนักรบไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ซื้อเลนส์กล้องมือสองและวางแผนจัดนิทรรศการภาพถ่าย",
+        "ซื้อเลนส์กล้องใหม่แล้วทำนิทรรศการภาพถ่าย"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "นักรบเคยไปเที่ยวทะเลกับมะลิในช่วงวันหยุดยาวหรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นักรบไปเที่ยวทะเลกับมะลิไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยมีเหตุการณ์นั้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้ในข้อมูล",
+        "ไม่เคยไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0009",
+        "e0002"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 45 นักรบไปถ่ายภาพพระอาทิตย์ขึ้นที่สวนสาธารณะกับใคร",
+      "paraphrase_group": "pg_e0009_sunrise",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 21.318,
+      "p_recall": 0.494786,
+      "recall_label": "full",
+      "ground_truth": "นักรบไปถ่ายภาพพระอาทิตย์ขึ้นที่สวนสาธารณะกับต้นในวันที่ 45",
+      "target_answer": "นักรบไปถ่ายภาพพระอาทิตย์ขึ้นที่สวนสาธารณะกับต้นในวันที่ 45",
+      "kept_details": [
+        "ต้น"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนสนิทที่ชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ใครเป็นคนช่วยนักรบเลือกภาพสำหรับจัดนิทรรศการ",
+      "paraphrase_group": "pg_e0012_exhibition_help",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 21.42,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "มะลิช่วยนักรบเลือกภาพสำหรับใช้นิทรรศการ",
+      "target_answer": "มะลิช่วยนักรบเลือกภาพสำหรับใช้นิทรรศการ",
+      "kept_details": [
+        "มะลิ"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "มะลิภรรยาของเขา"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s006",
+      "day": 45,
+      "target_events": [
+        "e0001",
+        "e0007"
+      ],
+      "q_type": "person",
+      "question": "มะลิมีบทบาทสำคัญอะไรบ้างในชีวิตของนักรบตามบันทึก",
+      "paraphrase_group": "pg_mali_roles",
+      "gap_days": 45.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 45.0,
+      "stability": 21.114,
+      "p_recall": 0.118684,
+      "recall_label": "partial",
+      "ground_truth": "มะลิเป็นภรรยาที่แต่งงานกับนักรบ ร่วมฉลองครบรอบวันแต่งงาน และช่วยนักรบเลือกภาพสำหรับนิทรรศการ",
+      "target_answer": "มะลิเป็นภรรยาของนักรบและร่วมฉลองด้วยกัน",
+      "kept_details": [
+        "แต่งงาน",
+        "ฉลองครบรอบ",
+        "เลือกภาพนิทรรศการ"
+      ],
+      "acceptable_answers": [
+        "เป็นภรรยา ร่วมฉลองครบรอบ และช่วยเลือกภาพนิทรรศการ",
+        "ภรรยาของนักรบ"
+      ]
+    }
+  ]
+}

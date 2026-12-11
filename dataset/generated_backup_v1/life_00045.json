@@ -1,0 +1,1110 @@
+{
+  "meta": {
+    "life_id": "life_00045",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1045,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "อานนท์",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "ตรงต่อเวลา"
+    ],
+    "speaking_style": "สุภาพเรียบร้อยและเป็นกันเอง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเรียบง่าย",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 25,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอยู่คอนโดมิเนียมย่านสุขุมวิท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายเข้าอยู่อาศัยที่คอนโด",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "อาศัยอยู่ที่",
+        "object": "คอนโดสุขุมวิท"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 32,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ถ่ายรูปนกและธรรมชาติ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ไปกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายภาพรุ่นใหม่",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องฟูลเฟรม",
+        "objects": [
+          "กล้องถ่ายภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ซื้อ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อุปกรณ์"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "relationship",
+      "summary": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมะลิ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ทานอาหารค่ำร่วมกัน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านคาเฟ่",
+        "what": "สั่งชาเขียวเย็น",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "แปลกใหม่",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "ทำกระเป๋าเงินหายระหว่างเดินทางไปทำงาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ทำกระเป๋าหายและแจ้งเจ้าหน้าที่",
+        "objects": [
+          "กระเป๋าเงิน"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ทำหาย",
+        "object": "กระเป๋าเงิน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การเดินทาง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.7,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 42,
+      "kind": "fact",
+      "summary": "ได้กระเป๋าเงินคืนโดยมีพลเมืองดีนำมาส่งมอบให้",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีตำรวจ",
+        "what": "รับกระเป๋าเงินคืน",
+        "objects": [
+          "กระเป๋าเงิน"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ได้รับคืน",
+        "object": "กระเป๋าเงิน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "โชคดี"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "episode",
+      "summary": "ไปรับประทานอาหารเย็นที่บ้านพ่อแม่ของมะลิ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านครอบครัวมะลิ",
+        "what": "ทานข้าวร่วมกับครอบครัว",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "เยี่ยมเยียน",
+        "object": "ครอบครัวมะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ได้รับรางวัลจากการประกวดภาพถ่ายธรรมชาติ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "เข้ารับรางวัล",
+        "objects": [
+          "ใบประกาศนียบัตร",
+          "ถ้วยรางวัล"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "ได้รับ",
+        "object": "รางวัลภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "งานอดิเรก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "วางแผนเดินทางไปท่องเที่ยวต่างจังหวัดกับมะลิและต้น",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียม",
+        "what": "พูดคุยและวางแผนเที่ยว",
+        "objects": [
+          "แผนที่",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "อานนท์",
+        "relation": "วางแผนเที่ยวกับ",
+        "object": "มะลิและต้น"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "เพื่อน",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0006"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่ราก ตำเรณวันเฉริมวันแรกของเราเนียระที่ยามกเลยนะครับ ตั้งแต่เราแต่งงานกับมะลิ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงด้วค่ะ ตื่นเงินมากเลยกับการย้ายมาอยู่คอนโดมิเนียมย่านสุขุมวิทเขาร่วมกันนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ณันละครับ ตัวผมก็จะดูแลคุณให้ดีที่สุดเลย",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 269.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003",
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สมฉาย วิวที่สวนสาธารณะวันนี้สวยมากเลยนะที่มาไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะกับต้นด้วยกัน",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากเลยนะครันต้น พอดิยามเช้าผมชอบดื่มกาแฟดำไม่ใส่น้ำตาลมาเลยมีแรงเดินถ่ายรูปนะครับ",
+          "refs": [
+            "e0003",
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 25,
+      "start_time": "18:30",
+      "end_time": "19:00",
+      "gap_hours": 316.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ทีราก วันนีเราฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมะลิกันนะครัน ดีใจมากเลย",
+          "refs": [
+            "e0001",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุยนะคะ แล้วกล้องตัวใหม่ที่นินการซื้อกล้องถ่ายภาพรุ่นใหม่มาใช้รูปดีไม่คะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ณันละครัน ถ่ายรูปอรอกมาชัดมากเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 32,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 157.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณสมฉาย วำนนี้ไม่ดุ่มกาแฟดำลเรือเหรอคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "พอดีผมเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำมาแล้วระครัน อร๋อยสดชื่นไปอีกแบบครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 43,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 262.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมะลิครัน ผมเกือฒเรียนระเขินมากเลยตลอดเวลาที่ทำกระเป๋าเงินหายระหว่างเดินทางไปทำงานเมื่อวานกอ่น",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "โอ้ แล้วตยอนมาจะได้กระเป๋าเงินคืนโดยมีพลเมืองดีนำมาส่งมอบให้แล้วละคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครัน โชคดีมากเลยที่มีคนดีช่วยเยี่ม",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 48,
+      "start_time": "18:00",
+      "end_time": "18:45",
+      "gap_hours": 118.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ขอบคุมนะคะที่วันนี้มาอุตส่าห์ไปรับประทานอาหารเย็นที่บ้านพ่อแม่ของมะลิกันนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ด้วยความยินดีละครัน ยินดีมากเลยที่ได้มากินอะเรียนมะรัยที่บ้านคุณพ่อคุณแม่",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 55,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 160.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณมะลีครัน ผมมีข่าวดีมาบอกได้รับรางวัลจากการประกวดภาพถ่ายธรรมชาติด้วยนะครัน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงละคะ ยินดีด้วยนะคะ คุณสมฉายเก่งมะรัยเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุยมากเลยนะครัน ดีใจสุดๆเลย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 104.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สมฉาย ทริพที่วางแผนเดินทางไปท่องเที่ยวต่างจังหวัดกับมะลิและต้นเรียนรเนมียระตื่นเงียมมากเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครันต้น ผมกันรักษาเปรียมเกระยการเดียรนางเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีเลย เดียรเราได้ไปถ่ายรูปกันสนุกๆเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "อย่างณันเลยครัน ตื่นเงียมมากเลย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณแต่งงานกับใครในวันแรกของไทม์ไลน์",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 59.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 57.2832,
+      "p_recall": 0.552367,
+      "recall_label": "partial",
+      "ground_truth": "แต่งงานกับมะลิ",
+      "target_answer": "จำได้ว่าแต่งงานแล้ว แต่ไม่แน่ใจว่ากับใคร",
+      "kept_details": [
+        "แต่งงาน",
+        "วันแรก"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "หลังจากแต่งงานแล้วคุณย้ายไปอยู่ที่ไหน",
+      "paraphrase_group": "pg_e0002_where",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 13.566,
+      "p_recall": 0.017348,
+      "recall_label": "forgotten",
+      "ground_truth": "ย้ายมาอยู่คอนโดมิเนียมย่านสุขุมวิท",
+      "target_answer": "ฉันลืมไปแล้วว่าย้ายไปอยู่ที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คอนโดมิเนียมย่านสุขุมวิท",
+        "คอนโดสุขุมวิท"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 52,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มชนิดใดที่คุณชื่นชอบในตอนแรก",
+      "paraphrase_group": "pg_e0003_pref",
+      "gap_days": 47.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 20.0,
+      "stability": 14.3208,
+      "p_recall": 0.247444,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "ฉันจำไม่ได้เลยว่าชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 42,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่สัปดาห์แรกๆ คุณไปถ่ายภาพวิวที่ไหนกับใคร",
+      "paraphrase_group": "pg_e0004_episode",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 17.34,
+      "p_recall": 0.177266,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะกับต้น",
+      "target_answer": "ฉันจำเหตุการณ์นั้นไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สวนสาธารณะกับต้น",
+        "สวนสาธารณะ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันคุณเปลี่ยนใจจากกาแฟดำมาชอบเครื่องดื่มอะไร",
+      "paraphrase_group": "pg_e0007_update",
+      "gap_days": 52.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 14.3208,
+      "p_recall": 0.174521,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "target_answer": "เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "kept_details": [
+        "เปลี่ยนใจ",
+        "ชอบ",
+        "เครื่องดื่ม"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ทำกระเป๋าเงินหายเกิดขึ้นหลังจากวันแต่งงานกี่วัน",
+      "paraphrase_group": "pg_e0008_temporal",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 28.917,
+      "p_recall": 0.683589,
+      "recall_label": "full",
+      "ground_truth": "เกิดขึ้นในวันที่ 38 ของไทม์ไลน์",
+      "target_answer": "เกิดขึ้นในวันที่ 38 ของไทม์ไลน์",
+      "kept_details": [
+        "กระเป๋าเงินหาย",
+        "วัน"
+      ],
+      "acceptable_answers": [
+        "38 วัน",
+        "วันที่ 38"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "พ่อแม่ของใครที่คุณไปรับประทานอาหารเย็นด้วยในวันที่ 48",
+      "paraphrase_group": "pg_e0010_person",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 16.524,
+      "p_recall": 0.545976,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปรับประทานอาหารเย็นที่บ้านพ่อแม่ของมะลิ",
+      "target_answer": "ฉันนึกไม่ออกจริงๆ ว่าเป็นบ้านพ่อแม่ใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "พ่อแม่ของมะลิ",
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0004",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "ต้นมีส่วนร่วมในเหตุการณ์ใดบ้างตามไทม์ไลน์นี้",
+      "paraphrase_group": "pg_e0012_multihop",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 17.34,
+      "p_recall": 0.062777,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะด้วยกัน และร่วมวางแผนเดินทางไปท่องเที่ยวต่างจังหวัด",
+      "target_answer": "ฉันลืมความเกี่ยวข้องของต้นไปหมดแล้ว",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไปถ่ายภาพที่สวนสาธารณะและวางแผนเที่ยวต่างจังหวัด"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0006",
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ความสำเร็จหรือการฉลองครั้งสำคัญในช่วงกลางไทม์ไลน์มีอะไรบ้าง",
+      "paraphrase_group": "pg_e0011_episode",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 25.806,
+      "p_recall": 0.257619,
+      "recall_label": "full",
+      "ground_truth": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมะลิ และได้รับรางวัลจากการประกวดภาพถ่ายธรรมชาติ",
+      "target_answer": "ฉลองวันครบรอบแต่งงานหนึ่งเดือนกับมะลิ และได้รับรางวัลจากการประกวดภาพถ่ายธรรมชาติ",
+      "kept_details": [
+        "ฉลอง",
+        "รางวัล"
+      ],
+      "acceptable_answers": [
+        "ฉลองครบรอบแต่งงานและได้รับรางวัลประกวดภาพถ่าย"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยเดินทางไปต่างประเทศกับมะลิในช่วงวันแรกๆ ของไทม์ไลน์หรือไม่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ คุณแค่วางแผนเที่ยวต่างจังหวัดกับมะลิและต้นในภายหลัง",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่เคยไปต่างประเทศ",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

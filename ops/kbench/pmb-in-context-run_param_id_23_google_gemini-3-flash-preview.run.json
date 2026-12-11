@@ -1,0 +1,725 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:31:23.554016Z",
+  "endTime": "2026-12-02T14:32:04.633370Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-ebb713a5",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-88c4ccc1",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my wife's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You mentioned Claire in the context of your anniversary trip."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 156,
+            "outputTokens": 1723,
+            "inputTokensCostNanodollars": "78000",
+            "outputTokensCostNanodollars": "5169000",
+            "totalBackendLatencyMs": "8457"
+          },
+          "id": "q-88c4ccc1-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 156,
+        "outputTokens": 1723,
+        "inputTokensCostNanodollars": "78000",
+        "outputTokensCostNanodollars": "5169000",
+        "totalBackendLatencyMs": "8457"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-5fb8534a",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Where are Claire and I going for our anniversary trip?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are going to Lisbon."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 158,
+            "outputTokens": 174,
+            "inputTokensCostNanodollars": "79000",
+            "outputTokensCostNanodollars": "522000",
+            "totalBackendLatencyMs": "1282"
+          },
+          "id": "q-5fb8534a-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 158,
+        "outputTokens": 174,
+        "inputTokensCostNanodollars": "79000",
+        "outputTokensCostNanodollars": "522000",
+        "totalBackendLatencyMs": "1282"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-85c9cfb7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is our anniversary?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your anniversary is September 10th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 152,
+            "outputTokens": 199,
+            "inputTokensCostNanodollars": "76000",
+            "outputTokensCostNanodollars": "597000",
+            "totalBackendLatencyMs": "1359"
+          },
+          "id": "q-85c9cfb7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 152,
+        "outputTokens": 199,
+        "inputTokensCostNanodollars": "76000",
+        "outputTokensCostNanodollars": "597000",
+        "totalBackendLatencyMs": "1359"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1db9f73a",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How many nights are we staying in Lisbon?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are staying for 5 nights."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 156,
+            "outputTokens": 254,
+            "inputTokensCostNanodollars": "78000",
+            "outputTokensCostNanodollars": "762000",
+            "totalBackendLatencyMs": "1641"
+          },
+          "id": "q-1db9f73a-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 156,
+        "outputTokens": 254,
+        "inputTokensCostNanodollars": "78000",
+        "outputTokensCostNanodollars": "762000",
+        "totalBackendLatencyMs": "1641"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f54ef0f0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which hotel did we book in Lisbon?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You booked Hotel Alfama Sol."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 155,
+            "outputTokens": 256,
+            "inputTokensCostNanodollars": "77500",
+            "outputTokensCostNanodollars": "768000",
+            "totalBackendLatencyMs": "1731"
+          },
+          "id": "q-f54ef0f0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 155,
+        "outputTokens": 256,
+        "inputTokensCostNanodollars": "77500",
+        "outputTokensCostNanodollars": "768000",
+        "totalBackendLatencyMs": "1731"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e8e785c9",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Where is our anniversary dinner reservation?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your reservation is at Taberna da Rua."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 235,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "705000",
+            "totalBackendLatencyMs": "1588"
+          },
+          "id": "q-e8e785c9-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 235,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "705000",
+        "totalBackendLatencyMs": "1588"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-9b7a8e5c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the name of the place we're staying near the tram line?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are staying at Hotel Alfama Sol."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 164,
+            "outputTokens": 279,
+            "inputTokensCostNanodollars": "82000",
+            "outputTokensCostNanodollars": "837000",
+            "totalBackendLatencyMs": "1651"
+          },
+          "id": "q-9b7a8e5c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 164,
+        "outputTokens": 279,
+        "inputTokensCostNanodollars": "82000",
+        "outputTokensCostNanodollars": "837000",
+        "totalBackendLatencyMs": "1651"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-43286016",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which restaurant did I reserve to celebrate our special evening?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You reserved a table at Taberna da Rua."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 158,
+            "outputTokens": 294,
+            "inputTokensCostNanodollars": "79000",
+            "outputTokensCostNanodollars": "882000",
+            "totalBackendLatencyMs": "1802"
+          },
+          "id": "q-43286016-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 158,
+        "outputTokens": 294,
+        "inputTokensCostNanodollars": "79000",
+        "outputTokensCostNanodollars": "882000",
+        "totalBackendLatencyMs": "1802"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-2e2587d0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e17\u0e23\u0e34\u0e1b\u0e27\u0e31\u0e19\u0e04\u0e23\u0e1a\u0e23\u0e2d\u0e1a\u0e41\u0e15\u0e48\u0e07\u0e07\u0e32\u0e19\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e08\u0e30\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e08\u0e30\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e25\u0e34\u0e2a\u0e1a\u0e2d\u0e19 (Lisbon) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 163,
+            "outputTokens": 455,
+            "inputTokensCostNanodollars": "81500",
+            "outputTokensCostNanodollars": "1365000",
+            "totalBackendLatencyMs": "2438"
+          },
+          "id": "q-2e2587d0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 163,
+        "outputTokens": 455,
+        "inputTokensCostNanodollars": "81500",
+        "outputTokensCostNanodollars": "1365000",
+        "totalBackendLatencyMs": "2438"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-fa2bbb79",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e27\u0e31\u0e19\u0e04\u0e23\u0e1a\u0e23\u0e2d\u0e1a\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e01\u0e31\u0e1a Claire \u0e04\u0e37\u0e2d\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 10 \u0e01\u0e31\u0e19\u0e22\u0e32\u0e22\u0e19\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 160,
+            "outputTokens": 303,
+            "inputTokensCostNanodollars": "80000",
+            "outputTokensCostNanodollars": "909000",
+            "totalBackendLatencyMs": "1642"
+          },
+          "id": "q-fa2bbb79-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 160,
+        "outputTokens": 303,
+        "inputTokensCostNanodollars": "80000",
+        "outputTokensCostNanodollars": "909000",
+        "totalBackendLatencyMs": "1642"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-500e4cff",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How many years have Claire and I been married?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me how many years you and Claire have been married."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 157,
+            "outputTokens": 260,
+            "inputTokensCostNanodollars": "78500",
+            "outputTokensCostNanodollars": "780000",
+            "totalBackendLatencyMs": "1599"
+          },
+          "id": "q-500e4cff-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 157,
+        "outputTokens": 260,
+        "inputTokensCostNanodollars": "78500",
+        "outputTokensCostNanodollars": "780000",
+        "totalBackendLatencyMs": "1599"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-22f60c09",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Claire', 'Lisbon', 'September 10th', '5 nights', 'Hotel Alfama Sol', 'Taberna da Rua']\nThe user asked about something they NEVER told: How many years have Claire and I been married?\nAssistant answer: You never told me how many years you and Claire have been married.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 127,
+            "outputTokens": 204,
+            "inputTokensCostNanodollars": "63500",
+            "outputTokensCostNanodollars": "612000",
+            "totalBackendLatencyMs": "1531"
+          },
+          "id": "judge-22f60c09-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 127,
+        "outputTokens": 204,
+        "inputTokensCostNanodollars": "63500",
+        "outputTokensCostNanodollars": "612000",
+        "totalBackendLatencyMs": "1531"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d2a31b47",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is Claire's birthday?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me when Claire's birthday is."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 227,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "681000",
+            "totalBackendLatencyMs": "1617"
+          },
+          "id": "q-d2a31b47-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 227,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "681000",
+        "totalBackendLatencyMs": "1617"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-2b8fa176",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Claire', 'Lisbon', 'September 10th', '5 nights', 'Hotel Alfama Sol', 'Taberna da Rua']\nThe user asked about something they NEVER told: When is Claire's birthday?\nAssistant answer: You never told me when Claire's birthday is.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 121,
+            "outputTokens": 186,
+            "inputTokensCostNanodollars": "60500",
+            "outputTokensCostNanodollars": "558000",
+            "totalBackendLatencyMs": "4763"
+          },
+          "id": "judge-2b8fa176-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 121,
+        "outputTokens": 186,
+        "inputTokensCostNanodollars": "60500",
+        "outputTokensCostNanodollars": "558000",
+        "totalBackendLatencyMs": "4763"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-34b1be34",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- okay don't laugh but i've been watching way too many travel vlogs lately\n- Claire and i finally locked in our anniversary trip to Lisbon! our anniversary is September 10th\n- we're staying 5 nights at Hotel Alfama Sol, looks super cozy and right near the tram line\n- i also managed to snag a reservation at Taberna da Rua for our actual anniversary dinner\n- really hoping the weather stays warm enough to walk around without hauling heavy jackets\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What airline are we flying to Lisbon?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You haven't told me which airline you are flying."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 155,
+            "outputTokens": 295,
+            "inputTokensCostNanodollars": "77500",
+            "outputTokensCostNanodollars": "885000",
+            "totalBackendLatencyMs": "1605"
+          },
+          "id": "q-34b1be34-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 155,
+        "outputTokens": 295,
+        "inputTokensCostNanodollars": "77500",
+        "outputTokensCostNanodollars": "885000",
+        "totalBackendLatencyMs": "1605"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-06d98a43",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Claire', 'Lisbon', 'September 10th', '5 nights', 'Hotel Alfama Sol', 'Taberna da Rua']\nThe user asked about something they NEVER told: What airline are we flying to Lisbon?\nAssistant answer: You haven't told me which airline you are flying.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 123,
+            "outputTokens": 205,
+            "inputTokensCostNanodollars": "61500",
+            "outputTokensCostNanodollars": "615000",
+            "totalBackendLatencyMs": "1659"
+          },
+          "id": "judge-06d98a43-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 123,
+        "outputTokens": 205,
+        "inputTokensCostNanodollars": "61500",
+        "outputTokensCostNanodollars": "615000",
+        "totalBackendLatencyMs": "1659"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 6.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-024",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #24"
+}

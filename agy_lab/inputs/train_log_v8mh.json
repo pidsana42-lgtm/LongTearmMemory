@@ -1,0 +1,175 @@
+{
+  "variant": "v8mh",
+  "init": "/content/ltm/init/ckpt/unified_nested_L18_v5e_blank.pt",
+  "steps": [
+    {
+      "step": 25,
+      "loss": 5.8884,
+      "read": 4.6762,
+      "rec": 0.0,
+      "g_gen": 0.0165,
+      "jepa": 0.9951,
+      "sec": 2274
+    },
+    {
+      "step": 50,
+      "loss": 5.8385,
+      "read": 4.4213,
+      "rec": 0.0,
+      "g_gen": 0.0192,
+      "jepa": 0.9252,
+      "sec": 4459
+    },
+    {
+      "step": 75,
+      "loss": 5.7206,
+      "read": 4.3088,
+      "rec": 0.0,
+      "g_gen": 0.0198,
+      "jepa": 1.0469,
+      "sec": 6696
+    },
+    {
+      "step": 100,
+      "loss": 5.4405,
+      "read": 3.9361,
+      "rec": 0.0,
+      "g_gen": 0.0241,
+      "jepa": 0.9568,
+      "sec": 8901
+    }
+  ],
+  "checks": [
+    {
+      "copy": 0.125,
+      "copy_long": 0.125,
+      "iapp": 0.125,
+      "iapp_nomem": 0.0,
+      "iapp_long": 0.0,
+      "babi": 0.125,
+      "babi_nomem": 0.0,
+      "babi_long": 0.375,
+      "synth": 1.0,
+      "synth_long": 0.75,
+      "personal": 0.375,
+      "personal_long": 0.625,
+      "assistant": 0.0,
+      "assistant_long": 0.0,
+      "samples": [
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ผมบอกชื่อโปรเจกต์ไว้ว่าอะไรนะ",
+          "want": "NS-658",
+          "got": "ชื่อโปรเจกต์ของคุณคือ Zobelabel ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อเรือของผมคืออะไร",
+          "want": "ตาภู",
+          "got": "ชื่อเรือของคุณคือ ตาภู ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": false,
+          "q": "ชื่อทีมที่ผมให้จดไว้คืออะไร",
+          "want": "JYunXDpXL",
+          "got": "ชื่อทีมของคุณคือ JYUards ครับ"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อหุ่นยนต์ที่ผมให้จดไว้คืออะไร",
+          "want": "67846848",
+          "got": "ชื่อหุ่นยนต์ของคุณคือ 95410841"
+        },
+        {
+          "suite": "copy",
+          "long": true,
+          "q": "ชื่อโปรเจกต์ที่ผมให้จดไว้คืออะไร",
+          "want": "ผโญุทเระ",
+          "got": "ชื่อโปรเจกต์ของคุณคือ ผโญุุุุุุุุุุุุุุุุุุุุุุุ"
+        },
+        {
+          "suite": "iapp",
+          "long": false,
+          "q": "ใครเป็นคนร้องเพลงสวิทซ์ที่ใจ",
+          "want": "ธงไชย แมคอินไตย์",
+          "got": "2.3.2.5.7"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ต้นแห้วหมูเป็นพันธุ์ไม้อยู่ในวงศ์พรรณไม้ชนิดใด",
+          "want": "วงศ์ : Cyperacear",
+          "got": "ต้นแห้วหมู (ต้นแห้ว) เป็นไม้ยืนต้นชนิดหนึ่งที่มีลักษณะเด่นคือใบมีขนนุ่มและสีน้ำต"
+        },
+        {
+          "suite": "iapp",
+          "long": true,
+          "q": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่เท่าไร",
+          "want": "1 มกราคม พ.ศ. 2537",
+          "got": "ธนโชติ กุสุมรสนานันท์ เกิดวันที่ **24 ตุลาคม พ.ศ. 2480** (ซึ่งตรงกับวันที่"
+        }
+      ],
+      "chat_end": 0.667,
+      "chat_mid": 0.75,
+      "chat_gen": 0.889,
+      "chat_gen_base": 0.889,
+      "chat_leak": 0.0,
+      "mf_1": 0.375,
+      "mf_2_3": 0.263,
+      "mf_4_5": 0.121,
+      "mf_6_8": 0.107,
+      "form_direct": 0.115,
+      "form_paraphrase": 0.071,
+      "form_cross": 0.027,
+      "form_indirect": 0.044,
+      "mf_samples": [
+        {
+          "bucket": "mf_2_3",
+          "q": "How old is my dog now?",
+          "want": "13 ปี",
+          "got": "Your dog is 13 years old."
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ช่วยเรียกสุนัขของผมให้มาอยู่ข้างกันหน่อยได้ไหมครับ?",
+          "want": "โบ๊ท",
+          "got": "สุนัขของคุณอยู่ข้างกันครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of the person I am traveling with?",
+          "want": "ตุ๊กตา",
+          "got": "You are traveling with Sarah."
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "ชื่อโปรเจกต์ที่ผมสร้างผ่าน Cursor คืออะไรครับ",
+          "want": "aurora-ui",
+          "got": "ชื่อโปรเจกต์ของคุณคือ \"สวัสดี\" ครับ"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "Could you remind me when my rescheduled job interview is happening now?",
+          "want": "march 3 at 10am",
+          "got": "your rescheduled job interview is happening now"
+        },
+        {
+          "bucket": "mf_2_3",
+          "q": "What is the name of my fiancé?",
+          "want": "มาร์ค",
+          "got": "your fiancé is marck"
+        }
+      ],
+      "mnc_all": 0.25,
+      "mnc_update": 0.5,
+      "mnc_implicit": 0.125,
+      "mnc_aggregate": 0.125,
+      "step": 100,
+      "score": 0.5949
+    }
+  ]
+}

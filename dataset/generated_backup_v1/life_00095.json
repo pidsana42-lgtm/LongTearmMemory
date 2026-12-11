@@ -1,0 +1,1246 @@
+{
+  "meta": {
+    "life_id": "life_00095",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "test",
+    "seed": 1095,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เหยี่ยว",
+    "age": 28,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสันโดษ",
+      "ชอบดื่มกาแฟดริป",
+      "รักสัตว์"
+    ],
+    "speaking_style": "สุภาพเรียบร้อย เป็นกันเอง ใช้คำว่าครับและพูดจาด้วยเหตุผล",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "มะลิ",
+        "relation": "น้องสาว",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "หมอวิชัย",
+        "relation": "สัตวแพทย์ประจำตัวแมว",
+        "closeness": 0.4,
+        "first_met_day": 10,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เหยี่ยวย้ายเข้ามาอาศัยอยู่ในย่านลาดพร้าวและเริ่มเป็นเพื่อนสนิทกับต้น",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ลาดพร้าว",
+        "what": "ย้ายบ้านและสร้างความสัมพันธ์กับเพื่อนบ้าน",
+        "objects": [
+          "กล่องย้ายบ้าน"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "เป็นเพื่อนกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "เพื่อน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 55,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "เหยี่ยวชอบดื่มกาแฟคั่วเข้มผสมนมโอ๊ตในยามเช้า",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องครัว",
+        "what": "ระบุความชอบเรื่องกาแฟ",
+        "objects": [
+          "เมล็ดกาแฟคั่วเข้ม",
+          "นมโอ๊ต"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "มะลิ น้องสาวของเหยี่ยวส่งแมวเปอร์เซียมาให้ช่วยเลี้ยงชั่วคราว",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องพัก",
+        "what": "รับฝากเลี้ยงแมวจากน้องสาว",
+        "objects": [
+          "กรงแมว",
+          "อาหารแมว"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "เป็นน้องสาวของ",
+        "object": "เหยี่ยว"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 10,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s006",
+          "day": 30,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "เหยี่ยวพาแมวไปหาหมอวิชัยที่คลินิกสัตว์เพื่อตรวจสุขภาพประจำปี",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกสัตว์",
+        "what": "ตรวจสุขภาพแมว",
+        "objects": [
+          "สมุดวัคซีน"
+        ]
+      },
+      "triple": {
+        "subject": "หมอวิชัย",
+        "relation": "เป็นสัตวแพทย์ของ",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กังวลเล็กน้อย",
+        "valence": 0.1,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "preference",
+      "summary": "เหยี่ยวเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟคั่วเข้มเพราะเรื่องสุขภาพ",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านคาเฟ่",
+        "what": "เปลี่ยนความชอบเครื่องดื่ม",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "สุขภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 22,
+      "kind": "episode",
+      "summary": "ต้นชวนเหยี่ยวไปเดินงานหนังสือที่ศูนย์การประชุมเพื่อหาซื้อหนังสือศิลปะ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์การประชุม",
+        "what": "เดินซื้อหนังสือ",
+        "objects": [
+          "หนังสือศิลปะ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ชวน",
+        "object": "เหยี่ยว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "เหยี่ยวตัดสินใจรับเลี้ยงแมวตัวที่น้องสาวเอามาฝากไว้อย่างถาวร",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับเลี้ยงแมวอย่างเป็นทางการ",
+        "objects": [
+          "กระบะทรายแมว"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "เป็นเจ้าของ",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 38,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "หมอวิชัยโทรมานัดฉีดวัคซีนเข็มกระตุ้นให้แมวของเหยี่ยว",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "นัดหมายทางการแพทย์สัตว์",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "หมอวิชัย",
+        "relation": "นัดหมาย",
+        "object": "เหยี่ยว"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.0,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "มะลิแวะมาเยี่ยมเหยี่ยวและนำขนมไทยมาฝาก",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องพัก",
+        "what": "การเยี่ยมเยียนระหว่างพี่น้อง",
+        "objects": [
+          "ขนมไทย"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "เยี่ยม",
+        "object": "เหยี่ยว"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "เหยี่ยวเปลี่ยนรูปแบบการทำงานเป็นรับงานออกแบบผ่านระบบออนไลน์เต็มตัว",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โต๊ะทำงาน",
+        "what": "ปรับเปลี่ยนวิถีการทำงานอาชีพ",
+        "objects": [
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "ทำงานเป็น",
+        "object": "นักออกแบบออนไลน์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มั่นใจ",
+        "valence": 0.5,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ต้นพาไปทานอาหารเย็นที่ร้านอาหารริมน้ำเพื่อฉลองโปรเจกต์ใหม่ของเหยี่ยว",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ฉลองความสำเร็จ",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ร่วมฉลองกับ",
+        "object": "เหยี่ยว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเฉลิมฉลอง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เหยี่ยวชอบใช้เวลาช่วงค่ำในการนั่งสมาธิและเขียนบันทึกประจำวัน",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "กิจกรรมก่อนนอน",
+        "objects": [
+          "สมุดบันทึก",
+          "ปากกา"
+        ]
+      },
+      "triple": {
+        "subject": "เหยี่ยว",
+        "relation": "ชอบทำ",
+        "object": "นั่งสมาธิ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กิจวัตรประจำวัน",
+        "สุขภาพจิต"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.6,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สวัสดีครับคุณเหยี่ยว ย่านลาดพร้าวช่วงเช้ารถติดพอสมควรเลยนะครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับต้น จริงครับ แต่วิวแถวนี้ก็สวยดีครับ ตอนเช้าผมเลยชอบดื่มกาแฟคั่วเข้มผสมนมโอ๊ตเพื่อความสดชื่นครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ฟังดูน่าอร่อยดีนะครับ เดี๋ยววันหลังผมต้องขอชิมบ้างแล้วล่ะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีเลยครับต้น วันหลังแวะมาดื่มด้วยกันได้นะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 97.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พี่เหยี่ยวคะ หนูส่งแมวเปอร์เซียไปให้พี่ช่วยดูแลชั่วคราวก่อนนะ พอดีหนูต้องไปต่างจังหวัดด่วนค่ะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ได้เลยครับน้องมะลิ ไม่ต้องเป็นห่วงนะครับ เดี๋ยวพี่ช่วยดูแลเจ้าตัวเล็กให้เป็นอย่างดีเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ขอบคุณมากนะคะพี่เหยี่ยว เดี๋ยวหนูรีบกลับมามารับค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เดินทางปลอดภัยนะครับมะลิ มีอะไรโทรหาพี่ได้ตลอดเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 10,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 99.67,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับหมอวิชัย ผมพาน้องแมวที่น้องสาวผมเอามาฝากเลี้ยง มาตรวจสุขภาพประจำปีตามนัดครับ",
+          "refs": [
+            "e0003",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "สวัสดีครับคุณเหยี่ยว เดี๋ยวผมขอตรวจเช็กความเรียบร้อยโดยรวมให้สักครู่นะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "รบกวนด้วยนะครับหมอ น้องเขาน่ารักและเรียบร้อยดีครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "สุขภาพแข็งแรงดีมากครับ ไม่มีอะไรต้องน่ากังวลเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 138.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณเหยี่ยว วันนี้ไม่ดื่มกาแฟเหมือนเคยเหรอครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟคั่วเข้มแล้วล่ะครับต้น เพื่อสุขภาพที่ดีขึ้นครับ",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เป็นทางเลือกที่ดีมากเลยครับ กลิ่นหอมดีด้วยนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ครับ ดื่มแล้วรู้สึกสดชื่นและสบายท้องดีครับต้น",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 22,
+      "start_time": "13:30",
+      "end_time": "14:00",
+      "gap_hours": 148.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณเหยี่ยวครับ สนใจไปเดินงานหนังสือที่ศูนย์การประชุมกับผมไหมครับ อยากไปหาซื้อหนังสือศิลปะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าสนใจมากเลยครับต้น ผมก็กำลังอยากได้หนังสือศิลปะเล่มใหม่พอดีครับ ไปกันเลยไหมครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ไปกันเลยครับ เดี๋ยวผมขับรถมารับนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับต้น เดี๋ยวผมเตรียมตัวรอครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 30,
+      "start_time": "11:00",
+      "end_time": "11:25",
+      "gap_hours": 189.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พี่เหยี่ยวคะ เรื่องแมวที่หนูเอามาฝากไว้เมื่อวันก่อน หนูเกรงใจจังเลยค่ะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่ต้องกังวลเลยครับมะลิ ตอนนี้พี่ตัดสินใจรับเลี้ยงแมวตัวที่น้องเอามาฝากไว้อย่างถาวรแล้วครับ พี่รักเขามากครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "จริงเหรอคะพี่เหยี่ยว ดีใจจังเลยค่ะ ขอบคุณพี่มากนะคะที่เอ็นดูเขา",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับมะลิ เขาเป็นแมวที่ดีและน่ารักมากครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 38,
+      "start_time": "15:00",
+      "end_time": "15:15",
+      "gap_hours": 195.5,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0007"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "สวัสดีครับคุณเหยี่ยว หมอโทรมานัดฉีดวัคซีนเข็มกระตุ้นให้แมวที่คุณเหยี่ยวรับเลี้ยงไว้นะครับ",
+          "refs": [
+            "e0007",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับคุณหมอวิชัย ขอบคุณมากครับที่ช่วยโทรมาเตือน เดี๋ยวผมพาน้องไปตามนัดครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ยินดีครับ สะดวกเป็นวันพุธช่วงบ่ายไหมครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "สะดวกมากครับคุณหมอ แล้วพบกันนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 55,
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "gap_hours": 402.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณเหยี่ยวครับ ตั้งแต่ย้ายมาอยู่ลาดพร้าวและเปลี่ยนมาทำงานออกแบบออนไลน์เต็มตัวนี่ เก่งมากเลยนะครับ",
+          "refs": [
+            "e0001",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับต้น ทุกอย่างผ่านไปด้วยดีเพราะได้กำลังใจที่ดีด้วยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "งั้นเย็นนี้เราไปทานอาหารเย็นที่ร้านอาหารริมน้ำเพื่อฉลองโปรเจกต์ใหม่ของคุณเหยี่ยวกันนะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีเลยครับต้น ขอบคุณสำหรับความตั้งใจเลี้ยงฉลองนี้นะครับ อาหารที่นี่บรรยากาศดีมากๆ เลยครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 16,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนที่ย้ายมาย่านลาดพร้าว เหยี่ยวได้เริ่มเป็นเพื่อนสนิทกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 19.278,
+      "p_recall": 0.436066,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้น",
+      "target_answer": "จำไม่ได้ว่าเริ่มเป็นเพื่อนกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดในยามเช้าช่วงแรกของเหยี่ยวคืออะไร",
+      "paraphrase_group": "pg_e0002_what",
+      "gap_days": 58.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 42.0,
+      "stability": 19.278,
+      "p_recall": 0.113194,
+      "recall_label": "partial",
+      "ground_truth": "กาแฟคั่วเข้มผสมนมโอ๊ต",
+      "target_answer": "กาแฟผสมนม",
+      "kept_details": [
+        "ยามเช้า",
+        "เครื่องดื่ม"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้มผสมนมโอ๊ต",
+        "กาแฟใส่นมโอ๊ต"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนส่งแมวเปอร์เซียมาให้เหยี่ยวช่วยเลี้ยงชั่วคราว",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 42.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 79.9762,
+      "p_recall": 0.808509,
+      "recall_label": "full",
+      "ground_truth": "มะลิ น้องสาวของเหยี่ยว",
+      "target_answer": "มะลิ น้องสาวของเหยี่ยว",
+      "kept_details": [
+        "แมวเปอร์เซีย",
+        "ช่วยเลี้ยง"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "น้องสาวชื่อมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 24,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหยี่ยวพาแมวไปตรวจสุขภาพประจำปีที่ไหนและกับใคร",
+      "paraphrase_group": "pg_e0004_where",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 17.34,
+      "p_recall": 0.446024,
+      "recall_label": "partial",
+      "ground_truth": "คลินิกสัตว์กับหมอวิชัย",
+      "target_answer": "ที่คลินิกสัตว์",
+      "kept_details": [
+        "ตรวจสุขภาพ",
+        "แมว"
+      ],
+      "acceptable_answers": [
+        "คลินิกสัตว์กับหมอวิชัย",
+        "หมอวิชัยที่คลินิกสัตว์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 43,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเหยี่ยวเปลี่ยนมาดื่มเครื่องดื่มอะไรแทนกาแฟคั่วเข้มเพราะเรื่องสุขภาพ",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 43.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 19.278,
+      "p_recall": 0.246459,
+      "recall_label": "forgotten",
+      "ground_truth": "ชาเขียวมัทฉะ",
+      "target_answer": "จำไม่ได้ว่าเปลี่ยนไปดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่ 22 ต้นชวนเหยี่ยวไปไหนเพื่อหาซื้อหนังสือศิลปะ",
+      "paraphrase_group": "pg_e0006_where",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 22.44,
+      "p_recall": 0.251211,
+      "recall_label": "partial",
+      "ground_truth": "ไปเดินงานหนังสือที่ศูนย์การประชุม",
+      "target_answer": "ไปงานหนังสือ",
+      "kept_details": [
+        "วันที่ 22",
+        "หนังสือศิลปะ"
+      ],
+      "acceptable_answers": [
+        "งานหนังสือที่ศูนย์การประชุม",
+        "ศูนย์การประชุมเพื่อไปงานหนังสือ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 37,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "แมวที่เหยี่ยวตัดสินใจรับเลี้ยงอย่างถาวรในวันที่ 30 คือตัวเดียวกับที่ใครเอามาฝากไว้",
+      "paraphrase_group": "pg_e0007_multihop",
+      "gap_days": 32.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 79.9762,
+      "p_recall": 0.916195,
+      "recall_label": "full",
+      "ground_truth": "มะลิ น้องสาวของเหยี่ยว",
+      "target_answer": "มะลิ น้องสาวของเหยี่ยว",
+      "kept_details": [
+        "รับเลี้ยงแมวถาวร",
+        "วันที่ 30"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "น้องสาว"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0010",
+        "e0011"
+      ],
+      "q_type": "multi_hop",
+      "question": "ต้นพาไปทานอาหารเย็นที่ร้านอาหารริมน้ำเพื่อฉลองโปรเจกต์ใหม่เรื่องอะไรของเหยี่ยว",
+      "paraphrase_group": "pg_e0011_multihop",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 21.42,
+      "p_recall": 0.688333,
+      "recall_label": "full",
+      "ground_truth": "โปรเจกต์รับงานออกแบบผ่านระบบออนไลน์เต็มตัว",
+      "target_answer": "โปรเจกต์รับงานออกแบบผ่านระบบออนไลน์เต็มตัว",
+      "kept_details": [
+        "ร้านอาหารริมน้ำ",
+        "ฉลองโปรเจกต์"
+      ],
+      "acceptable_answers": [
+        "โปรเจกต์งานออกแบบผ่านระบบออนไลน์",
+        "งานออกแบบออนไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ในช่วงค่ำ เหยี่ยวมักจะใช้เวลาทำกิจกรรมอะไรบ้าง",
+      "paraphrase_group": "pg_e0012_what",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 7.956,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "นั่งสมาธิและเขียนบันทึกประจำวัน",
+      "target_answer": "นั่งสมาธิและเขียนบันทึกประจำวัน",
+      "kept_details": [
+        "ช่วงค่ำ",
+        "เวลาว่าง"
+      ],
+      "acceptable_answers": [
+        "นั่งสมาธิและเขียนบันทึกประจำวัน",
+        "เขียนบันทึกและนั่งสมาธิ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เหยี่ยวเคยพาแมวไปอาบน้ำตัดขนที่ร้าน pet shop ในห้างสรรพสินค้าหรือไม่",
+      "paraphrase_group": "pg_absent_petshop",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในบันทึก",
+      "target_answer": "จำไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

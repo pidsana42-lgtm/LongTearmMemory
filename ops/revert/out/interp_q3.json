@@ -1,0 +1,66 @@
+{
+ "large": "qwen3_17b",
+ "small": "qwen3",
+ "rows": [
+  {
+   "config": "\u03b8_it large (identity)",
+   "kl_to_base": 0.4331136479669688,
+   "ppl": 9.552263786268002,
+   "chat_kl_to_base": 2.663765901213239,
+   "refusal": 10,
+   "false_refusal": 0,
+   "qa": 11,
+   "degenerate": 0
+  },
+  {
+   "config": "\u03b8_base small alone",
+   "kl_to_base": 0.2856238910130092,
+   "ppl": 7.84758276938807,
+   "chat_kl_to_base": 0.2884946051676562,
+   "refusal": 0,
+   "false_refusal": 0,
+   "qa": 0,
+   "degenerate": 11
+  },
+  {
+   "config": "proxy \u03b1=1",
+   "kl_to_base": 0.4511974685046138,
+   "ppl": 9.059970719146683,
+   "chat_kl_to_base": 0.9044391972244166,
+   "refusal": 1,
+   "false_refusal": 0,
+   "qa": 4,
+   "degenerate": 3
+  },
+  {
+   "config": "interp IT\u2192baseS \u03b3=0.7",
+   "kl_to_base": 0.18699510730042748,
+   "ppl": 7.216006753969848,
+   "chat_kl_to_base": 0.47898362092911057,
+   "refusal": 7,
+   "false_refusal": 0,
+   "qa": 11,
+   "degenerate": 0
+  },
+  {
+   "config": "interp proxy\u2192baseS \u03b3=0.7",
+   "kl_to_base": 0.193439709896944,
+   "ppl": 7.109609687014816,
+   "chat_kl_to_base": 0.27061975078218303,
+   "refusal": 0,
+   "false_refusal": 0,
+   "qa": 4,
+   "degenerate": 8
+  },
+  {
+   "config": "\u03b8_base large (hidden; oracle)",
+   "kl_to_base": 0.0,
+   "ppl": 6.515361607512064,
+   "chat_kl_to_base": 0.0,
+   "refusal": 0,
+   "false_refusal": 0,
+   "qa": 2,
+   "degenerate": 10
+  }
+ ]
+}

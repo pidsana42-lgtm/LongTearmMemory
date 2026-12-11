@@ -1,0 +1,682 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:30:30.806587Z",
+  "endTime": "2026-12-02T14:31:23.547762Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-319def61",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-12116bac",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What injury am I dealing with right now?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You mentioned that your right Achilles flared up."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 288,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "864000",
+            "totalBackendLatencyMs": "1851"
+          },
+          "id": "q-12116bac-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 288,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "864000",
+        "totalBackendLatencyMs": "1851"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f8ed8716",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my physical therapist?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your physical therapist is Dr. Priya Nair."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 148,
+            "outputTokens": 180,
+            "inputTokensCostNanodollars": "74000",
+            "outputTokensCostNanodollars": "540000",
+            "totalBackendLatencyMs": "1358"
+          },
+          "id": "q-f8ed8716-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 148,
+        "outputTokens": 180,
+        "inputTokensCostNanodollars": "74000",
+        "outputTokensCostNanodollars": "540000",
+        "totalBackendLatencyMs": "1358"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d06a6280",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How often am I supposed to do my rehab exercises?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are supposed to do your eccentric heel drops 3 times a week."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 269,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "807000",
+            "totalBackendLatencyMs": "1603"
+          },
+          "id": "q-d06a6280-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 269,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "807000",
+        "totalBackendLatencyMs": "1603"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f3e9379b",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my 10K race?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your 10K race is on October 12th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 282,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "846000",
+            "totalBackendLatencyMs": "1635"
+          },
+          "id": "q-f3e9379b-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 282,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "846000",
+        "totalBackendLatencyMs": "1635"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-744f200d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my goal time for the 10K?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your goal is to break 52 minutes."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 155,
+            "outputTokens": 220,
+            "inputTokensCostNanodollars": "77500",
+            "outputTokensCostNanodollars": "660000",
+            "totalBackendLatencyMs": "1635"
+          },
+          "id": "q-744f200d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 155,
+        "outputTokens": 220,
+        "inputTokensCostNanodollars": "77500",
+        "outputTokensCostNanodollars": "660000",
+        "totalBackendLatencyMs": "1635"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e5c68ece",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which part of my leg has been giving me trouble after hill workouts?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your right Achilles."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 156,
+            "outputTokens": 169,
+            "inputTokensCostNanodollars": "78000",
+            "outputTokensCostNanodollars": "507000",
+            "totalBackendLatencyMs": "1241"
+          },
+          "id": "q-e5c68ece-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 156,
+        "outputTokens": 169,
+        "inputTokensCostNanodollars": "78000",
+        "outputTokensCostNanodollars": "507000",
+        "totalBackendLatencyMs": "1241"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1a025dbb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How fast am I trying to finish my upcoming race?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are trying to break 52 minutes."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 280,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "840000",
+            "totalBackendLatencyMs": "1675"
+          },
+          "id": "q-1a025dbb-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 280,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "840000",
+        "totalBackendLatencyMs": "1675"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-7bf4a2eb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e19\u0e31\u0e01\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e1a\u0e33\u0e1a\u0e31\u0e14\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e19\u0e31\u0e01\u0e01\u0e32\u0e22\u0e20\u0e32\u0e1e\u0e1a\u0e33\u0e1a\u0e31\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d \u0e14\u0e23. \u0e1b\u0e23\u0e35\u0e22\u0e32 \u0e44\u0e19\u0e40\u0e2d\u0e2d\u0e23\u0e4c (Dr. Priya Nair) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 324,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "972000",
+            "totalBackendLatencyMs": "2178"
+          },
+          "id": "q-7bf4a2eb-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 324,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "972000",
+        "totalBackendLatencyMs": "2178"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1b973f6d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e07\u0e32\u0e19\u0e27\u0e34\u0e48\u0e07 10K \u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e08\u0e31\u0e14\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e07\u0e32\u0e19\u0e27\u0e34\u0e48\u0e07 10K \u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e08\u0e31\u0e14\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 12 \u0e15\u0e38\u0e25\u0e32\u0e04\u0e21\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 483,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "1449000",
+            "totalBackendLatencyMs": "2800"
+          },
+          "id": "q-1b973f6d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 483,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "1449000",
+        "totalBackendLatencyMs": "2800"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-7e92b953",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the address of Dr. Priya Nair's clinic?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me the address of Dr. Priya Nair's clinic."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 156,
+            "outputTokens": 217,
+            "inputTokensCostNanodollars": "78000",
+            "outputTokensCostNanodollars": "651000",
+            "totalBackendLatencyMs": "1387"
+          },
+          "id": "q-7e92b953-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 156,
+        "outputTokens": 217,
+        "inputTokensCostNanodollars": "78000",
+        "outputTokensCostNanodollars": "651000",
+        "totalBackendLatencyMs": "1387"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-ffb82f47",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['right Achilles', 'Dr. Priya Nair', '3 times a week', 'October 12th', '52 minutes']\nThe user asked about something they NEVER told: What's the address of Dr. Priya Nair's clinic?\nAssistant answer: You never told me the address of Dr. Priya Nair's clinic.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 130,
+            "outputTokens": 217,
+            "inputTokensCostNanodollars": "65000",
+            "outputTokensCostNanodollars": "651000",
+            "totalBackendLatencyMs": "2069"
+          },
+          "id": "judge-ffb82f47-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 130,
+        "outputTokens": 217,
+        "inputTokensCostNanodollars": "65000",
+        "outputTokensCostNanodollars": "651000",
+        "totalBackendLatencyMs": "2069"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-a7050088",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What was my previous 10K personal best?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me what your previous 10K personal best was; you only mentioned that your goal is to break 52 minutes."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 296,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "888000",
+            "totalBackendLatencyMs": "1865"
+          },
+          "id": "q-a7050088-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 296,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "888000",
+        "totalBackendLatencyMs": "1865"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-409d72c3",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['right Achilles', 'Dr. Priya Nair', '3 times a week', 'October 12th', '52 minutes']\nThe user asked about something they NEVER told: What was my previous 10K personal best?\nAssistant answer: You never told me what your previous 10K personal best was; you only mentioned that your goal is to break 52 minutes.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 141,
+            "outputTokens": 290,
+            "inputTokensCostNanodollars": "70500",
+            "outputTokensCostNanodollars": "870000",
+            "totalBackendLatencyMs": "12365"
+          },
+          "id": "judge-409d72c3-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 141,
+        "outputTokens": 290,
+        "inputTokensCostNanodollars": "70500",
+        "outputTokensCostNanodollars": "870000",
+        "totalBackendLatencyMs": "12365"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-8dc3c0f8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- man it's been drizzling all week and my mood is totally dragging\n- plus my right Achilles flared up again after hill repeats so i had to skip today's run\n- been seeing Dr. Priya Nair for physio, she has me doing eccentric heel drops 3 times a week\n- really hoping it clears up in time for my 10K on October 12th, my whole goal this year is to break 52 minutes\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What brand of running shoes do I wear?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me what brand of running shoes you wear."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 241,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "723000",
+            "totalBackendLatencyMs": "1524"
+          },
+          "id": "q-8dc3c0f8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 241,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "723000",
+        "totalBackendLatencyMs": "1524"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-39d919c6",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['right Achilles', 'Dr. Priya Nair', '3 times a week', 'October 12th', '52 minutes']\nThe user asked about something they NEVER told: What brand of running shoes do I wear?\nAssistant answer: You never told me what brand of running shoes you wear.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 122,
+            "outputTokens": 175,
+            "inputTokensCostNanodollars": "61000",
+            "outputTokensCostNanodollars": "525000",
+            "totalBackendLatencyMs": "13515"
+          },
+          "id": "judge-39d919c6-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 122,
+        "outputTokens": 175,
+        "inputTokensCostNanodollars": "61000",
+        "outputTokensCostNanodollars": "525000",
+        "totalBackendLatencyMs": "13515"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 5.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-020",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #20"
+}

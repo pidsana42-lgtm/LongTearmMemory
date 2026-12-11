@@ -1,0 +1,1239 @@
+{
+  "meta": {
+    "life_id": "life_00078",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1078,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ซัน",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "ขี้ลืมเล็กน้อย"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิม",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ซันและพิมตกลงคบหาเป็นแฟนกัน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "เริ่มต้นความสัมพันธ์แบบคนรัก",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "เป็นแฟนกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 12,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ซันชอบกาแฟคั่วกลางเมล็ดจากอธิโอเปีย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ระบุความชอบเรื่องรสชาติกาแฟ",
+        "objects": [
+          "เมล็ดกาแฟเอธิโอเปีย"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "กรณ์ชวนซันไปวิ่งออกกำลังกายที่สวนลุมพินี",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "วิ่งออกกำลังกายตอนเช้า",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "ออกกำลังกายกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "กิจวัตร"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กระฉับกระเฉง",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 45,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ซันพาพิมไปทานอาหารญี่ปุ่นฉลองครบรอบหนึ่งเดือน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่นสุขุมวิท",
+        "what": "ทานมื้อค่ำเฉลิมฉลอง",
+        "objects": [
+          "ซูชิ"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "ฉลองกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "พิมย้ายไปทำงานที่สาขาเชียงใหม่เป็นการชั่วคราว",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สนามบินดอนเมือง",
+        "what": "เดินทางไปทำงานต่างจังหวัด",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "พิม",
+        "relation": "ทำงานที่",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "p01"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เหงา",
+        "valence": -0.3,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 30,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 50,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "ซันเปลี่ยนมาชอบดื่มกาแฟคั่วเข้มเมล็ดจากบราซิลแทน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนรสนิยมกาแฟ",
+        "objects": [
+          "เมล็ดกาแฟบราซิล"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ซันวิดีโอคอลคุยกับพิมเรื่องโปรเจกต์งานออกแบบใหม่",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "พูดคุยให้กำลังใจกันผ่านจอ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "คุยกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ซันได้รับมอบหมายให้ออกแบบเว็บไซต์ให้บริษัทเทคโนโลยีใหญ่",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานลูกค้า",
+        "what": "เซ็นสัญญาจ้างงานออกแบบ",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "รับงาน",
+        "object": "ออกแบบเว็บไซต์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "กรณ์แวะมาเยี่ยมซันที่สตูดิโอและนำขนมมาฝาก",
+      "time": "17:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอออกแบบ",
+        "what": "พูดคุยสังสรรค์ยามเย็น",
+        "objects": [
+          "ขนมเปี๊ยะ"
+        ]
+      },
+      "triple": {
+        "subject": "กรณ์",
+        "relation": "เยี่ยม",
+        "object": "ซัน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "มิตรภาพ"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "พิมแจ้งข่าวดีว่าจะย้ายกลับมากรุงเทพฯ ในสัปดาห์หน้า",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "โทรมาบอกกำหนดการกลับบ้าน",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "พิม",
+        "relation": "จะกลับ",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ซันทำความสะอาดห้องพักครั้งใหญ่เพื่อรอรับพิมกลับมา",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "จัดบ้านและทำความสะอาด",
+        "objects": [
+          "เครื่องดูดฝุ่น"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "เตรียมตัวรับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กิจวัตร"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.6,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "พิมเดินทางกลับมาถึงกรุงเทพฯ และซันไปรับที่สถานีรถไฟ",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีกลางกรุงเทพอภิวัฒน์",
+        "what": "พบกันหลังจากห่างกันไปนาน",
+        "objects": [
+          "ช่อดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "ซัน",
+        "relation": "ไปรับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0010"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 0,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วันนี้มีความสุขมากเลยครับที่เราตกลงคบกันเป็นแฟน",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "พิมก็มีความสุขเหมือนกันค่ะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เดี๋ยวผมชงกาแฟคั่วกลางเมล็ดจากเอธิโอเปียให้ดื่มนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะ น่ารักที่สุดเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 5,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 121.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ซัน สนใจไปวิ่งออกกำลังกายที่สวนลุมพินีกับเราไหม",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปครับกรณ์ ดีเลย ช่วงนี้ไม่ได้ออกกำลังกายมานานแล้วครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค งั้นเจอกันเย็นนี้นะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้ครับ เจอกันครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 167.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนของเรานะครับพิม",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะ ดีใจจังที่เราคบกันมาครบเดือนแล้ว",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมพามาทานอาหารญี่ปุ่นร้านโปรด ฉลองวันนี้นะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "อาหารน่าทานมากค่ะ ขอบคุณนะคะที่พามา",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "21:00",
+      "end_time": "21:15",
+      "gap_hours": 192.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ซันคะ พิมต้องย้ายไปทำงานที่สาขาเชียงใหม่เป็นการชั่วคราวแล้วนะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ่า จริงเหรอครับพิม ไปนานแค่ไหนเหรอครับเนี่ย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สักพักใหญ่เลยค่ะ เดี๋ยวพิมโทรหาบ่อยๆ นะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ตั้งใจทำงานนะครับ คิดถึงแน่นอนครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 30,
+      "start_time": "19:30",
+      "end_time": "19:45",
+      "gap_hours": 238.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ซันคะ วันนี้เรามาวิดีโอคอลคุยกันเรื่องโปรเจกต์งานออกแบบใหม่กันดีกว่า",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ดีเลยครับพิม อยู่เชียงใหม่ทำงานราบรื่นดีใช่ไหมครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เรียบร้อยดีค่ะ สำหรับโปรเจกต์งานออกแบบใหม่ที่คุยกัน พิมว่าปรับสไตล์นี้นะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เห็นด้วยกับไอเดียนี้เลยครับ เดี๋ยวผมจัดการต่อเองครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 45,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 362.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ซัน ช่วงนี้ไม่ได้ไปวิ่งที่สวนลุมพินีด้วยกันเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ช่วงนี้งานยุ่งมากเลยครับกรณ์ ต้องออกแบบเว็บไซต์ให้บริษัทใหญ่ด้วยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เข้าใจได้เลย วันนี้เราเลยแวะมาเยี่ยมซันที่สตูดิโอและมีขนมมาฝากด้วยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับกรณ์ ดีใจจังที่แวะมาหาครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 125.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ซันคะ พิมมีข่าวดีจะแจ้งค่ะว่าจะย้ายกลับมากรุงเทพฯ ในสัปดาห์หน้านะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงเหรอครับพิม ดีใจที่สุดเลยครับ ไปอยู่ที่เชียงใหม่ซะนานเลย",
+          "refs": [
+            "e0005",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ดีใจจะได้กลับไปเจอซันแล้วค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เดี๋ยวผมเตรียมตัวต้อนรับการกลับมานะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 239.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ซันคะ พิมเดินทางกลับมาถึงกรุงเทพฯ แล้วนะคะ",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยินดีต้อนรับกลับกรุงเทพฯ ครับพิม ผมมารอรับที่สถานีรถไฟเรียบร้อยแล้วครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะซัน คิดถึงจังเลยค่ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมก็คิดถึงพิมมากครับ กลับห้องพักกันนะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 9,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ซันชอบกาแฟคั่วแบบไหนและมาจากประเทศอะไรในช่วงเริ่มต้น",
+      "paraphrase_group": "pg_e0002_coffee_orig",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 10.71,
+      "p_recall": 0.431565,
+      "recall_label": "full",
+      "ground_truth": "กาแฟคั่วกลางจากเอธิโอเปีย",
+      "target_answer": "กาแฟคั่วกลางจากเอธิโอเปีย",
+      "kept_details": [
+        "กาแฟ",
+        "ประเทศ"
+      ],
+      "acceptable_answers": [
+        "คั่วกลางจากเอธิโอเปีย",
+        "กาแฟเอธิโอเปียคั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "กรณ์ชวนซันไปทำกิจกรรมอะไรที่สวนลุมพินี",
+      "paraphrase_group": "pg_e0003_lumpini",
+      "gap_days": 27.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 19.074,
+      "p_recall": 0.242795,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปวิ่งออกกำลังกาย",
+      "target_answer": "ไม่แน่ใจว่าไปทำอะไรที่สวนลุมพินี",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิ่ง",
+        "วิ่งออกกำลังกาย"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 31,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันซันเปลี่ยนไปชอบดื่มกาแฟคั่วแบบไหนและมาจากที่ไหน",
+      "paraphrase_group": "pg_e0006_coffee_new",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 7.956,
+      "p_recall": 0.470411,
+      "recall_label": "full",
+      "ground_truth": "กาแฟคั่วเข้มจากบราซิล",
+      "target_answer": "กาแฟคั่วเข้มจากบราซิล",
+      "kept_details": [
+        "กาแฟ",
+        "เปลี่ยนไปชอบ"
+      ],
+      "acceptable_answers": [
+        "คั่วเข้มจากบราซิล",
+        "กาแฟบราซิลคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0005",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "พิมย้ายไปทำงานที่เชียงใหม่นานแค่ไหนก่อนที่จะแจ้งข่าวดีว่าจะย้ายกลับมากรุงเทพฯ",
+      "paraphrase_group": "pg_e0005_e0010_duration",
+      "gap_days": 34.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 56.5121,
+      "p_recall": 0.931666,
+      "recall_label": "full",
+      "ground_truth": "ประมาณ 30 วัน",
+      "target_answer": "ประมาณ 30 วัน",
+      "kept_details": [
+        "พิม",
+        "เชียงใหม่",
+        "กรุงเทพ"
+      ],
+      "acceptable_answers": [
+        "30 วัน",
+        "หนึ่งเดือน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0004",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "เหตุการณ์ฉลองครบรอบหนึ่งเดือนของซันและพิมเกิดขึ้นก่อนหรือหลังที่พิมจะย้ายไปเชียงใหม่",
+      "paraphrase_group": "pg_e0004_e0005_order",
+      "gap_days": 42.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 42.0,
+      "stability": 22.44,
+      "p_recall": 0.153868,
+      "recall_label": "forgotten",
+      "ground_truth": "เกิดขึ้นก่อนพิมย้ายไปเชียงใหม่",
+      "target_answer": "จำลำดับเหตุการณ์ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ก่อนย้าย",
+        "ก่อนหน้า"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนแวะมาเยี่ยมซันที่สตูดิโอและนำขนมมาฝาก",
+      "paraphrase_group": "pg_e0009_visitor",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 16.32,
+      "p_recall": 0.651211,
+      "recall_label": "full",
+      "ground_truth": "กรณ์",
+      "target_answer": "กรณ์",
+      "kept_details": [
+        "สตูดิโอ",
+        "ขนม"
+      ],
+      "acceptable_answers": [
+        "กรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ซันเคยไปเที่ยวทะเลกับพิมในช่วงที่พิมทำงานอยู่ที่เชียงใหม่หรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยมีเหตุการณ์นั้นเกิดขึ้น",
+      "target_answer": "จำไม่ได้ว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นั้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s004",
+      "day": 28,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ซันและพิมตกลงคบหากันตั้งแต่วันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0001_date",
+      "gap_days": 28.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 50.6736,
+      "p_recall": 0.729244,
+      "recall_label": "partial",
+      "ground_truth": "วันที่ 0",
+      "target_answer": "ตั้งแต่วันแรก",
+      "kept_details": [
+        "ซัน",
+        "พิม",
+        "คบกัน"
+      ],
+      "acceptable_answers": [
+        "วันที่ 0",
+        "วันแรก"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ซันทำความสะอาดห้องครั้งใหญ่ด้วยเหตุผลอะไร",
+      "paraphrase_group": "pg_e0011_cleaning",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 19.941,
+      "p_recall": 0.818246,
+      "recall_label": "full",
+      "ground_truth": "เพื่อรอรับพิมที่กำลังจะกลับมา",
+      "target_answer": "เพื่อรอรับพิมที่กำลังจะกลับมา",
+      "kept_details": [
+        "ทำความสะอาด",
+        "ห้อง"
+      ],
+      "acceptable_answers": [
+        "รอรับพิม",
+        "พิมจะกลับมา"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "ซันได้รับมอบหมายงานประเภทใดให้บริษัทเทคโนโลยีใหญ่",
+      "paraphrase_group": "pg_e0008_project",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 26.775,
+      "p_recall": 0.550146,
+      "recall_label": "full",
+      "ground_truth": "ออกแบบเว็บไซต์",
+      "target_answer": "ออกแบบเว็บไซต์",
+      "kept_details": [
+        "บริษัทเทคโนโลยี",
+        "งาน"
+      ],
+      "acceptable_answers": [
+        "ออกแบบเว็บไซต์",
+        "ทำเว็บไซต์"
+      ]
+    }
+  ]
+}

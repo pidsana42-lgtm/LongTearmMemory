@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "life_id": "life_00025",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11025,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เนย",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักอิสระ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "วิภา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ธนา",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยแต่งงานกับวิภาอย่างเป็นทางการ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 21,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปทำงานวันแรกที่บริษัทใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยเริ่มงานที่บริษัทใหม่และได้รู้จักกับธนา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "fact",
+      "summary": "ธนาอาศัยอยู่แถวลาดพร้าว",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ธนาบอกว่าเขาพักอาศัยอยู่แถวลาดพร้าว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "ส่วนตัว"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.0,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "episode",
+      "summary": "ทานมื้อค่ำกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยพาวิภาไปทานมื้อค่ำในวันครบรอบ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เริ่มหันมาดื่มชาเขียว",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยเปลี่ยนมาดื่มชาเขียวแทนกาแฟ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ประชุมโปรเจกต์กับธนา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "มีการประชุมสรุปงานโปรเจกต์ร่วมกับธนา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.1,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "fact",
+      "summary": "ได้รับแมวมาเลี้ยง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยและวิภาตัดสินใจรับแมวมาเลี้ยงหนึ่งตัว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตประจำวัน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "พาน้องแมวไปหาหมอ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยพาน้องแมวไปฉีดวัคซีนที่คลินิก",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ชีวิตประจำวัน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.2,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ธนาลาออก",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ธนาแจ้งว่าตัดสินใจลาออกจากบริษัท",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "นัดทานข้าวกับธนาครั้งสุดท้าย",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยไปทานข้าวกับธนาเพื่อเป็นการเลี้ยงส่ง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "พักผ่อนวันหยุดที่บ้าน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เนยใช้วันหยุดพักผ่อนอยู่กับวิภาที่บ้าน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.05
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "08:00",
+      "end_time": "08:30",
+      "gap_hours": 24.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อรุณสวัสดิ์ครับวิภา ตื่นมาดื่มกาแฟดำกันครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อรุณสวัสดิ์ค่ะคุณเนย เดี๋ยวขอตัวไปเตรียมกาแฟให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สวัสดีครับคุณเนย เมื่อวานนี้ทำงานวันแรกเป็นอย่างไรบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับธนา ทุกอย่างเรียบร้อยดีครับ ตื่นเต้นนิดหน่อยกับการไปทำงานวันแรกที่บริษัทใหม่ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธนาครับ วันนี้กลับบ้านเส้นทางสะดวกไหมครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "สะดวกดีครับคุณเนย เพราะช่วงนี้ธนาอาศัยอยู่แถวลาดพร้าวเดินทางง่ายขึ้นครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ อาหารมื้อค่ำวันนี้อร่อยมากเลยครับ ขอบคุณนะครับ",
+          "refs": [
+            "e0001",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ด้วยความยินดีค่ะคุณเนย ตั้งใจทำทานมื้อค่ำกับวิภาเป็นพิเศษเลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 21,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 116.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ตั้งแต่วันนี้ผมเริ่มหันมาดื่มชาเขียวแทนกาแฟดำแล้วครับ",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะคุณเนย เปลี่ยนบรรยากาศมาดูแลสุขภาพกันบ้างนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 26,
+      "start_time": "14:00",
+      "end_time": "14:45",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "คุณเนยครับ เอกสารการประชุมโปรเจกต์กับธนาเมื่อวานนี้เรียบร้อยดีไหมครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยดีครับธนา การประชุมโปรเจกต์กับธนาช่วยให้งานคืบหน้าไปมากเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 41,
+      "start_time": "15:00",
+      "end_time": "15:30",
+      "gap_hours": 360.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ จำตอนที่เราได้รับแมวมาเลี้ยงได้ไหมครับ วันนี้ผมพาน้องแมวไปหาหมอมาเรียบร้อยแล้วครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จำได้สิคะคุณเนย น้องแมวว่านอนสอนง่ายตอนพาน้องแมวไปหาหมอใช่มั้ยคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 61,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 480.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ วันนี้ผมขอพักผ่อนวันหยุดที่บ้านกับวิภานะครับ หลังจากที่ธนาลาออกและเราเพิ่งนัดทานข้าวกับธนาครั้งสุดท้ายไปเมื่อไม่กี่วันก่อน",
+          "refs": [
+            "e0010",
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะคุณเนย มาพักผ่อนวันหยุดที่บ้านด้วยกันยาว ๆ เลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันแต่งงานกับใครในวันเริ่มต้น",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 47.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 57.2832,
+      "p_recall": 0.582066,
+      "recall_label": "full",
+      "ground_truth": "คุณแต่งงานกับวิภาในวันเริ่มต้น",
+      "target_answer": "คุณแต่งงานกับวิภาในวันเริ่มต้น",
+      "kept_details": [
+        "แต่งงาน",
+        "วันเริ่มต้น"
+      ],
+      "acceptable_answers": [
+        "วิภา",
+        "แต่งงานกับวิภา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดเริ่มต้นของฉันคืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 58.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 37.0,
+      "stability": 12.1176,
+      "p_recall": 0.047198,
+      "recall_label": "forgotten",
+      "ground_truth": "เครื่องดื่มโปรดเริ่มต้นของคุณคือกาแฟดำ",
+      "target_answer": "ฉันนึกไม่ออกเลยว่าตอนแรกชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "ชอบดื่มกาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 24,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "วันที่ 5 เกิดเหตุการณ์อะไรขึ้นที่บริษัทใหม่",
+      "paraphrase_group": "pg_e0003_event",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 21.318,
+      "p_recall": 0.410136,
+      "recall_label": "partial",
+      "ground_truth": "ในวันที่ 5 คุณไปทำงานวันแรกที่บริษัทใหม่",
+      "target_answer": "รู้สึกว่าไปทำงานที่ใหม่นะ",
+      "kept_details": [
+        "วันที่ 5",
+        "บริษัทใหม่"
+      ],
+      "acceptable_answers": [
+        "ไปทำงานวันแรกที่บริษัทใหม่",
+        "ไปทำงานวันแรก"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 44,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "ธนาอาศัยอยู่ที่ไหนตามข้อมูล",
+      "paraphrase_group": "pg_e0004_where",
+      "gap_days": 34.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 5.508,
+      "p_recall": 0.002085,
+      "recall_label": "partial",
+      "ground_truth": "ธนาอาศัยอยู่แถวลาดพร้าว",
+      "target_answer": "คุ้นๆ ว่าอยู่แถวลาดพร้าวมั้ง",
+      "kept_details": [
+        "ธนา",
+        "ที่อยู่"
+      ],
+      "acceptable_answers": [
+        "แถวลาดพร้าว",
+        "ลาดพร้าว"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มที่ฉันชอบมีการเปลี่ยนแปลงจากกาแฟดำเป็นอะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 60.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 12.1176,
+      "p_recall": 0.040017,
+      "recall_label": "full",
+      "ground_truth": "คุณเปลี่ยนจากชอบดื่มกาแฟดำมาเป็นเริ่มหันมาดื่มชาเขียว",
+      "target_answer": "คุณเปลี่ยนจากชอบดื่มกาแฟดำมาเป็นเริ่มหันมาดื่มชาเขียว",
+      "kept_details": [
+        "เครื่องดื่มที่ชอบ",
+        "เปลี่ยนแปลง"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "เริ่มหันมาดื่มชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 32,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "การประชุมโปรเจกต์กับธนาเกิดขึ้นในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0007_when",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 15.606,
+      "p_recall": 0.638556,
+      "recall_label": "full",
+      "ground_truth": "การประชุมโปรเจกต์กับธนาเกิดขึ้นในวันที่ 25",
+      "target_answer": "การประชุมโปรเจกต์กับธนาเกิดขึ้นในวันที่ 25",
+      "kept_details": [
+        "ประชุมโปรเจกต์",
+        "ธนา"
+      ],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "วันที่ 25 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากได้รับแมวมาเลี้ยงในวันที่ 35 แล้ว เหตุการณ์ต่อมาที่เกี่ยวกับน้องแมวคืออะไร",
+      "paraphrase_group": "pg_e0009_multi",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 24.48,
+      "p_recall": 0.541861,
+      "recall_label": "full",
+      "ground_truth": "หลังจากได้รับแมวมาเลี้ยงในวันที่ 35 แล้ว ในวันที่ 40 คุณได้พาน้องแมวไปหาหมอ",
+      "target_answer": "หลังจากได้รับแมวมาเลี้ยงในวันที่ 35 แล้ว ในวันที่ 40 คุณได้พาน้องแมวไปหาหมอ",
+      "kept_details": [
+        "ได้รับแมว",
+        "หลังจากนั้น"
+      ],
+      "acceptable_answers": [
+        "พาน้องแมวไปหาหมอ",
+        "พาไปหาหมอในวันที่ 40"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 55 มีการนัดหมายอะไรกับใคร",
+      "paraphrase_group": "pg_e0011_detail",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 17.442,
+      "p_recall": 0.750764,
+      "recall_label": "full",
+      "ground_truth": "ในวันที่ 55 เป็นการนัดทานข้าวกับธนาครั้งสุดท้าย",
+      "target_answer": "ในวันที่ 55 เป็นการนัดทานข้าวกับธนาครั้งสุดท้าย",
+      "kept_details": [
+        "วันที่ 55",
+        "นัดหมาย"
+      ],
+      "acceptable_answers": [
+        "นัดทานข้าวกับธนาครั้งสุดท้าย",
+        "นัดทานข้าวกับธนา"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 60 ฉันทำกิจกรรมอะไรในวันหยุด",
+      "paraphrase_group": "pg_e0012_fact",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 8.415,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ในวันที่ 60 คุณพักผ่อนวันหยุดอยู่ที่บ้าน",
+      "target_answer": "ในวันที่ 60 คุณพักผ่อนวันหยุดอยู่ที่บ้าน",
+      "kept_details": [
+        "วันที่ 60",
+        "วันหยุด"
+      ],
+      "acceptable_answers": [
+        "พักผ่อนวันหยุดที่บ้าน",
+        "พักผ่อนอยู่ที่บ้าน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับวิภาในช่วงวันที่ 1 ถึง 50 หรือไม่",
+      "paraphrase_group": "pg_absent_sea",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีบันทึกว่าคุณเคยไปเที่ยวทะเลกับวิภาในช่วงเวลานั้น เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "ฉันจำไม่ได้ว่าเคยไปเที่ยวทะเลหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นี้เกิดขึ้น",
+        "ไม่เคยไปเที่ยวทะเล"
+      ]
+    }
+  ]
+}

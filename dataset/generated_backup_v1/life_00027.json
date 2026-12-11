@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "life_id": "life_00027",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1027,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ชานม",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "รักการเดินทาง"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเรียบง่ายและจริงใจ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ยายศรี",
+        "relation": "แม่",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ชานมแต่งงานกับมะลิเมื่อหลายปีก่อนและใช้ชีวิตร่วมกันที่กรุงเทพมหานคร",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "แต่งงานและใช้ชีวิตคู่ร่วมกัน",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชานมชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้าเพื่อปลุกความสดชื่น",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 18,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ชานมออกไปถ่ายภาพวิวทิวทัศน์ริมแม่น้ำเจ้าพระยาและได้พบกับต้นโดยบังเอิญ",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "ริมแม่น้ำเจ้าพระยา",
+        "what": "ถ่ายภาพและพบเพื่อนเก่า",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "พบกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การพบปะ",
+        "งานอดิเรก"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ประหลาดใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "ชานมโทรศัพท์พูดคุยสารทุกข์สุกดิบกับยายศรีผู้เป็นแม่และรับปากว่าจะไปเยี่ยมสัปดาห์หน้า",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self",
+          "p03"
+        ],
+        "where": "บ้านพัก",
+        "what": "โทรศัพท์หาแม่",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "พูดคุยกับ",
+        "object": "ยายศรี"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความห่วงใย"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 39,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "ชานมเปลี่ยนมาชอบดื่มชาเขียวอุ่นๆ ตอนเช้าแทนกาแฟดำ เนื่องจากแพทย์แนะนำให้ลดคาเฟอีน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนเครื่องดื่มยามเช้า",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "เปลี่ยนความชอบเป็น",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ใส่ใจสุขภาพ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ชานมและมะลิร่วมกันจัดนิทรรศการแสดงภาพถ่ายครั้งแรกของชานมที่หอศิลป์ใจกลางเมือง",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "หอศิลป์กรุงเทพ",
+        "what": "จัดนิทรรศการภาพถ่าย",
+        "objects": [
+          "ภาพถ่าย",
+          "กรอบรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "จัดงานร่วมกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "งาน"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 31,
+      "kind": "fact",
+      "summary": "ชานมตัดสินใจซื้อเลนส์กล้องถ่ายภาพราคาแพงตัวใหม่เพื่อใช้ในการทำงานเฉพาะทาง",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้อเลนส์กล้อง",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "การทำงาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 39,
+      "kind": "episode",
+      "summary": "ชานมเดินทางไปเยี่ยมยายศรีที่ต่างจังหวัดพร้อมกับมะลิและทานอาหารเที่ยงฝีมือแม่",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self",
+          "p01",
+          "p03"
+        ],
+        "where": "บ้านต่างจังหวัด",
+        "what": "เยี่ยมแม่และทานอาหาร",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "ไปเยี่ยม",
+        "object": "ยายศรี"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การเดินทาง"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ต้นชวนชานมไปร่วมวางแผนทำโปรเจกต์สารคดีท่องเที่ยวเชิงอนุรักษ์ธรรมชาติด้วยกัน",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "วางแผนโปรเจกต์สารคดี",
+        "objects": [
+          "สมุดบันทึก",
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ชวนชานมทำ",
+        "object": "โปรเจกต์สารคดี"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "โปรเจกต์ใหม่"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "preference",
+      "summary": "ชานมเริ่มชอบฟังเพลงบรรเลงแนวคลาสสิกขณะแต่งภาพในตอนดึกเพื่อช่วยให้มีสมาธิมากขึ้น",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "ฟังเพลงคลาสสิก",
+        "objects": [
+          "หูฟัง",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "ชอบฟัง",
+        "object": "เพลงคลาสสิก"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ดนตรี",
+        "สมาธิ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ชานมออกไปวิ่งออกกำลังกายยามเช้าที่สวนสาธารณะกับมะลิเป็นครั้งแรกเพื่อสุขภาพที่ดี",
+      "time": "07:30",
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "วิ่งออกกำลังกาย",
+        "objects": [
+          "ชุดกีฬา"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "ออกกำลังกายกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.75,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ชานมเซ็นสัญญาอย่างเป็นทางการในการเป็นช่างภาพหลักให้กับโครงการสารคดีของต้น",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "สำนักงาน",
+        "what": "เซ็นสัญญาทำงาน",
+        "objects": [
+          "สัญญาจ้าง",
+          "ปากกา"
+        ]
+      },
+      "triple": {
+        "subject": "ชานม",
+        "relation": "เซ็นสัญญากับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "08:00",
+      "end_time": "08:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002",
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ตื่นแต่เช้าเลยนะ ไปไหนมาเหรอคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเพิ่งกลับมาจากริมแม่น้ำเจ้าพระยาจ้า ตื่นมาดื่มกาแฟดำแก้วโปรดแล้วก็ออกไปถ่ายรูปเล่นมา",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "แล้วที่แม่น้ำเป็นยังไงบ้างคะ ได้รูปสวยๆ กลับมาไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เยอะเลยล่ะ บังเอิญเจอต้นที่นั่นด้วย เขาก็ไปเดินถ่ายรูปเหมือนกัน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "19:00",
+      "end_time": "19:25",
+      "gap_hours": 167.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "ฮัลโหล ลูกชายแม่ สบายดีไหมช่วงนี้งานยุ่งหรือเปล่า",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับแม่ ผมสบายดีครับ ช่วงนี้ก็เรื่อยๆ ครับ เพิ่งโทรศัพท์คุยสารทุกข์สุกดิบกับแม่นี่แหละครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีแล้วลูก รักษาสุขภาพด้วยนะ ว่างๆ ก็มาเยี่ยมแม่บ้างล่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับแม่ เดี๋ยวสัปดาห์หน้าผมกับมะลิว่าจะหาเวลาไปเยี่ยมแม่ที่ต่างจังหวัดนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 18,
+      "start_time": "07:30",
+      "end_time": "07:50",
+      "gap_hours": 142.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ดื่มชาเขียวเหรอคะ ปกติเห็นดื่มกาแฟดำทุกเช้าเลยนี่นา",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่จ้า พอดีแพทย์แนะนำให้ลดคาเฟอีนลงหน่อย ผมเลยเปลี่ยนมาจิบชาเขียวอุ่นๆ แทนแล้วล่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ก็ดีนะคะ เพื่อสุขภาพที่ดี เดี๋ยววันหลังฉันชงให้ลองอีกสูตรนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 25,
+      "start_time": "18:00",
+      "end_time": "18:40",
+      "gap_hours": 166.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ นิทรรศการแสดงภาพถ่ายของเราวันนี้ที่หอศิลป์คนมาดูเยอะมากเลยนะคะ ดีใจจัง",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "นั่นสินะ ดีใจมากๆ เลย ขอบคุณมะลิมากนะที่ช่วยกันจัดงานนี้จนสำเร็จลุล่วงไปด้วยดี",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เราช่วยกันค่ะ ฝีมือถ่ายภาพของคุณดีอยู่แล้ว สมควรมีคนได้เห็นผลงานเยอะๆ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 39,
+      "start_time": "12:30",
+      "end_time": "13:10",
+      "gap_hours": 330.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "อิ่มกันหรือยังลูก ฝีมือแม่ถูกปากไหม",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อร่อยมากเลยครับแม่ ทานกับมะลิแล้วคิดถึงรสชาติฝีมือแม่เหมือนเดิมเลย ตามที่เคยคุยกันไว้เมื่อหลายวันก่อนว่าจะมาหา",
+          "refs": [
+            "e0004",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีใจที่มากันนะ นานๆ ได้เจอกันพร้อมหน้าพร้อมตา",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 45,
+      "start_time": "14:00",
+      "end_time": "14:40",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ชานม สนใจมาทำโปรเจกต์สารคดีท่องเที่ยวเชิงอนุรักษ์ธรรมชาติด้วยกันไหม พอดีกำลังวางแผนกันอยู่",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าสนใจมากเลยนะต้น ผมชอบแนวนี้อยู่แล้ว เล่ารายละเอียดให้ฟังหน่อยสิ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย ไว้เดี๋ยวเรานัดคุยรายละเอียดกันแบบจริงจังอีกทีนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 50,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 126.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณเปิดเพลงอะไรอยู่เหรอคะ เสียงไพเราะเชียว",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ เพลงบรรเลงแนวคลาสสิกน่ะจ้า ช่วงนี้ผมนั่งแต่งภาพดึกๆ แล้วลองเปิดฟังดู ช่วยให้มีสมาธิขึ้นเยอะเลย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ ฟังแล้วผ่อนคลายด้วย ตั้งใจทำงานนะคะ งั้นฉันไปนอนก่อนนะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "06:00",
+      "end_time": "06:45",
+      "gap_hours": 220.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0009"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ชานม ตกลงเรื่องโปรเจกต์สารคดีที่เราคุยกันไว้ เรียบร้อยดีนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยดีมากเลยต้น เมื่อกี้นี้ผมเพิ่งตื่นไปวิ่งออกกำลังกายยามเช้ากับมะลิที่สวนสาธารณะมา สดชื่นมากๆ และผมก็ตัดสินใจเซ็นสัญญาเป็นช่างภาพหลักให้โครงการของนายเรียบร้อยแล้วนะ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ยอดเยี่ยมมาก ดีใจจริงๆ ที่ได้มาร่วมงานกัน ลุยกันเลยเพื่อน",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s008",
+      "day": 4,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ชานมแต่งงานกับใครและใช้ชีวิตร่วมกันที่ไหน",
+      "paraphrase_group": "pg_e0001_who_where",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 23.46,
+      "p_recall": 0.843241,
+      "recall_label": "full",
+      "ground_truth": "ชานมแต่งงานกับมะลิและใช้ชีวิตร่วมกันที่กรุงเทพมหานคร",
+      "target_answer": "ชานมแต่งงานกับมะลิและใช้ชีวิตร่วมกันที่กรุงเทพมหานคร",
+      "kept_details": [
+        "แต่งงานกับมะลิ",
+        "กรุงเทพมหานคร"
+      ],
+      "acceptable_answers": [
+        "แต่งงานกับมะลิ ที่กรุงเทพมหานคร",
+        "มะลิ กรุงเทพ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s001",
+      "day": 8,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในช่วงแรกชานมชอบดื่มเครื่องดื่มอะไรในตอนเช้า",
+      "paraphrase_group": "pg_e0002_morning_drink",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 9.282,
+      "p_recall": 0.422366,
+      "recall_label": "partial",
+      "ground_truth": "ชานมชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "ชานมชอบดื่มกาแฟตอนเช้า",
+      "kept_details": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "ตอนเช้า"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "temporal",
+      "question": "ชานมพบกับต้นโดยบังเอิญในวันที่เท่าไหร่ของไทม์ไลน์",
+      "paraphrase_group": "pg_e0003_meet_ton_day",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 19.074,
+      "p_recall": 0.055938,
+      "recall_label": "forgotten",
+      "ground_truth": "ชานมพบกับต้นโดยบังเอิญในวันที่ 5 ของไทม์ไลน์",
+      "target_answer": "ฉันจำไม่ได้ว่าชานมไปเจอต้นในวันที่เท่าไหร่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 5",
+        "วันที่ห้า"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 35,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เพราะเหตุใดชานมจึงเปลี่ยนจากดื่มกาแฟมาเป็นชาเขียวอุ่นๆ ในตอนเช้า",
+      "paraphrase_group": "pg_e0005_drink_update",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 12.24,
+      "p_recall": 0.249352,
+      "recall_label": "full",
+      "ground_truth": "ชานมเปลี่ยนมาดื่มชาเขียวเพราะแพทย์แนะนำให้ลดคาเฟอีน",
+      "target_answer": "ชานมเปลี่ยนมาดื่มชาเขียวเพราะแพทย์แนะนำให้ลดคาเฟอีน",
+      "kept_details": [
+        "เปลี่ยนมาดื่มชาเขียว",
+        "แพทย์แนะนำให้ลดคาเฟอีน"
+      ],
+      "acceptable_answers": [
+        "แพทย์แนะนำให้ลดคาเฟอีน",
+        "หมอแนะนำให้ลดคาเฟอีน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0006",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากจัดนิทรรศการแสดงภาพถ่ายที่หอศิลป์ได้ไม่นาน ชานมตัดสินใจซื้ออุปกรณ์อะไรราคาแพง",
+      "paraphrase_group": "pg_multi_exhibition_camera",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 33.048,
+      "p_recall": 0.428591,
+      "recall_label": "forgotten",
+      "ground_truth": "หลังจากจัดนิทรรศการภาพถ่าย ชานมตัดสินใจซื้อเลนส์กล้องถ่ายภาพราคาแพงตัวใหม่",
+      "target_answer": "ฉันไม่แน่ใจว่าเกิดอะไรขึ้นหลังจากจัดนิทรรศการและซื้ออะไรเพิ่ม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ซื้อเลนส์กล้องถ่ายภาพราคาแพง",
+        "เลนส์กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003",
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "ต้นมีความเกี่ยวข้องอย่างไรกับชานมในไทม์ไลน์นี้",
+      "paraphrase_group": "pg_ton_relation",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 19.074,
+      "p_recall": 0.055938,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเป็นคนที่ชานมบังเอิญเจอที่ริมแม่น้ำเจ้าพระยา และภายหลังได้ชวนชานมทำโปรเจกต์สารคดีโดยชานมเซ็นสัญญาเป็นช่างภาพหลัก",
+      "target_answer": "ฉันจำความสัมพันธ์ระหว่างชานมกับต้นไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เพื่อนร่วมงานสารคดีท่องเที่ยว",
+        "เพื่อนที่ชวนทำโปรเจกต์สารคดี"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ชานมเคยเดินทางไปเที่ยวต่างประเทศกับมะลิในช่วงสามเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีข้อมูลว่าชานมเคยเดินทางไปเที่ยวต่างประเทศกับมะลิในช่วงเวลานี้ เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "ฉันไม่แน่ใจว่าชานมเคยไปต่างประเทศหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้ในไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0004",
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "ยายศรีคือใครและชานมเดินทางไปเยี่ยมที่ไหนพร้อมใคร",
+      "paraphrase_group": "pg_yaisri_visit",
+      "gap_days": 46.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 34.7004,
+      "p_recall": 0.578368,
+      "recall_label": "partial",
+      "ground_truth": "ยายศรีคือแม่ของชานม ชานมเดินทางไปเยี่ยมยายศรีที่ต่างจังหวัดพร้อมกับมะลิ",
+      "target_answer": "ยายศรีคือแม่ที่ต่างจังหวัด",
+      "kept_details": [
+        "ยายศรีเป็นแม่",
+        "ไปเยี่ยมที่ต่างจังหวัด",
+        "ไปกับมะลิ"
+      ],
+      "acceptable_answers": [
+        "ยายศรีเป็นแม่ ไปเยี่ยมที่ต่างจังหวัดกับมะลิ",
+        "แม่ของชานม"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "แนวเพลงโปรดที่ชานมเริ่มฟังขณะแต่งภาพในตอนดึกคือแนวอะไร",
+      "paraphrase_group": "pg_e0010_music",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 7.854,
+      "p_recall": 0.682515,
+      "recall_label": "partial",
+      "ground_truth": "ชานมเริ่มชอบฟังเพลงบรรเลงแนวคลาสสิกขณะแต่งภาพในตอนดึก",
+      "target_answer": "ชานมชอบฟังเพลงคลาสสิกตอนดึก",
+      "kept_details": [
+        "ฟังเพลงขณะแต่งภาพตอนดึก",
+        "แนวคลาสสิก"
+      ],
+      "acceptable_answers": [
+        "เพลงบรรเลงแนวคลาสสิก",
+        "แนวคลาสสิก"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ชานมและมะลิเริ่มไปทำกิจกรรมออกกำลังกายร่วมกันครั้งแรกที่ไหนและเมื่อไหร่",
+      "paraphrase_group": "pg_e0011_exercise",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 21.114,
+      "p_recall": 0.789141,
+      "recall_label": "partial",
+      "ground_truth": "ชานมและมะลิออกไปวิ่งออกกำลังกายยามเช้าที่สวนสาธารณะด้วยกันเป็นครั้งแรกในวันที่ 55",
+      "target_answer": "ไปวิ่งออกกำลังกายที่สวนสาธารณะด้วยกัน",
+      "kept_details": [
+        "วิ่งออกกำลังกายยามเช้า",
+        "สวนสาธารณะ",
+        "วันที่ 55"
+      ],
+      "acceptable_answers": [
+        "สวนสาธารณะ วันที่ 55",
+        "วิ่งที่สวนสาธารณะ"
+      ]
+    }
+  ]
+}

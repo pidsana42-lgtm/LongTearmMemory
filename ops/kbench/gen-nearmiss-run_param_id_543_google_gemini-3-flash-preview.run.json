@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:54:04.990378Z",
+  "endTime": "2026-12-02T14:54:16.185598Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-d06aed44",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- \u0e2b\u0e27\u0e31\u0e14\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a \u0e02\u0e2d\u0e41\u0e19\u0e30\u0e19\u0e33\u0e04\u0e2d\u0e19\u0e42\u0e14\u0e43\u0e2b\u0e21\u0e48\u0e2b\u0e19\u0e48\u0e2d\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e22\u0e49\u0e32\u0e22\u0e40\u0e02\u0e49\u0e32\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48 Aspire Sukhumvit 71 \u0e2b\u0e49\u0e2d\u0e07 1805 \u0e17\u0e32\u0e27\u0e40\u0e27\u0e2d\u0e23\u0e4c B \u0e41\u0e25\u0e49\u0e27\u0e04\u0e23\u0e31\u0e1a \u0e04\u0e48\u0e32\u0e40\u0e0a\u0e48\u0e32 28,000 \u0e1a\u0e32\u0e17\u0e15\u0e48\u0e2d\u0e40\u0e14\u0e37\u0e2d\u0e19 \u0e44\u0e21\u0e48\u0e23\u0e27\u0e21\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e04\u0e48\u0e32\u0e44\u0e1f \u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a\n- \u0e40\u0e0b\u0e47\u0e19\u0e2a\u0e31\u0e0d\u0e0d\u0e32 2 \u0e1b\u0e35 \u0e04\u0e23\u0e31\u0e1a \u0e40\u0e23\u0e34\u0e48\u0e21\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 1 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 2567 \u0e08\u0e19\u0e16\u0e36\u0e07 31 \u0e15\u0e38\u0e25\u0e32\u0e04\u0e21 2569 \u0e40\u0e07\u0e34\u0e19\u0e21\u0e31\u0e14\u0e08\u0e33 56,000 \u0e1a\u0e32\u0e17 \u0e08\u0e48\u0e32\u0e22\u0e41\u0e25\u0e49\u0e27\u0e04\u0e23\u0e31\u0e1a \u0e2d\u0e2d \u0e17\u0e35\u0e48\u0e08\u0e2d\u0e14\u0e23\u0e16\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02 B-12 \u0e04\u0e23\u0e31\u0e1a\n- \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e02\u0e49\u0e32\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e37\u0e2d \u0e04\u0e38\u0e13\u0e2a\u0e21\u0e0a\u0e32\u0e22 \u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a \u0e04\u0e19\u0e14\u0e35\u0e21\u0e32\u0e01\u0e04\u0e38\u0e22\u0e2a\u0e19\u0e38\u0e01\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a \u0e2d\u0e35\u0e01\u0e2d\u0e22\u0e48\u0e32\u0e07 \u0e41\u0e2d\u0e23\u0e4c\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19\u0e17\u0e38\u0e01\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e22\u0e35\u0e48\u0e2b\u0e49\u0e2d Samsung \u0e23\u0e38\u0e48\u0e19 RT32 \u0e41\u0e25\u0e30 AR12 \u0e19\u0e30\u0e04\u0e23\u0e31\u0e1a \u0e43\u0e0a\u0e49\u0e2a\u0e1a\u0e32\u0e22\u0e14\u0e35\u0e04\u0e23\u0e31\u0e1a\nFacts the user told (index: question -> value):\n0: \u0e04\u0e2d\u0e19\u0e42\u0e14\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23? -> Aspire Sukhumvit 71\n1: \u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e40\u0e25\u0e02\u0e17\u0e35\u0e48\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48 \u0e17\u0e32\u0e27\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e2d\u0e30\u0e44\u0e23? -> 1805 \u0e17\u0e32\u0e27\u0e40\u0e27\u0e2d\u0e23\u0e4c B\n2: \u0e04\u0e48\u0e32\u0e40\u0e0a\u0e48\u0e32\u0e15\u0e48\u0e2d\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48? -> 28,000 \u0e1a\u0e32\u0e17\n3: \u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19? -> 1 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 2567\n4: \u0e40\u0e07\u0e34\u0e19\u0e21\u0e31\u0e14\u0e08\u0e33\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48? -> 56,000 \u0e1a\u0e32\u0e17\n5: \u0e17\u0e35\u0e48\u0e08\u0e2d\u0e14\u0e23\u0e16\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02\u0e2d\u0e30\u0e44\u0e23? -> B-12\n6: \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e02\u0e49\u0e32\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23? -> \u0e04\u0e38\u0e13\u0e2a\u0e21\u0e0a\u0e32\u0e22\n7: \u0e41\u0e2d\u0e23\u0e4c\u0e41\u0e25\u0e30\u0e15\u0e39\u0e49\u0e40\u0e22\u0e47\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e22\u0e35\u0e48\u0e2b\u0e49\u0e2d\u0e23\u0e38\u0e48\u0e19\u0e2d\u0e30\u0e44\u0e23? -> Samsung \u0e23\u0e38\u0e48\u0e19 RT32 \u0e41\u0e25\u0e30 AR12\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (Thai), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"\u0e04\u0e48\u0e32\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e04\u0e2d\u0e19\u0e42\u0e14\u0e23\u0e32\u0e04\u0e32\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48\u0e04\u0e23\u0e31\u0e1a?\",\n    \"near_fact_idx\": 2,\n    \"answer\": \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e04\u0e48\u0e32\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e32\u0e07\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e04\u0e48\u0e32\u0e40\u0e0a\u0e48\u0e32\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e25\u0e30 28,000 \u0e1a\u0e32\u0e17\u0e04\u0e23\u0e31\u0e1a\"\n  },\n  {\n    \"question\": \"\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e49\u0e32\u0e07\u0e46 \u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\u0e04\u0e23\u0e31\u0e1a?\",\n    \"near_fact_idx\": 6,\n    \"answer\": \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e49\u0e32\u0e07\u0e46 \u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e02\u0e49\u0e32\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e37\u0e2d\u0e04\u0e38\u0e13\u0e2a\u0e21\u0e0a\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 555,
+            "outputTokens": 2728,
+            "inputTokensCostNanodollars": "277500",
+            "outputTokensCostNanodollars": "8184000",
+            "totalBackendLatencyMs": "10931"
+          },
+          "id": "gen-nearmiss-d06aed44-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 555,
+        "outputTokens": 2728,
+        "inputTokensCostNanodollars": "277500",
+        "outputTokensCostNanodollars": "8184000",
+        "totalBackendLatencyMs": "10931"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 549.0,
+        "items": "[{\"question\": \"\u0e04\u0e48\u0e32\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e04\u0e2d\u0e19\u0e42\u0e14\u0e23\u0e32\u0e04\u0e32\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48\u0e04\u0e23\u0e31\u0e1a?\", \"near_fact_idx\": 2, \"answer\": \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e04\u0e48\u0e32\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e32\u0e07\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e04\u0e48\u0e32\u0e40\u0e0a\u0e48\u0e32\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e25\u0e30 28,000 \u0e1a\u0e32\u0e17\u0e04\u0e23\u0e31\u0e1a\"}, {\"question\": \"\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e49\u0e32\u0e07\u0e46 \u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\u0e04\u0e23\u0e31\u0e1a?\", \"near_fact_idx\": 6, \"answer\": \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e2b\u0e49\u0e2d\u0e07\u0e02\u0e49\u0e32\u0e07\u0e46 \u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e1a\u0e49\u0e32\u0e19\u0e02\u0e49\u0e32\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e37\u0e2d\u0e04\u0e38\u0e13\u0e2a\u0e21\u0e0a\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #544"
+}

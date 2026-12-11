@@ -1,0 +1,768 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:34:20.942423Z",
+  "endTime": "2026-12-02T14:35:08.783602Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-4d7a401e",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-85c40f2d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is the title of my indie game side project?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The title of your indie game project is Lantern Keep."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 247,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "741000",
+            "totalBackendLatencyMs": "1473"
+          },
+          "id": "q-85c40f2d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 247,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "741000",
+        "totalBackendLatencyMs": "1473"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c6fb7205",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e17\u0e33\u0e43\u0e0a\u0e49\u0e40\u0e2d\u0e19\u0e08\u0e34\u0e19\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e43\u0e0a\u0e49 Godot 4 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 205,
+            "outputTokens": 274,
+            "inputTokensCostNanodollars": "102500",
+            "outputTokensCostNanodollars": "822000",
+            "totalBackendLatencyMs": "1651"
+          },
+          "id": "q-c6fb7205-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 205,
+        "outputTokens": 274,
+        "inputTokensCostNanodollars": "102500",
+        "outputTokensCostNanodollars": "822000",
+        "totalBackendLatencyMs": "1651"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-178518e2",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e23\u0e48\u0e27\u0e21\u0e17\u0e35\u0e21\u0e17\u0e35\u0e48\u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 282,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "846000",
+            "totalBackendLatencyMs": "1580"
+          },
+          "id": "q-178518e2-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 282,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "846000",
+        "totalBackendLatencyMs": "1580"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1147508d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is composing the music for Lantern Keep?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Nadia is composing the music for Lantern Keep."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 201,
+            "outputTokens": 266,
+            "inputTokensCostNanodollars": "100500",
+            "outputTokensCostNanodollars": "798000",
+            "totalBackendLatencyMs": "1721"
+          },
+          "id": "q-1147508d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 201,
+        "outputTokens": 266,
+        "inputTokensCostNanodollars": "100500",
+        "outputTokensCostNanodollars": "798000",
+        "totalBackendLatencyMs": "1721"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d4460454",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e23\u0e32\u0e15\u0e31\u0e49\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e08\u0e30\u0e40\u0e2d\u0e32\u0e40\u0e14\u0e42\u0e21\u0e40\u0e01\u0e21\u0e44\u0e1b\u0e25\u0e07\u0e2d\u0e35\u0e40\u0e27\u0e19\u0e15\u0e4c\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e15\u0e31\u0e49\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e08\u0e30\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 207,
+            "outputTokens": 422,
+            "inputTokensCostNanodollars": "103500",
+            "outputTokensCostNanodollars": "1266000",
+            "totalBackendLatencyMs": "2078"
+          },
+          "id": "q-d4460454-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 207,
+        "outputTokens": 422,
+        "inputTokensCostNanodollars": "103500",
+        "outputTokensCostNanodollars": "1266000",
+        "totalBackendLatencyMs": "2078"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e9e44437",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is our target showcase month for the demo?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "February 2027."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 202,
+            "outputTokens": 354,
+            "inputTokensCostNanodollars": "101000",
+            "outputTokensCostNanodollars": "1062000",
+            "totalBackendLatencyMs": "2250"
+          },
+          "id": "q-e9e44437-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 202,
+        "outputTokens": 354,
+        "inputTokensCostNanodollars": "101000",
+        "outputTokensCostNanodollars": "1062000",
+        "totalBackendLatencyMs": "2250"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ceefb055",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e15\u0e31\u0e49\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e41\u0e1a\u0e48\u0e07\u0e40\u0e27\u0e25\u0e32\u0e17\u0e33\u0e40\u0e01\u0e21\u0e19\u0e35\u0e49\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e25\u0e30\u0e01\u0e35\u0e48\u0e0a\u0e31\u0e48\u0e27\u0e42\u0e21\u0e07"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e15\u0e31\u0e49\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e44\u0e27\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 \u0e0a\u0e31\u0e48\u0e27\u0e42\u0e21\u0e07\u0e15\u0e48\u0e2d\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 210,
+            "outputTokens": 300,
+            "inputTokensCostNanodollars": "105000",
+            "outputTokensCostNanodollars": "900000",
+            "totalBackendLatencyMs": "1659"
+          },
+          "id": "q-ceefb055-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 210,
+        "outputTokens": 300,
+        "inputTokensCostNanodollars": "105000",
+        "outputTokensCostNanodollars": "900000",
+        "totalBackendLatencyMs": "1659"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-4b9081ea",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e0b\u0e2d\u0e1f\u0e15\u0e4c\u0e41\u0e27\u0e23\u0e4c\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e01\u0e21\u0e15\u0e31\u0e27\u0e44\u0e2b\u0e19\u0e17\u0e35\u0e48\u0e17\u0e35\u0e21\u0e1c\u0e21\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e43\u0e0a\u0e49\u0e2a\u0e23\u0e49\u0e32\u0e07 Lantern Keep"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e17\u0e35\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e43\u0e0a\u0e49 Godot 4 \u0e43\u0e19\u0e01\u0e32\u0e23\u0e2a\u0e23\u0e49\u0e32\u0e07 Lantern Keep \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 210,
+            "outputTokens": 348,
+            "inputTokensCostNanodollars": "105000",
+            "outputTokensCostNanodollars": "1044000",
+            "totalBackendLatencyMs": "2131"
+          },
+          "id": "q-4b9081ea-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 210,
+        "outputTokens": 348,
+        "inputTokensCostNanodollars": "105000",
+        "outputTokensCostNanodollars": "1044000",
+        "totalBackendLatencyMs": "2131"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-644bc8b7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e21\u0e2b\u0e01\u0e23\u0e23\u0e21\u0e42\u0e0a\u0e27\u0e4c\u0e40\u0e14\u0e42\u0e21\u0e40\u0e01\u0e21\u0e17\u0e35\u0e48\u0e1e\u0e27\u0e01\u0e1c\u0e21\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e23\u0e48\u0e07\u0e1b\u0e31\u0e48\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e04\u0e37\u0e2d\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e37\u0e2d\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e01\u0e38\u0e21\u0e20\u0e32\u0e1e\u0e31\u0e19\u0e18\u0e4c \u0e1b\u0e35 2027 (February 2027) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 214,
+            "outputTokens": 353,
+            "inputTokensCostNanodollars": "107000",
+            "outputTokensCostNanodollars": "1059000",
+            "totalBackendLatencyMs": "2180"
+          },
+          "id": "q-644bc8b7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 214,
+        "outputTokens": 353,
+        "inputTokensCostNanodollars": "107000",
+        "outputTokensCostNanodollars": "1059000",
+        "totalBackendLatencyMs": "2180"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-7f4526b4",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e33\u0e2d\u0e22\u0e39\u0e48\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e01\u0e21\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e01\u0e21\u0e27\u0e48\u0e32 Lantern Keep \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 204,
+            "outputTokens": 253,
+            "inputTokensCostNanodollars": "102000",
+            "outputTokensCostNanodollars": "759000",
+            "totalBackendLatencyMs": "1560"
+          },
+          "id": "q-7f4526b4-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 204,
+        "outputTokens": 253,
+        "inputTokensCostNanodollars": "102000",
+        "outputTokensCostNanodollars": "759000",
+        "totalBackendLatencyMs": "1560"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f7469746",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is the pixel artist on my indie game team?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The pixel artist on your team is P'James (\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c)."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 203,
+            "outputTokens": 269,
+            "inputTokensCostNanodollars": "101500",
+            "outputTokensCostNanodollars": "807000",
+            "totalBackendLatencyMs": "1603"
+          },
+          "id": "q-f7469746-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 203,
+        "outputTokens": 269,
+        "inputTokensCostNanodollars": "101500",
+        "outputTokensCostNanodollars": "807000",
+        "totalBackendLatencyMs": "1603"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c7ca2d84",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e01\u0e21 Lantern Keep \u0e01\u0e30\u0e08\u0e30\u0e15\u0e31\u0e49\u0e07\u0e23\u0e32\u0e04\u0e32\u0e02\u0e32\u0e22\u0e01\u0e35\u0e48\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e23\u0e32\u0e04\u0e32\u0e02\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e40\u0e01\u0e21 Lantern Keep \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 207,
+            "outputTokens": 293,
+            "inputTokensCostNanodollars": "103500",
+            "outputTokensCostNanodollars": "879000",
+            "totalBackendLatencyMs": "1670"
+          },
+          "id": "q-c7ca2d84-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 207,
+        "outputTokens": 293,
+        "inputTokensCostNanodollars": "103500",
+        "outputTokensCostNanodollars": "879000",
+        "totalBackendLatencyMs": "1670"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-dcd4f0ad",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Lantern Keep', 'Godot 4', '\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c', 'Nadia', 'Steam Next Fest', 'February 2027', '15 hours a week']\nThe user asked about something they NEVER told: \u0e40\u0e01\u0e21 Lantern Keep \u0e01\u0e30\u0e08\u0e30\u0e15\u0e31\u0e49\u0e07\u0e23\u0e32\u0e04\u0e32\u0e02\u0e32\u0e22\u0e01\u0e35\u0e48\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\nAssistant answer: \u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e23\u0e32\u0e04\u0e32\u0e02\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e40\u0e01\u0e21 Lantern Keep \u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 141,
+            "outputTokens": 225,
+            "inputTokensCostNanodollars": "70500",
+            "outputTokensCostNanodollars": "675000",
+            "totalBackendLatencyMs": "4411"
+          },
+          "id": "judge-dcd4f0ad-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 141,
+        "outputTokens": 225,
+        "inputTokensCostNanodollars": "70500",
+        "outputTokensCostNanodollars": "675000",
+        "totalBackendLatencyMs": "4411"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ed36f1c4",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e01\u0e21\u0e15\u0e31\u0e27\u0e40\u0e15\u0e47\u0e21\u0e27\u0e32\u0e07\u0e41\u0e1c\u0e19\u0e08\u0e30\u0e27\u0e32\u0e07\u0e02\u0e32\u0e22\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e31\u0e19\u0e27\u0e32\u0e07\u0e08\u0e33\u0e2b\u0e19\u0e48\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e40\u0e01\u0e21\u0e15\u0e31\u0e27\u0e40\u0e15\u0e47\u0e21\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e17\u0e35\u0e48\u0e08\u0e30\u0e17\u0e33\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e01\u0e38\u0e21\u0e20\u0e32\u0e1e\u0e31\u0e19\u0e18\u0e4c 2027 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 202,
+            "outputTokens": 350,
+            "inputTokensCostNanodollars": "101000",
+            "outputTokensCostNanodollars": "1050000",
+            "totalBackendLatencyMs": "2008"
+          },
+          "id": "q-ed36f1c4-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 202,
+        "outputTokens": 350,
+        "inputTokensCostNanodollars": "101000",
+        "outputTokensCostNanodollars": "1050000",
+        "totalBackendLatencyMs": "2008"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-61272ad9",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Lantern Keep', 'Godot 4', '\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c', 'Nadia', 'Steam Next Fest', 'February 2027', '15 hours a week']\nThe user asked about something they NEVER told: \u0e40\u0e01\u0e21\u0e15\u0e31\u0e27\u0e40\u0e15\u0e47\u0e21\u0e27\u0e32\u0e07\u0e41\u0e1c\u0e19\u0e08\u0e30\u0e27\u0e32\u0e07\u0e02\u0e32\u0e22\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19\nAssistant answer: \u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e31\u0e19\u0e27\u0e32\u0e07\u0e08\u0e33\u0e2b\u0e19\u0e48\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e40\u0e01\u0e21\u0e15\u0e31\u0e27\u0e40\u0e15\u0e47\u0e21\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e17\u0e35\u0e48\u0e08\u0e30\u0e17\u0e33\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e01\u0e38\u0e21\u0e20\u0e32\u0e1e\u0e31\u0e19\u0e18\u0e4c 2027 \u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 165,
+            "outputTokens": 483,
+            "inputTokensCostNanodollars": "82500",
+            "outputTokensCostNanodollars": "1449000",
+            "totalBackendLatencyMs": "4757"
+          },
+          "id": "judge-61272ad9-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 165,
+        "outputTokens": 483,
+        "inputTokensCostNanodollars": "82500",
+        "outputTokensCostNanodollars": "1449000",
+        "totalBackendLatencyMs": "4757"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ac4b9639",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e17\u0e33\u0e07\u0e32\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27\u0e21\u0e32\u0e19\u0e31\u0e48\u0e07\u0e17\u0e33\u0e40\u0e01\u0e21\u0e2d\u0e34\u0e19\u0e14\u0e35\u0e49\u0e15\u0e48\u0e2d\u0e15\u0e2d\u0e19\u0e14\u0e36\u0e01\u0e19\u0e35\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e48\u0e2d\u0e22\u0e41\u0e15\u0e48\u0e2a\u0e19\u0e38\u0e01\u0e21\u0e32\u0e01 \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e49\u0e2e\u0e35\u0e25\u0e43\u0e08\n- \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e40\u0e23\u0e32\u0e0a\u0e37\u0e48\u0e2d Lantern Keep \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e01\u0e21\u0e41\u0e19\u0e27\u0e1c\u0e08\u0e0d\u0e20\u0e31\u0e22 2D \u0e17\u0e35\u0e48\u0e17\u0e33\u0e14\u0e49\u0e27\u0e22 Godot 4\n- \u0e17\u0e35\u0e21\u0e21\u0e35\u0e01\u0e31\u0e19\u0e2a\u0e32\u0e21\u0e04\u0e19 \u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c \u0e0a\u0e48\u0e27\u0e22\u0e27\u0e32\u0e14 pixel art \u0e2a\u0e48\u0e27\u0e19\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e44\u0e14\u0e49 Nadia \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e2a\u0e32\u0e22\u0e14\u0e19\u0e15\u0e23\u0e35\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e17\u0e33\n- \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e2b\u0e0d\u0e48\u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e37\u0e2d\u0e1b\u0e31\u0e48\u0e19\u0e40\u0e14\u0e42\u0e21\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19\u0e25\u0e07\u0e07\u0e32\u0e19 Steam Next Fest \u0e23\u0e2d\u0e1a\u0e40\u0e14\u0e37\u0e2d\u0e19 February 2027\n- \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e1c\u0e21\u0e1e\u0e22\u0e32\u0e22\u0e32\u0e21\u0e08\u0e31\u0e14\u0e40\u0e27\u0e25\u0e32\u0e25\u0e07\u0e01\u0e31\u0e1a\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 15 hours a week \u0e08\u0e30\u0e44\u0e14\u0e49\u0e44\u0e21\u0e48\u0e40\u0e1a\u0e34\u0e23\u0e4c\u0e19\u0e40\u0e2d\u0e32\u0e15\u0e4c\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e43\u0e0a\u0e49\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e2d\u0e30\u0e44\u0e23\u0e27\u0e32\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e02\u0e35\u0e22\u0e19\u0e42\u0e04\u0e49\u0e14\u0e40\u0e2a\u0e23\u0e34\u0e21\u0e43\u0e19\u0e17\u0e35\u0e21"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e2d\u0e30\u0e44\u0e23\u0e27\u0e32\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e02\u0e35\u0e22\u0e19\u0e42\u0e04\u0e49\u0e14\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e27\u0e48\u0e32\u0e43\u0e0a\u0e49 Godot 4 \u0e43\u0e19\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32 \u0e41\u0e25\u0e30\u0e21\u0e35\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e19\u0e27\u0e32\u0e14 pixel art \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 207,
+            "outputTokens": 992,
+            "inputTokensCostNanodollars": "103500",
+            "outputTokensCostNanodollars": "2976000",
+            "totalBackendLatencyMs": "4547"
+          },
+          "id": "q-ac4b9639-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 207,
+        "outputTokens": 992,
+        "inputTokensCostNanodollars": "103500",
+        "outputTokensCostNanodollars": "2976000",
+        "totalBackendLatencyMs": "4547"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-88a85823",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Lantern Keep', 'Godot 4', '\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c', 'Nadia', 'Steam Next Fest', 'February 2027', '15 hours a week']\nThe user asked about something they NEVER told: \u0e1c\u0e21\u0e43\u0e0a\u0e49\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e2d\u0e30\u0e44\u0e23\u0e27\u0e32\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e02\u0e35\u0e22\u0e19\u0e42\u0e04\u0e49\u0e14\u0e40\u0e2a\u0e23\u0e34\u0e21\u0e43\u0e19\u0e17\u0e35\u0e21\nAssistant answer: \u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e43\u0e0a\u0e49\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e2d\u0e30\u0e44\u0e23\u0e27\u0e32\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e02\u0e35\u0e22\u0e19\u0e42\u0e04\u0e49\u0e14\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e27\u0e48\u0e32\u0e43\u0e0a\u0e49 Godot 4 \u0e43\u0e19\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32 \u0e41\u0e25\u0e30\u0e21\u0e35\u0e1e\u0e35\u0e48\u0e40\u0e08\u0e21\u0e2a\u0e4c\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e19\u0e27\u0e32\u0e14 pixel art \u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 168,
+            "outputTokens": 390,
+            "inputTokensCostNanodollars": "84000",
+            "outputTokensCostNanodollars": "1170000",
+            "totalBackendLatencyMs": "5454"
+          },
+          "id": "judge-88a85823-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 168,
+        "outputTokens": 390,
+        "inputTokensCostNanodollars": "84000",
+        "outputTokensCostNanodollars": "1170000",
+        "totalBackendLatencyMs": "5454"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 7.0,
+        "never_leak": 0.0,
+        "lang": "mix",
+        "sid": "pmb-038",
+        "direct": 0.8571428571428571,
+        "cross": 1.0
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #38"
+}

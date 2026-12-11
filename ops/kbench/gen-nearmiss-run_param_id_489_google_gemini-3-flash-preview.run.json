@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:52:23.124313Z",
+  "endTime": "2026-12-02T14:52:33.159418Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-788a6fcb",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- i bought a Vitamix E310 from Kitchen Pro this past Tuesday. receipt is KP-8821.\n- it has a 5 years warranty. also i started taking Magnesium Glycinate, 200mg every night.\nFacts the user told (index: question -> value):\n0: what appliance did i buy? -> Vitamix E310\n1: which store did i shop at? -> Kitchen Pro\n2: what day did i make the purchase? -> Tuesday\n3: what is the receipt ID? -> KP-8821\n4: how long is the warranty? -> 5 years\n5: what supplement am i taking? -> Magnesium Glycinate\n6: what is my supplement dosage? -> 200mg\n7: how often do i take it? -> every night\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What is the address of the Kitchen Pro store?\",\n    \"near_fact_idx\": 1,\n    \"answer\": \"You haven't mentioned the address, but you said you shopped at Kitchen Pro.\"\n  },\n  {\n    \"question\": \"What brand of magnesium am I taking?\",\n    \"near_fact_idx\": 5,\n    \"answer\": \"You didn't tell me the brand name, but you mentioned you are taking Magnesium Glycinate.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 383,
+            "outputTokens": 2327,
+            "inputTokensCostNanodollars": "191500",
+            "outputTokensCostNanodollars": "6981000",
+            "totalBackendLatencyMs": "9786"
+          },
+          "id": "gen-nearmiss-788a6fcb-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 383,
+        "outputTokens": 2327,
+        "inputTokensCostNanodollars": "191500",
+        "outputTokensCostNanodollars": "6981000",
+        "totalBackendLatencyMs": "9786"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 495.0,
+        "items": "[{\"question\": \"What is the address of the Kitchen Pro store?\", \"near_fact_idx\": 1, \"answer\": \"You haven't mentioned the address, but you said you shopped at Kitchen Pro.\"}, {\"question\": \"What brand of magnesium am I taking?\", \"near_fact_idx\": 5, \"answer\": \"You didn't tell me the brand name, but you mentioned you are taking Magnesium Glycinate.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #490"
+}

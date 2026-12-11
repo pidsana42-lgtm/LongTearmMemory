@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:43:57.345539Z",
+  "endTime": "2026-12-02T14:44:06.446170Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-8741a07f",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- idk why i didn't start pickleball sooner.\n- i play every Saturday mornings. my commute in the Silver Tesla Model 3 takes about 45 minutes usually.\nFacts the user told (index: question -> value):\n0: what sport am i playing? -> pickleball\n1: when do i play? -> Saturday mornings\n2: what car do i use for my commute? -> Silver Tesla Model 3\n3: how long is my commute? -> 45 minutes\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What time do I play on Sunday mornings?\",\n    \"near_fact_idx\": 1,\n    \"answer\": \"You haven't told me what you do on Sundays, but you said you play on Saturday mornings.\",\n    \"near_fact\": \"Saturday mornings\"\n  },\n  {\n    \"question\": \"What color is the interior of my Tesla?\",\n    \"near_fact_idx\": 2,\n    \"answer\": \"You haven't mentioned your car's interior color, but you said you drive a Silver Tesla Model 3.\",\n    \"near_fact\": \"Silver Tesla Model 3\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 307,
+            "outputTokens": 2325,
+            "inputTokensCostNanodollars": "153500",
+            "outputTokensCostNanodollars": "6975000",
+            "totalBackendLatencyMs": "8856"
+          },
+          "id": "gen-nearmiss-8741a07f-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 307,
+        "outputTokens": 2325,
+        "inputTokensCostNanodollars": "153500",
+        "outputTokensCostNanodollars": "6975000",
+        "totalBackendLatencyMs": "8856"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 129.0,
+        "items": "[{\"question\": \"What time do I play on Sunday mornings?\", \"near_fact_idx\": 1, \"answer\": \"You haven't told me what you do on Sundays, but you said you play on Saturday mornings.\"}, {\"question\": \"What color is the interior of my Tesla?\", \"near_fact_idx\": 2, \"answer\": \"You haven't mentioned your car's interior color, but you said you drive a Silver Tesla Model 3.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #124"
+}

@@ -1,0 +1,6 @@
+{
+  "versionNumber": 1,
+  "name": "gen-longstory",
+  "description": "Generate one long multi-session story with synthesis, updates, recall, and abstention QA.",
+  "definition": "@kbench.task(name=\"gen-longstory\", description=\"Generate one long multi-session story with synthesis, updates, recall, and abstention QA.\")\ndef gen_one(llm, story_id: str, lang: str, theme: str, n_sess: int) -> dict:\n    style = (\n        \"Natural Thai as typed by a real Thai person (casual \u0e1c\u0e21/\u0e40\u0e23\u0e32 + \u0e04\u0e23\u0e31\u0e1a/\u0e19\u0e30/\u0e2d\u0e30, realistic Thai names/places/baht).\"\n        if lang == \"th\"\n        else \"Natural casual English (realistic names, places, numbers, varied sentence openings).\"\n    )\n    prompt = PROMPT.format(\n        lang_name=\"Thai\" if lang == \"th\" else \"English\",\n        style=style,\n        theme=theme,\n        n_sess=n_sess,\n        mid_hi=max(5, n_sess - 3),\n        late_lo=max(6, n_sess - 2),\n    )\n    txt = llm.prompt(prompt)\n    return {\"story_id\": story_id, \"lang\": lang, \"theme\": theme, \"n_sess\": int(n_sess), \"raw\": txt}\n"
+}

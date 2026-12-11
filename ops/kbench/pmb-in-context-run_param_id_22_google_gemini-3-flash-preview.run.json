@@ -1,0 +1,725 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:31:23.193271Z",
+  "endTime": "2026-12-02T14:32:10.175663Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-46d44f01",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-39ed50ec",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What night class am I taking this semester?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are taking Data Visualization on Tuesdays."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 427,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "1281000",
+            "totalBackendLatencyMs": "2295"
+          },
+          "id": "q-39ed50ec-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 427,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "1281000",
+        "totalBackendLatencyMs": "2295"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-458b8f7b",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which day of the week is my class?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your class is on Tuesdays."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 224,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "672000",
+            "totalBackendLatencyMs": "1335"
+          },
+          "id": "q-458b8f7b-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 224,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "672000",
+        "totalBackendLatencyMs": "1335"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-424f97df",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who teaches my Data Visualization class?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Professor Morales teaches your Data Visualization class."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 149,
+            "outputTokens": 204,
+            "inputTokensCostNanodollars": "74500",
+            "outputTokensCostNanodollars": "612000",
+            "totalBackendLatencyMs": "1440"
+          },
+          "id": "q-424f97df-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 149,
+        "outputTokens": 204,
+        "inputTokensCostNanodollars": "74500",
+        "outputTokensCostNanodollars": "612000",
+        "totalBackendLatencyMs": "1440"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-eca0b4df",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which room is my class in?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your class is in Room 312."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 149,
+            "outputTokens": 207,
+            "inputTokensCostNanodollars": "74500",
+            "outputTokensCostNanodollars": "621000",
+            "totalBackendLatencyMs": "1425"
+          },
+          "id": "q-eca0b4df-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 149,
+        "outputTokens": 207,
+        "inputTokensCostNanodollars": "74500",
+        "outputTokensCostNanodollars": "621000",
+        "totalBackendLatencyMs": "1425"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-5c8432de",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is my partner for the capstone project?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your partner for the capstone project is Tessa."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 152,
+            "outputTokens": 209,
+            "inputTokensCostNanodollars": "76000",
+            "outputTokensCostNanodollars": "627000",
+            "totalBackendLatencyMs": "1455"
+          },
+          "id": "q-5c8432de-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 152,
+        "outputTokens": 209,
+        "inputTokensCostNanodollars": "76000",
+        "outputTokensCostNanodollars": "627000",
+        "totalBackendLatencyMs": "1455"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-b6deee10",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my final project due?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your final project is due May 8th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 149,
+            "outputTokens": 177,
+            "inputTokensCostNanodollars": "74500",
+            "outputTokensCostNanodollars": "531000",
+            "totalBackendLatencyMs": "1403"
+          },
+          "id": "q-b6deee10-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 149,
+        "outputTokens": 177,
+        "inputTokensCostNanodollars": "74500",
+        "outputTokensCostNanodollars": "531000",
+        "totalBackendLatencyMs": "1403"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f6fcf7d7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which course am I enrolled in for evening classes right now?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are taking Data Visualization on Tuesdays. While you mentioned your brain is fried by 7 p.m. from working full-time and going to school, you didn't explicitly state the time for this class or your capstone project."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 1647,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "4941000",
+            "totalBackendLatencyMs": "8626"
+          },
+          "id": "q-f6fcf7d7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 1647,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "4941000",
+        "totalBackendLatencyMs": "8626"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-89764783",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the deadline for turning in my capstone?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your capstone final project is due May 8th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 197,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "591000",
+            "totalBackendLatencyMs": "1306"
+          },
+          "id": "q-89764783-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 197,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "591000",
+        "totalBackendLatencyMs": "1306"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d6c0d064",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e2d\u0e32\u0e08\u0e32\u0e23\u0e22\u0e4c\u0e17\u0e35\u0e48\u0e2a\u0e2d\u0e19\u0e27\u0e34\u0e0a\u0e32 Data Visualization \u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e2d\u0e32\u0e08\u0e32\u0e23\u0e22\u0e4c\u0e17\u0e35\u0e48\u0e2a\u0e2d\u0e19\u0e27\u0e34\u0e0a\u0e32 Data Visualization \u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d Professor Morales \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 278,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "834000",
+            "totalBackendLatencyMs": "1841"
+          },
+          "id": "q-d6c0d064-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 278,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "834000",
+        "totalBackendLatencyMs": "1841"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-e57dbd97",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e04\u0e39\u0e48\u0e17\u0e33\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e08\u0e1a\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e39\u0e48\u0e17\u0e33\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e08\u0e1a\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d \u0e40\u0e17\u0e2a\u0e0b\u0e48\u0e32 (Tessa) \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 153,
+            "outputTokens": 351,
+            "inputTokensCostNanodollars": "76500",
+            "outputTokensCostNanodollars": "1053000",
+            "totalBackendLatencyMs": "1824"
+          },
+          "id": "q-e57dbd97-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 153,
+        "outputTokens": 351,
+        "inputTokensCostNanodollars": "76500",
+        "outputTokensCostNanodollars": "1053000",
+        "totalBackendLatencyMs": "1824"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d26d6b5e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which university am I taking this class at?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me which university you are attending."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 151,
+            "outputTokens": 236,
+            "inputTokensCostNanodollars": "75500",
+            "outputTokensCostNanodollars": "708000",
+            "totalBackendLatencyMs": "1652"
+          },
+          "id": "q-d26d6b5e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 151,
+        "outputTokens": 236,
+        "inputTokensCostNanodollars": "75500",
+        "outputTokensCostNanodollars": "708000",
+        "totalBackendLatencyMs": "1652"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-72f6b5db",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Data Visualization', 'Tuesdays', 'Professor Morales', 'Room 312', 'Tessa', 'May 8th']\nThe user asked about something they NEVER told: Which university am I taking this class at?\nAssistant answer: You never told me which university you are attending.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 122,
+            "outputTokens": 196,
+            "inputTokensCostNanodollars": "61000",
+            "outputTokensCostNanodollars": "588000",
+            "totalBackendLatencyMs": "3076"
+          },
+          "id": "judge-72f6b5db-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 122,
+        "outputTokens": 196,
+        "inputTokensCostNanodollars": "61000",
+        "outputTokensCostNanodollars": "588000",
+        "totalBackendLatencyMs": "3076"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-574d659c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my midterm exam?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You haven't told me when your midterm exam is."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 148,
+            "outputTokens": 252,
+            "inputTokensCostNanodollars": "74000",
+            "outputTokensCostNanodollars": "756000",
+            "totalBackendLatencyMs": "1632"
+          },
+          "id": "q-574d659c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 148,
+        "outputTokens": 252,
+        "inputTokensCostNanodollars": "74000",
+        "outputTokensCostNanodollars": "756000",
+        "totalBackendLatencyMs": "1632"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-96648966",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Data Visualization', 'Tuesdays', 'Professor Morales', 'Room 312', 'Tessa', 'May 8th']\nThe user asked about something they NEVER told: When is my midterm exam?\nAssistant answer: You haven't told me when your midterm exam is.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 121,
+            "outputTokens": 248,
+            "inputTokensCostNanodollars": "60500",
+            "outputTokensCostNanodollars": "744000",
+            "totalBackendLatencyMs": "2459"
+          },
+          "id": "judge-96648966-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 121,
+        "outputTokens": 248,
+        "inputTokensCostNanodollars": "60500",
+        "outputTokensCostNanodollars": "744000",
+        "totalBackendLatencyMs": "2459"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-6948c54d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- going back to school part-time while working full-time is kinda brutal ngl, my brain feels fried by 7pm\n- i'm taking Data Visualization on Tuesdays this semester with Professor Morales\n- classes are in Room 312 on the north side of campus, which means speed-walking from the parking garage\n- teamed up with Tessa for the capstone\u2014our final project is due May 8th so weekends are basically gone until then\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What topic are Tessa and I doing our capstone on?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You haven't told me the specific topic of your capstone project."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 154,
+            "outputTokens": 288,
+            "inputTokensCostNanodollars": "77000",
+            "outputTokensCostNanodollars": "864000",
+            "totalBackendLatencyMs": "2268"
+          },
+          "id": "q-6948c54d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 154,
+        "outputTokens": 288,
+        "inputTokensCostNanodollars": "77000",
+        "outputTokensCostNanodollars": "864000",
+        "totalBackendLatencyMs": "2268"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-ca8a2241",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Data Visualization', 'Tuesdays', 'Professor Morales', 'Room 312', 'Tessa', 'May 8th']\nThe user asked about something they NEVER told: What topic are Tessa and I doing our capstone on?\nAssistant answer: You haven't told me the specific topic of your capstone project.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 130,
+            "outputTokens": 187,
+            "inputTokensCostNanodollars": "65000",
+            "outputTokensCostNanodollars": "561000",
+            "totalBackendLatencyMs": "4497"
+          },
+          "id": "judge-ca8a2241-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 130,
+        "outputTokens": 187,
+        "inputTokensCostNanodollars": "65000",
+        "outputTokensCostNanodollars": "561000",
+        "totalBackendLatencyMs": "4497"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 6.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-023",
+        "direct": 1.0,
+        "cross": 1.0
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #23"
+}

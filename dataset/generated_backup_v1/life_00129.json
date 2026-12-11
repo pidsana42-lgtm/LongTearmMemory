@@ -1,0 +1,1166 @@
+{
+  "meta": {
+    "life_id": "life_00129",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11129,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "พงศกร",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "รักการเดินทาง"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเรียบง่ายแต่จริงใจ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กิตติ",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์ชนกและเริ่มต้นชีวิตคู่",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ กับพิมพ์ชนก",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 19,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่",
+        "what": "ดื่มกาแฟดำเอสเพรสโซ่",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ซื้อกล้องถ่ายรูปฟิล์มรุ่นโบราณมาสะสม",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายของเก่า",
+        "what": "ซื้อกล้องฟิล์มโบราณเพื่อใช้ทำงานอดิเรก",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ซื้อ",
+        "object": "กล้องฟิล์ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านลาดพร้าว",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ลาดพร้าว",
+        "what": "ย้ายสถานที่ทำงานไปยังสตูดิโอใหม่",
+        "objects": [
+          "อุปกรณ์ถ่ายภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ย้ายไป",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "ทานอาหารเย็นฉลองวันครบรอบหนึ่งเดือนกับพิมพ์ชนก",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานอาหารและพูดคุยกับภรรยา",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกรและพิมพ์ชนก",
+        "relation": "ฉลองที่",
+        "object": "ร้านอาหารริมน้ำ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มลาเต้ใส่น้ำตาลเล็กน้อยแทนกาแฟดำ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ใกล้บ้าน",
+        "what": "สั่งลาเต้หวานน้อยแทนกาแฟดำ",
+        "objects": [
+          "กาแฟลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ชอบดื่ม",
+        "object": "ลาเต้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "ไปเที่ยวภูเขาภาคเหนือกับกิตติเพื่อถ่ายภาพธรรมชาติ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "เชียงใหม่",
+        "what": "เดินทางไปถ่ายภาพทิวทัศน์ธรรมชาติ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกรและกิตติ",
+        "relation": "เดินทางไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งานอดิเรก"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "เริ่มเลี้ยงแมวหนึ่งตัวชื่อว่าเจ้าส้ม",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับแมวสีส้มมาเลี้ยงที่บ้าน",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "เลี้ยง",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "จัดนิทรรศการแสดงภาพถ่ายเดี่ยวครั้งแรกของตัวเอง",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลป์",
+        "what": "นำภาพถ่ายทิวทัศน์มาจัดแสดงให้ผู้คนเข้าชม",
+        "objects": [
+          "ภาพถ่าย"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "จัด",
+        "object": "นิทรรศการภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "เปลี่ยนรถยนต์ส่วนตัวเป็นรถยนต์พลังงานไฟฟ้า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โชว์รูมรถยนต์",
+        "what": "ซื้อรถยนต์ไฟฟ้าคันใหม่",
+        "objects": [
+          "รถยนต์ไฟฟ้า"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ซื้อ",
+        "object": "รถยนต์ไฟฟ้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ยานพาหนะ",
+        "ชีวิตประจำวัน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "พูดคุยปรับความเข้าใจกับกิตติเรื่องงานโปรเจกต์ใหม่",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ปรึกษาหารือเกี่ยวกับการร่วมมือกันทำธุรกิจ",
+        "objects": [
+          "เอกสารโปรเจกต์"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกรและกิตติ",
+        "relation": "วางแผน",
+        "object": "โปรเจกต์ใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "มิตรภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ฉลองวันเกิดครบรอบอายุสามสิบสองปีที่บ้านพร้อมหน้ากัน",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทานอาหารเค้กวันเกิดร่วมกับภรรยาและเพื่อนสนิท",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "พงศกร",
+        "relation": "ฉลอง",
+        "object": "วันเกิด"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0005"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:30",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ตื่นมาดื่มกาแฟเช้านี้กันเถอะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ดีจเลยครับคุณ ตั้งแต่เราแต่งงานกันมา ผมก็มีความสุขทุกวันที่ได้เริ่มต้นชีวิตคู่กับคุณ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ต้มกาแฟดำให้แล้วนะ ไม่ใส่น้ำตาลเหมือนเดิมใช่ไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่แล้วครับ ผมชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาลที่สุดเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 7,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 118.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ กล้องตัวใหม่ที่เอามาวางบนโต๊ะคืออะไรเหรอ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ พอดีผมเพิ่งไปซื้อกล้องถ่ายรูปฟิล์มรุ่นโบราณมาสะสมไว้นะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดูคลาสสิกดีจังค่ะ ถ่ายรูปออกมาแล้วเอามาให้ดูด้วยนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ เดี๋ยวผมถ่ายรูปคุณเป็นคนแรกเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 14,
+      "start_time": "12:30",
+      "end_time": "13:00",
+      "gap_hours": 161.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สตูดิโอใหม่ที่ลาดพร้าวเป็นยังไงบ้างคะวันนี้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ก็ดีมากเลยครับ ตอนนี้ผมย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านลาดพร้าวเรียบร้อยแล้ว เดินทางสะดวกขึ้นเยอะเลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ ไว้ว่างๆ พิมพ์จะแวะไปเยี่ยมที่สตูดิโอนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีต้อนรับเสมอนะครับคุณ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "20:00",
+      "end_time": "20:40",
+      "gap_hours": 127.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ขอบคุณสำหรับมื้อค่ำวันนี้นะคะ อร่อยมากๆ เลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับคุณ ผมดีใจที่เราได้มาทานอาหารเย็นฉลองวันครบรอบหนึ่งเดือนด้วยกัน",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เวลาผ่านไปเร็วเนอะ ตั้งแต่วันที่เราแต่งงานกันจนถึงวันนี้",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "นั่นสินะครับ ผมรักคุณมากขึ้นทุกวันเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "15:00",
+      "end_time": "15:30",
+      "gap_hours": 210.3,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พงศกร สั่งลาเต้เหรอ ปกติเห็นกินกาแฟดำนี่นา",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ พอดีช่วงนี้ผมเปลี่ยนมาชอบดื่มลาเต้ใส่น้ำตาลเล็กน้อยแทนกาแฟดำแล้วน่ะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "แปลกดีนะ เปลี่ยนรสนิยมซะงั้น",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ลองเปลี่ยนดูบ้างก็อร่อยดีเหมือนกันนะกิตติ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 170.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "รูปถ่ายจากทริปเหนือที่เราไป10วันก่อนนี่สวยใช้ได้เลยนะพงศกร",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับกิตติ ตอนที่เราไปเที่ยวภูเขาภาคเหนือด้วยกันเพื่อถ่ายภาพธรรมชาติ บรรยากาศดีมากๆ เลย",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้โอกาสหน้าเราไปลุยกันใหม่นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จัดไปเลยครับ ผมพร้อมเสมอ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 42,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 159.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ เจ้าส้มมาอ้อนอยู่นี่แน่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เจ้าส้มนี่น่ารักจริงๆ ตั้งแต่เราเริ่มเลี้ยงแมวหนึ่งตัวนี้บ้านเราดูมีชีวิตชีวาขึ้นเยอะเลยนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "จริงค่ะ พิมพ์หลงรักมันเข้าแล้วล่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมก็เหมือนกันครับมีความสุขจัง",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "16:00",
+      "end_time": "16:45",
+      "gap_hours": 389.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พงศกรจำเรื่องที่เราคุยปรับความเข้าใจกันเรื่องงานโปรเจกต์ใหม่ได้ไหม ทุกอย่างราบรื่นดีนะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จำได้สิครับ ขอบคุณกิตติมากนะ ส่วนเรื่องรถยนต์พลังงานไฟฟ้าคันใหม่ที่ผมเพิ่งเปลี่ยนมาใช้ ก็ขับดีและเงียบมากเลย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "วันก่อนที่ไปงานนิทรรศการแสดงภาพถ่ายเดี่ยวครั้งแรกของนาย คนเยอะและรูปสวยมากเลยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ดีใจที่กิตติมานะ และขอบคุณทุกคนที่มาฉลองวันเกิดครบรอบอายุสามสิบสองปีที่บ้านพร้อมหน้ากันด้วย อบอุ่นหัวใจมากๆ เลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 24,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ปกติแล้วฉันชอบดื่มกาแฟแบบไหนเป็นพิเศษในช่วงเริ่มต้น",
+      "paraphrase_group": "pg_coffee_initial",
+      "gap_days": 24.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 9.282,
+      "p_recall": 0.075347,
+      "recall_label": "forgotten",
+      "ground_truth": "กาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "จำไม่ได้ว่าปกติชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้รสนิยมการดื่มกาแฟของฉันเปลี่ยนไปจากเดิมอย่างไร",
+      "paraphrase_group": "pg_coffee_update",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 6.732,
+      "p_recall": 0.144992,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนมาดื่มลาเต้ใส่น้ำตาลเล็กน้อย",
+      "target_answer": "เปลี่ยนมาดื่มลาเต้ใส่น้ำตาลเล็กน้อย",
+      "kept_details": [
+        "รสนิยมการดื่มกาแฟ"
+      ],
+      "acceptable_answers": [
+        "ลาเต้",
+        "ลาเต้ใส่น้ำตาลเล็กน้อย"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "ตอนที่ฉันไปเที่ยวภูเขาภาคเหนือ ฉันไปกับใคร",
+      "paraphrase_group": "pg_mountain_trip",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 24.48,
+      "p_recall": 0.849253,
+      "recall_label": "full",
+      "ground_truth": "กิตติ",
+      "target_answer": "กิตติ",
+      "kept_details": [
+        "เที่ยวภูเขา"
+      ],
+      "acceptable_answers": [
+        "กิตติ",
+        "ไปกับกิตติ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "แมวตัวใหม่ที่ฉันเริ่มเลี้ยงมีชื่อว่าอะไร",
+      "paraphrase_group": "pg_cat_name",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 22.44,
+      "p_recall": 0.512503,
+      "recall_label": "full",
+      "ground_truth": "เจ้าส้ม",
+      "target_answer": "เจ้าส้ม",
+      "kept_details": [
+        "แมว"
+      ],
+      "acceptable_answers": [
+        "เจ้าส้ม"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "ย้ายสตูดิโอถ่ายภาพไปที่ย่านลาดพร้าวเมื่อวันที่เท่าไหร่",
+      "paraphrase_group": "pg_studio_move",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 17.442,
+      "p_recall": 0.126947,
+      "recall_label": "forgotten",
+      "ground_truth": "วันที่ 12",
+      "target_answer": "จำไม่ได้ว่าย้ายวันที่เท่าไหร่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่ 12 หลังแต่งงาน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "ในวันฉลองวันเกิดอายุสามสิบสองปี ใครบ้างที่มาร่วมงานที่บ้าน",
+      "paraphrase_group": "pg_birthday_guests",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 23.46,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์ชนกและกิตติ",
+      "target_answer": "พิมพ์ชนกและกิตติ",
+      "kept_details": [
+        "วันเกิด",
+        "สามสิบสองปี"
+      ],
+      "acceptable_answers": [
+        "พิมพ์ชนกและกิตติ",
+        "แฟนและกิตติ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับพิมพ์ชนกในช่วงเดือนแรกที่แต่งงานใช่ไหม",
+      "paraphrase_group": "pg_sea_trip_absent",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวทะเล เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "จำไม่ได้ว่าเคยไปหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 43,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันซื้ออุปกรณ์ถ่ายภาพประเภทใดมาสะสมเมื่อวันที่ 5",
+      "paraphrase_group": "pg_camera_collect",
+      "gap_days": 38.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 38.0,
+      "stability": 19.074,
+      "p_recall": 0.136389,
+      "recall_label": "forgotten",
+      "ground_truth": "กล้องถ่ายรูปฟิล์มรุ่นโบราณ",
+      "target_answer": "จำไม่ได้ว่าซื้ออะไรมา",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กล้องถ่ายรูปฟิล์มรุ่นโบราณ",
+        "กล้องฟิล์ม"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s005",
+      "day": 29,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหตุการณ์สำคัญที่เกิดขึ้นในวันที่ 18 คืออะไร",
+      "paraphrase_group": "pg_anniversary_dinner",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 21.42,
+      "p_recall": 0.598374,
+      "recall_label": "forgotten",
+      "ground_truth": "ทานอาหารเย็นฉลองวันครบรอบหนึ่งเดือนกับพิมพ์ชนก",
+      "target_answer": "จำไม่ได้ว่าวันที่ 18 มีเหตุการณ์อะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ทานอาหารเย็นฉลองวันครบรอบหนึ่งเดือนกับพิมพ์ชนก"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "การเปลี่ยนแปลงเรื่องรถยนต์ส่วนตัวในวันที่ 50 คืออะไร",
+      "paraphrase_group": "pg_car_change",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 15.606,
+      "p_recall": 0.725866,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนเป็นรถยนต์พลังงานไฟฟ้า",
+      "target_answer": "เปลี่ยนเป็นรถยนต์พลังงานไฟฟ้า",
+      "kept_details": [
+        "รถยนต์"
+      ],
+      "acceptable_answers": [
+        "เปลี่ยนเป็นรถยนต์พลังงานไฟฟ้า",
+        "เปลี่ยนเป็นรถไฟฟ้า"
+      ]
+    }
+  ]
+}

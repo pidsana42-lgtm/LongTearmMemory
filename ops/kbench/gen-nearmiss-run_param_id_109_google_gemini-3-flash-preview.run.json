@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:43:38.370980Z",
+  "endTime": "2026-12-02T14:43:43.823694Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-5ae948ca",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- planning my move. i'm headed to 422 Oak Street next month.\n- i think i'll hire Movers & Co if they're free. my budget is $1200 for the whole thing.\nFacts the user told (index: question -> value):\n0: where am i moving? -> 422 Oak Street\n1: who am i hiring to help? -> Movers & Co\n2: what is my moving budget? -> $1200\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What is the address of the apartment I'm moving out of?\",\n    \"near_fact_idx\": 0,\n    \"answer\": \"You haven't mentioned your current address, but you told me you are moving to 422 Oak Street.\"\n  },\n  {\n    \"question\": \"How much am I allocating for packing supplies like boxes?\",\n    \"near_fact_idx\": 2,\n    \"answer\": \"You haven't said how much you're spending on supplies, but you mentioned your total budget is $1200.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 308,
+            "outputTokens": 1132,
+            "inputTokensCostNanodollars": "154000",
+            "outputTokensCostNanodollars": "3396000",
+            "totalBackendLatencyMs": "5186"
+          },
+          "id": "gen-nearmiss-5ae948ca-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 308,
+        "outputTokens": 1132,
+        "inputTokensCostNanodollars": "154000",
+        "outputTokensCostNanodollars": "3396000",
+        "totalBackendLatencyMs": "5186"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 115.0,
+        "items": "[{\"question\": \"What is the address of the apartment I'm moving out of?\", \"near_fact_idx\": 0, \"answer\": \"You haven't mentioned your current address, but you told me you are moving to 422 Oak Street.\"}, {\"question\": \"How much am I allocating for packing supplies like boxes?\", \"near_fact_idx\": 2, \"answer\": \"You haven't said how much you're spending on supplies, but you mentioned your total budget is $1200.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #110"
+}

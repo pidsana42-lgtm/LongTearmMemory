@@ -1,0 +1,1118 @@
+{
+  "meta": {
+    "life_id": "life_00046",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1046,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "กราฟ",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เรียบร้อย และมักใช้คำลงท้ายว่าครับเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "สมชาย",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.7,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณแม่",
+        "relation": "แม่",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอาศัยอยู่ในกรุงเทพมหานครตั้งแต่เด็ก",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายถิ่นฐานมาอยู่ที่กรุงเทพมหานคร",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "อาศัยที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ประวัติส่วนตัว"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับพิมพ์ชนกมาเป็นเวลาสามปีแล้ว",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เริ่มคบหากับแฟนสาว",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "แฟนของ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ได้พบกับสมชายที่บริษัทและเริ่มทำงานโปรเจกต์ร่วมกัน",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "พบเพื่อนร่วมงานใหม่",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ร่วมงานกับ",
+        "object": "สมชาย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เป็นกลาง",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟคั่วอ่อนเมล็ดพันธุ์เอธิโอเปีย",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟโปรด",
+        "what": "เลือกซื้อเมล็ดกาแฟ",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ไปรับประทานอาหารเย็นฉลองวันครบรอบกับพิมพ์ชนก",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ฉลองวันครบรอบ",
+        "objects": [
+          "อาหาร"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ฉลองกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายรูปฟิล์มมือสองรุ่นโบราณมาสะสม",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้องมือสอง",
+        "what": "ซื้อกล้องฟิล์ม",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "มีงานอดิเรกคือ",
+        "object": "ถ่ายภาพฟิล์ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มกาแฟคั่วเข้มแทนคั่วอ่อนเนื่องจากรสชาติเข้มข้นกว่า",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนรสนิยมการดื่มกาแฟ",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0004",
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "โทรศัพท์พูดคุยเรื่องสุขภาพกับคุณแม่ที่ต่างจังหวัด",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "โทรหาแม่",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "โทรหา",
+        "object": "คุณแม่"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ทำโปรเจกต์งานออกแบบชิ้นใหญ่เสร็จสิ้นลุล่วงด้วยดี",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "ส่งมอบงาน",
+        "objects": [
+          "เอกสาร"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ทำงานสำเร็จร่วมกับ",
+        "object": "สมชาย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "ไปเดินเล่นถ่ายรูปที่สวนสาธารณะใจกลางเมืองในช่วงเย็น",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "ไปที่",
+        "object": "สวนสาธารณะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "วางแผนเดินทางไปท่องเที่ยวพักผ่อนต่างจังหวัดกับพิมพ์ชนกในเดือนหน้า",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "วางแผนเที่ยว",
+        "objects": [
+          "แผนที่"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "วางแผนเที่ยวกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "เริ่มเข้านอนเร็วขึ้นเพื่อรักษาสุขภาพร่างกายให้แข็งแรง",
+      "time": "21:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "เข้านอน",
+        "objects": [
+          "เตียงนอน"
+        ]
+      },
+      "triple": {
+        "subject": "กราฟ",
+        "relation": "มีกิจวัตรคือ",
+        "object": "เข้านอนเร็ว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ ผมนึกถึงตอนที่ย้ายมาอยู่กรุงเทพฯ ตั้งแต่เด็กเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นึกถึงเรื่องเก่าๆ เหรอคะ หรือว่านึกถึงเราด้วย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นึกถึงเรื่องของเราที่คบกันมาตั้งสามปีด้วยครับ มีความสุขมากครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "หวานจังเลยนะคะวันนี้",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "09:00",
+      "end_time": "09:10",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณสมชายครับ ดีใจมากเลยที่ได้ร่วมงานโปรเจกต์ใหม่กันครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ผมก็เช่นกันครับกราฟ งานนี้เราต้องช่วยกันเต็มที่นะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอนครับ ผมพร้อมลุยงานเต็มที่ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 15,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 221.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ วันนี้ผมได้ลองกาแฟคั่วอ่อนเอธิโอเปีย รสชาติดีมากครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดูท่าทางคุณจะชอบมากเลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ มันเป็นความชอบส่วนตัวของผมเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 172.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มื้อเย็นวันครบรอบที่ผ่านมา ประทับใจมากเลยครับพิมพ์ชนก",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ฉันก็เหมือนกันค่ะ เป็นคืนที่พิเศษจริงๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณนะครับที่อยู่ฉลองด้วยกันครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 87.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณสมชายครับ ผมเพิ่งได้กล้องฟิล์มมือสองมาใหม่ครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ดูคลาสสิกจังเลยนะครับ รุ่นนี้หายากไหมครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ค่อนข้างหายากครับ เป็นรุ่นโบราณที่ผมอยากได้มานานแล้วครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 212.6,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ ตอนนี้ผมเปลี่ยนมาชอบดื่มกาแฟคั่วเข้มแทนคั่วอ่อนแล้วครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เปลี่ยนใจกะทันหันเลยนะคะ มีอะไรดีกว่าเดิมหรือเปล่า",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "รสชาติเข้มข้นกว่ามากเลยครับ ผมเลยชอบมากกว่าครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 40,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 129.75,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ สบายดีไหมครับ ผมโทรมาถามเรื่องสุขภาพครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "แม่สบายดีจ้ะ แล้วลูกล่ะทำงานเหนื่อยไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมดูแลสุขภาพตัวเองดีครับ ไม่ต้องห่วงนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 434.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [
+        "e0009",
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ งานออกแบบชิ้นใหญ่ที่ทำกับคุณสมชายเสร็จแล้วครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เก่งมากเลยค่ะ แล้วไปเดินถ่ายรูปที่สวนมาบ้างไหมคะช่วงนี้",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไปมาครับ แต่ตอนนี้ผมตื่นเต้นเรื่องแผนเที่ยวต่างจังหวัดของเราเดือนหน้ามากกว่าครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ฉันก็ตื่นเต้นค่ะ แล้วอย่าลืมพักผ่อนด้วยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "self",
+          "text": "ครับ ผมเริ่มเข้านอนเร็วขึ้นเพื่อสุขภาพแล้วครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณย้ายเข้ามาอาศัยอยู่ในกรุงเทพมหานครตั้งแต่เมื่อไหร่",
+      "paraphrase_group": "pg_e0001_when",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 12.138,
+      "p_recall": 0.071622,
+      "recall_label": "forgotten",
+      "ground_truth": "ย้ายมาตั้งแต่อยู่ในวัยเด็ก",
+      "target_answer": "ไม่แน่ใจว่าย้ายมาตอนไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ตั้งแต่เด็ก",
+        "สมัยเด็ก"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "person",
+      "question": "คุณคบหากับใครมาเป็นเวลาสามปีแล้ว",
+      "paraphrase_group": "pg_e0002_who",
+      "gap_days": 34.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 23.46,
+      "p_recall": 0.23474,
+      "recall_label": "full",
+      "ground_truth": "คบหากับพิมพ์ชนก",
+      "target_answer": "คบหากับพิมพ์ชนก",
+      "kept_details": [
+        "สามปี"
+      ],
+      "acceptable_answers": [
+        "พิมพ์ชนก"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 31,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณได้พบกับสมชายที่ไหนและทำกิจกรรมอะไรด้วยกัน",
+      "paraphrase_group": "pg_e0003_where_what",
+      "gap_days": 26.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 26.0,
+      "stability": 13.77,
+      "p_recall": 0.15135,
+      "recall_label": "forgotten",
+      "ground_truth": "พบกันที่บริษัทและเริ่มทำงานโปรเจกต์ร่วมกัน",
+      "target_answer": "จำไม่ได้ว่าเจอที่ไหนและทำอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ที่บริษัท",
+        "ทำงานโปรเจกต์ร่วมกัน"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 37,
+      "target_events": [
+        "e0004",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันคุณชอบดื่มกาแฟประเภทไหนมากกว่ากัน",
+      "paraphrase_group": "pg_e0007_coffee",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 10.608,
+      "p_recall": 0.094731,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟคั่วเข้มเพราะรสชาติเข้มข้นกว่า",
+      "target_answer": "ลืมไปแล้วว่าชอบกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s004",
+      "day": 25,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "คุณไปรับประทานอาหารเย็นกับพิมพ์ชนกในวันครบรอบเมื่อไหร่",
+      "paraphrase_group": "pg_e0005_when",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 29.376,
+      "p_recall": 0.84349,
+      "recall_label": "partial",
+      "ground_truth": "วันที่ 20",
+      "target_answer": "ช่วงประมาณวันที่ 20 ของเดือน",
+      "kept_details": [
+        "พิมพ์ชนก",
+        "วันครบรอบ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 20"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากคุยโทรศัพท์เรื่องสุขภาพกับคุณแม่แล้ว คุณทำโปรเจกต์งานออกแบบเสร็จเมื่อไหร่",
+      "paraphrase_group": "pg_e0008_e0009_order",
+      "gap_days": 20.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 20.0,
+      "stability": 16.32,
+      "p_recall": 0.293614,
+      "recall_label": "forgotten",
+      "ground_truth": "ทำเสร็จในวันที่ 45",
+      "target_answer": "จำไม่ได้ว่างานเสร็จเมื่อไหร่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 45"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณได้ไปเที่ยวทะเลกับเพื่อนที่ต่างจังหวัดเมื่อเดือนที่แล้วใช่หรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยมีเหตุการณ์ไปเที่ยวทะเลกับเพื่อน",
+      "target_answer": "ไม่แน่ใจว่าไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณไปทำกิจกรรมอะไรที่สวนสาธารณะใจกลางเมือง",
+      "paraphrase_group": "pg_e0010_activity",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 11.424,
+      "p_recall": 0.704589,
+      "recall_label": "full",
+      "ground_truth": "ไปเดินเล่นถ่ายรูป",
+      "target_answer": "ไปเดินเล่นถ่ายรูป",
+      "kept_details": [
+        "สวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "เดินเล่น",
+        "ถ่ายรูป"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "temporal",
+      "question": "คุณวางแผนจะไปเที่ยวกับพิมพ์ชนกเมื่อไหร่",
+      "paraphrase_group": "pg_e0011_plan",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 25.806,
+      "p_recall": 0.890251,
+      "recall_label": "full",
+      "ground_truth": "เดือนหน้า",
+      "target_answer": "เดือนหน้า",
+      "kept_details": [
+        "พิมพ์ชนก",
+        "ท่องเที่ยว"
+      ],
+      "acceptable_answers": [
+        "เดือนหน้า"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณเริ่มปรับเปลี่ยนพฤติกรรมการนอนอย่างไรเพื่อรักษาสุขภาพ",
+      "paraphrase_group": "pg_e0012_sleep",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 6.732,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เริ่มเข้านอนเร็วขึ้น",
+      "target_answer": "เริ่มเข้านอนเร็วขึ้น",
+      "kept_details": [
+        "สุขภาพ"
+      ],
+      "acceptable_answers": [
+        "เข้านอนเร็วขึ้น"
+      ]
+    }
+  ]
+}

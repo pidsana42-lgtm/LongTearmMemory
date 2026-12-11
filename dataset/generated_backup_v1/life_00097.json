@@ -1,0 +1,1177 @@
+{
+  "meta": {
+    "life_id": "life_00097",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "test",
+    "seed": 1097,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "กริฟฟิน",
+    "age": 30,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่า ครับ ลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "ธนา",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "มาลี",
+        "relation": "แม่",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เกิดและเติบโตที่กรุงเทพมหานคร",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ใช้ชีวิตในกรุงเทพฯ มาตั้งแต่เด็ก",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "เกิดที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ประวัติส่วนตัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.0,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วเข้มในตอนเช้า",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มกาแฟคั่วเข้มทุกเช้า",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "รู้จักกับธนาเพื่อนสนิท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ทำความรู้จักและพูดคุยกับธนา",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "เป็นเพื่อนกับ",
+        "object": "ธนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "เพื่อน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "เริ่มทำงานเป็นนักออกแบบกราฟิกอิสระ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "รับงานออกแบบชิ้นแรกในฐานะอิสระ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ทำงานเป็น",
+        "object": "นักออกแบบกราฟิกอิสระ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านค้า",
+        "what": "ทดลองดื่มชาเขียวและพบว่าชอบมากกว่า",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "แปลกใจ",
+        "valence": 0.3,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "fact",
+      "summary": "ย้ายมาเลี้ยงแมวหนึ่งตัวชื่อส้ม",
+      "time": "11:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "รับแมวมาเลี้ยง",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "เลี้ยง",
+        "object": "แมว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ไปเที่ยวทะเลกับธนา",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ชายหาด",
+        "what": "เดินทางไปพักผ่อนที่ทะเล",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ท่องเที่ยวกับ",
+        "object": "ธนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "relationship",
+      "summary": "โทรศัพท์คุยกับแม่เพื่อถามไถ่สารทุกข์สุกดิบ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "โทรหาแม่",
+        "objects": [
+          "โทรศัพท์"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "เป็นลูกของ",
+        "object": "มาลี"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ทำคอมพิวเตอร์พังและต้องส่งซ่อม",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมคอมพิวเตอร์",
+        "what": "นำคอมพิวเตอร์ไปซ่อม",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ประสบปัญหา",
+        "object": "คอมพิวเตอร์เสีย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.7,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ซื้อคอมพิวเตอร์เครื่องใหม่มาใช้ทำงาน",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์ไอที",
+        "what": "ซื้อคอมพิวเตอร์เครื่องใหม่",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ซื้อ",
+        "object": "คอมพิวเตอร์ใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.5,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 52,
+      "kind": "preference",
+      "summary": "เริ่มชอบการปลูกต้นไม้ในร่ม",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ซื้อต้นไม้มาปลูกแต่งห้อง",
+        "objects": [
+          "ต้นไม้"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ชอบ",
+        "object": "การปลูกต้นไม้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "จัดงานฉลองวันเกิดครบรอบอายุสามสิบปี",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ฉลองวันเกิดกับครอบครัวและเพื่อนสนิท",
+        "objects": [
+          "เค้ก"
+        ]
+      },
+      "triple": {
+        "subject": "กมล",
+        "relation": "ฉลอง",
+        "object": "วันเกิด"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "วันเกิด"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002",
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สวัสดีครับ กมล ช่วงนี้เป็นยังไงบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับธนา ผมสบายดีครับ เกิดและเติบโตที่กรุงเทพมหานครนี่แหละครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ๋อ ครับ ดีจังเลย แล้วปกติทำอะไรบ้างครับเช้าๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมชอบดื่มกาแฟคั่วเข้มในตอนเช้าครับ ช่วยให้ตื่นตัวดี",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "p01",
+          "text": "ดีจัง ยินดีที่ได้รู้จักและได้คุยกันนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 10,
+      "start_time": "14:00",
+      "end_time": "14:25",
+      "gap_hours": 124.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กมล ช่วงนี้เห็นเงียบๆ ไป งานเป็นยังไงบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "พอดีผมเพิ่งเริ่มต้นทำงานเป็นนักออกแบบกราฟิกอิสระครับ เลยยุ่งๆ หน่อย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สุดยอดเลยครับ ขอให้กิจการราบรื่นนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับธนา ไว้มีอะไรปรึกษาได้ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 16,
+      "start_time": "09:30",
+      "end_time": "09:55",
+      "gap_hours": 139.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เช้านี้ดื่มกาแฟเหมือนเดิมไหมครับกมล",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่เหมือนเดิมแล้วครับ ผมเปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟแล้วครับช่วงนี้",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว แปลกตาดีครับ เปลี่ยนแนวบ้างก็ดีเหมือนกัน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ครับ รสชาติหอมสดชื่นดีครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 93.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กมล วันนี้ดูอารมณ์ดีเป็นพิเศษ มีอะไรเหรอครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเพิ่งย้ายมาเลี้ยงแมวหนึ่งตัวชื่อส้มครับ น่ารักมากเลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "โอ้โห ตั้งชื่อน่ารักดีครับ อยากเห็นรูปจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ไว้ว่างๆ ผมส่งรูปให้ดูนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 25,
+      "start_time": "08:00",
+      "end_time": "09:00",
+      "gap_hours": 104.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ทริปเที่ยวทะเลกับผมสนุกมากเลยนะครับเมื่อวาน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับ สนุกมาก ดีใจที่เราได้ไปเที่ยวทะเลกับธนาด้วยกันครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อากาศดี วิวสวย อาหารก็อร่อยเนอะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ไว้โอกาสหน้าเราไปเที่ยวกันอีกนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "15:00",
+      "end_time": "15:35",
+      "gap_hours": 246.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ลูกกมล สบายดีไหมลูกช่วงนี้งานยุ่งหรือเปล่า",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับแม่ ผมสบายดีครับ วันนี้ตั้งใจโทรศัพท์คุยกับแม่เพื่อถามไถ่สารทุกข์สุกดิบครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีแล้วลูกดูแลสุขภาพด้วยนะ แม่เป็นห่วง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับแม่ ไว้ผมจะโทรหาใหม่นะครับ รักแม่ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 45,
+      "start_time": "11:00",
+      "end_time": "11:40",
+      "gap_hours": 235.4,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กมล หายไปหลายวันเลย งานเสร็จทันไหมครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "แย่เลยครับ ผมเพิ่งทำคอมพิวเตอร์พังและต้องส่งซ่อมมาครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อุ๊ย ตายแล้ว แล้วตอนนี้เอางานที่ไหนทำล่ะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "โชคดีที่ผมเพิ่งตัดสินใจซื้อคอมพิวเตอร์เครื่องใหม่มาใช้ทำงานครับ เลยเคลียร์งานทันครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "18:00",
+      "end_time": "20:00",
+      "gap_hours": 354.33,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดนะครับกมล ขอให้มีความสุขมากๆ นะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับธนา ดีใจจังที่เราจัดงานฉลองวันเกิดครบรอบอายุสามสิบปีร่วมกันครับ",
+          "refs": [
+            "e0012",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ยินดีด้วยครับ เผลอแป๊บเดียวพวกเราโตขึ้นเยอะเลยนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "นั่นสิครับ ตั้งแต่เกิดและเติบโตที่กรุงเทพมหานคร จนตอนนี้อายุสามสิบแล้วครับ",
+          "refs": [
+            "e0001",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "p01",
+          "text": "ว่าแต่ห้องดูเขียวชอุ่มขึ้นนะ จัดสวนเหรอครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 6,
+          "speaker": "self",
+          "text": "อ๋อ ใช่ครับ ช่วงนี้ผมเริ่มชอบการปลูกต้นไม้ในร่มครับ ช่วยให้ห้องดูสดชื่นดี",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันเกิดและเติบโตที่เมืองใด",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 12.852,
+      "p_recall": 0.060742,
+      "recall_label": "partial",
+      "ground_truth": "เกิดและเติบโตที่กรุงเทพมหานคร",
+      "target_answer": "น่าจะเกิดในเมืองใหญ่",
+      "kept_details": [
+        "เกิดและเติบโต"
+      ],
+      "acceptable_answers": [
+        "กรุงเทพมหานคร",
+        "กรุงเทพฯ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มชนิดใดที่ฉันชอบดื่มในตอนเช้าช่วงแรก",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 54.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 54.0,
+      "stability": 10.71,
+      "p_recall": 0.006461,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟคั่วเข้มในตอนเช้า",
+      "target_answer": "นึกไม่ออกว่าตอนเช้าชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "person",
+      "question": "เพื่อนสนิทที่ฉันเพิ่งรู้จักในวันที่ห้าคือใคร",
+      "paraphrase_group": "pg_e0003_friend",
+      "gap_days": 42.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 42.0,
+      "stability": 17.442,
+      "p_recall": 0.089997,
+      "recall_label": "forgotten",
+      "ground_truth": "ธนาคือเพื่อนสนิทที่รู้จักกัน",
+      "target_answer": "จำไม่ได้ว่าเพื่อนสนิทชื่ออะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ธนา"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "อาชีพอะไรที่ฉันเริ่มทำในวันที่สิบของไทม์ไลน์",
+      "paraphrase_group": "pg_e0004_job",
+      "gap_days": 37.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 37.0,
+      "stability": 24.684,
+      "p_recall": 0.223365,
+      "recall_label": "forgotten",
+      "ground_truth": "เริ่มทำงานเป็นนักออกแบบกราฟิกอิสระ",
+      "target_answer": "จำงานแรกไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "นักออกแบบกราฟิกอิสระ",
+        "กราฟิกอิสระ",
+        "นักออกแบบกราฟิก"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มที่ฉันชอบในตอนเช้ามีการเปลี่ยนแปลงอย่างไรบ้าง",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 53.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 53.0,
+      "stability": 10.71,
+      "p_recall": 0.007093,
+      "recall_label": "forgotten",
+      "ground_truth": "จากเดิมชอบดื่มกาแฟคั่วเข้ม เปลี่ยนมาเป็นชอบดื่มชาเขียวแทน",
+      "target_answer": "จำการเปลี่ยนแปลงเรื่องเครื่องดื่มไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เปลี่ยนจากกาแฟมาเป็นชาเขียว",
+        "ชอบชาเขียวแทนกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "single_fact",
+      "question": "สัตว์เลี้ยงตัวแรกที่ฉันเลี้ยงมีชื่อว่าอะไรและคือตัวอะไร",
+      "paraphrase_group": "pg_e0006_cat",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 20.4,
+      "p_recall": 0.456433,
+      "recall_label": "forgotten",
+      "ground_truth": "เลี้ยงแมวหนึ่งตัวชื่อส้ม",
+      "target_answer": "จำไม่ได้ว่าเลี้ยงสัตว์อะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "แมวชื่อส้ม",
+        "ส้ม"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "ฉันไปเที่ยวทะเลกับเพื่อนสนิทที่ชื่อธนาในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0007_trip",
+      "gap_days": 39.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 17.442,
+      "p_recall": 0.106887,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปเที่ยวทะเลกับธนาในวันที่ยี่สิบห้า",
+      "target_answer": "จำวันไปเที่ยวทะเลกับธนาไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ยี่สิบห้า",
+        "วันที่ 25"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0009",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "หลังจากคอมพิวเตอร์พังและส่งซ่อมในวันที่สี่โรค ฉันซื้อคอมพิวเตอร์เครื่องใหม่ในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0010_computer",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 30.498,
+      "p_recall": 0.697202,
+      "recall_label": "full",
+      "ground_truth": "ซื้อคอมพิวเตอร์เครื่องใหม่ในวันที่สี่สิบห้า",
+      "target_answer": "ซื้อคอมพิวเตอร์เครื่องใหม่ในวันที่สี่สิบห้า",
+      "kept_details": [
+        "ซื้อคอมพิวเตอร์ใหม่"
+      ],
+      "acceptable_answers": [
+        "วันที่สี่สิบห้า",
+        "วันที่ 45"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "งานฉลองวันเกิดครบรอบอายุสามสิบปีจัดขึ้นในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0012_birthday",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 31.824,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "จัดงานฉลองวันเกิดครบรอบอายุสามสิบปีในวันที่หกสิบ",
+      "target_answer": "จัดงานฉลองวันเกิดครบรอบอายุสามสิบปีในวันที่หกสิบ",
+      "kept_details": [
+        "วันเกิดครบรอบสามสิบปี"
+      ],
+      "acceptable_answers": [
+        "วันที่หกสิบ",
+        "วันที่ 60"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยเดินทางไปท่องเที่ยวต่างประเทศในช่วงเวลานี้หรือไม่",
+      "paraphrase_group": "pg_absent_foreign",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์",
+      "target_answer": "จำไม่ได้ว่าเคยไปต่างประเทศหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยไปต่างประเทศ",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

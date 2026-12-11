@@ -1,0 +1,1196 @@
+{
+  "meta": {
+    "life_id": "life_00064",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1064,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "โซ่",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "รักสัตว์"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเชิงบวก",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ทองเอก",
+        "relation": "สุนัขพันธุ์ไทย",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "โซ่ย้ายมาอยู่คอนโดมิเนียมย่านลาดพร้าวกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายที่อยู่อาศัย",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "อาศัยอยู่ที่",
+        "object": "ลาดพร้าว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 12,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "โซ่ชอบดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้คอนโด",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟอเมริกาโน่"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ชอบเครื่องดื่ม",
+        "object": "อเมริกาโน่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 25,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "โซ่รับเลี้ยงสุนัขพันธุ์ไทยผสมชื่อทองเอก",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์พักพิงสัตว์",
+        "what": "รับเลี้ยงสัตว์",
+        "objects": [
+          "กรงสุนัข",
+          "อาหารเม็ด"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "เลี้ยง",
+        "object": "ทองเอก"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "ต้นเพื่อนสนิทแวะมาเยี่ยมที่คอนโดใหม่",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดลาดพร้าว",
+        "what": "เพื่อนมาเยี่ยม",
+        "objects": [
+          "ขนมเปี๊ยะ",
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เป็นเพื่อนของ",
+        "object": "โซ่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเยี่ยมเยียน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "โซ่ทำกล้องถ่ายรูปตัวโปรดตกน้ำระหว่างไปถ่ายภาพที่สวนสาธารณะ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "อุบัติเหตุกล้องพัง",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ทำอุปกรณ์เสียหาย",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "fact",
+      "summary": "โซ่ตัดสินใจซื้อกล้องถ่ายรูปดิจิทัลรุ่นใหม่เพื่อใช้ทำงาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องใหม่",
+        "objects": [
+          "กล้องดิจิทัล"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ซื้อ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "การซื้อของ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": "e0005",
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "preference",
+      "summary": "โซ่เปลี่ยนใจมาดื่มชามะนาวแทนกาแฟในตอนเช้าเนื่องจากอาการกรดไหลย้อน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้คอนโด",
+        "what": "เปลี่ยนเครื่องดื่มโปรด",
+        "objects": [
+          "ชามะนาว"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ชอบเครื่องดื่ม",
+        "object": "ชามะนาว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 32,
+      "kind": "episode",
+      "summary": "มะลิและโซ่พาพาสุนัขทองเอกไปฉีดวัคซีนประจำปีที่คลินิกสัตวแพทย์",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกสัตวแพทย์",
+        "what": "ฉีดวัคซีนสัตว์เลี้ยง",
+        "objects": [
+          "สมุดวัคซีน",
+          "ตะกร้าสัตว์เลี้ยง"
+        ]
+      },
+      "triple": {
+        "subject": "ทองเอก",
+        "relation": "รับการรักษาจาก",
+        "object": "สัตวแพทย์"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "สุขภาพสัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เป็นห่วง",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "relationship",
+      "summary": "โซ่และมะลิฉลองครบรอบแต่งงาน 3 ปีที่ร้านอาหารริมแม่น้ำ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "ฉลองวันครบรอบ",
+        "objects": [
+          "เค้กช็อกโกแลต",
+          "ดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่และมะลิ",
+        "relation": "ฉลอง",
+        "object": "วันครบรอบแต่งงาน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 48,
+      "kind": "episode",
+      "summary": "โซ่ได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติระดับประเทศ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "รับรางวัลการประกวด",
+        "objects": [
+          "โล่รางวัล",
+          "ใบประกาศนียบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ได้รับรางวัล",
+        "object": "การประกวดภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "การทำงาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "โซ่สมัครเข้าร่วมชมรมอนุรักษ์ธรรมชาติและสัตว์ป่า",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ชมรมอนุรักษ์",
+        "what": "สมัครสมาชิกชมรม",
+        "objects": [
+          "ใบสมัคร"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "เป็นสมาชิกของ",
+        "object": "ชมรมอนุรักษ์ธรรมชาติ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "สังคม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "โซ่พาต้นและทองเอกไปเดินเล่นออกกำลังกายที่สวนสาธารณะใกล้บ้าน",
+      "time": "17:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "เดินเล่นออกกำลังกาย",
+        "objects": [
+          "สายจูงสุนัข",
+          "น้ำดื่ม"
+        ]
+      },
+      "triple": {
+        "subject": "โซ่",
+        "relation": "ทำกิจกรรมร่วมกับ",
+        "object": "ต้นและทองเอก"
+      },
+      "participants": [
+        "self",
+        "p02",
+        "p03"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "เพื่อน",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0004"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 0,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ตื่นมาสูดอากาศที่คอนโดใหม่ของเรากันค่ะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับที่รัก บรรยากาศดีมากๆ เลย เดี๋ยวผมชงกาแฟอเมริกาโน่ไม่ใส่น้ำตาลมาให้นะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ ทานอะไรร้อนๆ ยามเช้ามีความสุขที่สุดเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 5,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 117.7,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ ดูเจ้าตัวนี้สิคะ น่ารักจังเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "โอ้โห เจ้าทองเอก สุนัขพันธุ์ไทยผสมตัวนี้น่ารักมากเลยครับ เรามารับเลี้ยงเขาเถอะนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เห็นด้วยเลยค่ะ เขาต้องเป็นสมาชิกครอบครัวที่ดีแน่ๆ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 163.6,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โซ่ คอนโดใหม่ย่านลาดพร้าวนี่เดินทางสะดวกดีนะ นายกับมะลิอยู่สบายไหม",
+          "refs": [
+            "e0001",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สบายมากเลยเพื่อน ดีใจจริงๆ ที่นายแวะมาเยี่ยมคอนโดใหม่ของเราวันนี้",
+          "refs": [
+            "e0001",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ยินดีด้วยนะเพื่อน ไว้คราวหน้าเรามาสังสรรค์กันอีก",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 18,
+      "start_time": "17:00",
+      "end_time": "17:20",
+      "gap_hours": 146.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ กลับมาแล้ว หน้าตาดูเหนื่อยๆ มีอะไรหรือเปล่าคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "แย่จังเลยครับที่รัก วันนี้ผมไปถ่ายภาพที่สวนสาธารณะแล้วเผลอทำกล้องตัวโปรดตกน้ำเสียแล้ว",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "โอ๋ ไม่เป็นไรนะคะคุณ เดี๋ยวเราค่อยหาทางแก้กันใหม่นะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 25,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 159.1,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เช้านี้รับกาแฟเหมือนเดิมไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ช่วงนี้คงต้องงดก่อนครับ ช่วงนี้มีอาการกรดไหลย้อนนิดหน่อย ผมขอเปลี่ยนใจมาดื่มชามะนาวแทนในตอนเช้าดีกว่าครับ",
+          "refs": [
+            "e0002",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ รักษาสุขภาพไว้นะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "gap_hours": 362.2,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบแต่งงาน 3 ปีนะคะคุณ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ดีใจจังที่เราได้มาฉลองครบรอบแต่งงาน 3 ปีกันที่ร้านอาหารริมแม่น้ำบรรยากาศโรแมนติกแบบนี้",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "รักคุณเสมอนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 48,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 189.9,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ ข่าวดีมากๆ เลยค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มีอะไรหรือครับที่รัก",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "คุณได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติระดับประเทศด้วยค่ะ ยินดีด้วยนะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ดีใจที่สุดเลยครับ ขอบคุณกำลังใจจากคุณมากเลยนะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "16:30",
+      "end_time": "17:00",
+      "gap_hours": 294.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โซ่ วันนี้ว่างไหม ไปเดินเล่นออกกำลังกายกัน",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ว่างเลยเพื่อน เดี๋ยวฉันพาเจ้าทองเอก สุนัขตัวโปรดไปเดินเล่นที่สวนสาธารณะใกล้บ้านด้วยกันนะ",
+          "refs": [
+            "e0003",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย ฉันก็อยากเจอเจ้าทองเอกพอดี เจอกันที่สวนนะ",
+          "refs": [
+            "e0003",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 18,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "โซ่ย้ายมาอยู่คอนโดมิเนียมย่านไหนตอนเริ่มต้น?",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 18.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 34.7004,
+      "p_recall": 0.841214,
+      "recall_label": "full",
+      "ground_truth": "โซ่ย้ายมาอยู่คอนโดมิเนียมย่านลาดพร้าว",
+      "target_answer": "โซ่ย้ายมาอยู่คอนโดมิเนียมย่านลาดพร้าว",
+      "kept_details": [
+        "คอนโดมิเนียม",
+        "ลาดพร้าว"
+      ],
+      "acceptable_answers": [
+        "ย่านลาดพร้าว",
+        "ลาดพร้าว",
+        "คอนโดมิเนียมย่านลาดพร้าว"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 26,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดในตอนเช้าของโซ่ในช่วงแรกคืออะไร?",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 26.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 1.0,
+      "stability": 19.278,
+      "p_recall": 0.94945,
+      "recall_label": "full",
+      "ground_truth": "โซ่ชอบดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "โซ่ชอบดื่มกาแฟอเมริกาโน่ไม่ใส่น้ำตาลในตอนเช้า",
+      "kept_details": [
+        "กาแฟอเมริกาโน่",
+        "ไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟอเมริกาโน่",
+        "อเมริกาโน่",
+        "กาแฟอเมริกาโน่ไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 38,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "สุนัขพันธุ์ไทยผสมที่โซ่รับเลี้ยงไว้มีชื่อว่าอะไร?",
+      "paraphrase_group": "pg_e0003_dog_name",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 24.684,
+      "p_recall": 0.262659,
+      "recall_label": "full",
+      "ground_truth": "สุนัขพันธุ์ไทยผสมที่โซ่รับเลี้ยงชื่อว่าทองเอก",
+      "target_answer": "สุนัขพันธุ์ไทยผสมที่โซ่รับเลี้ยงชื่อว่าทองเอก",
+      "kept_details": [
+        "สุนัขพันธุ์ไทยผสม",
+        "ทองเอก"
+      ],
+      "acceptable_answers": [
+        "ทองเอก",
+        "สุนัขชื่อทองเอก"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 36,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันโซ่เปลี่ยนมาดื่มอะไรในตอนเช้าแทนกาแฟ?",
+      "paraphrase_group": "pg_e0007_update_drink",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 12.852,
+      "p_recall": 0.424901,
+      "recall_label": "full",
+      "ground_truth": "โซ่เปลี่ยนมาดื่มชามะนาวแทนกาแฟเนื่องจากอาการกรดไหลย้อน",
+      "target_answer": "โซ่เปลี่ยนมาดื่มชามะนาวแทนกาแฟเนื่องจากอาการกรดไหลย้อน",
+      "kept_details": [
+        "ชามะนาว",
+        "กรดไหลย้อน"
+      ],
+      "acceptable_answers": [
+        "ชามะนาว",
+        "ชา"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 41,
+      "target_events": [
+        "e0005",
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "โซ่ซื้อกล้องดิจิทัลรุ่นใหม่หลังจากเหตุการณ์กล้องตัวโปรดตกน้ำกี่วัน?",
+      "paraphrase_group": "pg_e0005_e0006_days",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 30.498,
+      "p_recall": 0.470411,
+      "recall_label": "forgotten",
+      "ground_truth": "โซ่ซื้อกล้องดิจิทัลรุ่นใหม่หลังจากกล้องตัวโปรดตกน้ำ 2 วัน",
+      "target_answer": "จำช่วงเวลาไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "2 วัน",
+        "สองวัน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "เพื่อนสนิทคนไหนที่แวะมาเยี่ยมโซ่ที่คอนโดใหม่?",
+      "paraphrase_group": "pg_e0004_friend",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 17.34,
+      "p_recall": 0.157955,
+      "recall_label": "partial",
+      "ground_truth": "ต้นซึ่งเป็นเพื่อนสนิทแวะมาเยี่ยมโซ่ที่คอนโด",
+      "target_answer": "ต้น",
+      "kept_details": [
+        "ต้น",
+        "เพื่อนสนิท"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ในวันฉลองครบรอบแต่งงาน 3 ปี โซ่ไปฉลองกับใครและที่ไหน?",
+      "paraphrase_group": "pg_e0009_anniversary",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 29.376,
+      "p_recall": 0.600123,
+      "recall_label": "forgotten",
+      "ground_truth": "โซ่ฉลองครบรอบแต่งงาน 3ުރ กับมะลิที่ร้านอาหารริมแม่น้ำ",
+      "target_answer": "จำรายละเอียดการฉลองไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กับมะลิที่ร้านอาหารริมแม่น้ำ",
+        "มะลิ ร้านอาหารริมแม่น้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "โซ่ได้รับรางวัลอะไรจากการประกวดภาพถ่ายธรรมชาติระดับประเทศ?",
+      "paraphrase_group": "pg_e0010_award",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 30.498,
+      "p_recall": 0.906316,
+      "recall_label": "full",
+      "ground_truth": "โซ่ได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติระดับประเทศ",
+      "target_answer": "โซ่ได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติระดับประเทศ",
+      "kept_details": [
+        "รางวัลรองชนะเลิศ",
+        "การประกวดภาพถ่ายธรรมชาติ"
+      ],
+      "acceptable_answers": [
+        "รางวัลรองชนะเลิศ",
+        "รองชนะเลิศ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครบ้างที่ร่วมเดินทางไปเดินเล่นออกกำลังกายกับโซ่ที่สวนสาธารณะใกล้บ้านในวันที่ 60?",
+      "paraphrase_group": "pg_e0012_park_trip",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 16.524,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "โซ่พาต้นและทองเอกไปเดินเล่นออกกำลังกายที่สวนสาธารณะใกล้บ้าน",
+      "target_answer": "โซ่พาต้นและทองเอกไปเดินเล่นออกกำลังกายที่สวนสาธารณะใกล้บ้าน",
+      "kept_details": [
+        "ต้น",
+        "ทองเอก"
+      ],
+      "acceptable_answers": [
+        "ต้นและทองเอก",
+        "ต้น ทองเอก"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "โซ่เคยเลี้ยงแมวเปอร์เซียร่วมกับมะลิหรือไม่?",
+      "paraphrase_group": "pg_absent_cat",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น โซ่เลี้ยงสุนัขชื่อทองเอกแต่ไม่ได้เลี้ยงแมวเปอร์เซีย",
+      "target_answer": "จำไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

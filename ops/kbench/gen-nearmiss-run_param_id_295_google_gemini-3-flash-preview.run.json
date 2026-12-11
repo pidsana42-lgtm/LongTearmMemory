@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:48:00.325012Z",
+  "endTime": "2026-12-02T14:48:06.191995Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-87c028fc",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- morning! just a heads up about work. elena vance is helping with my tasks and david sterling is the manager now.\n- we'll talk in #project-phoenix. my budget for the month is $4500. i have a meeting tuesday at 10:15am. i'll probably grab an oat milk latte before it. i'm on the 4th floor, my id is EMP-442.\nFacts the user told (index: question -> value):\n0: who is helping with my tasks? -> elena vance\n1: who is my manager? -> david sterling\n2: which channel are we using? -> #project-phoenix\n3: what is my monthly budget? -> $4500\n4: when is my meeting? -> tuesday at 10:15am\n5: what is my coffee preference? -> oat milk latte\n6: which floor is my office on? -> 4th floor\n7: what is my employee id? -> EMP-442\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What time is my meeting on Wednesday?\",\n    \"near_fact_idx\": 4,\n    \"answer\": \"You haven't mentioned a Wednesday meeting, but you told me you have a meeting Tuesday at 10:15am.\"\n  },\n  {\n    \"question\": \"Who is my department head?\",\n    \"near_fact_idx\": 1,\n    \"answer\": \"You haven't told me who your department head is, but you mentioned David Sterling is the manager now.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 429,
+            "outputTokens": 1300,
+            "inputTokensCostNanodollars": "214500",
+            "outputTokensCostNanodollars": "3900000",
+            "totalBackendLatencyMs": "5618"
+          },
+          "id": "gen-nearmiss-87c028fc-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 429,
+        "outputTokens": 1300,
+        "inputTokensCostNanodollars": "214500",
+        "outputTokensCostNanodollars": "3900000",
+        "totalBackendLatencyMs": "5618"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 301.0,
+        "items": "[{\"question\": \"What time is my meeting on Wednesday?\", \"near_fact_idx\": 4, \"answer\": \"You haven't mentioned a Wednesday meeting, but you told me you have a meeting Tuesday at 10:15am.\"}, {\"question\": \"Who is my department head?\", \"near_fact_idx\": 1, \"answer\": \"You haven't told me who your department head is, but you mentioned David Sterling is the manager now.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #296"
+}

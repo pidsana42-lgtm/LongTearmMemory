@@ -1,0 +1,1208 @@
+{
+  "meta": {
+    "life_id": "life_00013",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1013,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "กันย์",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสงบ",
+      "ใส่ใจรายละเอียด",
+      "ชอบกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์และเริ่มต้นชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟคั่วกลางเป็นอย่างมาก",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ทดลองชิมเมล็ดกาแฟหลากหลายชนิดและเลือกคั่วกลางเป็นหลัก",
+        "objects": [
+          "กาแฟคั่วกลาง"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "กาแฟ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปเที่ยวคาเฟ่กับกรณ์เพื่อนสนิท",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ย่านอารีย์",
+        "what": "พูดคุยเรื่องโปรเจกต์งานออกแบบใหม่",
+        "objects": [
+          "สมุดโน้ต"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "เพื่อน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ย้ายสตูดิโอทำงานมาไว้ที่มุมหนึ่งของบ้าน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "จัดโต๊ะทำงานใหม่เพื่อให้รับแสงธรรมชาติได้ดีขึ้น",
+        "objects": [
+          "โต๊ะทำงาน",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "ย้าย",
+        "object": "สตูดิโอมาที่บ้าน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "บ้าน",
+        "การทำงาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบกาแฟคั่วอ่อนแทนคั่วกลาง",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ลองชิมกาแฟฟรุตตี้แล้วติดใจรสชาติเปรี้ยวอมหวาน",
+        "objects": [
+          "กาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "กาแฟ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทำโปรเจกต์ออกแบบโลโก้ให้ลูกค้าเสร็จทันกำหนด",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอที่บ้าน",
+        "what": "ส่งมอบงานและได้รับคำชมจากลูกค้า",
+        "objects": [
+          "ไฟล์งานออกแบบ"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "relationship",
+      "summary": "ฉลองครบรอบหนึ่งเดือนของการแต่งงานกับพิมพ์",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานอาหารมื้อค่ำและพูดคุยถึงอนาคตร่วมกัน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันครบรอบ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ซื้อกล้องฟิล์มโบราณสะสมเพิ่มหนึ่งตัว",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายของมือสอง",
+        "what": "พบกล้องรุ่นเก่าสภาพดีและตัดสินใจซื้อเก็บไว้",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "มี",
+        "object": "กล้องฟิล์มโบราณ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การสะสม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ออกไปถ่ายรูปเล่นกับกรณ์ในสวนสาธารณะ",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ทดลองใช้กล้องฟิล์มตัวใหม่ถ่ายภาพบรรยากาศทั่วไป",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "เริ่มเรียนคอร์สวาดภาพสีน้ำออนไลน์เพิ่มเติม",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ฝึกทักษะศิลปะแขนงใหม่เพื่อนำมาประยุกต์กับงานกราฟิก",
+        "objects": [
+          "สีน้ำ",
+          "พู่กัน"
+        ]
+      },
+      "triple": {
+        "subject": "กันย์",
+        "relation": "เรียน",
+        "object": "วาดภาพสีน้ำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้",
+        "ศิลปะ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ทำอาหารเย็นให้พิมพ์ทานที่บ้าน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องครัว",
+        "what": "ลองทำเมนูใหม่ตามยูทูปและทานด้วยกันอย่างอบอุ่น",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ทำอาหาร"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "นั่งทบทวนแผนงานในอนาคตกับพิมพ์ก่อนนอน",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "วางแผนการเดินทางท่องเที่ยวพักผ่อนในช่วงวันหยุดยาว",
+        "objects": [
+          "สมุดบันทึก"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "อนาคต",
+        "การเดินทาง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.8,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0002"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ วันนี้ผมมีความสุขมากเลยที่ได้เริ่มต้นชีวิตคู่กับพิมพ์ครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "พิมพ์ก็มีความสุขเหมือนกันค่ะ กันย์ดื่มกาแฟคั่วกลางที่ชอบไปหรือยังคะวันนี้",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดื่มแล้วครับ กาแฟคั่วกลางนี่แหละครับที่ทำให้ผมสดชื่นที่สุด",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณที่อยู่เคียงข้างกันตั้งแต่วันแต่งงานนะครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ คาเฟ่ที่เราไปเมื่อวานนี้กาแฟเขาดีมากเลยนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับกันย์ ร้านนั้นบรรยากาศดีมาก ผมชอบที่ได้ไปนั่งพักผ่อนกับนายนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ครั้งหน้าเราไปลองร้านใหม่ๆ กันอีกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลยครับเพื่อน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ ตั้งแต่ผมย้ายสตูดิโอมาไว้ในบ้าน ผมรู้สึกทำงานได้สะดวกขึ้นเยอะเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "พิมพ์ก็ดีใจที่เห็นกันย์ทำงานอย่างมีความสุขค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่สนับสนุนผมเสมอมานะครับพิมพ์",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ยินดีเสมอค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 312.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ งานออกแบบโลโก้เสร็จทันเวลาแล้วครับ ดีใจมากเลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เก่งมากเลยค่ะกันย์ ฉลองด้วยกาแฟคั่วอ่อนที่ชอบตอนนี้เลยไหมคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "จัดมาเลยครับ ตอนนี้ผมเปลี่ยนใจมาชอบคั่วอ่อนมากกว่าคั่วกลางแล้วครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "มีสตูดิโอในบ้านแบบนี้ทำงานสนุกขึ้นเยอะเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "p01",
+          "text": "ทานให้อร่อยนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 33,
+      "start_time": "20:00",
+      "end_time": "21:00",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนนะครับพิมพ์",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบเช่นกันค่ะ ขอบคุณที่ดูแลกันอย่างดีนะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมจะดูแลพิมพ์แบบนี้ตลอดไปครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "น่ารักที่สุดเลยค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 46,
+      "start_time": "14:00",
+      "end_time": "15:00",
+      "gap_hours": 312.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ วันนี้รูปที่ถ่ายในสวนสาธารณะออกมาสวยมากเลยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับกันย์ กล้องฟิล์มตัวใหม่ของนายใช้งานได้ดีจริงๆ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมดีใจที่ซื้อกล้องฟิล์มตัวนี้มาสะสมครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไว้คราวหน้าไปถ่ายรูปกันอีกนะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ วันนี้ผมเริ่มเรียนวาดภาพสีน้ำออนไลน์วันแรก สนุกมากเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังค่ะกันย์ อยากเห็นผลงานจังเลย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ผมวาดเสร็จจะเอามาอวดนะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "พิมพ์จะรอชมนะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "22:00",
+      "end_time": "22:45",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อาหารเย็นวันนี้ที่ผมทำให้ หวังว่าพิมพ์จะชอบนะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อร่อยมากค่ะกันย์ ดีใจที่ได้มานั่งทบทวนแผนงานในอนาคตกับคุณแบบนี้",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมเองก็มีความสุขครับ ช่วงนี้เรียนวาดภาพสีน้ำไปด้วย งานก็ไปได้ดี",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ทุกอย่างกำลังไปได้สวยเลยนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีฉันชื่นชอบกาแฟคั่วระดับใดเป็นอย่างมาก",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 13.872,
+      "p_recall": 0.01323,
+      "recall_label": "forgotten",
+      "ground_truth": "เดิมทีชื่นชอบการดื่มกาแฟคั่วกลางเป็นอย่างมาก",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าเดิมทีชอบกาแฟคั่วระดับไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วกลาง",
+        "คั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 39,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้ฉันเปลี่ยนมารสนิยมการดื่มกาแฟเป็นแบบไหนแล้ว",
+      "paraphrase_group": "pg_e0005_coffee_update",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 18.36,
+      "p_recall": 0.355277,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนมาชอบกาแฟคั่วอ่อนแทนคั่วกลาง",
+      "target_answer": "ฉันลืมไปแล้วว่าปัจจุบันชอบกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วอ่อน",
+        "คั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 ฉันไปเที่ยวคาเฟ่กับใคร",
+      "paraphrase_group": "pg_e0003_cafe",
+      "gap_days": 49.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 49.0,
+      "stability": 21.318,
+      "p_recall": 0.100407,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปเที่ยวคาเฟ่กับกรณ์เพื่อนสนิทในวันที่ 5",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าไปเที่ยวคาเฟ่กับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กรณ์",
+        "กรณ์เพื่อนสนิท"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "ฉันย้ายสตูดิโอทำงานมาไว้ที่มุมหนึ่งของบ้านเมื่อวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0004_studio_time",
+      "gap_days": 47.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 33.048,
+      "p_recall": 0.368414,
+      "recall_label": "full",
+      "ground_truth": "ย้ายสตูดิโอทำงานมาไว้ที่มุมหนึ่งของบ้านในวันที่ 12",
+      "target_answer": "ย้ายสตูดิโอทำงานมาไว้ที่มุมหนึ่งของบ้านในวันที่ 12",
+      "kept_details": [
+        "ย้ายสตูดิโอทำงาน",
+        "วันที่ 12"
+      ],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่ 12 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "เหตุการณ์ฉลองครบรอบแต่งงานหนึ่งเดือนกับพิมพ์เกิดขึ้นหลังจากแต่งงานกี่วัน",
+      "paraphrase_group": "pg_e0007_anniversary_hop",
+      "gap_days": 21.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 21.0,
+      "stability": 25.806,
+      "p_recall": 0.443187,
+      "recall_label": "full",
+      "ground_truth": "เกิดขึ้นในวันที่ 32 ซึ่งห่างจากวันแต่งงานวันแรก 32 วัน",
+      "target_answer": "เกิดขึ้นในวันที่ 32 ซึ่งห่างจากวันแต่งงานวันแรก 32 วัน",
+      "kept_details": [
+        "แต่งงานวันแรก",
+        "ฉลองครบรอบหนึ่งเดือนวันที่ 32"
+      ],
+      "acceptable_answers": [
+        "32 วัน",
+        "32"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0011",
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "บุคคลที่ฉันทำอาหารเย็นให้ทานที่บ้านและเป็นภรรยาคือใคร",
+      "paraphrase_group": "pg_e0011_person_pim",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 22.44,
+      "p_recall": 0.874861,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์ ซึ่งเป็นภรรยาที่แต่งงานกัน",
+      "target_answer": "พิมพ์ ซึ่งเป็นภรรยาที่แต่งงานกัน",
+      "kept_details": [
+        "ทำอาหารเย็นให้ทาน",
+        "พิมพ์"
+      ],
+      "acceptable_answers": [
+        "พิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันซื้ออะไรเพิ่มมาสะสมหนึ่งตัวเมื่อวันที่ 40",
+      "paraphrase_group": "pg_e0008_camera",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 15.3,
+      "p_recall": 0.487262,
+      "recall_label": "full",
+      "ground_truth": "ซื้อกล้องฟิล์มโบราณสะสมเพิ่มหนึ่งตัว",
+      "target_answer": "ซื้อกล้องฟิล์มโบราณสะสมเพิ่มหนึ่งตัว",
+      "kept_details": [
+        "กล้องฟิล์มโบราณสะสม"
+      ],
+      "acceptable_answers": [
+        "กล้องฟิล์มโบราณ",
+        "กล้องฟิล์ม"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 50 ฉันเริ่มเรียนคอร์สอะไรเพิ่มเติมออนไลน์",
+      "paraphrase_group": "pg_e0010_course",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 21.318,
+      "p_recall": 0.687104,
+      "recall_label": "full",
+      "ground_truth": "เริ่มเรียนคอร์สวาดภาพสีน้ำออนไลน์เพิ่มเติม",
+      "target_answer": "เริ่มเรียนคอร์สวาดภาพสีน้ำออนไลน์เพิ่มเติม",
+      "kept_details": [
+        "คอร์สวาดภาพสีน้ำออนไลน์"
+      ],
+      "acceptable_answers": [
+        "วาดภาพสีน้ำ",
+        "คอร์สวาดภาพสีน้ำออนไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยเดินทางไปท่องเที่ยวต่างประเทศกับพิมพ์ในช่วงวันที่ผ่านมาหรือไม่",
+      "paraphrase_group": "pg_absent_foreign_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์",
+      "target_answer": "ฉันจำไม่ได้ว่าเคยไปต่างประเทศไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเกิดขึ้น",
+        "ไม่ได้ไป"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันออกไปถ่ายรูปเล่นกับกรณ์ที่ไหนในวันที่ 45",
+      "paraphrase_group": "pg_e0009_photo_location",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 15.606,
+      "p_recall": 0.526882,
+      "recall_label": "partial",
+      "ground_truth": "ออกไปถ่ายรูปเล่นกับกรณ์ในสวนสาธารณะ",
+      "target_answer": "ไปถ่ายรูปกับกรณ์แถวสวนมั้ง",
+      "kept_details": [
+        "ออกไปถ่ายรูปเล่นกับกรณ์",
+        "สวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "สวนสาธารณะ"
+      ]
+    }
+  ]
+}

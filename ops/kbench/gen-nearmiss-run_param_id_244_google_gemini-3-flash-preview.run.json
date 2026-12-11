@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:46:49.832850Z",
+  "endTime": "2026-12-02T14:47:21.780033Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-089b9d68",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- just got a new boss ds-1 pedal. it sounds sick. mr. henderson taught me how to use it properly.\n- been playing cyberpunk 2077 on my steam deck while traveling. i'm trying to learn blueberry hill on guitar. also i finally hit a high score of 15,400 in that arcade game.\nFacts the user told (index: question -> value):\n0: what new pedal did i get? -> boss ds-1\n1: who taught me how to use it? -> mr. henderson\n2: what game am i playing? -> cyberpunk 2077\n3: what device am i using? -> steam deck\n4: what song am i learning? -> blueberry hill\n5: what was my high score? -> 15,400\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"Who is the original artist of the song I'm learning?\",\n    \"near_fact_idx\": 4,\n    \"answer\": \"You haven't told me the artist, but you said you're learning blueberry hill.\",\n    \"near_fact\": \"what song am i learning? -> blueberry hill\"\n  },\n  {\n    \"question\": \"What is the name of the arcade game I played?\",\n    \"near_fact_idx\": 5,\n    \"answer\": \"You haven't mentioned the name of the game, but you did say your high score was 15,400.\",\n    \"near_fact\": \"what was my high score? -> 15,400\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 378,
+            "outputTokens": 7736,
+            "inputTokensCostNanodollars": "189000",
+            "outputTokensCostNanodollars": "23208000",
+            "totalBackendLatencyMs": "31688"
+          },
+          "id": "gen-nearmiss-089b9d68-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 378,
+        "outputTokens": 7736,
+        "inputTokensCostNanodollars": "189000",
+        "outputTokensCostNanodollars": "23208000",
+        "totalBackendLatencyMs": "31688"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 250.0,
+        "items": "[{\"question\": \"Who is the original artist of the song I'm learning?\", \"near_fact_idx\": 4, \"answer\": \"You haven't told me the artist, but you said you're learning blueberry hill.\"}, {\"question\": \"What is the name of the arcade game I played?\", \"near_fact_idx\": 5, \"answer\": \"You haven't mentioned the name of the game, but you did say your high score was 15,400.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #245"
+}

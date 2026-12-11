@@ -1,0 +1,1252 @@
+{
+  "meta": {
+    "life_id": "life_00089",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "val",
+    "seed": 1089,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "วีรบุรุษ",
+    "age": 28,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "ขี้ลืมเล็กน้อย"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พลอย",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.7,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "แม่",
+        "relation": "มารดา",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "วีรบุรุษย้ายมาอาศัยอยู่ในกรุงเทพมหานครตั้งแต่เด็กและเติบโตที่นี่",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายถิ่นฐานและเติบโตในเมืองหลวง",
+        "objects": []
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "อาศัยอยู่ที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ชีวประวัติ",
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 52,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "วีรบุรุษคบหากับพลอยเป็นแฟนหลังจากรู้จักกันในมหาวิทยาลัย",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "มหาวิทยาลัย",
+        "what": "เริ่มต้นความสัมพันธ์แบบคนรัก",
+        "objects": []
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "เป็นแฟนกับ",
+        "object": "พลอย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 8,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "วีรบุรุษได้พบกับกรณ์ที่เข้ามาทำงานเป็นกราฟิกดีไซเนอร์คนใหม่ในบริษัทเดียวกัน",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานออกแบบ",
+        "what": "พบเพื่อนร่วมงานใหม่",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "ทำงานร่วมกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "เพื่อนร่วมงาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เป็นกลาง",
+        "valence": 0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 30,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "preference",
+      "summary": "วีรบุรุษชอบดื่มกาแฟคั่วเข้มเติมน้ำตาลน้อยในตอนเช้าเพื่อปลุกความสดชื่น",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟคั่วเข้ม",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 38,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "วีรบุรุษและพลอยไปรับประทานอาหารมื้อค่ำฉลองครบรอบวันเกิดของพลอยที่ร้านอาหารญี่ปุ่น",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่นในห้างสรรพสินค้า",
+        "what": "ฉลองวันเกิดแฟน",
+        "objects": [
+          "เค้กวันเกิด",
+          "อาหารญี่ปุ่น"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษและพลอย",
+        "relation": "ฉลองร่วมกันที่",
+        "object": "ร้านอาหารญี่ปุ่น"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันสำคัญ",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.85,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 28,
+      "kind": "fact",
+      "summary": "วีรบุรุษได้รับมอบหมายให้เป็นหัวหน้าโครงการออกแบบสื่อโฆษณาชิ้นใหญ่ของบริษัท",
+      "time": "13:15",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุมบริษัท",
+        "what": "รับหน้าที่หัวหน้าโครงการ",
+        "objects": [
+          "เอกสารโครงการ"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "ได้รับตำแหน่ง",
+        "object": "หัวหน้าโครงการ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 35,
+      "kind": "preference",
+      "summary": "วีรบุรุษเปลี่ยนใจมาชอบดื่มกาแฟดริปแบบคั่วอ่อนที่ไม่ใส่น้ำตาลเลยแทนกาแฟคั่วเข้มแบบเดิม",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนความชอบเรื่องกาแฟ",
+        "objects": [
+          "อุปกรณ์ดริปกาแฟ",
+          "เมล็ดกาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "เปลี่ยนมาชอบ",
+        "object": "กาแฟดริปคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "การเปลี่ยนแปลง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "พอใจ",
+        "valence": 0.5,
+        "arousal": 0.25
+      },
+      "supersedes": "e0004",
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 42,
+      "kind": "episode",
+      "summary": "วีรบุรุษทำโทรศัพท์มือถือตกน้ำขณะล้างจาน ทำให้เครื่องเสียใช้งานไม่ได้และต้องรีบหาซื้อเครื่องใหม่",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องครัว",
+        "what": "โทรศัพท์มือถือพัง",
+        "objects": [
+          "โทรศัพท์มือถือ",
+          "อ่างล้างจาน"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "ทำโทรศัพท์พังที่",
+        "object": "ห้องครัว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "ของใช้ส่วนตัว"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "พลอยซื้อต้นไม้เล็กๆ ชื่อว่าต้นลิ้นมังกรมาฝากวีรบุรุษเพื่อประดับโต๊ะทำงาน",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โต๊ะทำงาน",
+        "what": "รับมอบต้นไม้ประดับจากแฟน",
+        "objects": [
+          "ต้นลิ้นมังกร"
+        ]
+      },
+      "triple": {
+        "subject": "พลอย",
+        "relation": "มอบต้นไม้ให้",
+        "object": "วีรบุรุษ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ของขวัญ",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ซาบซึ้งใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "วีรบุรุษตัดสินใจสมัครเรียนต่อหลักสูตรการออกแบบดิจิทัลขั้นสูงในช่วงวันหยุดสุดสัปดาห์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถาบันการศึกษาออนไลน์",
+        "what": "สมัครเรียนเพิ่มเติม",
+        "objects": [
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษ",
+        "relation": "ศึกษาต่อด้าน",
+        "object": "การออกแบบดิจิทัล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การศึกษา",
+        "พัฒนาตนเอง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "วีรบุรุษและกรณ์ช่วยกันนำเสนอผลงานโครงการออกแบบให้ลูกค้าจนประสบความสำเร็จด้วยดี",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุมลูกค้า",
+        "what": "นำเสนอโครงการสำเร็จ",
+        "objects": [
+          "สไลด์นำเสนอ"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษและกรณ์",
+        "relation": "ทำงานร่วมกันสำเร็จที่",
+        "object": "บริษัทลูกค้า"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โล่งใจและภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "วีรบุรุษและพลอยวางแผนร่วมกันว่าจะเดินทางไปพักผ่อนที่ชายทะเลในช่วงวันหยุดยาวเดือนหน้า",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "วางแผนท่องเที่ยวด้วยกัน",
+        "objects": [
+          "แผนที่ท่องเที่ยว"
+        ]
+      },
+      "triple": {
+        "subject": "วีรบุรุษและพลอย",
+        "relation": "วางแผนเที่ยวที่",
+        "object": "ชายทะเล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "อนาคต"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้นและมีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002",
+        "e0005"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 1.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "วีรบุรุษลูก วันนี้เหนื่อยไหมจ๊ะ แม่นึกถึงตอนที่เราย้ายมาอยู่กรุงเทพฯ ใหม่ๆ จังเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับแม่ ผมไม่ค่อยเหนื่อยครับ นึกถึงตอนนั้นแล้วก็ตลกดีเหมือนกันครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "แล้วช่วงนี้เป็นยังไงบ้างล่ะ กับน้องพลอยยังรักกันดีอยู่ไหม ตั้งแต่คบกันตั้งแต่เรียนมหาวิทยาลัยเนี่ย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "พวกเรายังรักกันดีครับแม่ พลอยดูแลผมดีมากเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 141.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วีรบุรุษคะ วันนี้ที่ทำงานเป็นยังไงบ้าง มีอะไรสนุกๆ เล่าให้ฟังหน่อยสิคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ก็ดีครับที่รัก ที่บริษัทมีเพื่อนร่วมงานคนใหม่เข้ามา เป็นกราฟิกดีไซเนอร์ชื่อกรณ์ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ๋อ คนใหม่เหรอคะ ดีจังเลยค่ะ จะได้มีคนช่วยแบ่งเบางานกันเนอะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ครับคุณพลอย ตั้งแต่เราคบกันมาเนี่ย ผมก็มีเรื่องเล่าให้คุณฟังตลอดเลยนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 21,
+      "start_time": "21:00",
+      "end_time": "21:25",
+      "gap_hours": 308.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004",
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดนะคะวีรบุรุษ ขอบคุณนะคะที่พาไปกินอาหารญี่ปุ่นอร่อยๆ เมื่อคืนนี้",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สุขสันต์วันเกิดย้อนหลังนะครับที่รัก ผมดีใจที่คุณชอบนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ชอบมากๆ เลยค่ะ ว่าแต่อาการติดกาแฟตอนเช้าของวีรบุรุษเนี่ย ดีขึ้นบ้างไหมคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยังเหมือนเดิมครับ ผมชอบดื่มกาแฟคั่วเข้มเติมน้ำตาลน้อยตอนเช้าเพื่อปลุกความสดชื่นครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 30,
+      "start_time": "19:30",
+      "end_time": "19:50",
+      "gap_hours": 214.08,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พี่วีรบุรุษครับ เรื่องโปรเจกต์ใหม่ที่เราต้องทำด้วยกันนี่ หัวหน้าเรียกประชุมเมื่อกี้สรุปแล้วนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ ครับกรณ์ พี่รู้มาแล้วล่ะครับว่าผมได้รับมอบหมายให้เป็นหัวหน้าโครงการออกแบบสื่อโฆษณาชิ้นใหญ่ของบริษัทครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีใจด้วยนะครับพี่ ตั้งแต่ผมเข้ามาทำงานกับพี่ตอนนั้น ผมรู้เลยว่าพี่เก่งมากครับ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับกรณ์ เรามาช่วยกันลุยงานนี้ให้เต็มที่เลยนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 38,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 180.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วีรบุรุษคะ วันนี้ชงกาแฟกลิ่นหอมแปลกๆ นะคะ ไม่เหมือนกาแฟคั่วเข้มแบบเดิมเลย",
+          "refs": [
+            "e0004",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณพลอย ผมเปลี่ยนใจมาชอบดื่มกาแฟดริปแบบคั่วอ่อนที่ไม่ใส่น้ำตาลเลยแทนแล้วครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ๋อค่ะ เปลี่ยนแนวไปเลยนะคะเนี่ย จากเดิมที่ชอบแบบเติมน้ำตาลน้อย",
+          "refs": [
+            "e0004",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม แบบนี้หอมชื่นใจดีและดีต่อสุขภาพด้วยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 46,
+      "start_time": "20:15",
+      "end_time": "20:40",
+      "gap_hours": 196.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วีรบุรุษคะ ต้นลิ้นมังกรที่เอามาฝากตั้งประดับโต๊ะทำงานให้เมื่อวาน ชอบไหมคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ชอบมากเลยครับคุณพลอย ขอบคุณนะครับ น่ารักมากๆ เลยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีใจที่ชอบค่ะ ว่าแต่โทรศัพท์เครื่องใหม่ที่ต้องรีบซื้อเพราะเครื่องเก่าตกน้ำตอนล้างจาน ใช้งานดีไหมคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช้งานได้ดีครับคุณพลอย เข็ดเลยครับคราวหลังต้องระวังมากกว่านี้ครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "21:00",
+      "end_time": "21:20",
+      "gap_hours": 144.33,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "วีรบุรุษลูก ช่วงนี้วันหยุดเห็นบอกว่าไปเรียนต่อเหรอจ๊ะ เป็นยังไงบ้าง",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับแม่ ผมตัดสินใจสมัครเรียนต่อหลักสูตรการออกแบบดิจิทัลขั้นสูงในช่วงวันหยุดสุดสัปดาห์ครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีแล้วลูก คนเราต้องเรียนรู้พัฒนาตัวเองเรื่อยๆ ตั้งแต่อยู่กรุงเทพฯ มา แม่เห็นลูกขยันตลอดเลย",
+          "refs": [
+            "e0001",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณครับแม่ ผมจะตั้งใจเรียนให้เต็มที่เลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 141.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วีรบุรุษคะ วันนี้เป็นยังไงบ้างคะ ได้ข่าวว่านำเสนองานกับคุณกรณ์ผ่านฉลุยเลยนี่คะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณพลอย ผมกับกรณ์ช่วยกันนำเสนอผลงานโครงการออกแบบให้ลูกค้าจนประสบความสำเร็จด้วยดีครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เก่งมากๆ เลยค่ะ งั้นหายเหนื่อยแล้วมาวางแผนเรื่องเที่ยวกันต่อนะคะ ที่เราคุยกันไว้ว่าจะไปพักผ่อนชายทะเลเดือนหน้า",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จริงด้วยครับ ผมตื่นเต้นมากเลยครับ อยากให้ถึงวันนั้นเร็วๆ จังครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 23,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "วีรบุรุษย้ายมาอาศัยและเติบโตที่เมืองใดตั้งแต่เด็ก",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 14.994,
+      "p_recall": 0.215683,
+      "recall_label": "forgotten",
+      "ground_truth": "วีรบุรุษเติบโตและอาศัยอยู่ในกรุงเทพมหานครตั้งแต่เด็ก",
+      "target_answer": "ผมจำไม่ได้แล้วว่าวีรบุรุษเติบโตมาที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กรุงเทพมหานคร",
+        "กรุงเทพฯ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 36,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "person",
+      "question": "พลอยมีความสัมพันธ์อย่างไรกับวีรบุรุษ",
+      "paraphrase_group": "pg_e0002_relation",
+      "gap_days": 36.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 48.4704,
+      "p_recall": 0.561203,
+      "recall_label": "partial",
+      "ground_truth": "พลอยเป็นแฟนของวีรบุรุษซึ่งรู้จักกันตั้งแต่สมัยเรียนมหาวิทยาลัย",
+      "target_answer": "พลอยน่าจะเป็นคนรักหรือแฟนของวีรบุรุษ",
+      "kept_details": [
+        "รู้จักกันในมหาวิทยาลัย"
+      ],
+      "acceptable_answers": [
+        "เป็นแฟน",
+        "แฟน",
+        "คนรัก"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s004",
+      "day": 36,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "กรณ์เข้ามาทำงานในบริษัทเดียวกับวีรบุรุษในตำแหน่งใด",
+      "paraphrase_group": "pg_e0003_position",
+      "gap_days": 31.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 22.032,
+      "p_recall": 0.761602,
+      "recall_label": "full",
+      "ground_truth": "กรณ์เข้ามาทำงานเป็นกราฟิกดีไซเนอร์คนใหม่ในบริษัทเดียวกับวีรบุรุษ",
+      "target_answer": "กรณ์เข้ามาทำงานเป็นกราฟิกดีไซเนอร์คนใหม่ในบริษัทเดียวกับวีรบุรุษ",
+      "kept_details": [
+        "พบกับกรณ์ในบริษัทเดียวกัน",
+        "วันที่ 5"
+      ],
+      "acceptable_answers": [
+        "กราฟิกดีไซเนอร์",
+        "นักออกแบบกราฟิก"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s002",
+      "day": 18,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนแรกวีรบุรุษชอบดื่มกาแฟรสชาติแบบใดและใส่น้ำตาลอย่างไร",
+      "paraphrase_group": "pg_e0004_coffee_old",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 10.608,
+      "p_recall": 0.568013,
+      "recall_label": "forgotten",
+      "ground_truth": "วีรบุรุษชอบดื่มกาแฟคั่วเข้มเติมน้ำตาลน้อยในตอนเช้า",
+      "target_answer": "ผมจำความชอบเรื่องกาแฟในตอนแรกของวีรบุรุษไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้มเติมน้ำตาลน้อย",
+        "คั่วเข้มใส่น้ำตาลน้อย"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 40,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันวีรบุรุษเปลี่ยนมาชอบดื่มกาแฟแบบไหนแทนกาแฟคั่วเข้มแบบเดิม",
+      "paraphrase_group": "pg_e0007_coffee_new",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 13.005,
+      "p_recall": 0.680813,
+      "recall_label": "partial",
+      "ground_truth": "วีรบุรุษเปลี่ยนมาชอบดื่มกาแฟดริปแบบคั่วอ่อนที่ไม่ใส่น้ำตาลเลย",
+      "target_answer": "วีรบุรุษเปลี่ยนมาดื่มกาแฟคั่วอ่อนแบบไม่ใส่น้ำตาล",
+      "kept_details": [
+        "เปลี่ยนใจมาชอบดื่มกาแฟ"
+      ],
+      "acceptable_answers": [
+        "กาแฟดริปแบบคั่วอ่อนที่ไม่ใส่น้ำตาลเลย",
+        "กาแฟดริปคั่วอ่อนไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 46,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหตุการณ์ใดทำให้โทรศัพท์มือถือของวีรบุรุษพังเสียหาย",
+      "paraphrase_group": "pg_e0008_phone",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 25.194,
+      "p_recall": 0.853194,
+      "recall_label": "partial",
+      "ground_truth": "วีรบุรุษทำโทรศัพท์มือถือตกน้ำขณะกำลังล้างจาน",
+      "target_answer": "โทรศัพท์มือถือของวีรบุรุษเปียกน้ำจนพัง",
+      "kept_details": [
+        "โทรศัพท์มือถือพัง",
+        "ใช้งานไม่ได้"
+      ],
+      "acceptable_answers": [
+        "ทำโทรศัพท์มือถือตกน้ำขณะล้างจาน",
+        "ตกน้ำขณะล้างจาน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 48,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "พลอยซื้อต้นไม้ชื่อว่าอะไรมาฝากวีรบุรุษเพื่อประดับโต๊ะทำงาน",
+      "paraphrase_group": "pg_e0009_plant",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 16.524,
+      "p_recall": 0.833973,
+      "recall_label": "full",
+      "ground_truth": "พลอยซื้อต้นลิ้นมังกรมาฝากวีรบุรุษเพื่อประดับโต๊ะทำงาน",
+      "target_answer": "พลอยซื้อต้นลิ้นมังกรมาฝากวีรบุรุษเพื่อประดับโต๊ะทำงาน",
+      "kept_details": [
+        "พลอยซื้อต้นไม้มาฝาก",
+        "ประดับโต๊ะทำงาน"
+      ],
+      "acceptable_answers": [
+        "ต้นลิ้นมังกร",
+        "ลิ้นมังกร"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0003",
+        "e0006"
+      ],
+      "q_type": "multi_hop",
+      "question": "วีรบุรุษและกรณ์ร่วมมือกันทำโครงการอะไรจนประสบความสำเร็จหลังจากที่กรณ์เข้ามาทำงาน",
+      "paraphrase_group": "pg_multi_project_success",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 28.05,
+      "p_recall": 0.836731,
+      "recall_label": "full",
+      "ground_truth": "วีรบุรุษและกรณ์ช่วยกันนำเสนอผลงานโครงการออกแบบสื่อโฆษณาชิ้นใหญ่ของบริษัทจนประสบความสำเร็จ",
+      "target_answer": "วีรบุรุษและกรณ์ช่วยกันนำเสนอผลงานโครงการออกแบบสื่อโฆษณาชิ้นใหญ่ของบริษัทจนประสบความสำเร็จ",
+      "kept_details": [
+        "ร่วมมือกันนำเสนอผลงาน",
+        "ประสบความสำเร็จ"
+      ],
+      "acceptable_answers": [
+        "โครงการออกแบบสื่อโฆษณาชิ้นใหญ่",
+        "โครงการออกแบบสื่อโฆษณา"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s004",
+      "day": 34,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "วีรบุรุษและพลอยไปรับประทานอาหารมื้อค่ำที่ร้านอาหารญี่ปุ่นเนื่องในโอกาสอะไร",
+      "paraphrase_group": "pg_e0005_occasion",
+      "gap_days": 14.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 28.152,
+      "p_recall": 0.60817,
+      "recall_label": "partial",
+      "ground_truth": "วีรบุรุษและพลอยไปทานอาหารมื้อค่ำเพื่อฉลองครบรอบวันเกิดของพลอย",
+      "target_answer": "ไปฉลองวันเกิดของพลอย",
+      "kept_details": [
+        "ไปรับประทานอาหารมื้อค่ำ",
+        "ร้านอาหารญี่ปุ่น"
+      ],
+      "acceptable_answers": [
+        "ฉลองครบรอบวันเกิดของพลอย",
+        "วันเกิดของพลอย"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "วีรบุรุษเคยเดินทางไปเที่ยวต่างประเทศกับพลอยในช่วงวันหยุดยาวหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่ระบุว่าวีรบุรุษเคยเดินทางไปต่างประเทศกับพลอย มีเพียงแผนจะไปพักผ่อนที่ชายทะเล",
+      "target_answer": "ผมจำไม่ได้ว่ามีเหตุการณ์นี้เกิดขึ้นหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยมีเหตุการณ์นี้เกิดขึ้น",
+        "ไม่เคยไปต่างประเทศด้วยกัน",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

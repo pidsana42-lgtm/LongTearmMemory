@@ -1,0 +1,1180 @@
+{
+  "meta": {
+    "life_id": "life_00158",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 21158,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "แดเนียล",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "ชอบกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มายด์",
+        "relation": "แฟน",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับมายด์",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "เริ่มต้นความสัมพันธ์และตกลงคบหากับมายด์",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "แฟนของ",
+        "object": "มายด์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วเข้ม",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "แดเนียลชอบดื่มกาแฟรสชาติคั่วเข้มมากที่สุด",
+        "objects": [
+          "กาแฟคั่วเข้ม"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพที่สวนสาธารณะกับกรณ์",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ออกไปเดินถ่ายภาพวิวธรรมชาติและนกกับกรณ์เพื่อนสนิท",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "ทำกิจกรรมร่วมกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "กล้องตัวโปรดชำรุด",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เลนส์กล้องหลักเกิดรอยขีดข่วนทำให้ใช้งานไม่ได้",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "เลนส์กล้อง",
+        "relation": "มีสถานะ",
+        "object": "ชำรุด"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เศร้า",
+        "valence": -0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบกาแฟคั่วอ่อน",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่",
+        "what": "หลังจากได้ลองชิมกาแฟดริปสกัดเย็น แดเนียลจึงเปลี่ยนความชอบมาเป็นกาแฟคั่วอ่อนแทน",
+        "objects": [
+          "กาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทานมื้อค่ำฉลองวันเกิดมายด์",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "พามายด์ไปทานอาหารค่ำและมอบของขวัญวันเกิด",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "ฉลองกับ",
+        "object": "มายด์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันสำคัญ",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 33,
+      "kind": "fact",
+      "summary": "ได้งานโปรเจกต์ถ่ายภาพสินค้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "ได้รับข้อเสนอให้เป็นช่างภาพหลักในการโปรโมตสินค้าแบรนด์ดัง",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "ได้รับ",
+        "object": "งานโปรเจกต์ใหญ่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "เดินทางไปต่างจังหวัดเพื่อถ่ายภาพ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "จังหวัดเชียงใหม่",
+        "what": "นั่งรถไฟไปกับกรณ์เพื่อถ่ายภาพวิถีชีวิตชาวบ้านบนดอย",
+        "objects": [
+          "ตั๋วรถไฟ"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "เดินทางกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งานอดิเรก"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "fact",
+      "summary": "แพ้อาหารทะเลระหว่างเดินทาง",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารท้องถิ่น",
+        "what": "แดเนียลเกิดอาการผื่นขึ้นตามตัวหลังทานกุ้งแม่น้ำเข้าไป",
+        "objects": [
+          "ยาแก้แพ้"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "มีอาการแพ้",
+        "object": "อาหารทะเล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 52,
+      "kind": "relationship",
+      "summary": "ทะเลาะกับมายด์เรื่องเวลาว่าง",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "มีปากเสียงกันเล็กน้อยเพราะแดเนียลไม่มีเวลาให้เนื่องจากติดงานโปรเจกต์",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "มีปัญหากับ",
+        "object": "มายด์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.7,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 56,
+      "kind": "episode",
+      "summary": "ปรับความเข้าใจกับมายด์สำเร็จ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "แดเนียลพามายด์ไปเดินเล่นและอธิบายเหตุผล พร้อมสัญญาว่าจะจัดสรรเวลาให้ดีขึ้น",
+        "objects": [
+          "ดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "คืนดีกับ",
+        "object": "มายด์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ส่งมอบงานโปรเจกต์ภาพถ่ายทั้งหมดสำเร็จ",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ส่งไฟล์ภาพทั้งหมดให้กับลูกค้าและได้รับคำชมเป็นอย่างดี",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "แดเนียล",
+        "relation": "สำเร็จงาน",
+        "object": "โปรเจกต์ถ่ายภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มายด์ครับ วันนี้ผมเพิ่งนึกถึงวันที่เราเริ่มคบกันได้ไม่นานมานี้เองครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ เวลาผ่านไปเร็วมากเลยนะ แล้ววันนี้คุณทานอะไรหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ทานแล้วครับ ผมเพิ่งชงกาแฟคั่วเข้มดื่มไป แก้วโปรดเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ ดูแลตัวเองดีๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "20:00",
+      "end_time": "20:10",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ รูปที่เราไปถ่ายที่สวนสาธารณะด้วยกันเมื่อวานสวยมากเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "จริงครับ ผมชอบโทนภาพวันนั้นมากเลย ไว้ไปถ่ายกันอีกนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ ไว้ว่างๆ นัดกันใหม่นะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "จัดไปครับเพื่อน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มายด์ครับ แย่เลย กล้องตัวโปรดของผมเพิ่งมาเสียตอนนี้ครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว จริงเหรอคะ เป็นอะไรมากไหมคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ชัตเตอร์ค้างครับ เดี๋ยวคงต้องเอาไปให้ช่างดูหน่อยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะ เดี๋ยวก็ซ่อมได้ค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "21:00",
+      "end_time": "21:15",
+      "gap_hours": 312.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มายด์ครับ ขอบคุณสำหรับมื้อค่ำฉลองวันเกิดเมื่อคืนนะครับ ผมมีความสุขมากครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีค่ะคุณแดเนียล แล้ววันนี้ทานกาแฟหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ทานแล้วครับ ช่วงนี้ผมเปลี่ยนมาชอบดื่มกาแฟคั่วอ่อนแล้วครับ รสชาติแปลกใหม่ดี",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ไว้ครั้งหน้าเราไปลองร้านใหม่ๆ กันนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 35,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 216.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ ผมมีข่าวดีครับ พอดีผมเพิ่งได้งานโปรเจกต์ถ่ายภาพสินค้ามาครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีด้วยครับเพื่อน ฝีมือคุณต้องทำออกมาได้ยอดเยี่ยมแน่ๆ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับ ต้องเตรียมตัวเยอะหน่อยครับงานนี้",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "สู้ๆ นะครับ มีอะไรให้ช่วยบอกได้เลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 49,
+      "start_time": "11:00",
+      "end_time": "11:15",
+      "gap_hours": 336.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ ทริปที่เราไปถ่ายภาพต่างจังหวัดคราวนี้ ผมซวยมากครับ ดันแพ้อาหารทะเลระหว่างทาง",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โอ้โห แย่เลยครับ ตอนนี้อาการดีขึ้นหรือยังครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีขึ้นแล้วครับ พักผ่อนเยอะหน่อยครับช่วงนี้",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ดีแล้วครับ รักษาสุขภาพด้วยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 53,
+      "start_time": "22:00",
+      "end_time": "22:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มายด์ครับ เรื่องที่ทะเลาะกันเมื่อวาน ผมขอโทษนะครับที่ไม่มีเวลาให้มากพอ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะ ฉันแค่รู้สึกว่าเราห่างกันไปนิดหน่อย ช่วงนี้คุณยุ่งมากจริงๆ นะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมเข้าใจครับ เดี๋ยวผมจะพยายามบริหารเวลาให้ดีขึ้นครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะที่รับฟังกัน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0007"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มายด์ครับ วันนี้ผมดีใจมากเลยที่ปรับความเข้าใจกับมายด์ได้สำเร็จ แถมยังส่งมอบงานโปรเจกต์ภาพถ่ายเสร็จเรียบร้อยแล้วด้วยครับ",
+          "refs": [
+            "e0011",
+            "e0012",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะคะคุณแดเนียล เก่งมากเลยที่จัดการทุกอย่างได้ลงตัว",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่เป็นกำลังใจให้เสมอมานะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ฉลองกันหน่อยไหมคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 42,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "รสนิยมการดื่มกาแฟของคุณมีการเปลี่ยนแปลงอย่างไรบ้าง",
+      "paraphrase_group": "pg_coffee_preference",
+      "gap_days": 42.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 42.0,
+      "stability": 7.956,
+      "p_recall": 0.005097,
+      "recall_label": "forgotten",
+      "ground_truth": "จากเดิมที่ชอบดื่มกาแฟคั่วเข้ม ได้เปลี่ยนมาชอบกาแฟคั่วอ่อนตั้งแต่วันที่ 20",
+      "target_answer": "จำไม่ได้ว่ารสนิยมการดื่มกาแฟเปลี่ยนไปอย่างไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ตอนนี้ชอบกาแฟคั่วอ่อน",
+        "เปลี่ยนจากคั่วเข้มเป็นคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 40,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "วันที่ 5 คุณไปทำกิจกรรมอะไรที่สวนสาธารณะและไปกับใคร",
+      "paraphrase_group": "pg_e0003_activity",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 15.606,
+      "p_recall": 0.106169,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปถ่ายภาพที่สวนสาธารณะกับกรณ์",
+      "target_answer": "จำไม่ได้ว่าวันที่ 5 ไปทำอะไรที่สวนสาธารณะ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไปถ่ายภาพกับกรณ์",
+        "ถ่ายรูปกับกรณ์ที่สวน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0007",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากได้รับโปรเจกต์ถ่ายภาพสินค้าแล้ว คุณใช้เวลานานเท่าไหร่กว่าจะส่งงานสำเร็จ",
+      "paraphrase_group": "pg_project_duration",
+      "gap_days": 27.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 46.2672,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ได้รับงานวันที่ 33 และส่งงานสำเร็จวันที่ 60 รวมระยะเวลา 27 วัน",
+      "target_answer": "ได้รับงานวันที่ 33 และส่งงานสำเร็จวันที่ 60 รวมระยะเวลา 27 วัน",
+      "kept_details": [
+        "โปรเจกต์ถ่ายภาพ",
+        "ส่งงานสำเร็จ"
+      ],
+      "acceptable_answers": [
+        "ประมาณ 27 วัน",
+        "เกือบหนึ่งเดือน"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0001",
+        "e0010",
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "ความสัมพันธ์ของคุณกับมายด์เป็นอย่างไรในช่วงที่ผ่านมา",
+      "paraphrase_group": "pg_mind_relationship",
+      "gap_days": 59.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 59.0,
+      "stability": 29.376,
+      "p_recall": 0.134198,
+      "recall_label": "partial",
+      "ground_truth": "คบหากับมายด์ มีทะเลาะกันเรื่องเวลาว่างในวันที่ 52 แต่ปรับความเข้าใจกันสำเร็จในวันที่ 56",
+      "target_answer": "คบกับมายด์อยู่ มีช่วงที่ทะเลาะกันบ้างแต่ก็ดีกันแล้ว",
+      "kept_details": [
+        "มายด์"
+      ],
+      "acceptable_answers": [
+        "คบกันอยู่และเพิ่งปรับความเข้าใจกัน",
+        "ทะเลาะกันเรื่องเวลาว่างแต่คืนดีกันแล้ว"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 37,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "เกิดเหตุการณ์อะไรขึ้นกับอุปกรณ์ถ่ายภาพของคุณในวันที่ 12",
+      "paraphrase_group": "pg_e0004_camera",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 19.38,
+      "p_recall": 0.275274,
+      "recall_label": "forgotten",
+      "ground_truth": "กล้องตัวโปรดชำรุด",
+      "target_answer": "จำไม่ได้ว่าเกิดอะไรขึ้นกับกล้องในวันนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กล้องตัวโปรดเสีย",
+        "กล้องชำรุด"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "คุณเดินทางไปต่างจังหวัดเพื่อถ่ายภาพในช่วงวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0008_trip",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 26.52,
+      "p_recall": 0.526752,
+      "recall_label": "forgotten",
+      "ground_truth": "เดินทางไปวันที่ 40",
+      "target_answer": "ไม่แน่ใจว่าไปทริปถ่ายภาพที่ต่างจังหวัดวันไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 40",
+        "ช่วงวันที่ 40"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยไปเที่ยวทะเลกับกรณ์ไหม",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยมีเหตุการณ์ไปเที่ยวทะเลกับกรณ์ในบันทึก",
+      "target_answer": "ไม่แน่ใจว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีบันทึกว่าไป"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณพบปัญหาอะไรระหว่างการเดินทางไปถ่ายภาพ",
+      "paraphrase_group": "pg_e0009_sickness",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 20.196,
+      "p_recall": 0.640419,
+      "recall_label": "full",
+      "ground_truth": "แพ้อาหารทะเลระหว่างเดินทางในวันที่ 48",
+      "target_answer": "แพ้อาหารทะเลระหว่างเดินทางในวันที่ 48",
+      "kept_details": [
+        "เดินทาง"
+      ],
+      "acceptable_answers": [
+        "แพ้อาหารทะเล",
+        "มีอาการแพ้อาหารทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s005",
+      "day": 42,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 25 คุณทำกิจกรรมพิเศษอะไร",
+      "paraphrase_group": "pg_e0006_birthday",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 25.806,
+      "p_recall": 0.517492,
+      "recall_label": "full",
+      "ground_truth": "ทานมื้อค่ำฉลองวันเกิดมายด์",
+      "target_answer": "ทานมื้อค่ำฉลองวันเกิดมายด์",
+      "kept_details": [
+        "วันที่ 25"
+      ],
+      "acceptable_answers": [
+        "ทานมื้อค่ำฉลองวันเกิดมายด์",
+        "ไปกินข้าววันเกิดมายด์"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "temporal",
+      "question": "คุณปรับความเข้าใจกับมายด์สำเร็จในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0011_reconcile",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 23.46,
+      "p_recall": 0.843241,
+      "recall_label": "full",
+      "ground_truth": "ปรับความเข้าใจสำเร็จวันที่ 56",
+      "target_answer": "ปรับความเข้าใจสำเร็จวันที่ 56",
+      "kept_details": [
+        "ปรับความเข้าใจ",
+        "มายด์"
+      ],
+      "acceptable_answers": [
+        "วันที่ 56",
+        "วันที่ 56 ครับ"
+      ]
+    }
+  ]
+}

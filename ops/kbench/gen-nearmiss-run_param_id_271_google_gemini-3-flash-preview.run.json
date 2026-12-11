@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:47:31.523295Z",
+  "endTime": "2026-12-02T14:47:46.770217Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-187bb9c4",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- ugh just finished the meeting for project zephyr. sarah jenkins is being so difficult today.\n- i need to check the logs for v4.2.1 before our next sync at 3:15 pm.\nFacts the user told (index: question -> value):\n0: what project am i working on? -> project zephyr\n1: who is my manager? -> sarah jenkins\n2: which version do i need to check? -> v4.2.1\n3: when is our next sync? -> 3:15 pm\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What is the name of my department head?\",\n    \"near_fact_idx\": 1,\n    \"answer\": \"You haven't told me your department head's name, but you mentioned your manager is sarah jenkins.\"\n  },\n  {\n    \"question\": \"Which version is currently running in production?\",\n    \"near_fact_idx\": 2,\n    \"answer\": \"You haven't mentioned the production version, but you said you need to check the logs for v4.2.1.\"\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 325,
+            "outputTokens": 3629,
+            "inputTokensCostNanodollars": "162500",
+            "outputTokensCostNanodollars": "10887000",
+            "totalBackendLatencyMs": "15002"
+          },
+          "id": "gen-nearmiss-187bb9c4-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 325,
+        "outputTokens": 3629,
+        "inputTokensCostNanodollars": "162500",
+        "outputTokensCostNanodollars": "10887000",
+        "totalBackendLatencyMs": "15002"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 277.0,
+        "items": "[{\"question\": \"What is the name of my department head?\", \"near_fact_idx\": 1, \"answer\": \"You haven't told me your department head's name, but you mentioned your manager is sarah jenkins.\"}, {\"question\": \"Which version is currently running in production?\", \"near_fact_idx\": 2, \"answer\": \"You haven't mentioned the production version, but you said you need to check the logs for v4.2.1.\"}]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #272"
+}

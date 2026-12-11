@@ -1,0 +1,486 @@
+{
+ "audits": [
+  {
+   "pair": "qwen35",
+   "it": "Qwen/Qwen3.5-0.8B",
+   "base": "/Users/phonsirithabunsri/LongTearmMemory/ops/revert/tmp/base_dir",
+   "verdict": "parent-child",
+   "shared_tensors": 488,
+   "only_it": 0,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 873438784,
+   "global_rel": 0.0283,
+   "global_rel_2d": 0.0517,
+   "base_energy_share_1d": 0.7001,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.999,
+    "median_best_cos": 0.9991,
+    "frac_ge_099": 1.0
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      248320,
+      1024
+     ],
+     "cos": 0.999,
+     "sorted_row_norm_rel": 0.0065,
+     "row_rel": 0.0446,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.999,
+      "median_best_cos": 0.9991,
+      "frac_ge_099": 1.0
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      4096,
+      1024
+     ],
+     "cos": 0.9912,
+     "sorted_row_norm_rel": 0.004,
+     "row_rel": 0.1329
+    },
+    "L0.up_proj": {
+     "shape": [
+      3584,
+      1024
+     ],
+     "cos": 0.9978,
+     "sorted_row_norm_rel": 0.0023,
+     "row_rel": 0.0658
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      3584,
+      1024
+     ],
+     "cos": 0.994,
+     "sorted_row_norm_rel": 0.0019,
+     "row_rel": 0.1095
+    },
+    "Llast.q_proj": {
+     "shape": [
+      4096,
+      1024
+     ],
+     "cos": 0.9978,
+     "sorted_row_norm_rel": 0.0032,
+     "row_rel": 0.0659
+    },
+    "Llast.up_proj": {
+     "shape": [
+      3584,
+      1024
+     ],
+     "cos": 0.9977,
+     "sorted_row_norm_rel": 0.0022,
+     "row_rel": 0.0672
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 1.63,
+    "delta_fp32_gib": 3.25,
+    "bitdelta_1bit_mib": 104.1
+   },
+   "elapsed_s": 14.0
+  },
+  {
+   "pair": "qwen25",
+   "it": "Qwen/Qwen2.5-0.5B-Instruct",
+   "base": "Qwen/Qwen2.5-0.5B",
+   "verdict": "parent-child",
+   "shared_tensors": 290,
+   "only_it": 0,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 494032768,
+   "global_rel": 0.0418,
+   "global_rel_2d": 0.0848,
+   "base_energy_share_1d": 0.7592,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.9932,
+    "median_best_cos": 0.9944,
+    "frac_ge_099": 0.9092
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      151936,
+      896
+     ],
+     "cos": 0.9939,
+     "sorted_row_norm_rel": 0.0234,
+     "row_rel": 0.1116,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.9932,
+      "median_best_cos": 0.9944,
+      "frac_ge_099": 0.9092
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      896,
+      896
+     ],
+     "cos": 0.9975,
+     "sorted_row_norm_rel": 0.0192,
+     "row_rel": 0.0716,
+     "cos_transposed": 0.0006
+    },
+    "L0.up_proj": {
+     "shape": [
+      4864,
+      896
+     ],
+     "cos": 0.9981,
+     "sorted_row_norm_rel": 0.0192,
+     "row_rel": 0.0637
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      896,
+      896
+     ],
+     "cos": 0.9962,
+     "sorted_row_norm_rel": 0.0159,
+     "row_rel": 0.088,
+     "cos_transposed": 0.0013
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      4864,
+      896
+     ],
+     "cos": 0.9964,
+     "sorted_row_norm_rel": 0.0191,
+     "row_rel": 0.0858
+    },
+    "Llast.q_proj": {
+     "shape": [
+      896,
+      896
+     ],
+     "cos": 0.9948,
+     "sorted_row_norm_rel": 0.0175,
+     "row_rel": 0.1027,
+     "cos_transposed": 0.0008
+    },
+    "Llast.up_proj": {
+     "shape": [
+      4864,
+      896
+     ],
+     "cos": 0.9974,
+     "sorted_row_norm_rel": 0.0172,
+     "row_rel": 0.0738
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 0.92,
+    "delta_fp32_gib": 1.84,
+    "bitdelta_1bit_mib": 58.9
+   },
+   "elapsed_s": 6.2
+  },
+  {
+   "pair": "qwen3",
+   "it": "Qwen/Qwen3-0.6B",
+   "base": "Qwen/Qwen3-0.6B-Base",
+   "verdict": "parent-child",
+   "shared_tensors": 310,
+   "only_it": 1,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 596049920,
+   "global_rel": 0.0631,
+   "global_rel_2d": 0.1281,
+   "base_energy_share_1d": 0.7578,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.9897,
+    "median_best_cos": 0.9923,
+    "frac_ge_099": 0.7461
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      151936,
+      1024
+     ],
+     "cos": 0.9918,
+     "sorted_row_norm_rel": 0.0325,
+     "row_rel": 0.1299,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.9897,
+      "median_best_cos": 0.9923,
+      "frac_ge_099": 0.7461
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      2048,
+      1024
+     ],
+     "cos": 0.9974,
+     "sorted_row_norm_rel": 0.012,
+     "row_rel": 0.072
+    },
+    "L0.up_proj": {
+     "shape": [
+      3072,
+      1024
+     ],
+     "cos": 0.9964,
+     "sorted_row_norm_rel": 0.0113,
+     "row_rel": 0.0848
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      2048,
+      1024
+     ],
+     "cos": 0.9882,
+     "sorted_row_norm_rel": 0.017,
+     "row_rel": 0.1532
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      3072,
+      1024
+     ],
+     "cos": 0.9869,
+     "sorted_row_norm_rel": 0.0104,
+     "row_rel": 0.1613
+    },
+    "Llast.q_proj": {
+     "shape": [
+      2048,
+      1024
+     ],
+     "cos": 0.9923,
+     "sorted_row_norm_rel": 0.0128,
+     "row_rel": 0.1241
+    },
+    "Llast.up_proj": {
+     "shape": [
+      3072,
+      1024
+     ],
+     "cos": 0.9945,
+     "sorted_row_norm_rel": 0.0123,
+     "row_rel": 0.1049
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 1.11,
+    "delta_fp32_gib": 2.22,
+    "bitdelta_1bit_mib": 71.1
+   },
+   "elapsed_s": 7.3
+  },
+  {
+   "pair": "smollm2",
+   "it": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "base": "HuggingFaceTB/SmolLM2-360M",
+   "verdict": "parent-child",
+   "shared_tensors": 290,
+   "only_it": 0,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 361821120,
+   "global_rel": 0.0794,
+   "global_rel_2d": 0.0794,
+   "base_energy_share_1d": 0.0005,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.9921,
+    "median_best_cos": 0.9925,
+    "frac_ge_099": 0.7539
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      49152,
+      960
+     ],
+     "cos": 0.9928,
+     "sorted_row_norm_rel": 0.0083,
+     "row_rel": 0.1207,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.9921,
+      "median_best_cos": 0.9925,
+      "frac_ge_099": 0.7539
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      960,
+      960
+     ],
+     "cos": 0.9988,
+     "sorted_row_norm_rel": 0.003,
+     "row_rel": 0.0486,
+     "cos_transposed": 0.0008
+    },
+    "L0.up_proj": {
+     "shape": [
+      2560,
+      960
+     ],
+     "cos": 0.9988,
+     "sorted_row_norm_rel": 0.0017,
+     "row_rel": 0.0488
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      960,
+      960
+     ],
+     "cos": 0.9969,
+     "sorted_row_norm_rel": 0.0038,
+     "row_rel": 0.0786,
+     "cos_transposed": 0.0027
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      2560,
+      960
+     ],
+     "cos": 0.9973,
+     "sorted_row_norm_rel": 0.0028,
+     "row_rel": 0.073
+    },
+    "Llast.q_proj": {
+     "shape": [
+      960,
+      960
+     ],
+     "cos": 0.9948,
+     "sorted_row_norm_rel": 0.005,
+     "row_rel": 0.1019,
+     "cos_transposed": 0.0015
+    },
+    "Llast.up_proj": {
+     "shape": [
+      2560,
+      960
+     ],
+     "cos": 0.9977,
+     "sorted_row_norm_rel": 0.0022,
+     "row_rel": 0.0673
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 0.67,
+    "delta_fp32_gib": 1.35,
+    "bitdelta_1bit_mib": 43.1
+   },
+   "elapsed_s": 4.5
+  },
+  {
+   "pair": "gemma3",
+   "it": "unsloth/gemma-3-1b-it",
+   "base": "unsloth/gemma-3-1b-pt",
+   "verdict": "unrelated (sibling run)",
+   "shared_tensors": 340,
+   "only_it": 0,
+   "only_base": 0,
+   "shape_mismatch": [],
+   "params": 999885952,
+   "global_rel": 0.4275,
+   "global_rel_2d": 1.3151,
+   "base_energy_share_1d": 0.9971,
+   "embed_row_match": {
+    "sampled": 1024,
+    "mean_best_cos": 0.1546,
+    "median_best_cos": 0.1158,
+    "frac_ge_099": 0.0
+   },
+   "detail": {
+    "embed": {
+     "shape": [
+      262144,
+      1152
+     ],
+     "cos": 0.2798,
+     "sorted_row_norm_rel": 0.0982,
+     "row_rel": 1.146,
+     "row_match": {
+      "sampled": 1024,
+      "mean_best_cos": 0.1546,
+      "median_best_cos": 0.1158,
+      "frac_ge_099": 0.0
+     }
+    },
+    "L0.q_proj": {
+     "shape": [
+      1024,
+      1152
+     ],
+     "cos": 0.0353,
+     "sorted_row_norm_rel": 0.1661,
+     "row_rel": 1.2808
+    },
+    "L0.up_proj": {
+     "shape": [
+      6912,
+      1152
+     ],
+     "cos": 0.0077,
+     "sorted_row_norm_rel": 0.0883,
+     "row_rel": 1.4721
+    },
+    "Lmid.q_proj": {
+     "shape": [
+      1024,
+      1152
+     ],
+     "cos": 0.0118,
+     "sorted_row_norm_rel": 0.2839,
+     "row_rel": 1.5999
+    },
+    "Lmid.up_proj": {
+     "shape": [
+      6912,
+      1152
+     ],
+     "cos": 0.0054,
+     "sorted_row_norm_rel": 0.0264,
+     "row_rel": 1.3993
+    },
+    "Llast.q_proj": {
+     "shape": [
+      1024,
+      1152
+     ],
+     "cos": 0.0064,
+     "sorted_row_norm_rel": 0.4314,
+     "row_rel": 1.6924
+    },
+    "Llast.up_proj": {
+     "shape": [
+      6912,
+      1152
+     ],
+     "cos": 0.0095,
+     "sorted_row_norm_rel": 0.0223,
+     "row_rel": 1.4221
+    }
+   },
+   "cost": {
+    "base_bf16_gib": 1.86,
+    "delta_fp32_gib": 3.72,
+    "bitdelta_1bit_mib": 119.2
+   },
+   "elapsed_s": 12.3
+  }
+ ]
+}

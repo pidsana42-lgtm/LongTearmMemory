@@ -1,0 +1,1138 @@
+{
+  "meta": {
+    "life_id": "life_00113",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1113,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "แซม",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบธรรมชาติ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับมะลิมาครบสองปี",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟสุขุมวิท",
+        "what": "เฉลิมฉลองวันครบรอบคบหากับมะลิ",
+        "objects": [
+          "เค้กช็อกโกแลต",
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "เป็นแฟนกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "วันครบรอบ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟสุขุมวิท",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นไม่หวานเลย",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "กาแฟ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "fact",
+      "summary": "กล้องตัวโปรดชำรุดเสียหาย",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทำกล้องถ่ายรูปตกพื้นทำให้เลนส์แตก",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "กล้อง",
+        "relation": "สถานะ",
+        "object": "ชำรุด"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "อุปกรณ์ทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.7,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 13,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "นำกล้องไปซ่อมที่ศูนย์บริการ",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์ซ่อมกล้องมาบุญครอง",
+        "what": "ส่งซ่อมกล้องตัวโปรดและประเมินราคาค่าใช้จ่าย",
+        "objects": [
+          "ใบรับซ่อม"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "ไปที่",
+        "object": "ศูนย์ซ่อมกล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การซ่อมแซม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "คาดหวัง",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ไปกินข้าวเย็นกับต้นเพื่อนสนิท",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารย่านอารีย์",
+        "what": "พูดคุยเรื่องโปรเจกต์ถ่ายภาพสารคดีชิ้นใหม่",
+        "objects": [
+          "เมนูอาหาร"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "เป็นเพื่อนกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "เพื่อน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่บ้านสวน",
+        "what": "ลองดื่มชาเขียวมัทฉะแล้วรู้สึกชอบมากกว่ากาแฟ",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "เปลี่ยนความชอบเป็น",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "เครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "ได้รับงานถ่ายภาพสินค้าแบรนด์ดัง",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาว่าจ้างถ่ายภาพแฟชั่นเสื้อผ้า",
+        "objects": [
+          "สัญญาจ้างงาน"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "ได้รับ",
+        "object": "งานถ่ายภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "รายได้"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพธรรมชาติที่เขาใหญ่",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "อุทยานแห่งชาติเขาใหญ่",
+        "what": "ขับรถไปพักผ่อนและเก็บบรรยากาศป่าเขา",
+        "objects": [
+          "เต็นท์",
+          "กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "เดินทางไป",
+        "object": "เขาใหญ่"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ซื้อคอมพิวเตอร์พกพาเครื่องใหม่เพื่อใช้แต่งภาพ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านไอทีไอคอนสยาม",
+        "what": "ซื้อแล็ปท็อปสเปคแรงสำหรับประมวลผลไฟล์ภาพ RAW",
+        "objects": [
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "ซื้อ",
+        "object": "คอมพิวเตอร์ใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "เทคโนโลยี",
+        "การทำงาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "จัดนิทรรศการแสดงภาพถ่ายครั้งแรกของตัวเอง",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "นำผลงานภาพถ่ายธรรมชาติมาจัดแสดงให้ผู้คนเข้าชม",
+        "objects": [
+          "กรอบรูปภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "จัดงาน",
+        "object": "นิทรรศการภาพถ่าย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "ศิลปะ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "relationship",
+      "summary": "มะลิเซอร์ไพรส์ทำอาหารมื้อค่ำฉลองความสำเร็จ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทานอาหารฝีมือมะลิเพื่อฉลองงานนิทรรศการ",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ทำอาหารให้",
+        "object": "แซม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "การฉลอง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "วางแผนจะไปเรียนต่อยอดการถ่ายภาพบุคคลเพิ่มเติม",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ค้นหาข้อมูลคอร์สเรียนออนไลน์เกี่ยวกับการจัดแสงสตูดิโอ",
+        "objects": [
+          "หนังสือคู่มือ"
+        ]
+      },
+      "triple": {
+        "subject": "แซม",
+        "relation": "วางแผนเรียน",
+        "object": "คอร์สถ่ายภาพ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การพัฒนาตนเอง",
+        "การศึกษา"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ครบรอบสองปีที่เราคบกันมา ดีใจจังเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจเหมือนกันค่ะ แซมจำได้แม่นตลอดเลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอนครับ เดี๋ยวผมชงกาแฟดำไม่ใส่น้ำตาลมาดื่มฉลองกับมะลินะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "น่ารักที่สุดเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ แย่จังเลยครับกล้องตัวโปรดของผมชำรุดเสียหายซะแล้ว",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อุ๊ย จริงเหรอคะ เป็นอะไรมากไหมคะแซม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ยังไม่แน่ใจครับ แต่ต้องรีบหาทางจัดการให้เร็วที่สุดครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ผมเอากล้องที่พังไปซ่อมที่ศูนย์บริการเรียบร้อยแล้วนะครับ",
+          "refs": [
+            "e0004",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ หวังว่าจะกลับมาใช้งานได้ปกตินะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่เป็นห่วงนะครับ หวังว่าค่าซ่อมจะไม่แพงเกินไปครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ เมื่อวานที่ไปกินข้าวเย็นด้วยกัน สนุกมากเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่เลยแซม อาหารอร่อยแถมคุยกันเพลินเลยนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้นัดกันใหม่นะครับ ผมชอบบรรยากาศร้านที่ต้นเลือกมากครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 31,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 240.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ตอนนี้ผมเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟแล้วนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "แปลกใจนิดหน่อยนะ ปกติเห็นดื่มกาแฟตลอดเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "พอดีช่วงนี้มีงานถ่ายภาพสินค้าแบรนด์ดังเข้ามา เลยอยากลองเปลี่ยนบรรยากาศดูครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ยินดีด้วยนะ งานใหญ่เลยสิเนี่ย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ทริปไปถ่ายภาพธรรมชาติที่เขาใหญ่สนุกมากเลยนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ประทับใจมากค่ะ อากาศดีมากเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมเลยตัดสินใจซื้อคอมพิวเตอร์พกพาเครื่องใหม่มาแต่งภาพให้สวยขึ้นครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ลงทุนเพื่อผลงานที่ดีแบบนี้ เยี่ยมไปเลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ขอบคุณมากเลยที่มาช่วยงานนิทรรศการภาพถ่ายครั้งแรกของผม",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีมากแซม ภาพสวยมากเลยนะ เพื่อนภูมิใจในตัวนายมาก",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ถ้าไม่มีกำลังใจจากต้นผมคงทำไม่สำเร็จครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ มื้อค่ำที่เซอร์ไพรส์ฉลองให้ผมวันนั้นอร่อยมากเลยครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจที่ชอบนะคะ แซมเก่งมากเลยที่ทำนิทรรศการสำเร็จ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ มะลิรู้ไหมครับ ผมกำลังวางแผนจะไปเรียนต่อเรื่องการถ่ายภาพบุคคลเพิ่มครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สนับสนุนเต็มที่เลยค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s001",
+      "day": 4,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนนี้คบหากับมะลมารวมเป็นระยะเวลานานเท่าไหร่แล้ว",
+      "paraphrase_group": "pg_e0001_duration",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 25.806,
+      "p_recall": 0.856413,
+      "recall_label": "full",
+      "ground_truth": "คบหากับมะลิมาครบสองปีแล้ว",
+      "target_answer": "คบหากับมะลิมาครบสองปีแล้ว",
+      "kept_details": [
+        "คบหากับมะลิ",
+        "สองปี"
+      ],
+      "acceptable_answers": [
+        "คบหากับมะลิมาครบสองปี",
+        "สองปีแล้ว",
+        "ครบสองปี"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มโปรดที่ชอบดื่มคืออะไร หลังจากที่เคยชอบกาแฟดำ",
+      "paraphrase_group": "pg_e0006_drink",
+      "gap_days": 32.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 9.282,
+      "p_recall": 0.031824,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟ",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "ชอบชาเขียวมัทฉะแทนกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 15,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "อุปกรณ์ถ่ายภาพชิ้นไหนที่เกิดอาการชำรุดเสียหายไป",
+      "paraphrase_group": "pg_e0003_damaged",
+      "gap_days": 10.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 46.2672,
+      "p_recall": 0.957694,
+      "recall_label": "full",
+      "ground_truth": "กล้องตัวโปรดชำรุดเสียหาย",
+      "target_answer": "กล้องตัวโปรดชำรุดเสียหาย",
+      "kept_details": [
+        "กล้อง",
+        "ชำรุดเสียหาย"
+      ],
+      "acceptable_answers": [
+        "กล้องตัวโปรด",
+        "กล้องถ่ายรูป",
+        "กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 25,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "นำกล้องที่ชำรุดไปจัดการซ่อมที่ไหน",
+      "paraphrase_group": "pg_e0004_repair",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 15.606,
+      "p_recall": 0.434737,
+      "recall_label": "forgotten",
+      "ground_truth": "นำกล้องไปซ่อมที่ศูนย์บริการ",
+      "target_answer": "จำไม่ได้ว่าเอาไปซ่อมที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ศูนย์บริการ",
+        "ที่ศูนย์บริการ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s004",
+      "day": 30,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "ใครคือเพื่อนสนิทที่ไปกินข้าวเย็นด้วยกันในวันที่ 20",
+      "paraphrase_group": "pg_e0005_dinner",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 15.3,
+      "p_recall": 0.520173,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเพื่อนสนิท",
+      "target_answer": "จำไม่ได้ว่าไปกินข้าวกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "ต้นเพื่อนสนิท"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "การเดินทางไปถ่ายภาพธรรมชาติที่เขาใหญ่เกิดขึ้นในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0008_khaoyai",
+      "gap_days": 20.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 20.0,
+      "stability": 17.442,
+      "p_recall": 0.317697,
+      "recall_label": "full",
+      "ground_truth": "เดินทางไปถ่ายภาพธรรมชาติที่เขาใหญ่ในวันที่ 38",
+      "target_answer": "เดินทางไปถ่ายภาพธรรมชาติที่เขาใหญ่ในวันที่ 38",
+      "kept_details": [
+        "ถ่ายภาพธรรมชาติเขาใหญ่",
+        "วันที่ 38"
+      ],
+      "acceptable_answers": [
+        "วันที่ 38",
+        "วันที่ 38 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0009",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากซื้อคอมพิวเตอร์พกพาเครื่องใหม่เพื่อแต่งภาพแล้ว ได้ไปทำกิจกรรมสำคัญอะไรต่อ",
+      "paraphrase_group": "pg_e0009_e0010_sequence",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 18.36,
+      "p_recall": 0.612506,
+      "recall_label": "full",
+      "ground_truth": "หลังจากซื้อคอมพิวเตอร์พกพาเครื่องใหม่ ได้ไปจัดนิทรรศการแสดงภาพถ่ายครั้งแรกของตัวเองในวันที่ 50",
+      "target_answer": "หลังจากซื้อคอมพิวเตอร์พกพาเครื่องใหม่ ได้ไปจัดนิทรรศการแสดงภาพถ่ายครั้งแรกของตัวเองในวันที่ 50",
+      "kept_details": [
+        "ซื้อคอมพิวเตอร์พกพา",
+        "จัดนิทรรศการแสดงภาพถ่ายครั้งแรก"
+      ],
+      "acceptable_answers": [
+        "จัดนิทรรศการแสดงภาพถ่ายครั้งแรกของตัวเอง",
+        "จัดนิทรรศการแสดงภาพถ่าย"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "มะลิทำเซอร์ไพรส์อะไรเพื่อเป็นการฉลองความสำเร็จในวันที่ 55",
+      "paraphrase_group": "pg_e0011_surprise",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 21.42,
+      "p_recall": 0.829658,
+      "recall_label": "full",
+      "ground_truth": "มะลิเซอร์ไพรส์ทำอาหารมื้อค่ำฉลองความสำเร็จ",
+      "target_answer": "มะลิเซอร์ไพรส์ทำอาหารมื้อค่ำฉลองความสำเร็จ",
+      "kept_details": [
+        "มะลิเซอร์ไพรส์",
+        "ทำอาหารมื้อค่ำ"
+      ],
+      "acceptable_answers": [
+        "ทำอาหารมื้อค่ำฉลองความสำเร็จ",
+        "ทำอาหารมื้อค่ำ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "มีแผนที่จะไปศึกษาต่อยอดในเรื่องใดเพิ่มเติม",
+      "paraphrase_group": "pg_e0012_study",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 15.606,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "วางแผนจะไปเรียนต่อยอดการถ่ายภาพบุคคลเพิ่มเติม",
+      "target_answer": "วางแผนจะไปเรียนต่อยอดการถ่ายภาพบุคคลเพิ่มเติม",
+      "kept_details": [
+        "วางแผนไปเรียนต่อ",
+        "การถ่ายภาพบุคคล"
+      ],
+      "acceptable_answers": [
+        "การถ่ายภาพบุคคล",
+        "ถ่ายภาพบุคคลเพิ่มเติม",
+        "เรียนต่อยอดการถ่ายภาพบุคคล"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยเดินทางไปท่องเที่ยวต่างประเทศกับต้นเพื่อนสนิทในช่วงวันแรกๆ หรือไม่",
+      "paraphrase_group": "pg_absent_foreign",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "ไม่แน่ใจว่าเคยไปหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคยไปต่างประเทศกับต้น"
+      ]
+    }
+  ]
+}

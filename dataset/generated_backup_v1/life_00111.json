@@ -1,0 +1,1231 @@
+{
+  "meta": {
+    "life_id": "life_00111",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 11111,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ชินจัง",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "รักการเดินทาง"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเรียบง่าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณยายสาย",
+        "relation": "ย่า",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ชินจังแต่งงานกับมะลิและย้ายมาอยู่บ้านหลังใหม่ในกรุงเทพฯ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและเริ่มต้นชีวิตคู่",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ชินจังมีกล้องถ่ายรูปคู่ใจรุ่นเก่าที่ได้รับมาจากคุณยายสาย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านเก่า",
+        "what": "รับมอบกล้องถ่ายรูปฟิล์ม",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "เป็นเจ้าของ",
+        "object": "กล้องฟิล์ม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ความทรงจำ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชินจังชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟดำ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 21,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ต้นชวนชินจังไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่ในช่วงสิ้นเดือน",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "วางแผนเดินทางท่องเที่ยว",
+        "objects": [
+          "แผนที่"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ชวน",
+        "object": "ชินจัง"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 29,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "ชินจังเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะปัญหาสุขภาพ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนเครื่องดื่มประจำวัน",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "เปลี่ยนมาชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.2
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 28,
+      "kind": "episode",
+      "summary": "ชินจังและต้นเดินทางไปถึงเชียงใหม่เพื่อถ่ายภาพธรรมชาติ",
+      "time": "06:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "เชียงใหม่",
+        "what": "ถ่ายภาพวิวภูเขา",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "เดินทางไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งานอดิเรก"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ประทับใจ",
+        "valence": 0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 35,
+      "kind": "episode",
+      "summary": "มะลิเซอร์ไพรส์วันเกิดด้วยการทำอาหารมื้อค่ำสุดพิเศษที่บ้าน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ฉลองวันเกิด",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "จัดงานให้",
+        "object": "ชินจัง"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 42,
+      "kind": "fact",
+      "summary": "ชินจังได้รับงานโปรเจกต์ถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาทำงาน",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "ได้รับงาน",
+        "object": "ถ่ายภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "relationship",
+      "summary": "ชินจังและมะลิรับเลี้ยงแมวตัวใหม่ชื่อว่าเจ้าส้ม",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์พักพิงสัตว์",
+        "what": "รับแมวมาเลี้ยง",
+        "objects": [
+          "กรงแมว"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจังและมะลิ",
+        "relation": "เลี้ยง",
+        "object": "แมว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.85,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 52,
+      "kind": "preference",
+      "summary": "ชินจังเริ่มชอบทำงานในช่วงเวลากลางคืนมากกว่ากลางวัน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "ปรับเวลาทำงาน",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "ชอบทำงาน",
+        "object": "ตอนกลางคืน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์",
+        "การทำงาน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 56,
+      "kind": "episode",
+      "summary": "ชินจังทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพริมแม่น้ำ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ริมแม่น้ำ",
+        "what": "อุบัติเหตุโทรศัพท์พัง",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจัง",
+        "relation": "ทำโทรศัพท์พัง",
+        "object": "แม่น้ำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "ความซุ่มซ่าม"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตกใจ",
+        "valence": -0.5,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "ชินจังและมะลิจัดงานฉลองครบรอบแต่งงานสองเดือนร่วมกับต้น",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทานอาหารร่วมกัน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "ชินจังและมะลิ",
+        "relation": "ฉลองร่วมกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "ฉลอง",
+        "เพื่อนฝูง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0004",
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ บ้านใหม่ของเราที่กรุงเทพฯ ดูอบอุ่นดีนะ ผมชอบจัง",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะชินจัง ดีใจที่คุณชอบนะคะ แล้ววันนี้ได้หยิบกล้องที่คุณยายสายให้มาลองถ่ายรูปบ้างหรือเปล่าคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "หยิบมาเช็ดทำความสะอาดเรียบร้อยครับ กล้องตัวนี้มีความหมายกับผมมากจริงๆ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ค่อยๆ เรียนรู้กันไปนะ เดี๋ยวพรุ่งนี้เรามาจัดห้องทำงานกันต่อค่ะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ชินจังคะ กาแฟดำร้อนๆ เตรียมไว้ให้บนโต๊ะแล้วนะ วันนี้ไม่ต้องใส่น้ำตาลใช่ไหมคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับมะลิ กาแฟดำตอนเช้าๆ แบบนี้แหละที่ช่วยให้ผมสดชื่น",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ทานให้อร่อยนะคะ เดี๋ยววันนี้ฉันไปซื้อของเข้าบ้านก่อน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้ครับ เดินทางปลอดภัยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ชินจัง สนใจไปทริปถ่ายภาพที่เชียงใหม่กับฉันไหมช่วงสิ้นเดือนนี้",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าสนใจมากเลยต้น ผมกำลังอยากออกไปหามุมถ่ายรูปใหม่ๆ พอดี",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีเลย เตรียมกล้องตัวเก่งไว้ให้พร้อมนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ตกลงครับ เดี๋ยวผมจะคุยกับมะลิเรื่องวันเดินทางอีกที",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ชินจังคะ วันนี้ฉันชงชาเขียวมาให้ ลองเปลี่ยนจากกาแฟดำดูบ้างนะ",
+          "refs": [
+            "e0005",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับมะลิ ช่วงนี้ผมต้องดูแลสุขภาพเลยเลิกดื่มกาแฟแล้วหันมาดื่มชาเขียวแทน",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่อยยังชั่วหน่อยค่ะ ดื่มชาอุ่นๆ แบบนี้ดีต่อสุขภาพมากกว่าเยอะเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมรู้สึกดีขึ้นจริงๆ ครับ ขอบคุณที่ดูแลผมนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 29,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้น ถึงเชียงใหม่แล้วบรรยากาศดีจริงๆ เลยนะ",
+          "refs": [
+            "e0006",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ไหมล่ะ แสงตอนเช้าที่นี่เหมาะกับการถ่ายภาพธรรมชาติมาก เตรียมตัวไว้เลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมเตรียมกล้องมาพร้อมแล้ว จะเก็บภาพให้จุใจเลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "งั้นเราไปลุยกันเถอะ เดี๋ยวแสงสวยๆ จะหมดก่อน",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 36,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ มื้อค่ำวันนี้พิเศษมากเลย ขอบคุณที่เซอร์ไพรส์วันเกิดผมนะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดนะคะชินจัง ตั้งใจทำให้คุณทานเลยนะ หวังว่าจะถูกใจนะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ถูกใจมากครับ อร่อยที่สุดเลยจริงๆ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "แค่เห็นคุณมีความสุข ฉันก็ดีใจแล้วค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 49,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 312.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ผมได้รับงานถ่ายภาพสินค้าแบรนด์ดังด้วยนะ ดีใจจัง",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เก่งมากเลยค่ะชินจัง งานนี้ต้องสนุกแน่ๆ แล้วนี่เจ้าส้ม แมวตัวใหม่ของเราก็ดูจะตื่นเต้นกับงานของคุณนะ",
+          "refs": [
+            "e0009",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เจ้าส้มซนใหญ่แล้วเนี่ย แต่น่ารักจริงๆ ครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "มีเจ้าส้มมาอยู่ด้วย บ้านเราดูมีชีวิตชีวาขึ้นเยอะเลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้น งานฉลองครบรอบแต่งงานสองเดือนวันนี้สนุกมากเลย ขอบคุณที่มาร่วมงานนะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีด้วยนะเพื่อน ช่วงนี้เห็นว่าเริ่มชอบทำงานกลางคืนเหรอ เห็นว่ามือถือก็เพิ่งตกน้ำด้วย",
+          "refs": [
+            "e0010",
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ ทำงานกลางคืนมันเงียบสงบดี ส่วนมือถือก็คงต้องซื้อใหม่ครับ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "คราวหน้าก็ระวังหน่อยนะ เป็นกำลังใจให้เรื่องงานนะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 24,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ชินจังได้กล้องถ่ายรูปคู่ใจรุ่นเก่ามาจากใคร",
+      "paraphrase_group": "pg_e0002_who",
+      "gap_days": 24.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 17.136,
+      "p_recall": 0.246459,
+      "recall_label": "full",
+      "ground_truth": "ชินจังได้รับกล้องถ่ายรูปคู่ใจรุ่นเก่ามาจากคุณยายสาย",
+      "target_answer": "ชินจังได้รับกล้องถ่ายรูปคู่ใจรุ่นเก่ามาจากคุณยายสาย",
+      "kept_details": [
+        "กล้องถ่ายรูป",
+        "รุ่นเก่า"
+      ],
+      "acceptable_answers": [
+        "คุณยายสาย",
+        "ยายสาย"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 46,
+      "target_events": [
+        "e0003",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มโปรดในตอนเช้าของชินจังคืออะไรหลังจากเปลี่ยนพฤติกรรม",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 41.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 12.1176,
+      "p_recall": 0.127058,
+      "recall_label": "forgotten",
+      "ground_truth": "ชินจังเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะปัญหาสุขภาพ",
+      "target_answer": "ฉันไม่ทราบว่าปัจจุบันชินจังชอบดื่มอะไรในตอนเช้า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0004",
+        "e0006"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครเป็นคนชวนชินจังไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่",
+      "paraphrase_group": "pg_e0004_who",
+      "gap_days": 47.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 37.4544,
+      "p_recall": 0.448892,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นเป็นคนชวนชินจังไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่",
+      "target_answer": "ฉันจำไม่ได้ว่าใครเป็นคนชวนชินจังไปเชียงใหม่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "นายต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 41,
+      "target_events": [
+        "e0001",
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "มะลิเซอร์ไพรส์วันเกิดด้วยการทำอาหารมื้อค่ำในวันที่เท่าไหร่หลังจากแต่งงาน",
+      "paraphrase_group": "pg_e0007_when",
+      "gap_days": 41.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 26.928,
+      "p_recall": 0.218149,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิเซอร์ไพรส์วันเกิดในวันที่ 35 ของไทม์ไลน์",
+      "target_answer": "ฉันจำวันที่แน่นอนของการเซอร์ไพรส์วันเกิดไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 35",
+        "วันที่สามสิบห้า"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ชินจังและมะลิรับเลี้ยงแมวตัวใหม่ร่วมกันในบ้านที่กรุงเทพฯ หรือไม่ และแมวชื่ออะไร",
+      "paraphrase_group": "pg_e0009_cat",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 20.196,
+      "p_recall": 0.780693,
+      "recall_label": "full",
+      "ground_truth": "ชินจังและมะลิรับเลี้ยงแมวตัวใหม่ชื่อว่าเจ้าส้ม",
+      "target_answer": "ชินจังและมะลิรับเลี้ยงแมวตัวใหม่ชื่อว่าเจ้าส้ม",
+      "kept_details": [
+        "รับเลี้ยงแมว",
+        "ชื่อ"
+      ],
+      "acceptable_answers": [
+        "เจ้าส้ม",
+        "ชื่อเจ้าส้ม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0001",
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "ใครบ้างที่มาร่วมงานฉลองครบรอบแต่งงานสองเดือนของชินจังและมะลิ",
+      "paraphrase_group": "pg_e0012_guests",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 26.928,
+      "p_recall": 0.107726,
+      "recall_label": "forgotten",
+      "ground_truth": "ต้นมาร่วมงานฉลองครบรอบแต่งงานสองเดือนของชินจังและมะลิ",
+      "target_answer": "ฉันจำไม่ได้ว่ามีใครมาร่วมงานฉลองบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "เพื่อนชื่อต้น"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ชินจังเคยเปิดร้านกาแฟของตัวเองร่วมกับมะลิหรือไม่",
+      "paraphrase_group": "pg_absent_coffee_shop",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์ที่ชินจังเปิดร้านกาแฟร่วมกับมะลิไม่เคยเกิดขึ้นในไทม์ไลน์",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยมีเรื่องนี้เกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "อุบัติเหตุเกี่ยวกับโทรศัพท์มือถือของชินจังเกิดขึ้นขณะไปทำอะไรและที่ไหน",
+      "paraphrase_group": "pg_e0011_phone",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 25.704,
+      "p_recall": 0.855886,
+      "recall_label": "full",
+      "ground_truth": "ชินจังทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพริมแม่น้ำ",
+      "target_answer": "ชินจังทำโทรศัพท์มือถือตกน้ำขณะไปถ่ายภาพริมแม่น้ำ",
+      "kept_details": [
+        "โทรศัพท์มือถือตกน้ำ"
+      ],
+      "acceptable_answers": [
+        "ถ่ายภาพริมแม่น้ำ",
+        "ไปถ่ายภาพริมแม่น้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "ชินจังได้รับงานโปรเจกต์ถ่ายภาพสินค้าให้กับแบรนด์ประเภทใด",
+      "paraphrase_group": "pg_e0008_project",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 21.318,
+      "p_recall": 0.569552,
+      "recall_label": "forgotten",
+      "ground_truth": "ชินจังได้รับงานโปรเจกต์ถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "target_answer": "ฉันจำไม่ได้ว่าชินจังรับงานถ่ายภาพสินค้าให้แบรนด์อะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "แบรนด์เสื้อผ้า",
+        "เสื้อผ้า"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ในช่วงหลังชินจังเริ่มมีความชอบในการทำงานในช่วงเวลาใดมากกว่ากัน",
+      "paraphrase_group": "pg_e0010_work_time",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 9.282,
+      "p_recall": 0.58352,
+      "recall_label": "full",
+      "ground_truth": "ชินจังเริ่มชอบทำงานในช่วงเวลากลางคืนมากกว่ากลางวัน",
+      "target_answer": "ชินจังเริ่มชอบทำงานในช่วงเวลากลางคืนมากกว่ากลางวัน",
+      "kept_details": [
+        "ชอบทำงาน"
+      ],
+      "acceptable_answers": [
+        "กลางคืน",
+        "ช่วงเวลากลางคืน"
+      ]
+    }
+  ]
+}

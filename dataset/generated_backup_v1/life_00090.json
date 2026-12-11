@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "life_id": "life_00090",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "val",
+    "seed": 1090,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "วรเมธ",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "พี่ต้น",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.7,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอาศัยอยู่ในกรุงเทพมหานครเพื่อเริ่มต้นอาชีพช่างภาพอิสระ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายถิ่นฐานเพื่อทำงาน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "อาศัยอยู่ที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ที่อยู่",
+        "อาชีพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "เริ่มคบหากับมะลิและตกลงเป็นแฟนกัน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ในย่านลาดพร้าว",
+        "what": "เริ่มต้นความสัมพันธ์",
+        "objects": []
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "แฟนของ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 19,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "วรเมธชอบดื่มกาแฟดำคั่วอ่อนแบบดริปในตอนเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดริปคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตร"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "รับงานถ่ายภาพสินค้าให้กับบริษัทเสื้อผ้าแฟชั่นแห่งหนึ่ง",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอถ่ายภาพ",
+        "what": "ทำงานถ่ายภาพ",
+        "objects": [
+          "กล้อง",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "ทำงานร่วมกับ",
+        "object": "พี่ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตั้ง 0ใจ",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "ไปทานอาหารเย็นฉลองครบรอบหนึ่งเดือนที่คบกับมะลิ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารอิตาเลียน",
+        "what": "ทานอาหารฉลอง",
+        "objects": [
+          "อาหารอิตาเลียน"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "ฉลองกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันพิเศษ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวมัทฉะในตอนเช้าแทนกาแฟดำ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนเครื่องดื่มยามเช้า",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "เปลี่ยนมาชอบ",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สด 0ชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 46,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "ซื้อเลนส์กล้องถ่ายภาพรุ่นใหม่มาใช้งานเพื่อเพิ่มคุณภาพงาน",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้ออุปกรณ์",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพวิวทิวทัศน์ที่จังหวัดเชียงใหม่กับพี่ต้น",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "จังหวัดเชียงใหม่",
+        "what": "ถ่ายภาพนอกสถานที่",
+        "objects": [
+          "กล้อง",
+          "ขาตั้งกล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "เดินทางไปเชียงใหม่กับ",
+        "object": "พี่ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "มะลิเซอร์ไพรส์วันเกิดด้วยเค้กชาเขียวที่วรเมธชอบ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ฉลองวันเกิด",
+        "objects": [
+          "เค้กชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "เซอร์ไพรส์วันเกิดให้",
+        "object": "วรเมธ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ตัดสินใจเปิดเพจเฟซบุ๊กรับงานถ่ายภาพอย่างเป็นทางการ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "สร้างเพจธุรกิจ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "เจ้าของเพจ",
+        "object": "วรเมธสตูดิโอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "อาชีพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ทำกระเป๋ากล้องใบโปรดหายระหว่างเดินทางไปถ่ายงานนอกสถานที่",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ทำของหาย",
+        "objects": [
+          "กระเป๋ากล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "วรเมธ",
+        "relation": "ทำหาย",
+        "object": "กระเป๋ากล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "ของหาย"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "มะลิช่วยปลอบใจเรื่องกระเป๋ากล้องหายและพาไปทานอาหารอร่อยเพื่อคลายเครียด",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารโปรด",
+        "what": "ทานอาหารให้กำลังใจ",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้กำลังใจ",
+        "object": "วรเมธ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "กำลังใจ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับมะลิ ตั้งแต่ย้ายมากรุงเทพฯ ชีวิตช่างภาพอิสระนี่ท้าทายจริงครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะวรเมธ ดีใจจังที่ได้รู้จักกันและตกลงคบกันครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ดีใจเหมือนกันครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ตั้งใจทำงานนะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:10",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เช้านี้ดื่มกาแฟดำคั่วอ่อนแบบดริป สดชื่นมากเลยครับมะลิ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "หอมมาถึงนี่เลยค่ะ ดูท่าจะชอบจริงๆ นะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมหลงรักรสชาตินี้เลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ทานข้าวเช้าด้วยนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พี่ต้นครับ งานถ่ายภาพสินค้าเสื้อผ้าที่รับมาเมื่อวานเป็นไงบ้างครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "งานออกมาดีมากครับวรเมธ ลูกค้าชมใหญ่เลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "โล่งอกเลยครับ ขอบคุณที่แนะนำงานดีๆ ให้นะครับพี่",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ยินดีครับ ไว้มาลุยงานหน้ากันอีก",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 19,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ขอบคุณสำหรับมื้อเย็นฉลองครบรอบหนึ่งเดือนนะครับมะลิ มีความสุขมากครับ",
+          "refs": [
+            "e0005",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "มะลิก็มีความสุขมากค่ะ ขอบคุณที่ดูแลกันดีตลอดเดือนที่ผ่านมานะคะ",
+          "refs": [
+            "e0005",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมจะดูแลมะลิให้ดีกว่านี้อีกครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "หวานจังเลยนะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ช่วงนี้ผมเปลี่ยนมาดื่มชาเขียวมัทฉะตอนเช้าแทนกาแฟดำแล้วนะครับ",
+          "refs": [
+            "e0006",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ทำไมเปลี่ยนใจล่ะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อยากลองเปลี่ยนบรรยากาศบ้างครับ รสชาติละมุนดีนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีค่ะ ลองอะไรใหม่ๆ บ้างก็สดชื่นดีนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 39,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 312.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พี่ต้นครับ ทริปเชียงใหม่ที่ผ่านมาสนุกมาก เลนส์ตัวใหม่ที่เพิ่งซื้อมาคุ้มค่าจริงๆ ครับ",
+          "refs": [
+            "e0008",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ภาพที่ได้สวยมากครับวรเมธ เลนส์ตัวนี้คมชัดสุดยอดเลย",
+          "refs": [
+            "e0008",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณที่ชวนไปถ่ายรูปด้วยกันนะครับพี่",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไว้รอบหน้าไปลุยกันอีกนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ เค้กชาเขียวที่ให้วันเกิดผมเมื่อวานอร่อยมากเลยครับ ถูกใจที่สุด",
+          "refs": [
+            "e0009",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "มะลิเห็นว่าวรเมธชอบมัทฉะ เลยตั้งใจหามาให้ค่ะ",
+          "refs": [
+            "e0009",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับ ใส่ใจรายละเอียดดีจังครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดย้อนหลังนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "17:00",
+      "end_time": "17:45",
+      "gap_hours": 336.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ผมเปิดเพจรับงานแล้วนะ แต่กระเป๋ากล้องที่เพิ่งหายไปทำให้ผมเครียดมากเลยครับ",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใจเย็นนะคะวรเมธ เดี๋ยวไปทานของอร่อยกันค่ะ จะได้คลายเครียด",
+          "refs": [
+            "e0012",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับมะลิ ที่คอยปลอบใจเสมอเลย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เราอยู่ข้างๆ เสมอค่ะ สู้ๆ นะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 31,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "วรเมธย้ายมาอาศัยอยู่ที่เมืองไหนเพื่อเริ่มต้นอาชีพช่างภาพอิสระ",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 25.704,
+      "p_recall": 0.299381,
+      "recall_label": "full",
+      "ground_truth": "กรุงเทพมหานคร",
+      "target_answer": "กรุงเทพมหานคร",
+      "kept_details": [
+        "ย้ายมาอาศัย",
+        "กรุงเทพมหานคร",
+        "ช่างภาพอิสระ"
+      ],
+      "acceptable_answers": [
+        "กรุงเทพมหานคร",
+        "กรุงเทพ",
+        "กรุงเทพฯ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 26,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "person",
+      "question": "วรเมธเริ่มคบหากับใครและตกลงเป็นแฟนกัน",
+      "paraphrase_group": "pg_e0002_person",
+      "gap_days": 26.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 57.2832,
+      "p_recall": 0.884971,
+      "recall_label": "full",
+      "ground_truth": "มะลิ",
+      "target_answer": "มะลิ",
+      "kept_details": [
+        "เริ่มคบหากับ",
+        "แฟน",
+        "มะลิ"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "แฟนชื่อมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 32,
+      "target_events": [
+        "e0003",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มยามเช้าที่วรเมธชอบดื่มในปัจจุบันคืออะไรหลังจากที่มีการเปลี่ยนแปลง",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 27.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 16.7076,
+      "p_recall": 0.698292,
+      "recall_label": "partial",
+      "ground_truth": "ชาเขียวมัทฉะ",
+      "target_answer": "ช่วงแรกชอบกาแฟแต่ตอนนี้เปลี่ยนเป็นชาเขียว",
+      "kept_details": [
+        "เครื่องดื่มยามเช้า",
+        "ปัจจุบัน",
+        "ชาเขียวมัทฉะ"
+      ],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "ชาเขียว",
+        "มัทฉะ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 20,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "งานแรกที่วรเมธรับถ่ายเมื่อวันที่สิบสองคืออะไร",
+      "paraphrase_group": "pg_e0004_episode",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 21.318,
+      "p_recall": 0.687104,
+      "recall_label": "full",
+      "ground_truth": "ถ่ายภาพสินค้าให้กับบริษัทเสื้อผ้าแฟชั่น",
+      "target_answer": "ถ่ายภาพสินค้าให้กับบริษัทเสื้อผ้าแฟชั่น",
+      "kept_details": [
+        "รับงาน",
+        "ถ่ายภาพสินค้า",
+        "บริษัทเสื้อผ้าแฟชั่น"
+      ],
+      "acceptable_answers": [
+        "ถ่ายภาพสินค้าให้กับบริษัทเสื้อผ้าแฟชั่น",
+        "ถ่ายภาพสินค้า",
+        "ถ่ายงานเสื้อผ้าแฟชั่น"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "วรเมธไปทานอาหารเย็นฉลองครบรอบกับมะลิในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0005_temporal",
+      "gap_days": 41.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 22.44,
+      "p_recall": 0.16088,
+      "recall_label": "partial",
+      "ground_truth": "วันที่ 18",
+      "target_answer": "น่าจะผ่านไปประมาณครึ่งเดือนหรือวันที่ 18",
+      "kept_details": [
+        "ทานอาหารเย็น",
+        "ฉลองครบรอบหนึ่งเดือน",
+        "วันที่ 18"
+      ],
+      "acceptable_answers": [
+        "วันที่ 18",
+        "วันที่สิบแปด",
+        "วันที่ 18 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "การเดินทางไปถ่ายภาพวิวทิวทัศน์ที่จังหวัดเชียงใหม่ในวันที่ 38 วรเมธเดินทางไปกับใคร",
+      "paraphrase_group": "pg_e0008_multihop",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 24.48,
+      "p_recall": 0.612506,
+      "recall_label": "partial",
+      "ground_truth": "พี่ต้น",
+      "target_answer": "ไปกับพี่คนหนึ่งชื่อต้น",
+      "kept_details": [
+        "ถ่ายภาพวิวทิวทัศน์",
+        "เชียงใหม่",
+        "พี่ต้น"
+      ],
+      "acceptable_answers": [
+        "พี่ต้น",
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "episode_detail",
+      "question": "มะลิเซอร์ไพรส์วันเกิดวรเมธด้วยเค้กรสชาติอะไร",
+      "paraphrase_group": "pg_e0009_episode",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 30.498,
+      "p_recall": 0.674713,
+      "recall_label": "full",
+      "ground_truth": "เค้กชาเขียว",
+      "target_answer": "เค้กชาเขียว",
+      "kept_details": [
+        "เซอร์ไพรส์วันเกิด",
+        "เค้ก",
+        "ชาเขียว"
+      ],
+      "acceptable_answers": [
+        "เค้กชาเขียว",
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหตุการณ์กระเป๋ากล้องหายเกิดขึ้นเมื่อไหร่และใครช่วยปลอบใจ",
+      "paraphrase_group": "pg_e0011_e0012_detail",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 22.032,
+      "p_recall": 0.796967,
+      "recall_label": "full",
+      "ground_truth": "กระเป๋ากล้องหายในวันที่ 55 และมะลิช่วยปลอบใจพร้อมพาไปทานอาหารอร่อย",
+      "target_answer": "กระเป๋ากล้องหายในวันที่ 55 และมะลิช่วยปลอบใจพร้อมพาไปทานอาหารอร่อย",
+      "kept_details": [
+        "กระเป๋ากล้องหาย",
+        "วันที่ 55",
+        "มะลิช่วยปลอบใจ"
+      ],
+      "acceptable_answers": [
+        "กระเป๋ากล้องหายในวันที่ 55 และมะลิช่วยปลอบใจ",
+        "มะลิช่วยปลอบใจเรื่องกระเป๋ากล้องหาย"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0007",
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 50 วรเมธตัดสินใจทำอะไรเพื่อต่อยอดอาชีพช่างภาพ",
+      "paraphrase_group": "pg_e0010_fact",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 15.606,
+      "p_recall": 0.166263,
+      "recall_label": "forgotten",
+      "ground_truth": "ตัดสินใจเปิดเพจเฟซบุ๊กรับงานถ่ายภาพอย่างเป็นทางการ",
+      "target_answer": "จำไม่ได้ว่าทำอะไรในวันนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เปิดเพจเฟซบุ๊กรับงานถ่ายภาพ",
+        "เปิดเพจรับงานถ่ายภาพอย่างเป็นทางการ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "วรเมธเคยเดินทางไปเที่ยวต่างประเทศกับมะลิในช่วงสามเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในข้อมูลไทม์ไลน์",
+      "target_answer": "จำไม่ได้ว่าเคยไปต่างประเทศหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีข้อมูลเรื่องไปต่างประเทศ",
+        "ไม่เคยไปต่างประเทศกับมะลิ"
+      ]
+    }
+  ]
+}

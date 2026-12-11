@@ -1,0 +1,1191 @@
+{
+  "meta": {
+    "life_id": "life_00065",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1065,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "น้ำหวาน",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "เงียบขรึม",
+      "รักความสงบ"
+    ],
+    "speaking_style": "สุภาพและเป็นกันเอง ใช้ครับในตอนท้ายประโยคเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "นิดา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "มาลี",
+        "relation": "แม่",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "น้ำหวานแต่งงานกับนิดาเมื่อเจ็ดުރีก่อน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "แต่งงาน",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "แต่งงานกับ",
+        "object": "นิดา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "น้ำหวานชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "ชอบ",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "วิชัยชวนน้ำหวานไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "วางแผนเดินทาง",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "วิชัย",
+        "relation": "ชวน",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "น้ำหวานและนิดาฉลองครบรอบวันแต่งงานด้วยการไปทานอาหารเย็น",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำ",
+        "what": "ฉลองครบรอบ",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "ฉลองกับ",
+        "object": "นิดา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "น้ำหวานทำกล้องถ่ายภาพตัวโปรดตกเสียหายระหว่างไปทำงาน",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สนามหลวง",
+        "what": "อุบัติเหตุ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "ทำกล้องพัง",
+        "object": "อุบัติเหตุ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "น้ำหวานเปลี่ยนใจมาดื่มชาเขียวแทนกาแฟดำเพราะปัญหาสุขภาพ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนเครื่องดื่ม",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "ชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "แม่มาลีส่งผลไม้สดมาให้น้ำหวานที่กรุงเทพฯ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "รับพัสดุ",
+        "objects": [
+          "ผลไม้"
+        ]
+      },
+      "triple": {
+        "subject": "มาลี",
+        "relation": "ส่งให้",
+        "object": "น้ำหวาน"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "น้ำหวานซื้อกล้องถ่ายภาพรุ่นใหม่มาทดแทนตัวเก่าที่พังไป",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อของ",
+        "objects": [
+          "กล้องใหม่"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "ซื้อ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การช้อปปิ้ง",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "น้ำหวานทะเลาะกับวิชัยเล็กน้อยเรื่องงานถ่ายภาพแต่เคลียร์กันได้",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "ถกเถียงเรื่องงาน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "คืนดีกับ",
+        "object": "วิชัย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การทำงาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "โล่งอก",
+        "valence": 0.3,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "น้ำหวานตัดสินใจสมัครคอร์สเรียนตัดต่อวิดีโอเพิ่มเติม",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "สมัครเรียน",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "เรียน",
+        "object": "ตัดต่อวิดีโอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การศึกษา",
+        "พัฒนาตนเอง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "นิดาทำอาหารมื้อพิเศษเซอร์ไพรส์น้ำหวานที่บ้าน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ทานอาหาร",
+        "objects": [
+          "อาหารเย็น"
+        ]
+      },
+      "triple": {
+        "subject": "นิดา",
+        "relation": "เซอร์ไพรส์",
+        "object": "น้ำหวาน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความรัก"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "น้ำหวานและนิดาเดินทางไปเยี่ยมแม่มาลีที่ต่างจังหวัด",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านต่างจังหวัด",
+        "what": "เดินทาง",
+        "objects": [
+          "รถยนต์"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำหวาน",
+        "relation": "เยี่ยม",
+        "object": "มาลี"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การเดินทาง"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่น้ำหวาน ตื่นมาดื่มกาแฟได้แล้วครับ เอ้ย จ้ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ตื่นแล้วครับ ที่รัก ผมขอเป็นกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ได้เลยค่ะ นึกถึงตอนที่เราแต่งงานกันเมื่อเจ็ดปีก่อนเลยเนอะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จริงด้วยครับ เวลาผ่านไปเร็วจริงๆ นะครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 95.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำหวาน สนใจไปเที่ยวถ่ายรูปที่เชียงใหม่กับฉันไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "น่าสนใจมากเลยครับวิชัย เดี๋ยวผมขอปรึกษานิดาก่อนนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค ลองถามดูนะ ทริปนี้น่าสนุกแน่ๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมโทรบอกอีกทีนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "อาหารเย็นวันนี้อร่อยมากๆ เลยค่ะพี่น้ำหวาน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับผม ดีใจที่เราได้มาฉลองครบรอบวันแต่งงานด้วยกันนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ขอบคุณสำหรับดอกไม้นะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับ เพื่อรอยยิ้มของนิดาครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "12:00",
+      "end_time": "12:20",
+      "gap_hours": 215.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่น้ำหวาน หน้าตาดูเครียดๆ มีอะไรหรือเปล่าคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "แย่มากเลยครับนิดา กล้องถ่ายภาพตัวโปรดของผมดันตกเสียหายระหว่างไปทำงานเมื่อวานนี้ครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อุ๊ย เสียดายแย่เลยค่ะ ซ่อมได้ไหมคะเนี่ย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เดี๋ยวต้องเอาไปให้ช่างเช็คดูอีกทีครับ น่าจะอาการหนักอยู่ครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 92.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "นี่ค่ะ ชาเขียวร้อนๆ ของพี่",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับนิดา ตอนนี้ผมเปลี่ยนใจมาดื่มชาเขียวแทนกาแฟดำแล้วนะครับตามคำแนะนำเรื่องสุขภาพ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ เพื่อสุขภาพที่ดีของพี่เองนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม จะดูแลตัวเองให้ดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 165.25,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "น้ำหวาน ลูกได้รับผลไม้ที่แม่ส่งไปให้หรือยังล่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ได้รับแล้วครับคุณแม่ ผลไม้สดมากเลยครับ ขอบคุณแม่มากนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "กินเยอะๆ นะ ช่วงนี้ทำงานเหนื่อยไหมลูก",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ไม่ค่อยเหนื่อยมากครับแม่ สบายดีครับผม",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "19:30",
+      "end_time": "19:50",
+      "gap_hours": 313.1,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำหวาน เรื่องงานถ่ายภาพคราวก่อน ฉันต้องขอโทษด้วยนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่เป็นไรเลยครับวิชัย เราทะเลาะกันนิดหน่อยเรื่องงาน แต่ตอนนี้เคลียร์กันได้แล้วก็สบายใจครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย แล้วกล้องใหม่ที่เพิ่งซื้อมาใช้งานดีไหมล่ะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยอดเยี่ยมมากครับ ถ่ายรูปสวยถูกใจผมสุดๆ เลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 334.1,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0010"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พี่น้ำหวาน พร้อมเดินทางไปเยี่ยมคุณแม่ที่ต่างจังหวัดหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "พร้อมแล้วครับนิดา ดีใจจังที่เราจะได้ไปเยี่ยมแม่มาลีด้วยกันนะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่ะ อ้อ อาหารมื้อพิเศษเมื่อไม่กี่วันก่อนที่ทำให้ อร่อยถูกปากพี่ไหมคะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "อร่อยมากครับ ฝีมือภรรยาผมเก่งที่สุดเลยครับ ช่วงนี้ผมกำลังเรียนตัดต่อวิดีโอเพิ่มด้วย เดี๋ยวถ่ายคลิปทริปนี้มาตัดต่อเก็บไว้ดูนะครับ",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "น้ำหวานแต่งงานกับนิดามานานเท่าไรแล้ว",
+      "paraphrase_group": "pg_e0001_duration",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 23.46,
+      "p_recall": 0.077495,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำหวานแต่งงานกับนิดาเมื่อเจ็ดปีก่อน",
+      "target_answer": "จำไม่ได้แล้วว่าแต่งงานมานานแค่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เจ็ดปีก่อน",
+        "7 ปี",
+        "เจ็ดปี"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนเช้าน้ำหวานชอบดื่มเครื่องดื่มอะไรในตอนแรก",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 58.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 58.0,
+      "stability": 7.956,
+      "p_recall": 0.000682,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำหวานชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "จำไม่ได้ว่าชอบดื่มอะไรในตอนเช้า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 31,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ใครเป็นคนชวนน้ำหวานไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 26.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 26.0,
+      "stability": 21.318,
+      "p_recall": 0.29534,
+      "recall_label": "forgotten",
+      "ground_truth": "วิชัยเป็นคนชวนน้ำหวานไปออกทริปถ่ายภาพที่จังหวัดเชียงใหม่",
+      "target_answer": "จำไม่ได้ว่าใครชวนไปทริปถ่ายภาพ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิชัย",
+        "คุณวิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 27,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "น้ำหวานทำกล้องถ่ายภาพตัวโปรดตกเสียหายเมื่อวันที่เท่าไร",
+      "paraphrase_group": "pg_e0005_when",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 27.846,
+      "p_recall": 0.777725,
+      "recall_label": "full",
+      "ground_truth": "น้ำหวานทำกล้องถ่ายภาพตัวโปรดตกเสียหายในวันที่ 20",
+      "target_answer": "น้ำหวานทำกล้องถ่ายภาพตัวโปรดตกเสียหายในวันที่ 20",
+      "kept_details": [
+        "ทำกล้องตกเสียหาย"
+      ],
+      "acceptable_answers": [
+        "วันที่ 20",
+        "วันที่ยี่สิบ",
+        "วันที่ 20 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันน้ำหวานเปลี่ยนมาดื่มอะไรแทนกาแฟดำเพราะปัญหาสุขภาพ",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 59.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 59.0,
+      "stability": 7.956,
+      "p_recall": 0.000602,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำหวานเปลี่ยนใจมาดื่มชาเขียวแทนกาแฟดำ",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันดื่มอะไรแทน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชาเขียวแทนกาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0004",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากกล้องตัวโปรดพังไปในวันที่ 20 น้ำหวานซื้อกล้องใหม่ในอีกกี่วันต่อมา",
+      "paraphrase_group": "pg_e0008_hop",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 22.032,
+      "p_recall": 0.19515,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำหวานซื้อกล้องใหม่ในวันที่ 40 ซึ่งห่างจากวันที่กล้องพังไป 20 วัน",
+      "target_answer": "จำระยะเวลาที่ซื้อกล้องใหม่ไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "20 วัน",
+        "ยี่สิบวัน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 40,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนส่งผลไม้สดมาให้น้ำหวานที่กรุงเทพฯ",
+      "paraphrase_group": "pg_e0007_person",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 13.872,
+      "p_recall": 0.561748,
+      "recall_label": "full",
+      "ground_truth": "แม่มาลีเป็นคนส่งผลไม้สดมาให้น้ำหวานที่กรุงเทพฯ",
+      "target_answer": "แม่มาลีเป็นคนส่งผลไม้สดมาให้น้ำหวานที่กรุงเทพฯ",
+      "kept_details": [
+        "ส่งผลไม้สด",
+        "กรุงเทพฯ"
+      ],
+      "acceptable_answers": [
+        "แม่มาลี",
+        "คุณแม่มาลี",
+        "แม่"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "หลังจากนิดาทำอาหารมื้อพิเศษเซอร์ไพรส์น้ำหวานแล้ว พวกเขาเดินทางไปไหนด้วยกัน",
+      "paraphrase_group": "pg_e0012_trip",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 22.44,
+      "p_recall": 0.800262,
+      "recall_label": "full",
+      "ground_truth": "น้ำหวานและนิดาเดินทางไปเยี่ยมแม่มาลีที่ต่างจังหวัด",
+      "target_answer": "น้ำหวานและนิดาเดินทางไปเยี่ยมแม่มาลีที่ต่างจังหวัด",
+      "kept_details": [
+        "นิดาทำอาหารเซอร์ไพรส์",
+        "เดินทาง"
+      ],
+      "acceptable_answers": [
+        "ไปเยี่ยมแม่มาลีที่ต่างจังหวัด",
+        "เยี่ยมแม่มาลี"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "น้ำหวานเคยเดินทางไปเที่ยวประเทศญี่ปุ่นกับวิชัยหรือไม่",
+      "paraphrase_group": "pg_absent_japan",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่น้ำหวานเดินทางไปเที่ยวประเทศญี่ปุ่นกับวิชัย",
+      "target_answer": "จำไม่ได้ว่าเคยไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นั้น",
+        "จำไม่ได้ว่ามีเหตุการณ์นี้เกิดขึ้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "น้ำหวานตัดสินใจสมัครคอร์สเรียนอะไรเพิ่มเติม",
+      "paraphrase_group": "pg_e0010_course",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 17.442,
+      "p_recall": 0.708931,
+      "recall_label": "full",
+      "ground_truth": "น้ำหวานตัดสินใจสมัครคอร์สเรียนตัดต่อวิดีโอเพิ่มเติม",
+      "target_answer": "น้ำหวานตัดสินใจสมัครคอร์สเรียนตัดต่อวิดีโอเพิ่มเติม",
+      "kept_details": [
+        "สมัครคอร์สเรียน"
+      ],
+      "acceptable_answers": [
+        "คอร์สเรียนตัดต่อวิดีโอ",
+        "ตัดต่อวิดีโอ"
+      ]
+    }
+  ]
+}

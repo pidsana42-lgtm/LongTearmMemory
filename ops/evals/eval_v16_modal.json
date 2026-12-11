@@ -1,0 +1,130 @@
+{
+  "best_ckpt": "/vol/a1/unified_nested_L18_v16_blank.pt",
+  "best_score": 0.7036,
+  "v16": {
+    "mf_1": 0.556,
+    "mf_2_3": 0.449,
+    "mf_4_5": 0.322,
+    "mf_6_8": 0.202,
+    "form_direct": 0.397,
+    "form_paraphrase": 0.372,
+    "form_cross": 0.134,
+    "form_indirect": 0.162,
+    "mf_samples": [
+      {
+        "bucket": "mf_1",
+        "q": "My doctor prescribed amoxicillin for my infection—can I take it?",
+        "want": "penicillin",
+        "got": "Yes, you can take it."
+      },
+      {
+        "bucket": "mf_2_3",
+        "q": "ช่วยจัดรายการที่ผมซื้อวันนี้ให้หน่อย แยกส่วนที่เป็นเคสพีซีออกมาด้วย",
+        "want": "3 ตัว",
+        "got": "ผมซื้อ peel 3 ตัว"
+      },
+      {
+        "bucket": "mf_2_3",
+        "q": "Which PC case brand am I currently using?",
+        "want": "Fractal North",
+        "got": "You are using the **Case Master**"
+      },
+      {
+        "bucket": "mf_2_3",
+        "q": "ช่วยสรุปบัญชีใช้จ่ายของผมวันนี้หน่อย โดยรวมรายการที่ยังไม่ได้นับด้วย",
+        "want": "4,590 บาท",
+        "got": "ผมไม่ทราบครับ คุณยังไม่เคยบอกเรื่องนี้"
+      },
+      {
+        "bucket": "mf_2_3",
+        "q": "When do I plan to release the first version of my app?",
+        "want": "15 สิงหาคม",
+        "got": "You plan to release on **January 15, 2024**."
+      },
+      {
+        "bucket": "mf_2_3",
+        "q": "ช่วยเขียนคำสั่งติดตั้งแพ็กเกจและตั้งค่าโปรเจค React Native ให้ผมหน่อยได้ไหมครับ",
+        "want": "0.74",
+        "got": "ได้เลยครับ ผมจะช่วยเขียนคำสั่งติดตั้งและตั้งค่าโปรเจค React Native ให้คุณเรียบร้"
+      }
+    ],
+    "natural_probe": 0.111,
+    "natural_probe_rows": [
+      {
+        "q": "โปรเจกต์ของผมใช้ภาษาอะไร",
+        "want": "TypeScript",
+        "got": "โปรเจกต์ของคุณใช้ภาษา **Python** ครับ",
+        "ok": false
+      },
+      {
+        "q": "โปรเจกต์ของผมรันเทสต์ด้วยอะไร",
+        "want": "Vitest",
+        "got": "โปรเจกต์ของคุณรันด้วย **Python** ครับ",
+        "ok": false
+      },
+      {
+        "q": "ผมใช้ Node.js เวอร์ชันอะไร",
+        "want": "20.11",
+        "got": "คุณใช้ Node.js 4.20.1 ครับ",
+        "ok": false
+      },
+      {
+        "q": "How much am I saving for my trip?",
+        "want": "4,000",
+        "got": "You are saving $4,000.",
+        "ok": true
+      },
+      {
+        "q": "Where am I going on my trip?",
+        "want": "Tokyo",
+        "got": "You haven't told me that yet.",
+        "ok": false
+      },
+      {
+        "q": "What torch version do I use?",
+        "want": "2.3",
+        "got": "You're using a Pytorch 2.1.0.",
+        "ok": false
+      },
+      {
+        "q": "What GPU do I use?",
+        "want": "A100",
+        "got": "You're using a Nvidia P100 24.0.0.",
+        "ok": false
+      },
+      {
+        "q": "What kind of plant is Barnaby?",
+        "want": "Fiddle Leaf",
+        "got": "Barnaby is a **barnaby** (or barnaby) plant.\n\nIn botanical terms, a barnaby is a plant that grows in",
+        "ok": false
+      },
+      {
+        "q": "What kind of plant is Monty?",
+        "want": "Monstera",
+        "got": "Menty is a Friboula.",
+        "ok": false
+      }
+    ],
+    "mnc_all": 0.347,
+    "mnc_update": 0.45,
+    "mnc_implicit": 0.289,
+    "mnc_aggregate": 0.269,
+    "mnc_n": 150,
+    "heldout": {
+      "copy": 0.633,
+      "copy_long": 0.733,
+      "iapp": 0.15,
+      "iapp_nomem": 0.05,
+      "iapp_long": 0.15,
+      "babi": 0.383,
+      "babi_nomem": 0.067,
+      "babi_long": 0.5,
+      "synth": 0.917,
+      "synth_long": 0.933,
+      "personal": 0.733,
+      "personal_long": 0.733,
+      "assistant": 0.138,
+      "assistant_long": 0.224
+    }
+  }
+}

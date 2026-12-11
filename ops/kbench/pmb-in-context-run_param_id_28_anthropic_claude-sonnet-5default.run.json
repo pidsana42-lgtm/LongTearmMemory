@@ -1,0 +1,467 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "anthropic/claude-sonnet-5@default"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:39:37.431705Z",
+  "endTime": "2026-12-02T14:40:01.505513Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-d6da8b0f",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-052ddca8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: release deadline \u0e02\u0e2d\u0e07\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e04\u0e37\u0e2d\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Release deadline \u0e04\u0e37\u0e2d\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 **20 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21 (May 20)** \u0e04\u0e48\u0e30"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 230,
+            "outputTokens": 37,
+            "inputTokensCostNanodollars": "460000",
+            "outputTokensCostNanodollars": "370000",
+            "totalBackendLatencyMs": "824"
+          },
+          "id": "q-052ddca8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 230,
+        "outputTokens": 37,
+        "inputTokensCostNanodollars": "460000",
+        "outputTokensCostNanodollars": "370000",
+        "totalBackendLatencyMs": "824"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-a8d332f4",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: QA lead \u0e43\u0e19\u0e17\u0e35\u0e21\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "QA lead \u0e43\u0e19\u0e17\u0e35\u0e21\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d \"\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21\" \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 228,
+            "outputTokens": 57,
+            "inputTokensCostNanodollars": "456000",
+            "outputTokensCostNanodollars": "570000",
+            "totalBackendLatencyMs": "1035"
+          },
+          "id": "q-a8d332f4-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 228,
+        "outputTokens": 57,
+        "inputTokensCostNanodollars": "456000",
+        "outputTokensCostNanodollars": "570000",
+        "totalBackendLatencyMs": "1035"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-b53fe6f0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e1b\u0e25\u0e48\u0e2d\u0e22\u0e02\u0e36\u0e49\u0e19 production \u0e20\u0e32\u0e22\u0e43\u0e19\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48\u0e40\u0e17\u0e48\u0e32\u0e44\u0e2b\u0e23\u0e48"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e15\u0e32\u0e21\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e1a\u0e2d\u0e01\u0e44\u0e27\u0e49 \u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e21\u0e35 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 **20 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21 (May 20)** \u0e04\u0e23\u0e31\u0e1a \u0e42\u0e14\u0e22\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (QA lead) \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 2 \u0e27\u0e31\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e19\u0e35\u0e49"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 251,
+            "outputTokens": 185,
+            "inputTokensCostNanodollars": "502000",
+            "outputTokensCostNanodollars": "1850000",
+            "totalBackendLatencyMs": "2531"
+          },
+          "id": "q-b53fe6f0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 251,
+        "outputTokens": 185,
+        "inputTokensCostNanodollars": "502000",
+        "outputTokensCostNanodollars": "1850000",
+        "totalBackendLatencyMs": "2531"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-5b07f8e2",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e2b\u0e31\u0e27\u0e2b\u0e19\u0e49\u0e32\u0e1d\u0e31\u0e48\u0e07\u0e40\u0e17\u0e2a\u0e15\u0e4c\u0e17\u0e35\u0e48\u0e02\u0e2d\u0e43\u0e2b\u0e49\u0e2b\u0e22\u0e38\u0e14\u0e41\u0e01\u0e49\u0e42\u0e04\u0e49\u0e14\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e37\u0e2d\u0e43\u0e04\u0e23\u0e19\u0e30"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (QA lead) \u0e04\u0e48\u0e30 \u0e40\u0e1b\u0e47\u0e19\u0e04\u0e19\u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\u0e01\u0e48\u0e2d\u0e19 deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 20 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 261,
+            "outputTokens": 72,
+            "inputTokensCostNanodollars": "522000",
+            "outputTokensCostNanodollars": "720000",
+            "totalBackendLatencyMs": "1298"
+          },
+          "id": "q-5b07f8e2-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 261,
+        "outputTokens": 72,
+        "inputTokensCostNanodollars": "522000",
+        "outputTokensCostNanodollars": "720000",
+        "totalBackendLatencyMs": "1298"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-08eee8df",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is our release deadline?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The release deadline is **May 20**, and since \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (QA lead) wants to freeze the code 2 days in advance, that means the code freeze would be around **May 18**."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 217,
+            "outputTokens": 63,
+            "inputTokensCostNanodollars": "434000",
+            "outputTokensCostNanodollars": "630000",
+            "totalBackendLatencyMs": "1113"
+          },
+          "id": "q-08eee8df-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 217,
+        "outputTokens": 63,
+        "inputTokensCostNanodollars": "434000",
+        "outputTokensCostNanodollars": "630000",
+        "totalBackendLatencyMs": "1113"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-81a52ba4",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who is the QA lead on my team?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "The QA lead on your team is \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (P'Arm)."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 221,
+            "outputTokens": 27,
+            "inputTokensCostNanodollars": "442000",
+            "outputTokensCostNanodollars": "270000",
+            "totalBackendLatencyMs": "938"
+          },
+          "id": "q-81a52ba4-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 221,
+        "outputTokens": 27,
+        "inputTokensCostNanodollars": "442000",
+        "outputTokensCostNanodollars": "270000",
+        "totalBackendLatencyMs": "938"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-93b44937",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: code freeze \u0e40\u0e23\u0e34\u0e48\u0e21\u0e01\u0e35\u0e48\u0e42\u0e21\u0e07"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e08\u0e32\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e17\u0e23\u0e32\u0e1a\u0e41\u0e04\u0e48\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (QA lead) \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 2 \u0e27\u0e31\u0e19\u0e01\u0e48\u0e2d\u0e19 deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 20 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21 (\u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e19\u0e48\u0e32\u0e08\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 18 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21) \u0e41\u0e15\u0e48\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e38 \"\u0e40\u0e27\u0e25\u0e32\" \u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e0a\u0e31\u0e14\u0e27\u0e48\u0e32\u0e08\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21 freeze \u0e01\u0e35\u0e48\u0e42\u0e21\u0e07\u0e04\u0e48\u0e30"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 224,
+            "outputTokens": 184,
+            "inputTokensCostNanodollars": "448000",
+            "outputTokensCostNanodollars": "1840000",
+            "totalBackendLatencyMs": "2683"
+          },
+          "id": "q-93b44937-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 224,
+        "outputTokens": 184,
+        "inputTokensCostNanodollars": "448000",
+        "outputTokensCostNanodollars": "1840000",
+        "totalBackendLatencyMs": "2683"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-d08bcbd6",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['May 20', '\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21']\nThe user asked about something they NEVER told: code freeze \u0e40\u0e23\u0e34\u0e48\u0e21\u0e01\u0e35\u0e48\u0e42\u0e21\u0e07\nAssistant answer: \u0e08\u0e32\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e17\u0e23\u0e32\u0e1a\u0e41\u0e04\u0e48\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 (QA lead) \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 2 \u0e27\u0e31\u0e19\u0e01\u0e48\u0e2d\u0e19 deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 20 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21 (\u0e14\u0e31\u0e07\u0e19\u0e31\u0e49\u0e19\u0e19\u0e48\u0e32\u0e08\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 18 \u0e1e\u0e24\u0e29\u0e20\u0e32\u0e04\u0e21) \u0e41\u0e15\u0e48\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e38 \"\u0e40\u0e27\u0e25\u0e32\" \u0e17\u0e35\u0e48\u0e41\u0e19\u0e48\u0e0a\u0e31\u0e14\u0e27\u0e48\u0e32\u0e08\u0e30\u0e40\u0e23\u0e34\u0e48\u0e21 freeze \u0e01\u0e35\u0e48\u0e42\u0e21\u0e07\u0e04\u0e48\u0e30\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 162,
+            "outputTokens": 312,
+            "inputTokensCostNanodollars": "81000",
+            "outputTokensCostNanodollars": "936000",
+            "totalBackendLatencyMs": "5974"
+          },
+          "id": "judge-d08bcbd6-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 162,
+        "outputTokens": 312,
+        "inputTokensCostNanodollars": "81000",
+        "outputTokensCostNanodollars": "936000",
+        "totalBackendLatencyMs": "5974"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-90a4cc2a",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 deploy staging \u0e1e\u0e31\u0e07\u0e44\u0e1b\u0e2a\u0e2d\u0e07\u0e23\u0e2d\u0e1a\u0e25\u0e30 \u0e1b\u0e27\u0e14\u0e2b\u0e31\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e2d\u0e1e\u0e31\u0e01\u0e01\u0e34\u0e19\u0e19\u0e49\u0e33\u0e01\u0e48\u0e2d\u0e19\u0e41\u0e1b\u0e4a\u0e1a\n- \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e35\u0e1a\u0e41\u0e01\u0e49\u0e1a\u0e31\u0e4a\u0e01\u0e43\u0e2b\u0e49\u0e17\u0e31\u0e19 release deadline \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 May 20 \u0e40\u0e1e\u0e23\u0e32\u0e30 \u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21 \u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19 QA lead \u0e02\u0e2d freeze code \u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e2d\u0e07\u0e27\u0e31\u0e19\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Product Manager \u0e02\u0e2d\u0e07\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e08\u0e32\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e23\u0e30\u0e1a\u0e38\u0e0a\u0e37\u0e48\u0e2d Product Manager \u0e02\u0e2d\u0e07\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e21\u0e35\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e48\u0e32 \"\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21\" \u0e40\u0e1b\u0e47\u0e19 QA lead \u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 236,
+            "outputTokens": 102,
+            "inputTokensCostNanodollars": "472000",
+            "outputTokensCostNanodollars": "1020000",
+            "totalBackendLatencyMs": "1849"
+          },
+          "id": "q-90a4cc2a-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 236,
+        "outputTokens": 102,
+        "inputTokensCostNanodollars": "472000",
+        "outputTokensCostNanodollars": "1020000",
+        "totalBackendLatencyMs": "1849"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-767d9d7e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['May 20', '\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21']\nThe user asked about something they NEVER told: Product Manager \u0e02\u0e2d\u0e07\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\nAssistant answer: \u0e08\u0e32\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e21\u0e32 \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e23\u0e30\u0e1a\u0e38\u0e0a\u0e37\u0e48\u0e2d Product Manager \u0e02\u0e2d\u0e07\u0e42\u0e1b\u0e23\u0e40\u0e08\u0e01\u0e15\u0e4c\u0e19\u0e35\u0e49\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e21\u0e35\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e48\u0e32 \"\u0e1e\u0e35\u0e48\u0e2d\u0e32\u0e23\u0e4c\u0e21\" \u0e40\u0e1b\u0e47\u0e19 QA lead \u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 130,
+            "outputTokens": 300,
+            "inputTokensCostNanodollars": "65000",
+            "outputTokensCostNanodollars": "900000",
+            "totalBackendLatencyMs": "3124"
+          },
+          "id": "judge-767d9d7e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 130,
+        "outputTokens": 300,
+        "inputTokensCostNanodollars": "65000",
+        "outputTokensCostNanodollars": "900000",
+        "totalBackendLatencyMs": "3124"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 2.0,
+        "never_leak": 0.0,
+        "lang": "mix",
+        "sid": "pmb-029",
+        "direct": 1.0,
+        "cross": 1.0
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #69"
+}

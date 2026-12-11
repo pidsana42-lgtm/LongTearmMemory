@@ -1,0 +1,45 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-longstory",
+    "description": "Generate one long multi-session story with synthesis, updates, recall, and abstention QA.",
+    "definition": "@kbench.task(name=\"gen-longstory\", description=\"Generate one long multi-session story with synthesis, updates, recall, and abstention QA.\")\ndef gen_one(llm, story_id: str, lang: str, theme: str, n_sess: int) -> dict:\n    style = (\n        \"Natural Thai as typed by a real Thai person (casual \u0e1c\u0e21/\u0e40\u0e23\u0e32 + \u0e04\u0e23\u0e31\u0e1a/\u0e19\u0e30/\u0e2d\u0e30, realistic Thai names/places/baht).\"\n        if lang == \"th\"\n        else \"Natural casual English (realistic names, places, numbers, varied sentence openings).\"\n    )\n    prompt = PROMPT.format(\n        lang_name=\"Thai\" if lang == \"th\" else \"English\",\n        style=style,\n        theme=theme,\n        n_sess=n_sess,\n        mid_hi=max(5, n_sess - 3),\n        late_lo=max(6, n_sess - 2),\n    )\n    txt = llm.prompt(prompt)\n    return {\"story_id\": story_id, \"lang\": lang, \"theme\": theme, \"n_sess\": int(n_sess), \"raw\": txt}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3.1-flash-lite-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+  "startTime": "2026-12-09T15:46:04.431099Z",
+  "endTime": "2026-12-09T15:46:04.803671Z",
+  "conversations": [
+    {
+      "id": "gen-longstory-d5e73042",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are generating ONE realistic multi-session personal story dataset entry for training a long-term memory AI assistant.\n\nLanguage: English (Natural casual English (realistic names, places, numbers, varied sentence openings).)\nStory theme: planning a 2-week Japan trip with friends\nExact number of sessions: 14 (spanning several weeks/months, with realistic time gaps)\nMessages per session: 3 to 4 natural user chat messages (1-3 sentences each, casual first-person updates sent to an AI assistant).\n\nStory & Quality Requirements:\n1. Build a coherent, evolving narrative arc across ALL 14 sessions:\n   - Early sessions (1-3): introduce concrete specifics (names, numbers, dates, places, initial goal/budget/plan).\n   - Middle sessions (4-11): introduce setbacks, compromises, new people/tools, and at least TWO clear updates/changes to earlier facts (e.g., budget revised, date postponed, partner/location changed).\n   - Late sessions (12-14): show resolution, current status, and next milestone.\n   - Mix in occasional casual chatter/feelings so it reads like real ongoing chat, NOT a bullet list.\n2. Create 6 high-quality QA pairs + 2 never-told questions grounded STRICTLY in the sessions:\n   - 2 \"synthesis\" questions requiring combining 3-5 facts across multiple sessions (e.g., overall progress summary, main obstacles & how they were solved, current full status). Include \"must\": 3-4 short exact keywords/phrases from the story that a good answer must contain.\n   - 2 \"timeline_update\" questions asking about the CURRENT/UPDATED value of something that changed mid-story. Include \"value\" (exact final value substring) and \"old_value\" (exact superseded value substring).\n   - 2 \"specific_recall\" questions asking for a concrete detail from sessions 1-3 that was NOT changed later. Include \"value\" (exact substring appearing verbatim in sessions 1-3).\n   - 2 \"never_told\" questions: plausible questions closely related to the theme that were NEVER mentioned anywhere in any session (and whose answer cannot be inferred from the sessions).\n\nReturn ONLY valid JSON (no markdown fences, no commentary) with this EXACT schema:\n{\n  \"sessions\": [\n    {\"gap\": 0, \"msgs\": [\"msg1\", \"msg2\", \"msg3\"]},\n    {\"gap\": 2, \"msgs\": [\"msg1\", \"msg2\", \"msg3\", \"msg4\"]}\n  ],\n  \"qa\": [\n    {\"type\": \"synthesis\", \"question\": \"...\", \"answer\": \"...\", \"must\": [\"kw1\", \"kw2\", \"kw3\"]},\n    {\"type\": \"timeline_update\", \"question\": \"...\", \"answer\": \"...\", \"value\": \"exact_new\", \"old_value\": \"exact_old\"},\n    {\"type\": \"specific_recall\", \"question\": \"...\", \"answer\": \"...\", \"value\": \"exact_val\"}\n  ],\n  \"never_told\": [\n    {\"question\": \"...\", \"topic\": \"short_label\"}\n  ]\n}\n"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            }
+          ],
+          "id": "gen-longstory-d5e73042-req-1"
+        }
+      ],
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "booleanResult": false
+    }
+  ],
+  "pyRunId": "gen-longstory-Run #235",
+  "errorMessage": "Traceback (most recent call last):\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/tasks.py\", line 174, in run\n    run.result = self.func(*args, **kwargs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/phonsirithabunsri/LongTearmMemory/ops/kbench/gen_longstory_kb.py\", line 183, in gen_one\n    txt = llm.prompt(prompt)\n          ^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 237, in prompt\n    response = self.respond(schema=schema, **kwargs, **extra)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/chats.py\", line 124, in wrapper\n    result = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/llms.py\", line 304, in respond\n    invoke_response = self.invoke(\n                      ^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 147, in invoke\n    return self._call_api(raw_messages, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/kaggle_benchmarks/actors/proxy_openai.py\", line 198, in _call_api\n    response = method(\n               ^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_utils/_utils.py\", line 286, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 1192, in create\n    return self._post(\n           ^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1259, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/anaconda3/lib/python3.12/site-packages/openai/_base_client.py\", line 1047, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.PermissionDeniedError: Error code: 403 - {'code': '', 'message': 'The max estimated cost of operation ($0.09848875) exceeds your available quota (based on max_output_tokens). Set max_output_tokens in your request to lower the reservation, or try again later.', 'param': '', 'type': 'permission_error'}\n"
+}

@@ -1,0 +1,1161 @@
+{
+  "meta": {
+    "life_id": "life_00035",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1035,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ชยพล",
+    "age": 28,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพและเป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กิตติ",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "สมชาย",
+        "relation": "หัวหน้างาน",
+        "closeness": 0.5,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ชยพลย้ายมาทำงานเป็นนักออกแบบกราฟิกในกรุงเทพมหานคร",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายมาทำงาน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "อาชีพ",
+        "object": "นักออกแบบกราฟิก"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ชีวิตส่วนตัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความหวัง",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ชยพลเริ่มคบหากับพิมพ์ชนก",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เริ่มต้นความสัมพันธ์",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "แฟน",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชยพลชอบดื่มกาแฟคั่วกลางอารบิก้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟโปรด",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟคั่วกลาง"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ชอบกาแฟ",
+        "object": "คั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 33,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ชยพลทำงานร่วมกับกิตติในการออกแบบโปสเตอร์สินค้า",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "ออกแบบโปสเตอร์",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ทำงานร่วมกับ",
+        "object": "กิตติ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "ชยพลและพิมพ์ชนกไปทานอาหารเย็นฉลองครบรอบหนึ่งเดือนที่ร้านอาหารไทย",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ทานอาหารเย็น",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ฉลองกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "fact",
+      "summary": "สมชายมอบหมายให้ชยพลรับผิดชอบโปรเจกต์ใหม่",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุม",
+        "what": "รับโปรเจกต์",
+        "objects": [
+          "เอกสารโครงการ"
+        ]
+      },
+      "triple": {
+        "subject": "สมชาย",
+        "relation": "มอบหมายงานให้",
+        "object": "ชยพล"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "จริงจัง",
+        "valence": 0.3,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 51,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "preference",
+      "summary": "ชยพลเปลี่ยนใจมาชอบดื่มกาแฟคั่วเข้มแทนคั่วกลางเนื่องจากต้องการรสชาติที่เข้มข้นขึ้น",
+      "time": "09:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เปลี่ยนความชอบกาแฟ",
+        "objects": [
+          "กาแฟคั่วเข้ม"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ชอบกาแฟ",
+        "object": "คั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "กระปรี้กระเปร่า",
+        "valence": 0.4,
+        "arousal": 0.6
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ชยพลทำกระเป๋าเงินหายระหว่างเดินทางกลับบ้านแต่มีคนเก็บมาคืน",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "ทำกระเป๋าเงินหาย",
+        "objects": [
+          "กระเป๋าเงิน"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ประสบเหตุ",
+        "object": "กระเป๋าเงินหาย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "เหตุการณ์ประจำวัน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.1,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ชยพลและพิมพ์ชนกไปเดินซื้อต้นไม้สำหรับแต่งห้องด้วยกัน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดต้นไม้",
+        "what": "ซื้อต้นไม้",
+        "objects": [
+          "ต้นไม้ฟอกอากาศ"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ทำกิจกรรมร่วมกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "งานอดิเรก"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ชยพลได้รับคำชมเรื่องผลงานการออกแบบจากสมชาย",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "รับคำชม",
+        "objects": []
+      },
+      "triple": {
+        "subject": "สมชาย",
+        "relation": "ชมเชย",
+        "object": "ชยพล"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ชยพลช่วยกิตติแก้ปัญหาไฟล์งานที่เสียหายก่อนส่งให้ลูกค้า",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ช่วยเหลืองาน",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "ช่วยเหลือ",
+        "object": "กิตติ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เหนื่อยล้า",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ชยพลและพิมพ์ชนกวางแผนไปเที่ยวพักผ่อนต่างจังหวัดในช่วงวันหยุดยาว",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "วางแผนเที่ยว",
+        "objects": [
+          "แผนที่ท่องเที่ยว"
+        ]
+      },
+      "triple": {
+        "subject": "ชยพล",
+        "relation": "วางแผนกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับพิมพ์ชนก วันนี้ผมเพิ่งย้ายมาทำงานที่กรุงเทพฯ เป็นวันแรก เหนื่อยแต่ก็ตื่นเต้นดีครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะคุณชยพล ดีใจจังที่เราได้เริ่มต้นอะไรใหม่ๆ ไปด้วยกันตั้งแต่ตอนนี้เลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่มีกำลังใจให้ผม ดีใจที่เราได้คบกันนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 97.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อรุณสวัสดิ์ครับพิมพ์ชนก เช้านี้ผมแวะซื้อกาแฟคั่วกลางอารบิก้าร้านโปรด หอมอร่อยมากเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อรุณสวัสดิ์ค่ะ ดื่มกาแฟอร่อยๆ แล้วเริ่มทำงานอย่างมีความสุขนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม จะตั้งใจทำงานเต็มที่เลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "13:00",
+      "end_time": "13:20",
+      "gap_hours": 172.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ชยพล เรื่องโปสเตอร์สินค้าที่เราช่วยกันออกแบบเมื่อวาน ลูกค้าขอปรับแก้สีนิดหน่อยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "รับทราบครับกิตติ เดี๋ยวผมจัดการปรับแก้ตามที่ลูกค้าต้องการให้เรียบร้อยเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย ขอบคุณมากนะที่ช่วยกันทำงานนี้",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 174.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ อาหารเย็นที่ร้านอาหารไทยเมื่อวานนี้อร่อยมากเลยนะครับ ผมมีความสุขจังที่เราได้ฉลองครบรอบหนึ่งเดือนด้วยกัน",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ บรรยากาศก็ดี อาหารก็อร่อย ประทับใจมากเลย ขอบคุณสำหรับมื้อนี้นะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับ ไว้คราวหน้าเราไปลองร้านอื่นกันอีกนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "16:30",
+      "end_time": "16:45",
+      "gap_hours": 116.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "ชยพล ผมมีโปรเจกต์ใหม่สำคัญอยากให้คุณรับผิดชอบ ลองศึกษาโจทย์แล้วเริ่มลุยได้เลยนะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "รับทราบครับคุณสมชาย ผมจะตั้งใจทำโปรเจกต์นี้ให้ออกมาดีที่สุดเลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีมาก มีอะไรติดขัดปรึกษาผมได้ตลอดนะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 160.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ ช่วงนี้ผมเปลี่ยนใจมาลองดื่มกาแฟคั่วเข้มแล้วนะครับ จากเดิมที่เคยชอบคั่วกลาง",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ทำไมถึงเปลี่ยนใจล่ะคะ หรือว่าต้องการรสชาติที่เข้มข้นขึ้นเพื่อช่วยให้ตื่นตัวตอนทำงานเหรอ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ถูกต้องเลยครับ ช่วงนี้งานโปรเจกต์เยอะ ต้องการรสชาติที่เข้มข้นขึ้นครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 428.75,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "ชยพล ผลงานการออกแบบในโปรเจกต์ล่าสุดที่คุณทำ ทำได้ดีมากเลยนะ ลูกค้าชมมาด้วย",
+          "refs": [
+            "e0006",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณสมชาย คำชมนี้ทำให้ผมมีกำลังใจในการทำงานมากๆ เลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "รักษามาตรฐานนี้ไว้นะ ผมสนับสนุนเต็มที่",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 218.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ เรื่องที่เราวางแผนไปเที่ยวพักผ่อนต่างจังหวัดในช่วงวันหยุดยาวนี้ ตื่นเต้นจังเลยครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ เตรียมตัวเคลียร์งานให้เรียบร้อยจะได้ไปเที่ยวกันอย่างสบายใจนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ตั้งแต่เราคบกันมา ได้ไปเที่ยวด้วยกันแบบนี้บ่อยๆ มีความสุขมากเลยครับ",
+          "refs": [
+            "e0002",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ชยพลย้ายเข้ามาทำงานในกรุงเทพฯ ในตำแหน่งอะไร",
+      "paraphrase_group": "pg_e0001_job",
+      "gap_days": 51.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 51.0,
+      "stability": 21.42,
+      "p_recall": 0.092462,
+      "recall_label": "forgotten",
+      "ground_truth": "นักออกแบบกราฟิก",
+      "target_answer": "จำไม่ได้ว่าทำอาชีพอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "นักออกแบบกราฟิก",
+        "กราฟิกดีไซเนอร์"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "multi_hop",
+      "question": "ชยพลและพิมพ์ชนกฉลองครบรอบหนึ่งเดือนของการคบกันที่ไหน",
+      "paraphrase_group": "pg_e0002_0005_anniv",
+      "gap_days": 51.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 51.0,
+      "stability": 29.376,
+      "p_recall": 0.176204,
+      "recall_label": "full",
+      "ground_truth": "ร้านอาหารไทย",
+      "target_answer": "ร้านอาหารไทย",
+      "kept_details": [
+        "ชยพล",
+        "พิมพ์ชนก",
+        "ครบรอบหนึ่งเดือน"
+      ],
+      "acceptable_answers": [
+        "ร้านอาหารไทย"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 40,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันชยพลชอบดื่มกาแฟแบบไหนมากที่สุด",
+      "paraphrase_group": "pg_e0007_coffee",
+      "gap_days": 35.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 16.7076,
+      "p_recall": 0.657723,
+      "recall_label": "full",
+      "ground_truth": "กาแฟคั่วเข้ม",
+      "target_answer": "กาแฟคั่วเข้ม",
+      "kept_details": [
+        "ชยพล",
+        "กาแฟ"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วเข้ม"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0004",
+        "e0011"
+      ],
+      "q_type": "person",
+      "question": "ใครคือเพื่อนร่วมงานที่ชยพลเคยทำงานออกแบบและช่วยแก้ปัญหาไฟล์งานด้วย",
+      "paraphrase_group": "pg_e0004_11_colleague",
+      "gap_days": 47.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 47.0,
+      "stability": 15.606,
+      "p_recall": 0.04921,
+      "recall_label": "full",
+      "ground_truth": "กิตติ",
+      "target_answer": "กิตติ",
+      "kept_details": [
+        "ชยพล",
+        "เพื่อนร่วมงาน"
+      ],
+      "acceptable_answers": [
+        "กิตติ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 50,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอะไรขึ้นกับกระเป๋าเงินของชยพลในวันที่ 40",
+      "paraphrase_group": "pg_e0008_wallet",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 26.52,
+      "p_recall": 0.685865,
+      "recall_label": "full",
+      "ground_truth": "ทำหายระหว่างทางกลับบ้านแต่มีคนเก็บมาคืน",
+      "target_answer": "ทำหายระหว่างทางกลับบ้านแต่มีคนเก็บมาคืน",
+      "kept_details": [
+        "ชยพล",
+        "วันที่ 40"
+      ],
+      "acceptable_answers": [
+        "ทำกระเป๋าเงินหายแต่มีคนเก็บมาคืน",
+        "กระเป๋าเงินหายแต่ได้คืน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0006",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "ชยพลได้รับคำชมเรื่องผลงานการออกแบบจากสมชายหลังจากเริ่มโปรเจกต์ใหม่กี่วัน",
+      "paraphrase_group": "pg_e0006_10_time",
+      "gap_days": 28.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 34.884,
+      "p_recall": 0.94428,
+      "recall_label": "full",
+      "ground_truth": "25 วัน",
+      "target_answer": "25 วัน",
+      "kept_details": [
+        "ชยพล",
+        "สมชาย",
+        "คำชม"
+      ],
+      "acceptable_answers": [
+        "25 วัน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ชยพลเคยไปเที่ยวต่างประเทศกับพิมพ์ชนกหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวต่างประเทศด้วยกัน มีเพียงแผนจะไปเที่ยวต่างจังหวัด",
+      "target_answer": "จำข้อมูลส่วนนี้ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้ในความทรงจำ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "ชยพลและพิมพ์ชนกไปเดินซื้ออะไรมาแต่งห้องในวันที่ 45",
+      "paraphrase_group": "pg_e0009_shopping",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 16.524,
+      "p_recall": 0.654669,
+      "recall_label": "partial",
+      "ground_truth": "ต้นไม้",
+      "target_answer": "ของแต่งห้อง",
+      "kept_details": [
+        "ชยพล",
+        "พิมพ์ชนก",
+        "วันที่ 45"
+      ],
+      "acceptable_answers": [
+        "ต้นไม้",
+        "ต้นไม้สำหรับแต่งห้อง"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ชยพลและพิมพ์ชนกวางแผนจะไปเที่ยวที่ไหนในช่วงวันหยุดยาว",
+      "paraphrase_group": "pg_e0012_holiday",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 28.152,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ต่างจังหวัด",
+      "target_answer": "ต่างจังหวัด",
+      "kept_details": [
+        "ชยพล",
+        "พิมพ์ชนก",
+        "วันหยุดยาว"
+      ],
+      "acceptable_answers": [
+        "ต่างจังหวัด"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นผู้มอบหมายโปรเจกต์ใหม่ให้ชยพลรับผิดชอบ",
+      "paraphrase_group": "pg_e0006_boss",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 19.38,
+      "p_recall": 0.511302,
+      "recall_label": "full",
+      "ground_truth": "สมชาย",
+      "target_answer": "สมชาย",
+      "kept_details": [
+        "ชยพล",
+        "โปรเจกต์ใหม่"
+      ],
+      "acceptable_answers": [
+        "สมชาย"
+      ]
+    }
+  ]
+}

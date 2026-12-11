@@ -1,0 +1,83 @@
+{
+ "fit": {
+  "base": "Qwen/Qwen2.5-0.5B",
+  "it": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tensors": 2,
+  "cells_used": 58
+ },
+ "test": {
+  "base": "Qwen/Qwen2.5-0.5B",
+  "it": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tensors": 2
+ },
+ "result": {
+  "identity_rel_w": 11.155,
+  "base2": 33191.67578082859,
+  "delta2": 412.9821402100189,
+  "variants": {
+   "table": {
+    "rel_w": 13.266,
+    "delta_energy_recovered": -41.4,
+    "sign_acc": 0.5505,
+    "n": 136135552
+   },
+   "oracle_sign": {
+    "rel_w": 7.032,
+    "delta_energy_recovered": 60.3,
+    "sign_acc": 1.0,
+    "n": 136135552
+   },
+   "shuffled_sign": {
+    "rel_w": 14.117,
+    "delta_energy_recovered": -60.2,
+    "sign_acc": 0.0,
+    "n": 136135552
+   },
+   "sign_wit": {
+    "rel_w": 14.912,
+    "delta_energy_recovered": -78.7,
+    "sign_acc": 0.4498,
+    "n": 136135552
+   },
+   "plus_one": {
+    "rel_w": 14.138,
+    "delta_energy_recovered": -60.6,
+    "sign_acc": 0.5081,
+    "n": 136135552
+   }
+  },
+  "roles": [
+   {
+    "role": "embed",
+    "rel_w": 13.267,
+    "sign_acc": 0.5505,
+    "n": 136134656
+   },
+   {
+    "role": "norm",
+    "rel_w": 2.798,
+    "sign_acc": 0.6384,
+    "n": 896
+   }
+  ],
+  "rows": [
+   {
+    "key": "model.embed_tokens.weight",
+    "role": "embed",
+    "sign_acc": 0.5505,
+    "rel_w": 13.267,
+    "identity_rel_w": 11.156,
+    "recovered": -41.4
+   },
+   {
+    "key": "model.layers.0.input_layernorm.weight",
+    "role": "norm",
+    "sign_acc": 0.6384,
+    "rel_w": 2.798,
+    "identity_rel_w": 2.485,
+    "recovered": -26.8
+   }
+  ]
+ },
+ "elapsed_s": 13.3
+}

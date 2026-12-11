@@ -1,0 +1,1134 @@
+{
+ "base": "ops/revert/tmp/base_dir",
+ "it": "Qwen/Qwen3.5-0.8B",
+ "layers": "all",
+ "estimators": [
+  {
+   "estimator": "row_outlier",
+   "rel_err": 0.04458704966384733,
+   "removed_frac": 0.0,
+   "delta_norm": 14.095447540143555,
+   "cos": 0.9990205902526638,
+   "n_tensors": 1
+  },
+  {
+   "estimator": "oracle_dr64",
+   "rel_err": 0.04926980167663774,
+   "removed_frac": 0.23992876793867074,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.9987855108851618,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "identity",
+   "rel_err": 0.052261896119349976,
+   "removed_frac": 0.0,
+   "delta_norm": 26.677166842432,
+   "cos": 0.9986360368341005,
+   "n_tensors": 246
+  },
+  {
+   "estimator": "oracle_dr16",
+   "rel_err": 0.053959577677063754,
+   "removed_frac": 0.08834660763629403,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.9985431218365063,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "oracle_dr4",
+   "rel_err": 0.055600869099049766,
+   "removed_frac": 0.03204352479311192,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.9984530756294191,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "oracle_dr1",
+   "rel_err": 0.056171472168677156,
+   "removed_frac": 0.01207430470591844,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.99842113720095,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "gap",
+   "rel_err": 0.42923412972175823,
+   "removed_frac": -0.12943212866908196,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.9031932661934395,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "mp_x5",
+   "rel_err": 0.5125844271010458,
+   "removed_frac": -0.17798827470231215,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.8586368840758752,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "mp_x3",
+   "rel_err": 0.5591295680812657,
+   "removed_frac": -0.18703229042818284,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.8290803638700482,
+   "n_tensors": 245
+  },
+  {
+   "estimator": "mp_x2",
+   "rel_err": 0.6509298417485435,
+   "removed_frac": -0.18880522213589404,
+   "delta_norm": 22.64927348463995,
+   "cos": 0.7591379942907598,
+   "n_tensors": 245
+  }
+ ],
+ "by_role": {
+  "identity": [
+   {
+    "role": "embed",
+    "rel_err": 0.04458704966384733,
+    "removed_frac": 0.0,
+    "delta_norm": 14.095447540143555,
+    "cos": 0.9990205902526638,
+    "n_tensors": 1
+   },
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.04825383221745773,
+    "removed_frac": 0.0,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9988366552997886,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.06199022685481854,
+    "removed_frac": 0.0,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.9980775064850036,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.051799733340057746,
+    "removed_frac": 0.0,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.9986578646168043,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.06362492166012007,
+    "removed_frac": 0.0,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.997973988421769,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.06808017024456293,
+    "removed_frac": 0.0,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9976798667885599,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08893796977104235,
+    "removed_frac": 0.0,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9960395898013331,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.06987384150975964,
+    "removed_frac": 0.0,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9975558778543121,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.09099122143752358,
+    "removed_frac": 0.0,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9958542396995749,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.07091962256975805,
+    "removed_frac": 0.0,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9974824042382774,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.04729402327226952,
+    "removed_frac": 0.0,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9988812723228584,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.0625126785783674,
+    "removed_frac": 0.0,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9980443806171142,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.04078869383594267,
+    "removed_frac": 0.0,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9991678464246708,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.011508602707531956,
+    "removed_frac": 0.0,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.9999348399633247,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.13836308587936683,
+    "removed_frac": 0.0,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9904255303603628,
+    "n_tensors": 8
+   }
+  ],
+  "row_outlier": [
+   {
+    "role": "embed",
+    "rel_err": 0.04458704966384733,
+    "removed_frac": 0.0,
+    "delta_norm": 14.095447540143555,
+    "cos": 0.9990205902526638,
+    "n_tensors": 1
+   }
+  ],
+  "mp_x2": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.7581573224147855,
+    "removed_frac": -0.5953588226006953,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.6520719238597409,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.8488964879862967,
+    "removed_frac": -0.06466847089840769,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.528566381984383,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.46067818703724617,
+    "removed_frac": -0.06702789486523207,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.8875675728070885,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.6573044764850265,
+    "removed_frac": -0.11939371188386129,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.7536251231152983,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.5294279988773095,
+    "removed_frac": -0.04126367307089257,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.8483548757714544,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.2544608171818604,
+    "removed_frac": 0.016352642361140042,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9670854288308595,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.401479233133171,
+    "removed_frac": -0.02743095880700148,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9158682422451357,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.24031794642121032,
+    "removed_frac": 0.005853272536491769,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9706968587418423,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.7614248896897827,
+    "removed_frac": -0.013520040917739977,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.6482547119684,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.6873535092791883,
+    "removed_frac": -0.2223626836087884,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.7263231013963977,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.650272525217476,
+    "removed_frac": -0.1839577290570937,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.7597010279818156,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.6338410301429621,
+    "removed_frac": -0.26072423898118036,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.7734633604759918,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.8647724775670446,
+    "removed_frac": -11.067309293366963,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.5021638799158081,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.7784201510867441,
+    "removed_frac": 0.0718020501607577,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.6278665529249248,
+    "n_tensors": 8
+   }
+  ],
+  "mp_x3": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.6340155233678025,
+    "removed_frac": -0.4647755529990435,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.773320808994829,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.7274080320814135,
+    "removed_frac": -0.08931818500833691,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.6862089538966122,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.300045608800865,
+    "removed_frac": -0.03698294328838741,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.9539251908795888,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.42010364177753184,
+    "removed_frac": -0.07221827896459049,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9074761507174908,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.2884366076629432,
+    "removed_frac": -0.013657731663894843,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9574989994027258,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.1258733414669297,
+    "removed_frac": 0.0003004040708695997,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9920487674756221,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.23660389703535803,
+    "removed_frac": -0.024587448109068998,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9716062844227559,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.13913441545194774,
+    "removed_frac": -0.0016918318286977963,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9902761253818378,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.5610330387858762,
+    "removed_frac": -0.12222783746089151,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.8277953151425815,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.35065935132205267,
+    "removed_frac": -0.07062194799378088,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9365032730492463,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.49016327036100715,
+    "removed_frac": -0.1290355153094607,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.871630652965093,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.27833287177180327,
+    "removed_frac": -0.12763888318944244,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9604846824086524,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.8349032054141393,
+    "removed_frac": -11.050224695442266,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.5503968002128343,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.5929847756519689,
+    "removed_frac": 0.002198814994038915,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.8052939686974029,
+    "n_tensors": 8
+   }
+  ],
+  "mp_x5": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.04825383221745773,
+    "removed_frac": 0.0,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9988366552997886,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.27070676077866695,
+    "removed_frac": -0.04298210924993399,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.9626629327587587,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.20992284416896714,
+    "removed_frac": -0.02058120202926832,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.9777183020843971,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.2925790576797992,
+    "removed_frac": -0.05119118786496364,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9562413736427188,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.12320318507722547,
+    "removed_frac": -0.0004910848717635205,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9923814795239424,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08893796977104235,
+    "removed_frac": 0.0,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9960395898013331,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.20172454367988768,
+    "removed_frac": -0.020060031561036664,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9794423737179834,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.11763024980234525,
+    "removed_frac": -0.0015566057753971854,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9930600587947115,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.28882300364380487,
+    "removed_frac": -0.05644267432190034,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9573832529689772,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.13451424972833387,
+    "removed_frac": -0.011133208350424237,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9909119082408587,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.40403681208162734,
+    "removed_frac": -0.0878690352017332,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9147427860739364,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.1767993387927645,
+    "removed_frac": -0.0656585773846481,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.984246940478245,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.8095316607509179,
+    "removed_frac": -10.880294625421575,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.5870762225326169,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.35708087975546376,
+    "removed_frac": -0.01819434117233738,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9341296779105926,
+    "n_tensors": 8
+   }
+  ],
+  "gap": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.6987325718382451,
+    "removed_frac": -0.5001275427621311,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.7153834459683668,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.7418289657123937,
+    "removed_frac": -0.02976917624769955,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.6705920802636762,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.2125509314806865,
+    "removed_frac": -0.021691130917926137,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.977150334404704,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.24875679879543763,
+    "removed_frac": -0.04363766516143914,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9685660227413435,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.17048524830431425,
+    "removed_frac": -0.00783207973365471,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9853602367812166,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.1335418529340833,
+    "removed_frac": -0.0005075170392909469,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9910456431497374,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.20039432875780955,
+    "removed_frac": -0.019904094986634625,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9797154011562927,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.13861947977851113,
+    "removed_frac": -0.001083194199403217,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9903483256345756,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.20401544166037847,
+    "removed_frac": -0.024186705490183247,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9789681813679282,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.15618107854160562,
+    "removed_frac": -0.013443809542858173,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9877286873512465,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.3031199996755405,
+    "removed_frac": -0.05514786926168884,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9529525019264167,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.20375224900349537,
+    "removed_frac": -0.07025406145295017,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9790225044643323,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.6636296463940741,
+    "removed_frac": -7.736423975102198,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.7480615137608405,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.2886813104547478,
+    "removed_frac": -0.0083465005174965,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.957475500363994,
+    "n_tensors": 8
+   }
+  ],
+  "oracle_dr1": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.04329707173276973,
+    "removed_frac": 0.19489330609793923,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9990635796079212,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.05709127518327361,
+    "removed_frac": 0.15181022331856237,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.9983689637328372,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.05151593829328561,
+    "removed_frac": 0.01092737844540667,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.9986725572464404,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.06333632496444297,
+    "removed_frac": 0.009051239523017833,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9979923520184385,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.06789129523453517,
+    "removed_frac": 0.005540908869730725,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9976927427840797,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08876592080876582,
+    "removed_frac": 0.0038652231271744026,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9960548830044916,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.0695648242305619,
+    "removed_frac": 0.008825447490696069,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9975774699382304,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.09065807040628267,
+    "removed_frac": 0.007309302276828205,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9958845411870995,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.070403114818036,
+    "removed_frac": 0.014512962973087335,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9975189683334807,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.04713811917824681,
+    "removed_frac": 0.006582105436337224,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.998888642948747,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.06216289798064159,
+    "removed_frac": 0.01115940289176593,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.998066236674876,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.040512214589685555,
+    "removed_frac": 0.013510709525358143,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9991790963540453,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.011306605979654081,
+    "removed_frac": 0.0347955493080708,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.9999361803873293,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.1366749116028232,
+    "removed_frac": 0.024253227500789988,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9906615191524466,
+    "n_tensors": 8
+   }
+  ],
+  "oracle_dr4": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 0.035223554617415484,
+    "removed_frac": 0.4671527505440002,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9993807399661931,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 0.04667122061171802,
+    "removed_frac": 0.4331712618019086,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.998910477027547,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.050960633675301625,
+    "removed_frac": 0.032135431771920915,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.998701068240236,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.06273870239236422,
+    "removed_frac": 0.027663605557878574,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9980301141148742,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.06740466060407148,
+    "removed_frac": 0.019746084210665073,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9977257469678812,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08829322455749368,
+    "removed_frac": 0.014446208921411127,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9960967664847763,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.06900788523617943,
+    "removed_frac": 0.024632689287249425,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9976161443558781,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.0900508928844048,
+    "removed_frac": 0.020561758959842538,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9959394862920541,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.06919467068370191,
+    "removed_frac": 0.048053671676967294,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9976034810785224,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.0467141106552573,
+    "removed_frac": 0.02437336513536443,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9989085744397291,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.061510986806030676,
+    "removed_frac": 0.0317908789234097,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9981066478553909,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.03991895495876804,
+    "removed_frac": 0.0421914005836704,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9992029500302998,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.011032613828220711,
+    "removed_frac": 0.08100822150148562,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.9999392256368405,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.13462616092245897,
+    "removed_frac": 0.05328676987534982,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9909412704785201,
+    "n_tensors": 8
+   }
+  ],
+  "oracle_dr16": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 3.2292373247205334e-08,
+    "removed_frac": 1.00000001220615,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9999999999999998,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 4.214032462300222e-08,
+    "removed_frac": 1.000000042384787,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.9999999999999991,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.049352005697571276,
+    "removed_frac": 0.0922744353982409,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.998781925794215,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.0608184235474558,
+    "removed_frac": 0.08627439914917356,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9981490059269095,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.06571077558524267,
+    "removed_frac": 0.0683947675555364,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9978387677964354,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08661496270998448,
+    "removed_frac": 0.051556593317992866,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9962437234913467,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.06728277796510579,
+    "removed_frac": 0.0727889746914079,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9977339579986146,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.08806485063276562,
+    "removed_frac": 0.06328771715519514,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9961166810088445,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.06566265483694382,
+    "removed_frac": 0.14275680494659626,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9978420135512361,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.04528876450309847,
+    "removed_frac": 0.08300193526600394,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9989742376459335,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.059602436080984735,
+    "removed_frac": 0.09094156722506759,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9982224601911783,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.0379583836701732,
+    "removed_frac": 0.13396423989341016,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9992793543210748,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.010461186968919789,
+    "removed_frac": 0.17374002272288994,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.9999452976275709,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.12956512824491773,
+    "removed_frac": 0.12312884984392958,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9916127615821091,
+    "n_tensors": 8
+   }
+  ],
+  "oracle_dr64": [
+   {
+    "role": "lin_attn/in_proj_a",
+    "rel_err": 3.2292373247205334e-08,
+    "removed_frac": 1.00000001220615,
+    "delta_norm": 0.6974286369942948,
+    "cos": 0.9999999999999998,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_b",
+    "rel_err": 4.214032462300222e-08,
+    "removed_frac": 1.000000042384787,
+    "delta_norm": 0.5706420399532932,
+    "cos": 0.9999999999999991,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_qkv",
+    "rel_err": 0.04482125433220482,
+    "removed_frac": 0.25129115391343,
+    "delta_norm": 10.560013234472283,
+    "cos": 0.9989956504237704,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/in_proj_z",
+    "rel_err": 0.05493351027579874,
+    "removed_frac": 0.25454716112586195,
+    "delta_norm": 6.50473359373379,
+    "cos": 0.9984902886849217,
+    "n_tensors": 18
+   },
+   {
+    "role": "lin_attn/out_proj",
+    "rel_err": 0.06004425498927764,
+    "removed_frac": 0.22213961343174818,
+    "delta_norm": 4.858562280497582,
+    "cos": 0.9981958765610852,
+    "n_tensors": 18
+   },
+   {
+    "role": "mlp/down_proj",
+    "rel_err": 0.08078436738768642,
+    "removed_frac": 0.17495007052025202,
+    "delta_norm": 7.032559149668982,
+    "cos": 0.9967326337930259,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/gate_proj",
+    "rel_err": 0.06195384310473525,
+    "removed_frac": 0.21384666629504112,
+    "delta_norm": 9.680061355435486,
+    "cos": 0.9980790203525848,
+    "n_tensors": 24
+   },
+   {
+    "role": "mlp/up_proj",
+    "rel_err": 0.08156210278288095,
+    "removed_frac": 0.1965148817922889,
+    "delta_norm": 7.529699687990235,
+    "cos": 0.9966693381190739,
+    "n_tensors": 24
+   },
+   {
+    "role": "attn/k_proj",
+    "rel_err": 0.05496789542228023,
+    "removed_frac": 0.39926161865076654,
+    "delta_norm": 1.4184312688198357,
+    "cos": 0.9984881337177379,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/o_proj",
+    "rel_err": 0.0406959528295738,
+    "removed_frac": 0.2595599350729477,
+    "delta_norm": 2.2459856012904624,
+    "cos": 0.9991719248767089,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/q_proj",
+    "rel_err": 0.05405950353115553,
+    "removed_frac": 0.25216139153202116,
+    "delta_norm": 5.108067343043251,
+    "cos": 0.9985380680829957,
+    "n_tensors": 6
+   },
+   {
+    "role": "attn/v_proj",
+    "rel_err": 0.031787650865000364,
+    "removed_frac": 0.39265245114912806,
+    "delta_norm": 1.1553232063565997,
+    "cos": 0.9994946986209433,
+    "n_tensors": 6
+   },
+   {
+    "role": "visual",
+    "rel_err": 0.009220302516991196,
+    "removed_frac": 0.35813290462899583,
+    "delta_norm": 2.7219026803625366,
+    "cos": 0.9999574944850335,
+    "n_tensors": 51
+   },
+   {
+    "role": "mtp",
+    "rel_err": 0.11697347481716154,
+    "removed_frac": 0.2852826849596569,
+    "delta_norm": 9.643513589991235,
+    "cos": 0.9931618415913717,
+    "n_tensors": 8
+   }
+  ]
+ },
+ "elapsed_s": 242.8548150062561
+}

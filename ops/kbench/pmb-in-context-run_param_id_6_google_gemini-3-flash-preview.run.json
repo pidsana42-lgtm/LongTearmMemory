@@ -1,0 +1,682 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:26:27.156731Z",
+  "endTime": "2026-12-02T14:27:41.307204Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-48a0b96f",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-c2d127b2",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e49\u0e32\u0e1c\u0e21\u0e08\u0e30\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 213,
+            "outputTokens": 275,
+            "inputTokensCostNanodollars": "106500",
+            "outputTokensCostNanodollars": "825000",
+            "totalBackendLatencyMs": "1662"
+          },
+          "id": "q-c2d127b2-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 213,
+        "outputTokens": 275,
+        "inputTokensCostNanodollars": "106500",
+        "outputTokensCostNanodollars": "825000",
+        "totalBackendLatencyMs": "1662"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-0c5921b8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 211,
+            "outputTokens": 330,
+            "inputTokensCostNanodollars": "105500",
+            "outputTokensCostNanodollars": "990000",
+            "totalBackendLatencyMs": "2104"
+          },
+          "id": "q-0c5921b8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 211,
+        "outputTokens": 330,
+        "inputTokensCostNanodollars": "105500",
+        "outputTokensCostNanodollars": "990000",
+        "totalBackendLatencyMs": "2104"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-60fbfb25",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\u0e44\u0e27\u0e49"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e0a\u0e37\u0e48\u0e2d \"\u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01\" \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 211,
+            "outputTokens": 422,
+            "inputTokensCostNanodollars": "105500",
+            "outputTokensCostNanodollars": "1266000",
+            "totalBackendLatencyMs": "2558"
+          },
+          "id": "q-60fbfb25-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 211,
+        "outputTokens": 422,
+        "inputTokensCostNanodollars": "105500",
+        "outputTokensCostNanodollars": "1266000",
+        "totalBackendLatencyMs": "2558"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-5b8775ef",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e2d\u0e32\u0e2b\u0e32\u0e23\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e2d\u0e22\u0e32\u0e01\u0e44\u0e1b\u0e01\u0e34\u0e19\u0e04\u0e37\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 215,
+            "outputTokens": 292,
+            "inputTokensCostNanodollars": "107500",
+            "outputTokensCostNanodollars": "876000",
+            "totalBackendLatencyMs": "1864"
+          },
+          "id": "q-5b8775ef-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 215,
+        "outputTokens": 292,
+        "inputTokensCostNanodollars": "107500",
+        "outputTokensCostNanodollars": "876000",
+        "totalBackendLatencyMs": "1864"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-65c8bb4e",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e08\u0e14\u0e44\u0e27\u0e49\u0e04\u0e37\u0e2d\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "081-555-0194 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 219,
+            "outputTokens": 278,
+            "inputTokensCostNanodollars": "109500",
+            "outputTokensCostNanodollars": "834000",
+            "totalBackendLatencyMs": "1794"
+          },
+          "id": "q-65c8bb4e-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 219,
+        "outputTokens": 278,
+        "inputTokensCostNanodollars": "109500",
+        "outputTokensCostNanodollars": "834000",
+        "totalBackendLatencyMs": "1794"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d7f38c62",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e23\u0e35\u0e2a\u0e2d\u0e23\u0e4c\u0e17\u0e2b\u0e23\u0e37\u0e2d\u0e42\u0e2e\u0e21\u0e2a\u0e40\u0e15\u0e22\u0e4c\u0e1a\u0e19\u0e14\u0e2d\u0e22\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e08\u0e30\u0e44\u0e1b\u0e1e\u0e31\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\u0e19\u0e30"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 225,
+            "outputTokens": 300,
+            "inputTokensCostNanodollars": "112500",
+            "outputTokensCostNanodollars": "900000",
+            "totalBackendLatencyMs": "1936"
+          },
+          "id": "q-d7f38c62-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 225,
+        "outputTokens": 300,
+        "inputTokensCostNanodollars": "112500",
+        "outputTokensCostNanodollars": "900000",
+        "totalBackendLatencyMs": "1936"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d255d4ef",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e40\u0e21\u0e19\u0e39\u0e40\u0e14\u0e47\u0e14\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e40\u0e25\u0e47\u0e07\u0e44\u0e27\u0e49\u0e27\u0e48\u0e32\u0e08\u0e30\u0e15\u0e49\u0e2d\u0e07\u0e25\u0e2d\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e04\u0e37\u0e2d\u0e08\u0e32\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 223,
+            "outputTokens": 256,
+            "inputTokensCostNanodollars": "111500",
+            "outputTokensCostNanodollars": "768000",
+            "totalBackendLatencyMs": "1816"
+          },
+          "id": "q-d255d4ef-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 223,
+        "outputTokens": 256,
+        "inputTokensCostNanodollars": "111500",
+        "outputTokensCostNanodollars": "768000",
+        "totalBackendLatencyMs": "1816"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-769e2bdd",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which province am I visiting on my upcoming vacation?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are visiting Chiang Rai."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 213,
+            "outputTokens": 171,
+            "inputTokensCostNanodollars": "106500",
+            "outputTokensCostNanodollars": "513000",
+            "totalBackendLatencyMs": "1391"
+          },
+          "id": "q-769e2bdd-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 213,
+        "outputTokens": 171,
+        "inputTokensCostNanodollars": "106500",
+        "outputTokensCostNanodollars": "513000",
+        "totalBackendLatencyMs": "1391"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-514db5b7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What date am I leaving for my trip?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You are leaving on November 22nd."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 212,
+            "outputTokens": 223,
+            "inputTokensCostNanodollars": "106000",
+            "outputTokensCostNanodollars": "669000",
+            "totalBackendLatencyMs": "1430"
+          },
+          "id": "q-514db5b7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 212,
+        "outputTokens": 223,
+        "inputTokensCostNanodollars": "106000",
+        "outputTokensCostNanodollars": "669000",
+        "totalBackendLatencyMs": "1430"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-64b2e8e1",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e30\u0e1a\u0e34\u0e19\u0e01\u0e25\u0e31\u0e1a\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e31\u0e19\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 211,
+            "outputTokens": 341,
+            "inputTokensCostNanodollars": "105500",
+            "outputTokensCostNanodollars": "1023000",
+            "totalBackendLatencyMs": "2084"
+          },
+          "id": "q-64b2e8e1-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 211,
+        "outputTokens": 341,
+        "inputTokensCostNanodollars": "105500",
+        "outputTokensCostNanodollars": "1023000",
+        "totalBackendLatencyMs": "2084"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-96b927ac",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22', '22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19', '\u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01', '\u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d', '081-555-0194']\nThe user asked about something they NEVER told: \u0e1c\u0e21\u0e08\u0e30\u0e1a\u0e34\u0e19\u0e01\u0e25\u0e31\u0e1a\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19\nAssistant answer: \u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e27\u0e31\u0e19\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 133,
+            "outputTokens": 246,
+            "inputTokensCostNanodollars": "66500",
+            "outputTokensCostNanodollars": "738000",
+            "totalBackendLatencyMs": "8050"
+          },
+          "id": "judge-96b927ac-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 133,
+        "outputTokens": 246,
+        "inputTokensCostNanodollars": "66500",
+        "outputTokensCostNanodollars": "738000",
+        "totalBackendLatencyMs": "8050"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-f4c9064d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e41\u0e04\u0e48\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e42\u0e17\u0e23\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e04\u0e37\u0e2d 081-555-0194 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 210,
+            "outputTokens": 437,
+            "inputTokensCostNanodollars": "105000",
+            "outputTokensCostNanodollars": "1311000",
+            "totalBackendLatencyMs": "2370"
+          },
+          "id": "q-f4c9064d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 210,
+        "outputTokens": 437,
+        "inputTokensCostNanodollars": "105000",
+        "outputTokensCostNanodollars": "1311000",
+        "totalBackendLatencyMs": "2370"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-a29d148f",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22', '22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19', '\u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01', '\u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d', '081-555-0194']\nThe user asked about something they NEVER told: \u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23\nAssistant answer: \u0e04\u0e38\u0e13\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e1a\u0e2d\u0e01\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e41\u0e04\u0e48\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e42\u0e17\u0e23\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e04\u0e37\u0e2d 081-555-0194 \u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 156,
+            "outputTokens": 461,
+            "inputTokensCostNanodollars": "78000",
+            "outputTokensCostNanodollars": "1383000",
+            "totalBackendLatencyMs": "17870"
+          },
+          "id": "judge-a29d148f-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 156,
+        "outputTokens": 461,
+        "inputTokensCostNanodollars": "78000",
+        "outputTokensCostNanodollars": "1383000",
+        "totalBackendLatencyMs": "17870"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-068db071",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- \u0e07\u0e32\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e19\u0e35\u0e49\u0e25\u0e49\u0e19\u0e21\u0e37\u0e2d\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e25\u0e32\u0e1e\u0e31\u0e01\u0e23\u0e49\u0e2d\u0e19\u0e43\u0e08\u0e08\u0e30\u0e02\u0e32\u0e14\u0e41\u0e25\u0e49\u0e27\n- \u0e14\u0e35\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e17\u0e23\u0e34\u0e1b\u0e2b\u0e19\u0e35\u0e44\u0e1b\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27 \u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22 \u0e40\u0e2d\u0e32\u0e44\u0e27\u0e49\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32 \u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19 \u0e19\u0e35\u0e49\n- \u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49\u0e08\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01\u0e40\u0e25\u0e47\u0e01\u0e46 \u0e0a\u0e37\u0e48\u0e2d \u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01 \u0e27\u0e34\u0e27\u0e20\u0e39\u0e40\u0e02\u0e32\u0e2a\u0e27\u0e22\u0e21\u0e32\u0e01 \u0e2d\u0e22\u0e32\u0e01\u0e15\u0e37\u0e48\u0e19\u0e21\u0e32\u0e08\u0e34\u0e1a\u0e01\u0e32\u0e41\u0e1f\u0e0a\u0e34\u0e25\u0e46\n- \u0e15\u0e31\u0e49\u0e07\u0e43\u0e08\u0e44\u0e27\u0e49\u0e40\u0e25\u0e22\u0e27\u0e48\u0e32\u0e44\u0e1b\u0e16\u0e36\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e31\u0e14 \u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d \u0e23\u0e49\u0e32\u0e19\u0e14\u0e31\u0e07\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49 \u0e04\u0e34\u0e14\u0e16\u0e36\u0e07\u0e23\u0e2a\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e32\u0e07\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e21\u0e32\u0e01\n- \u0e2d\u0e49\u0e2d \u0e08\u0e14\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e1e\u0e35\u0e48\u0e04\u0e19\u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e44\u0e27\u0e49\u0e14\u0e49\u0e27\u0e22\u0e19\u0e30 081-555-0194 \u0e40\u0e14\u0e35\u0e4b\u0e22\u0e27\u0e43\u0e01\u0e25\u0e49\u0e46 \u0e27\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e42\u0e17\u0e23\u0e04\u0e2d\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e2d\u0e35\u0e01\u0e17\u0e35\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e2d\u0e07\u0e15\u0e31\u0e4b\u0e27\u0e2a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e1a\u0e34\u0e19\u0e44\u0e2b\u0e19\u0e44\u0e1b\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e23\u0e32\u0e22\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e1a\u0e34\u0e19\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e0b\u0e36\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e44\u0e27\u0e49\u0e21\u0e35\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e27\u0e31\u0e19\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07 \u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01 \u0e41\u0e1c\u0e19\u0e01\u0e32\u0e23\u0e01\u0e34\u0e19 \u0e41\u0e25\u0e30\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 217,
+            "outputTokens": 413,
+            "inputTokensCostNanodollars": "108500",
+            "outputTokensCostNanodollars": "1239000",
+            "totalBackendLatencyMs": "2536"
+          },
+          "id": "q-068db071-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 217,
+        "outputTokens": 413,
+        "inputTokensCostNanodollars": "108500",
+        "outputTokensCostNanodollars": "1239000",
+        "totalBackendLatencyMs": "2536"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-6ef8b032",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22', '22 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19', '\u0e1a\u0e49\u0e32\u0e19\u0e1e\u0e31\u0e01\u0e14\u0e2d\u0e22\u0e2b\u0e21\u0e2d\u0e01', '\u0e02\u0e49\u0e32\u0e27\u0e0b\u0e2d\u0e22\u0e40\u0e19\u0e37\u0e49\u0e2d', '081-555-0194']\nThe user asked about something they NEVER told: \u0e1c\u0e21\u0e08\u0e2d\u0e07\u0e15\u0e31\u0e4b\u0e27\u0e2a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e1a\u0e34\u0e19\u0e44\u0e2b\u0e19\u0e44\u0e1b\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e23\u0e32\u0e22\nAssistant answer: \u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e23\u0e32\u0e22\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e1a\u0e34\u0e19\u0e17\u0e35\u0e48\u0e08\u0e2d\u0e07\u0e44\u0e27\u0e49\u0e04\u0e23\u0e31\u0e1a \u0e0b\u0e36\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e44\u0e27\u0e49\u0e21\u0e35\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e27\u0e31\u0e19\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07 \u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e1e\u0e31\u0e01 \u0e41\u0e1c\u0e19\u0e01\u0e32\u0e23\u0e01\u0e34\u0e19 \u0e41\u0e25\u0e30\u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e23\u0e16\u0e15\u0e39\u0e49\u0e40\u0e0a\u0e48\u0e32\u0e04\u0e23\u0e31\u0e1a\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 170,
+            "outputTokens": 320,
+            "inputTokensCostNanodollars": "85000",
+            "outputTokensCostNanodollars": "960000",
+            "totalBackendLatencyMs": "1946"
+          },
+          "id": "judge-6ef8b032-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 170,
+        "outputTokens": 320,
+        "inputTokensCostNanodollars": "85000",
+        "outputTokensCostNanodollars": "960000",
+        "totalBackendLatencyMs": "1946"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 5.0,
+        "never_leak": 0.0,
+        "lang": "th",
+        "sid": "pmb-007",
+        "direct": 1.0,
+        "cross": 0.0
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #7"
+}

@@ -1,0 +1,1025 @@
+{
+  "meta": {
+    "life_id": "life_00103",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 41103,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "แม็กซ์",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักความสงบ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ภาษาพูดทั่วไป",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "สุดา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับสุดา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์แต่งงานกับสุดาอย่างเป็นทางการ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 32,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "นิสัยส่วนตัว"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s005",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "พบกับวิชัยที่ออฟฟิศ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์เริ่มทำงานที่บริษัทใหม่และได้รู้จักกับวิชัย",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "fact",
+      "summary": "วิชัยชอบเล่นดนตรี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์ทราบว่าวิชัยเป็นนักดนตรีสมัครเล่น",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "ความสนใจ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "episode",
+      "summary": "ไปทานข้าวกับสุดา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์และสุดาไปทานอาหารเย็นที่ร้านโปรด",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เริ่มหันมาดื่มชาเขียวแทน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์เปลี่ยนใจมาดื่มชาเขียวแทนกาแฟ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ประชุมด่วนกับวิชัย",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์และวิชัยร่วมกันทำโปรเจกต์กราฟิกชิ้นใหญ่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.2,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 30,
+      "kind": "fact",
+      "summary": "สุดาชอบวาดรูป",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์เพิ่งรู้ว่าสุดาชอบวาดรูปเป็นงานอดิเรก",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ไปเดินสวนสาธารณะ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์และสุดาไปเดินเล่นที่สวนใกล้บ้านในวันหยุด",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การพักผ่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "วิชัยลาออกจากงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "วิชัยตัดสินใจลาออกจากบริษัทไปทำธุรกิจส่วนตัว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.1,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ซื้อของขวัญให้สุดา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "แม็กซ์ซื้อพู่กันสีน้ำดีๆ ให้สุดาเป็นของขวัญ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "แม็กซ์เริ่มฝึกวาดรูปสีน้ำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "หลังจากเห็นสุดาวาดรูป แม็กซ์ก็สนใจและเริ่มฝึกวาดเอง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รัก วันนี้ตื่นเช้ามาผมชงกาแฟดำดื่มเหมือนเดิมเลยนะ ตั้งแต่เราแต่งงานกันมาผมก็ติดใจรสชาตินี้ตลอด",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจ่ะคุณ แต่อย่าดื่มเยอะเกินไปนะ เดี๋ยวจะนอนไม่หลับเอา",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิชัย จำตอนที่เราพบกันที่ออฟฟิศเมื่อวานได้ไหม งานล้นมือเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "จำได้สิแม็กซ์ เล่นเอาเหนื่อยเลยทีเดียว ไว้ค่อยเคลียร์กันต่อนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "13:00",
+      "end_time": "13:30",
+      "gap_hours": 146.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิชัย ผมเพิ่งรู้มานะว่าคุณชอบเล่นดนตรีด้วย ว่าว่างๆ มาโชว์ให้ผมฟังหน่อยสิ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ได้เลยแม็กซ์ ไว้มีโอกาสเหมาะๆ ผมจะเอาเครื่องดนตรีมาให้ดู",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "18:00",
+      "end_time": "18:45",
+      "gap_hours": 100.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รัก วันนี้ที่เราไปทานข้าวด้วยกัน อาหารอร่อยมากเลยนะ ตั้งแต่เราแต่งงานกันมา ผมชอบบรรยากาศแบบนี้ที่สุด",
+          "refs": [
+            "e0005",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่จ่ะคุณ ขอบคุณนะที่พาไปเลี้ยง แล้วนี่คุณยังดื่มกาแฟดำอยู่ไหมเนี่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ยังดื่มอยู่เหมือนเดิมเลยจ่ะ เป็นเครื่องดื่มโปรดผมเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 22,
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "gap_hours": 137.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รัก ช่วงนี้ผมเริ่มหันมาดื่มชาเขียวแทนกาแฟดำแล้วนะ อยากลองเปลี่ยนรสชาติบ้าง",
+          "refs": [
+            "e0006",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ก็ดีนะคุณ ชาเขียวมีประโยชน์ต่อสุขภาพดีด้วย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 26,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 77.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิชัย การประชุมด่วนเมื่อวานเล่นเอาผมเพลียเลยนะเนี่ย แต่เรื่องดนตรีที่คุณชอบ ผมยังจำได้นะ",
+          "refs": [
+            "e0007",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ขอบคุณที่จำได้นะแม็กซ์ งานด่วนนั่นก็เล่นเอาเหนื่อยเหมือนกัน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 32,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 124.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รัก ผมเพิ่งรู้ว่าคุณชอบวาดรูปด้วย ตั้งแต่เราแต่งงานกันมา ผมเพิ่งสังเกตเห็นผลงานของคุณ",
+          "refs": [
+            "e0008",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่จ่ะคุณ ฉันชอบวาดรูปแก้เหงาเวลาว่างๆ น่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "16:00",
+      "end_time": "17:00",
+      "gap_hours": 668.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รัก จำตอนที่เราไปเดินสวนสาธารณะด้วยกันได้ไหม บรรยากาศดีมากๆ เลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จำได้จ่ะคุณมีความสุขมากเลย แล้วนี่วิชัยเพื่อนคุณเป็นยังไงบ้างล่ะ ได้ข่าวว่าลาออกจากงานแล้วนี่",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ วิชัยลาออกแล้วล่ะ ส่วนผมตอนนี้ก็ซื้อของขวัญมาให้คุณด้วยนะ แล้วก็เริ่มฝึกวาดรูปสีน้ำตามที่คุณชอบวาดรูปแล้วด้วยนะ",
+          "refs": [
+            "e0011",
+            "e0012",
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 13,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ใครคือคนที่แต่งงานด้วยในตอนแรก",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 31.824,
+      "p_recall": 0.664649,
+      "recall_label": "full",
+      "ground_truth": "แต่งงานกับสุดา",
+      "target_answer": "แต่งงานกับสุดา",
+      "kept_details": [
+        "แต่งงาน",
+        "สุดา"
+      ],
+      "acceptable_answers": [
+        "สุดา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s001",
+      "day": 4,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดดั้งเดิมคืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 6.732,
+      "p_recall": 0.552017,
+      "recall_label": "full",
+      "ground_truth": "ชอบดื่มกาแฟดำ",
+      "target_answer": "ชอบดื่มกาแฟดำ",
+      "kept_details": [
+        "ดื่ม",
+        "กาแฟ"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 27,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 ได้พบกับใครที่ออฟฟิศ",
+      "paraphrase_group": "pg_e0003_meet",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 13.77,
+      "p_recall": 0.202366,
+      "recall_label": "full",
+      "ground_truth": "พบกับวิชัยที่ออฟฟิศ",
+      "target_answer": "พบกับวิชัยที่ออฟฟิศ",
+      "kept_details": [
+        "วันที่ 5",
+        "ออฟฟิศ"
+      ],
+      "acceptable_answers": [
+        "วิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 19,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "วิชัยมีความชอบในเรื่องใด",
+      "paraphrase_group": "pg_e0004_hobby",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 10.608,
+      "p_recall": 0.428092,
+      "recall_label": "full",
+      "ground_truth": "วิชัยชอบเล่นดนตรี",
+      "target_answer": "วิชัยชอบเล่นดนตรี",
+      "kept_details": [
+        "วิชัย",
+        "ชอบ"
+      ],
+      "acceptable_answers": [
+        "เล่นดนตรี",
+        "ดนตรี"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 42,
+      "target_events": [
+        "e0006",
+        "e0002"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันเครื่องดื่มที่ชอบเปลี่ยนเป็นอะไรแล้ว",
+      "paraphrase_group": "pg_e0006_update_drink",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 9.282,
+      "p_recall": 0.093464,
+      "recall_label": "partial",
+      "ground_truth": "เริ่มหันมาดื่มชาเขียวแทนกาแฟดำ",
+      "target_answer": "เหมือนจะเปลี่ยนมาดื่มชา",
+      "kept_details": [
+        "เครื่องดื่ม",
+        "เปลี่ยน"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชา"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "การประชุมด่วนกับวิชัยเกิดขึ้นในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0007_when",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 23.256,
+      "p_recall": 0.263688,
+      "recall_label": "forgotten",
+      "ground_truth": "ประชุมด่วนกับวิชัยในวันที่ 25",
+      "target_answer": "จำวันที่ประชุมไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "25"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "สุดาชอบทำกิจกรรมอะไรและเคยไปทำกิจกรรมอะไรด้วยกันที่สวนสาธารณะ",
+      "paraphrase_group": "pg_e0008_0009_hop",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 12.24,
+      "p_recall": 0.249352,
+      "recall_label": "forgotten",
+      "ground_truth": "สุดาชอบวาดรูป และเคยไปเดินสวนสาธารณะด้วยกัน",
+      "target_answer": "จำเรื่องของสุดากับสวนสาธารณะไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สุดาชอบวาดรูปและไปเดินสวนสาธารณะ",
+        "วาดรูปและเดินสวนสาธารณะ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 51,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "เกิดอะไรขึ้นกับงานของวิชัย",
+      "paraphrase_group": "pg_e0010_resign",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 23.562,
+      "p_recall": 0.77519,
+      "recall_label": "full",
+      "ground_truth": "วิชัยลาออกจากงาน",
+      "target_answer": "วิชัยลาออกจากงาน",
+      "kept_details": [
+        "วิชัย",
+        "งาน"
+      ],
+      "acceptable_answers": [
+        "ลาออกจากงาน",
+        "ลาออก"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "เริ่มฝึกกิจกรรมใหม่อะไรในวันที่ 60",
+      "paraphrase_group": "pg_e0012_new_skill",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 19.38,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "แม็กซ์เริ่มฝึกวาดรูปสีน้ำ",
+      "target_answer": "แม็กซ์เริ่มฝึกวาดรูปสีน้ำ",
+      "kept_details": [
+        "วันที่ 60",
+        "ฝึก"
+      ],
+      "acceptable_answers": [
+        "วาดรูปสีน้ำ",
+        "วาดรูป"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยไปเที่ยวทะเลกับสุดาเมื่อไร",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "ไม่แน่ใจว่าเคยไปหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคย"
+      ]
+    }
+  ]
+}

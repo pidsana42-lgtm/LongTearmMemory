@@ -1,0 +1,1141 @@
+{
+  "meta": {
+    "life_id": "life_00081",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1081,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "มังกร",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสันโดษ",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มีна",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "มังกรย้ายมาอาศัยในกรุงเทพมหานครเพื่อเริ่มต้นอาชีพช่างภาพอิสระ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายถิ่นฐานและเริ่มต้นทำงาน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "อาชีพ",
+        "object": "ช่างภาพอิสระ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ชีวิตส่วนตัว",
+        "การงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความหวัง",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "มังกรได้พบและเริ่มคบหากับมีนาในร้านกาแฟย่านอารีย์",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านอารีย์",
+        "what": "เริ่มความสัมพันธ์แฟน",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "แฟนคือ",
+        "object": "มีนา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "มังกรชอบดื่มกาแฟคั่วเข้มแบบเอสเพรสโซ่ในตอนเช้า",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟเอสเพรสโซ่"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ชอบกาแฟ",
+        "object": "คั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "มังกรไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำเจ้าพระยากับกรณ์",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ริมแม่น้ำเจ้าพระยา",
+        "what": "ถ่ายภาพ",
+        "objects": [
+          "กล้อง",
+          "ขาตั้งกล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ทำกิจกรรมร่วมกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "มังกรเปลี่ยนมาชอบดื่มกาแฟดริปคั่วอ่อนแทนเอสเพรสโซ่คั่วเข้ม",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เปลี่ยนรสนิยมกาแฟ",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ชอบกาแฟ",
+        "object": "คั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "มังกรและมีนาฉลองครบรอบหนึ่งเดือนที่คบกันด้วยการทานอาหารญี่ปุ่น",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ทานอาหารฉลอง",
+        "objects": [
+          "ซูชิ"
+        ]
+      },
+      "triple": {
+        "subject": "มังกรและมีนา",
+        "relation": "ฉลองวันครบรอบ",
+        "object": "หนึ่งเดือน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "มังกรได้รับงานโปรเจกต์ถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าชื่อดัง",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "รับงานถ่ายภาพ",
+        "objects": [
+          "ไฟสตูดิโอ",
+          "เสื้อผ้า"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "รับงาน",
+        "object": "ถ่ายภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "มังกรทำเลนส์กล้องตัวโปรดตกแตกโดยอุบัติเหตุระหว่างทำงานนอกสถานที่",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ทำอุปกรณ์เสียหาย",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ทำเลนส์กล้อง",
+        "object": "เสียหาย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "กรณ์เพื่อนสนิทช่วยแนะนำร้านซ่อมเลนส์กล้องมืออาชีพและออกค่าใช้จ่ายบางส่วนให้",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมกล้อง",
+        "what": "ซ่อมอุปกรณ์",
+        "objects": [
+          "เงิน",
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "กรณ์",
+        "relation": "ช่วยเหลือ",
+        "object": "มังกร"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "มิตรภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "มังกรส่งมอบงานถ่ายภาพสินค้าให้กับลูกค้าและได้รับเสียงตอบรับที่ดีมาก",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานลูกค้า",
+        "what": "ส่งมอบงาน",
+        "objects": [
+          "ไฟล์ภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ส่งมอบงาน",
+        "object": "สำเร็จ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "มังกรตัดสินใจซื้อกล้องดิจิทัลตัวใหม่เพื่อใช้เป็นอุปกรณ์หลักในการทำงาน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้ออุปกรณ์ใหม่",
+        "objects": [
+          "กล้องดิจิทัล"
+        ]
+      },
+      "triple": {
+        "subject": "มังกร",
+        "relation": "ซื้อ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การงาน",
+        "ความชอบ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.75,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "มังกรและมีนาวางแผนที่จะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในวันหยุดยาวหน้า",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "วางแผนท่องเที่ยว",
+        "objects": [
+          "แผนที่",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "มังกรและมีนา",
+        "relation": "วางแผน",
+        "object": "ท่องเที่ยว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตั้งตารอ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับมีนา วันนี้ผมเพิ่งย้ายมาแถวอารีย์เองครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีต้อนรับสู่กรุงเทพฯ นะคะ มาเจอกันที่ร้านกาแฟแถวนี้ไหมล่ะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีเลยครับ งั้นเรามาเจอกันแล้วเริ่มต้นคบหากันที่ร้านกาแฟนี้เลยนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:20",
+      "gap_hours": 93.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อรุณสวัสดิ์ครับมีนา เช้านี้ผมตื่นมาดื่มเอสเพรสโซ่คั่วเข้มแล้วครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อรุณสวัสดิ์ค่ะคุณมังกร ดื่มกาแฟเข้มๆ แต่เช้าเลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ช่วยให้ตื่นตัวพร้อมออกไปถ่ายรูปดีครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "17:30",
+      "end_time": "18:00",
+      "gap_hours": 153.2,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "เฮ้ยมังกร วันนี้ที่เราไปถ่ายรูปพระอาทิตย์ตกที่เจ้าพระยาด้วยกันเป็นไงบ้างวะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนุกมากเลยครับกรณ์ ได้ภาพสวยๆ กลับมาเพียบเลย ขอบคุณที่ชวนนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้ว่างๆ ไปลุยกันใหม่เว้ย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 187.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ ตั้งแต่วันนี้เป็นต้นไปผมเปลี่ยนใจมาลองดื่มกาแฟดริปคั่วอ่อนแทนเอสเพรสโซ่แล้วนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ทำไมถึงเปลี่ยนใจล่ะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ลองชิมดูแล้วหอมละมุนดีครับ เลยติดใจรสชาตินี้มากกว่า",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "gap_hours": 117.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนที่เราคบกันนะครับมีนา",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะคุณมังกร ดีใจจังที่เราได้มาฉลองด้วยกันแบบนี้",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อาหารญี่ปุ่นมื้อนี้อร่อยมากเลยครับ หวังว่าเราจะมีช่วงเวลาดีๆ แบบนี้เรื่อยๆ นะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 33,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 162.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ ผมเพิ่งได้รับงานโปรเจกต์ใหญ่ถ่ายภาพสินค้าให้แบรนด์เสื้อผ้าชื่อดังด้วยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "โอ้โห เก่งจังเลยค่ะ ดีใจด้วยนะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ผมจะตั้งใจทำงานชิ้นนี้ให้ออกมาดีที่สุดเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "13:00",
+      "end_time": "13:45",
+      "gap_hours": 310.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ครับ จำเรื่องที่เลนส์กล้องตัวโปรดผมตกแตกตอนไปทำงานนอกสถานที่ได้ไหมครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "จำได้สวะ น่าเสียดายแทนจริงๆ วันนั้น",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "โชคดีมากเลยครับที่คุณช่วยแนะนำร้านซ่อมเลนส์มืออาชีพแถมยังช่วยออกค่าใช้จ่ายให้อีก ขอบคุณมากๆ นะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไม่เป็นไรเพื่อนกัน ช่วยๆ กันอยู่แล้ว",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 61,
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "gap_hours": 361.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มีนาครับ งานถ่ายภาพสินค้าที่ผมส่งมอบไปได้เสียงตอบรับที่ดีมากเลยนะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "เก่งที่สุดเลยค่ะ แบบนี้ก็หายเหนื่อยเลยสิคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม ผมเลยตัดสินใจซื้อกล้องดิจิทัลตัวใหม่มาเป็นอุปกรณ์หลักในการทำงานแล้วด้วยครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ เครื่องมือพร้อมลุยงานใหม่แล้วสิคะเนี่ย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 5,
+          "speaker": "self",
+          "text": "ใช่ครับ แล้วก็ที่เราวางแผนจะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในวันหยุดยาวหน้านี้ ผมตื่นเต้นจังเลยครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 33,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "มังกรย้ายมาอาศัยที่กรุงเทพมหานครเพื่อทำอาชีพอะไร",
+      "paraphrase_group": "pg_e0001_job",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 21.42,
+      "p_recall": 0.214249,
+      "recall_label": "forgotten",
+      "ground_truth": "มังกรย้ายมาอาศัยในกรุงเทพมหานครเพื่อเริ่มต้นอาชีพช่างภาพอิสระ",
+      "target_answer": "จำไม่ได้แล้วว่ามังกรย้ายมาทำอาชีพอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ช่างภาพอิสระ",
+        "ช่างภาพ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 35,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "person",
+      "question": "มังกรพบและเริ่มคบหากับใครที่ร้านกาแฟย่านอารีย์",
+      "paraphrase_group": "pg_e0002_person",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 29.376,
+      "p_recall": 0.303781,
+      "recall_label": "forgotten",
+      "ground_truth": "มังกรได้พบและเริ่มคบหากับมีนาในร้านกาแฟย่านอารีย์",
+      "target_answer": "จำไม่ได้ว่ามังกรเริ่มคบหากับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มีนา"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 44,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "single_fact",
+      "question": "ในช่วงแรกมังกรชอบดื่มกาแฟประเภทไหนในตอนเช้า",
+      "paraphrase_group": "pg_e0003_coffee",
+      "gap_days": 39.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 9.282,
+      "p_recall": 0.01497,
+      "recall_label": "partial",
+      "ground_truth": "มังกรชอบดื่มกาแฟคั่วเข้มแบบเอสเพรสโซ่ในตอนเช้า",
+      "target_answer": "มังกรชอบดื่มกาแฟคั่วเข้ม",
+      "kept_details": [
+        "เอสเพรสโซ่คั่วเข้ม"
+      ],
+      "acceptable_answers": [
+        "เอสเพรสโซ่คั่วเข้ม",
+        "กาแฟคั่วเข้มแบบเอสเพรสโซ่"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "มังกรไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำเจ้าพระยากับใคร",
+      "paraphrase_group": "pg_e0004_sunset",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 15.606,
+      "p_recall": 0.046155,
+      "recall_label": "forgotten",
+      "ground_truth": "มังกรไปถ่ายภาพวิวพระอาทิตย์ตกดินที่ริมแม่น้ำเจ้าพระยากับกรณ์",
+      "target_answer": "จำไม่ได้ว่าไปถ่ายภาพกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0003",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันรสนิยมการดื่มกาแฟของมังกรเปลี่ยนจากเอสเพรสโซ่คั่วเข้มเป็นอะไร",
+      "paraphrase_group": "pg_e0005_coffee_update",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 9.282,
+      "p_recall": 0.028574,
+      "recall_label": "partial",
+      "ground_truth": "มังกรเปลี่ยนมาชอบดื่มกาแฟดริปคั่วอ่อนแทนเอสเพรสโซ่คั่วเข้ม",
+      "target_answer": "มังกรเปลี่ยนมาดื่มกาแฟคั่วอ่อน",
+      "kept_details": [
+        "กาแฟดริปคั่วอ่อน"
+      ],
+      "acceptable_answers": [
+        "กาแฟดริปคั่วอ่อน",
+        "ดริปคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 30,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "มังกรและมีนาฉลองครบรอบการคบหากันกี่เดือน",
+      "paraphrase_group": "pg_e0006_anniversary",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 25.806,
+      "p_recall": 0.823861,
+      "recall_label": "partial",
+      "ground_truth": "มังกรและมีนาฉลองครบรอบหนึ่งเดือนที่คบกันด้วยการทานอาหารญี่ปุ่น",
+      "target_answer": "ฉลองครบรอบช่วงเดือนแรก",
+      "kept_details": [
+        "หนึ่งเดือน",
+        "ฉลองครบรอบ"
+      ],
+      "acceptable_answers": [
+        "หนึ่งเดือน",
+        "1 เดือน"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ใครเป็นคนช่วยแนะนำร้านซ่อมเลนส์กล้องและออกค่าใช้จ่ายบางส่วนให้หลังจากที่มังกรทำเลนส์แตก",
+      "paraphrase_group": "pg_e0009_lens_help",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 29.172,
+      "p_recall": 0.55836,
+      "recall_label": "full",
+      "ground_truth": "กรณ์เพื่อนสนิทช่วยแนะนำร้านซ่อมเลนส์กล้องมืออาชีพและออกค่าใช้จ่ายบางส่วนให้",
+      "target_answer": "กรณ์เพื่อนสนิทช่วยแนะนำร้านซ่อมเลนส์กล้องมืออาชีพและออกค่าใช้จ่ายบางส่วนให้",
+      "kept_details": [
+        "กรณ์",
+        "แนะนำร้านซ่อมเลนส์"
+      ],
+      "acceptable_answers": [
+        "กรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "มังกรตัดสินใจซื้ออุปกรณ์หลักอะไรใหม่เพื่อใช้ในการทำงาน",
+      "paraphrase_group": "pg_e0011_camera",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 21.318,
+      "p_recall": 0.790932,
+      "recall_label": "full",
+      "ground_truth": "มังกรตัดสินใจซื้อกล้องดิจิทัลตัวใหม่เพื่อใช้เป็นอุปกรณ์หลักในการทำงาน",
+      "target_answer": "มังกรตัดสินใจซื้อกล้องดิจิทัลตัวใหม่เพื่อใช้เป็นอุปกรณ์หลักในการทำงาน",
+      "kept_details": [
+        "กล้องดิจิทัลตัวใหม่"
+      ],
+      "acceptable_answers": [
+        "กล้องดิจิทัลตัวใหม่",
+        "กล้องดิจิทัล",
+        "กล้องใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "มังกรและมีนาวางแผนที่จะไปทำอะไรด้วยกันในวันหยุดยาวหน้า",
+      "paraphrase_group": "pg_e0012_trip",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 22.44,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "มังกรและมีนาวางแผนที่จะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในวันหยุดยาวหน้า",
+      "target_answer": "มังกรและมีนาวางแผนที่จะไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันในวันหยุดยาวหน้า",
+      "kept_details": [
+        "เที่ยวพักผ่อนต่างจังหวัด"
+      ],
+      "acceptable_answers": [
+        "ไปเที่ยวพักผ่อนต่างจังหวัด",
+        "เที่ยวต่างจังหวัด"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "มังกรเคยเดินทางไปท่องเที่ยวต่างประเทศกับมีนาก่อนหน้านี้หรือไม่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น มังกรยังไม่เคยเดินทางไปท่องเที่ยวต่างประเทศกับมีนาในบันทึก",
+      "target_answer": "จำไม่ได้ว่าเคยมีเหตุการณ์นั้นเกิดขึ้นหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+        "ไม่มีข้อมูลเรื่องไปต่างประเทศ"
+      ]
+    }
+  ]
+}

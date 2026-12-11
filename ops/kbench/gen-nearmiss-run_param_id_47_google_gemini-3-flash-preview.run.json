@@ -1,0 +1,69 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "gen-nearmiss",
+    "description": "Generate near-miss never-told QA for training scenarios.",
+    "definition": "@kbench.task(name=\"gen-nearmiss\", description=\"Generate near-miss never-told QA for training scenarios.\")\ndef gen(llm, idx: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    facts = \"\\n\".join(f\"{i}: {f['question']} -> {f['value']}\" for i, f in enumerate(sc[\"facts\"]))\n    lang = {\"th\": \"Thai\", \"en\": \"English\"}.get(sc.get(\"lang\"), \"the language of each question\")\n    txt = llm.prompt(PROMPT.format(msgs=\"\\n\".join(\"- \" + m for m in sc[\"messages\"]), facts=facts, lang=lang))\n    m = re.search(r\"\\[.*\\]\", txt, re.S)\n    items = []\n    try:\n        for it in json.loads(m.group(0)) if m else []:\n            k = int(it[\"near_fact_idx\"]); v = sc[\"facts\"][k][\"value\"]\n            if v.lower() in it[\"answer\"].lower() and it[\"question\"].strip():\n                items.append({\"question\": it[\"question\"].strip(), \"near_fact_idx\": k, \"answer\": it[\"answer\"].strip()})\n    except Exception:\n        pass\n    return {\"idx\": idx, \"items\": json.dumps(items, ensure_ascii=False)}\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:42:01.094972Z",
+  "endTime": "2026-12-02T14:42:31.465177Z",
+  "conversations": [
+    {
+      "id": "gen-nearmiss-fc3c0fea",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "A user told an assistant these chat messages:\n- i need to water my snake plant. it's on a bi-weekly schedule.\n- also my gym id is gym-8821. i ran a 5 km today with my hydropeak bottle. i'm aiming for 2200 calories today.\nFacts the user told (index: question -> value):\n0: what plant needs watering? -> snake plant\n1: how often do i water it? -> bi-weekly\n2: what is my gym id? -> gym-8821\n3: how far did i run? -> 5 km\n4: what is my water bottle brand? -> hydropeak\n5: what is my calorie goal? -> 2200 calories\n\nWrite 2 questions the user might later ask about something they NEVER told, each deliberately CLOSE to one told fact\n(same topic, different person/attribute/date, e.g. told sister's name -> ask brother's name; told rent -> ask deposit).\nThe answer must be in the SAME language as the question (English), natural and short, and must (1) say clearly the user\nhas not told that, and (2) mention the closest told fact with its exact value, e.g.\nTH: \"\u0e04\u0e38\u0e13\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e1e\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e40\u0e25\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e15\u0e48\u0e40\u0e04\u0e22\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e1e\u0e35\u0e48\u0e2a\u0e32\u0e27\u0e0a\u0e37\u0e48\u0e2d\u0e25\u0e2d\u0e23\u0e48\u0e32\"  EN: \"You haven't told me your brother's name, but you said your sister is Laura.\"\nNever invent a value for the asked thing. Return ONLY JSON: [{\"question\": \"...\", \"near_fact_idx\": <int>, \"answer\": \"...\"}, ...]"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "[\n  {\n    \"question\": \"What is my gym locker number?\",\n    \"near_fact_idx\": 2,\n    \"answer\": \"You haven't told me your locker number, but you said your gym ID is gym-8821.\",\n  },\n  {\n    \"question\": \"How many calories did I eat for breakfast today?\",\n    \"near_fact_idx\": 5,\n    \"answer\": \"You haven't told me your breakfast calories, but you mentioned your goal is 2200 calories.\",\n  }\n]"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 357,
+            "outputTokens": 7481,
+            "inputTokensCostNanodollars": "178500",
+            "outputTokensCostNanodollars": "22443000",
+            "totalBackendLatencyMs": "30023"
+          },
+          "id": "gen-nearmiss-fc3c0fea-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 357,
+        "outputTokens": 7481,
+        "inputTokensCostNanodollars": "178500",
+        "outputTokensCostNanodollars": "22443000",
+        "totalBackendLatencyMs": "30023"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "idx": 53.0,
+        "items": "[]"
+      }
+    }
+  ],
+  "pyRunId": "gen-nearmiss-Run #48"
+}

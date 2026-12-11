@@ -1,0 +1,1085 @@
+{
+  "meta": {
+    "life_id": "life_00050",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1050,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ต่อ",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักศิลปะ",
+      "ชอบดื่มกาแฟดำ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ภาษาพูดทั่วไป",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "วิภา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ก้อง",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "ต่อแต่งงานกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "แต่งงานและเริ่มต้นชีวิตคู่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 42,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ต่อเริ่มทำงานที่บริษัทกราฟิก",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ได้งานตำแหน่งนักออกแบบกราฟิก",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาชีพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ต่อชอบดื่มกาแฟดำตอนเช้า",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ชอบรสชาติกาแฟดำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 18,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s005",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "ก้องชวนต่อไปกินข้าวเที่ยง",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "ร้านอาหารใกล้บริษัท",
+        "what": "พูดคุยเรื่องงานและโครงการใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "การพักผ่อน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "ต่อย้ายที่พักมาอยู่ในคอนโดใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "คอนโดใจกลางเมือง",
+        "what": "ย้ายบ้านเพื่อความสะดวกในการทำงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตประจำวัน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 27,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "ต่อเริ่มเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เปลี่ยนใจจากกาแฟดำมาดื่มชาเขียว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ต่อและวิภาไปเที่ยวทะเล",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": "ชายหาดหัวหิน",
+        "what": "พักผ่อนช่วงวันหยุด",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การพักผ่อน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 30,
+      "kind": "fact",
+      "summary": "ต่อได้รับมอบหมายงานโปรเจกต์ใหญ่",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": null,
+        "what": "รับงานออกแบบสื่อโฆษณาชิ้นสำคัญ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ต่อทำของขวัญวันเกิดให้วิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "ออกแบบการ์ดทำมือให้ภรรยา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ต่อเริ่มสนใจการเรียนวาดภาพสีน้ำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "สมัครคอร์สเรียนศิลปะเพิ่มเติม",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ก้องมาเยี่ยมบ้านต่อ",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p02"
+        ],
+        "where": "บ้านต่อ",
+        "what": "พูดคุยเรื่องความก้าวหน้าในอาชีพ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "เพื่อน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ต่อวางแผนจะลาพักร้อนไปต่างจังหวัด",
+      "time": null,
+      "details": {
+        "who": [
+          "self",
+          "p01"
+        ],
+        "where": null,
+        "what": "จองตั๋วเครื่องบินสำหรับทริปครอบครัว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การพักผ่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาจ๋า วันนี้ตื่นเช้ามานึกถึงตอนที่เราแต่งงานกันใหม่ๆ เลยนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงเหรอคะ จำเก่งจัง ตั้งแต่แต่งงานกันมาแล้วก็มาเริ่มทำงานที่บริษัทกราฟิกเนี่ย เร็วเหมือนกันนะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นั่นสิ ผ่านมาแป๊บเดียวเอง มีความสุขดีจังเลยครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 96.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภา กาแฟดำแก้วเช้านี่มันสดชื่นจริงๆ เลยนะ พี่ชอบดื่มแบบนี้จัง",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะ อย่าดื่มเยอะเกินไปนะคะ เดี๋ยวจะใจสั่นเอา",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "รับทราบครับผม จะระวังนะจ๊ะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "12:15",
+      "end_time": "12:35",
+      "gap_hours": 147.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ต่อ ไปกินข้าวเที่ยงกัน วันก่อนที่ชวนไว้ ร้านเดิมนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปเลยครับกำลังหิวพอดีเลย ก้องนี่นึกถึงเรื่องกินตลอดเลยนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "แน่นอน เรื่องกินเรื่องใหญ่ รีบไปกัน เดี๋ยวคนเยอะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 18,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 150.4,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภา คอนโดใหม่เรานี่น่าอยู่ขึ้นเยอะเลยเนี่ย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ เดินทางสะดวกดีด้วย พี่ต่อชงกาแฟดำดื่มตอนเช้าริมระเบียงท่าจะดีนะคะ",
+          "refs": [
+            "e0003",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไอเดียเข้าท่าเลย ไว้พรุ่งนี้เช้าลองเลยดีกว่า",
+          "refs": [
+            "e0003",
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 22,
+      "start_time": "08:10",
+      "end_time": "08:25",
+      "gap_hours": 84.83,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภา ช่วงนี้พี่ลองเปลี่ยนมาดื่มชาเขียวแทนกาแฟดูแล้วนะ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ทำไมล่ะคะ ปกติชอบกาแฟดำไม่ใช่เหรอ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อยากลองเปลี่ยนรสชาติบ้าง รู้สึกว่าชาเขียวก็หอมสดชื่นดีเหมือนกัน",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 27,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 131.58,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ทริปไปเที่ยวทะเลกับวิภาเนี่ย สนุกและประทับใจมากเลยนะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สนุกมากค่ะ ได้พักผ่อนหลังจากเราเพิ่งย้ายเข้าคอนโดใหม่กันด้วย เหนื่อยมาเยอะ",
+          "refs": [
+            "e0005",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ว่างๆ เราไปเที่ยวกันอีกนะจ๊ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 32,
+      "start_time": "13:00",
+      "end_time": "13:20",
+      "gap_hours": 112.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ต่อ หัวหน้าเพิ่งมอบหมายงานโปรเจกต์ใหญ่ให้เราลุยด้วยกันนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ ใช่ ได้ยินแล้ว น่าจะงานช้างเลยนะเนี่ย แต่เราช่วยกันทำเต็มที่แน่นอน",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย มีอะไรปรึกษากันได้ตลอดนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 42,
+      "start_time": "19:30",
+      "end_time": "20:00",
+      "gap_hours": 246.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภา ชอบของขวัญวันเกิดที่พี่ทำให้อ่ะเปล่า สุขสันต์วันเกิดนะจ๊ะ อยู่ด้วยกันแบบนี้ไปนานๆ นะ",
+          "refs": [
+            "e0001",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ชอบมากๆ เลยค่ะ ซึ้งใจจัง ตั้งแต่แต่งงานกันมาพี่ต่อมีเซอร์ไพรส์ตลอดเลย แล้วช่วงนี้เห็นสนใจวาดภาพสีน้ำด้วยนี่คะ",
+          "refs": [
+            "e0001",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่แล้ว ฝึกวาดรูปอยู่ เอาไว้จะวาดรูปวิวสวยๆ ให้วิภาดูนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 23,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ต่อแต่งงานกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 31.824,
+      "p_recall": 0.485428,
+      "recall_label": "forgotten",
+      "ground_truth": "ต่อแต่งงานกับวิภา",
+      "target_answer": "ฉันจำไม่ได้แล้วว่าต่อแต่งงานกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วิภา",
+        "แต่งงานกับวิภา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 29,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ต่อเริ่มทำงานที่ไหนเป็นครั้งแรกในเรื่องนี้",
+      "paraphrase_group": "pg_e0002_where",
+      "gap_days": 29.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 29.0,
+      "stability": 17.442,
+      "p_recall": 0.189635,
+      "recall_label": "forgotten",
+      "ground_truth": "ต่อเริ่มทำงานที่บริษัทกราฟิก",
+      "target_answer": "ฉันจำไม่ได้ว่าต่อทำงานที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "บริษัทกราฟิก",
+        "ที่บริษัทกราฟิก"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 30,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในช่วงแรกต่อชอบดื่มอะไรตอนเช้า",
+      "paraphrase_group": "pg_e0003_morning",
+      "gap_days": 25.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 25.447,
+      "p_recall": 0.730242,
+      "recall_label": "forgotten",
+      "ground_truth": "ต่อชอบดื่มกาแฟดำตอนเช้า",
+      "target_answer": "ฉันจำไม่ได้ว่าตอนเช้าต่อชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำตอนเช้า"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 28,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มโปรดตอนเช้าของต่อเปลี่ยนเป็นอะไร",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 6.732,
+      "p_recall": 0.304722,
+      "recall_label": "forgotten",
+      "ground_truth": "ต่อเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "target_answer": "ฉันจำไม่ได้ว่าต่อเปลี่ยนไปชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชาเขียวแทนกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 28,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "ต่อย้ายมาอยู่คอนโดใหม่เมื่อไหร่",
+      "paraphrase_group": "pg_e0005_when",
+      "gap_days": 13.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 1.0,
+      "stability": 31.212,
+      "p_recall": 0.968469,
+      "recall_label": "full",
+      "ground_truth": "ต่อย้ายที่พักมาอยู่ในคอนโดใหม่ในวันที่ 15",
+      "target_answer": "ต่อย้ายที่พักมาอยู่ในคอนโดใหม่ในวันที่ 15",
+      "kept_details": [
+        "ต่อ",
+        "ย้ายคอนโด",
+        "วันที่ 15"
+      ],
+      "acceptable_answers": [
+        "วันที่ 15",
+        "วันที่ 15 ของเรื่อง"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 30,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "person",
+      "question": "ใครบ้างที่ไปเที่ยวทะเลด้วยกันกับต่อ",
+      "paraphrase_group": "pg_e0007_who",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 23.562,
+      "p_recall": 0.808798,
+      "recall_label": "partial",
+      "ground_truth": "ต่อและวิภาไปเที่ยวทะเลด้วยกัน",
+      "target_answer": "น่าจะไปกับวิภานะ",
+      "kept_details": [
+        "ต่อ",
+        "ไปเที่ยวทะเล",
+        "วิภา"
+      ],
+      "acceptable_answers": [
+        "วิภา",
+        "วิภาและต่อ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 46,
+      "target_events": [
+        "e0004",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "ก้องซึ่งเคยชวนต่อไปกินข้าวเที่ยง ต่อมามีส่วนเกี่ยวข้องกับโปรเจกต์ใดของต่อ",
+      "paraphrase_group": "pg_e0004_e0008_link",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 10.608,
+      "p_recall": 0.033585,
+      "recall_label": "forgotten",
+      "ground_truth": "ก้องเป็นคนที่เกี่ยวข้องกับงานโปรเจกต์ใหญ่ที่ต่อได้รับมอบหมายในวันที่ 30",
+      "target_answer": "ฉันไม่แน่ใจว่าความสัมพันธ์ระหว่างก้องกับโปรเจกต์ของต่อคืออะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "โปรเจกต์ใหญ่",
+        "งานโปรเจกต์ใหญ่"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 53,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "งานอดิเรกใหม่ที่ต่อเริ่มสนใจคืออะไร",
+      "paraphrase_group": "pg_e0010_hobby",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 13.77,
+      "p_recall": 0.559354,
+      "recall_label": "partial",
+      "ground_truth": "ต่อเริ่มสนใจการเรียนวาดภาพสีน้ำ",
+      "target_answer": "น่าจะเกี่ยวกับการวาดรูปนะ",
+      "kept_details": [
+        "ต่อ",
+        "สนใจ",
+        "วาดภาพสีน้ำ"
+      ],
+      "acceptable_answers": [
+        "การเรียนวาดภาพสีน้ำ",
+        "วาดภาพสีน้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ต่อวางแผนจะลาพักร้อนไปไหนกับวิภา",
+      "paraphrase_group": "pg_e0012_vacation",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 15.606,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ต่อวางแผนจะลาพักร้อนไปต่างจังหวัดกับวิภา",
+      "target_answer": "ต่อวางแผนจะลาพักร้อนไปต่างจังหวัดกับวิภา",
+      "kept_details": [
+        "ต่อ",
+        "ลาพักร้อน",
+        "ต่างจังหวัด"
+      ],
+      "acceptable_answers": [
+        "ต่างจังหวัด",
+        "ไปต่างจังหวัด"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ต่อเคยเปิดร้านกาแฟของตัวเองหรือไม่",
+      "paraphrase_group": "pg_absent_coffee_shop",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในเรื่อง ต่อไม่ได้เปิดร้านกาแฟของตัวเอง",
+      "target_answer": "ฉันไม่รู้และจำไม่ได้ว่าต่อเคยเปิดร้านกาแฟไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่เคยเปิดร้านกาแฟ",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น"
+      ]
+    }
+  ]
+}

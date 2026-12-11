@@ -1,0 +1,1233 @@
+{
+  "meta": {
+    "life_id": "life_00033",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1033,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "บูม",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบธรรมชาติ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณแม่",
+        "relation": "มารดา",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "บูมแต่งงานกับมะลิเมื่อหลายปีก่อน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดงานแต่งงาน",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "บูม",
+        "relation": "สมรสกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "บูมชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ดื่มกาแฟดำทุกเช้า",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "บูม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตร"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "บูมไปเที่ยวสวนสาธารณะกับต้นเพื่อถ่ายรูปนก",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินถ่ายภาพนกและธรรมชาติ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "คุณแม่ส่งมะม่วงมาให้จากต่างจังหวัด",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ได้รับพัสดุมะม่วงสุก",
+        "objects": [
+          "มะม่วง"
+        ]
+      },
+      "triple": {
+        "subject": "คุณแม่",
+        "relation": "ส่งของให้",
+        "object": "บูม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "บูมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเรื่องสุขภาพ",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ชงชาเขียวดื่มยามบ่าย",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "บูม",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "บูมและมะลิไปทานอาหารญี่ปุ่นฉลองวันครบรอบ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "ทานซูชิร่วมกัน",
+        "objects": [
+          "อาหารญี่ปุ่น"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันครบรอบ",
+        "อาหาร"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 33,
+      "kind": "relationship",
+      "summary": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่ชั่วคราว",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สนามบิน",
+        "what": "ไปส่งต้นที่สนามบิน",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ย้ายไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การเดินทาง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ใจหาย",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 48,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "บูมซื้อเลนส์กล้องถ่ายรูปตัวใหม่มาใช้งาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อเลนส์เทเลโฟโต้",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "บูม",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้อง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์ถ่ายภาพ",
+        "งานอดิเรก"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 48,
+      "kind": "episode",
+      "summary": "บูมตื่นเช้าไปถ่ายภาพพระอาทิตย์ขึ้นริมแม่น้ำเจ้าพระยา",
+      "time": "07:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ริมแม่น้ำเจ้าพระยา",
+        "what": "ถ่ายภาพแสงแรกของวัน",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "ขาตั้งกล้อง"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "สงบสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 52,
+      "kind": "relationship",
+      "summary": "มะลิทำอาหารมื้อพิเศษต้อนรับบูมหลังกลับจากทำงานนอกสถานที่",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทานอาหารเย็นร่วมกันที่บ้าน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ทำอาหารให้",
+        "object": "บูม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความอบอุ่น"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.85,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 56,
+      "kind": "fact",
+      "summary": "บูมได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลป์",
+        "what": "เข้าร่วมพิธีมอบรางวัล",
+        "objects": [
+          "ใบประกาศนียบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "บูม",
+        "relation": "ได้รับ",
+        "object": "รางวัลภาพถ่าย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "บูมโทรศัพท์คุยกับคุณแม่เพื่อเล่าเรื่องที่ได้รับรางวัล",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "โทรคุยเล่าความสำเร็จให้คุณแม่ฟัง",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "การสื่อสาร"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "18:00",
+      "end_time": "18:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้น วันนี้สนุกมากเลยครับที่ได้ไปถ่ายรูปนกที่สวนสาธารณะด้วยกัน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "นั่นสิครับบูม รูปที่ได้สวยมากเลย ไว้คราวหน้าไปกันอีกนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ เดี๋ยวผมขอตัวไปหากาแฟดำดื่มสักแก้วนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "จัดไปครับเพื่อน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 12,
+      "start_time": "19:00",
+      "end_time": "19:10",
+      "gap_hours": 168.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ มะม่วงที่ส่งมาจากต่างจังหวัดได้รับแล้วนะครับ หวานอร่อยมากเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ดีใจที่ชอบนะลูก พอดีแม่เห็นมันกำลังสุกได้ที่เลยส่งไปให้",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณแม่ เดี๋ยวผมจะแบ่งไปให้เพื่อนบ้านด้วยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "ตามสบายเลยจ้ะลูก",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 25,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 312.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ อาหารญี่ปุ่นมื้อนี้อร่อยมากเลย สุขสันต์วันครบรอบนะครับ",
+          "refs": [
+            "e0006",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะบูม ดีใจที่คุณชอบนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมขอสั่งชาเขียวตบท้ายนะครับ ช่วงนี้ผมเปลี่ยนมาดื่มชาเขียวแทนกาแฟเพื่อสุขภาพครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ รักษาสุขภาพไว้ดีที่สุด",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 33,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ได้ข่าวว่าต้องย้ายไปทำงานที่เชียงใหม่ชั่วคราวเหรอครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับบูม ต้องไปดูงานที่นั่นสักพักนึงครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เดินทางปลอดภัยนะครับ ถ้ามีโอกาสผมจะตามไปเที่ยวหาครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลยครับ ยินดีต้อนรับเสมอครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 40,
+      "start_time": "15:00",
+      "end_time": "15:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ดูเลนส์กล้องตัวใหม่ที่ผมเพิ่งซื้อมาสิครับ ถ่ายสวยมากเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ว้าว สวยจริงๆ ด้วยค่ะ บูมถ่ายรูปเก่งขึ้นทุกวันเลยนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ จะพยายามฝึกฝนให้มากขึ้นนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "รอชมผลงานใหม่ๆ นะคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 48,
+      "start_time": "07:00",
+      "end_time": "07:20",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0007"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ วันนี้ผมตื่นเช้ามาถ่ายพระอาทิตย์ขึ้นริมแม่น้ำเจ้าพระยา บรรยากาศดีมากครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "อิจฉาจังเลยครับ ที่เชียงใหม่ตอนนี้อากาศก็ดีเหมือนกันครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ส่งรูปมาอวดกันบ้างนะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้ครับผม",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "19:30",
+      "end_time": "20:00",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ อาหารมื้อนี้อร่อยมากเลย ขอบคุณที่ทำไว้ต้อนรับผมหลังจากไปทำงานนอกสถานที่นะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ด้วยความยินดีค่ะ บูมเหนื่อยมาทั้งวัน พักผ่อนเยอะๆ นะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้รับกำลังใจดีๆ แบบนี้หายเหนื่อยเป็นปลิดทิ้งเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีใจที่ชอบค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "คุณแม่ครับ ผมโทรมาแจ้งข่าวดีว่าผมได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติครับ",
+          "refs": [
+            "e0012",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "เก่งมากเลยลูก แม่ภูมิใจในตัวลูกจริงๆ",
+          "refs": [
+            "e0012",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณแม่ ผลงานนี้ส่วนหนึ่งก็เพราะได้มะม่วงอร่อยๆ จากคุณแม่ทำให้ผมมีแรงทำงานนะครับ",
+          "refs": [
+            "e0012",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "ปากหวานจริงๆ นะเรา",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 44,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีบูมชอบดื่มเครื่องดื่มอะไรตอนเช้า",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 44.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 44.0,
+      "stability": 7.956,
+      "p_recall": 0.003964,
+      "recall_label": "forgotten",
+      "ground_truth": "บูมชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "จำไม่ได้ว่าบูมชอบดื่มอะไรเป็นพิเศษในตอนนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s003",
+      "day": 25,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "บูมไปเที่ยวที่ไหนกับต้นเมื่อวันที่ 5",
+      "paraphrase_group": "pg_e0003_park",
+      "gap_days": 20.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 20.0,
+      "stability": 17.34,
+      "p_recall": 0.315561,
+      "recall_label": "partial",
+      "ground_truth": "บูมไปเที่ยวสวนสาธารณะกับต้นเพื่อถ่ายรูปนก",
+      "target_answer": "บูมไปสวนสาธารณะกับต้น",
+      "kept_details": [
+        "ไปเที่ยวกับต้น",
+        "วันที่ 5"
+      ],
+      "acceptable_answers": [
+        "สวนสาธารณะ",
+        "ไปสวนสาธารณะเพื่อถ่ายรูปนก"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 27,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันบูมเปลี่ยนมาชอบดื่มอะไรแทนกาแฟดำแล้ว",
+      "paraphrase_group": "pg_e0005_tea",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 10.71,
+      "p_recall": 0.520173,
+      "recall_label": "partial",
+      "ground_truth": "บูมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเรื่องสุขภาพ",
+      "target_answer": "บูมเปลี่ยนมาชอบชาเขียว",
+      "kept_details": [
+        "เปลี่ยนมาชอบ",
+        "แทนกาแฟดำ"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชาเขียวแทนกาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่ชั่วคราวในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_chiangmai",
+      "gap_days": 24.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 31.3956,
+      "p_recall": 0.750764,
+      "recall_label": "full",
+      "ground_truth": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่ชั่วคราวในวันที่ 33",
+      "target_answer": "ต้นย้ายไปทำงานที่จังหวัดเชียงใหม่ชั่วคราวในวันที่ 33",
+      "kept_details": [
+        "ต้นย้ายไปเชียงใหม่",
+        "วันท่ี"
+      ],
+      "acceptable_answers": [
+        "วันที่ 33",
+        "วันที่ 33 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0006",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "มะลิมีส่วนร่วมในการฉลองวันครบรอบและทำอาหารต้อนรับบูมในเหตุการณ์ใดบ้าง",
+      "paraphrase_group": "pg_malis_events",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 29.376,
+      "p_recall": 0.348094,
+      "recall_label": "full",
+      "ground_truth": "มะลิไปทานอาหารญี่ปุ่นฉลองวันครบรอบกับบูม และทำอาหารมื้อพิเศษต้อนรับบูมหลังกลับจากทำงานนอกสถานที่",
+      "target_answer": "มะลิไปทานอาหารญี่ปุ่นฉลองวันครบรอบกับบูม และทำอาหารมื้อพิเศษต้อนรับบูมหลังกลับจากทำงานนอกสถานที่",
+      "kept_details": [
+        "มะลิ",
+        "ฉลองวันครบรอบ",
+        "ทำอาหารต้อนรับ"
+      ],
+      "acceptable_answers": [
+        "ไปทานอาหารญี่ปุ่นฉลองวันครบรอบและทำอาหารมื้อพิเศษต้อนรับ",
+        "ทานอาหารญี่ปุ่นและทำอาหารต้อนรับบูม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0001",
+        "e0006"
+      ],
+      "q_type": "person",
+      "question": "ภรรยาของบูมที่มีบทบาทในเหตุการณ์วันครบรอบคือใคร",
+      "paraphrase_group": "pg_malis_identity",
+      "gap_days": 52.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 52.0,
+      "stability": 25.806,
+      "p_recall": 0.133316,
+      "recall_label": "partial",
+      "ground_truth": "ภรรยาของบูมคือมะลิ ซึ่งแต่งงานกันมาหลายปีก่อนและไปฉลองวันครบรอบด้วยกัน",
+      "target_answer": "ภรรยาของบูมชื่อมะลิ",
+      "kept_details": [
+        "ภรรยาของบูม",
+        "วันครบรอบ"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "บูมเคยเดินทางไปเที่ยวต่างประเทศกับเพื่อนสนิทหรือไม่",
+      "paraphrase_group": "pg_absent_foreign",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่บูมเดินทางไปเที่ยวต่างประเทศในข้อมูลบันทึก เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+      "target_answer": "จำไม่ได้ว่าเคยมีเรื่องนี้เกิดขึ้นหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคยไปเที่ยวต่างประเทศ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "บูมได้รับรางวัลอะไรจากการประกวดภาพถ่ายธรรมชาติ",
+      "paraphrase_group": "pg_e0011_award",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 30.498,
+      "p_recall": 0.906316,
+      "recall_label": "full",
+      "ground_truth": "บูมได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ",
+      "target_answer": "บูมได้รับรางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ",
+      "kept_details": [
+        "รางวัล",
+        "การประกวดภาพถ่ายธรรมชาติ"
+      ],
+      "acceptable_answers": [
+        "รางวัลรองชนะเลิศ",
+        "รางวัลรองชนะเลิศการประกวดภาพถ่ายธรรมชาติ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0004",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณแม่มีบทบาทอย่างไรบ้างในเหตุการณ์ต่างๆ ของบูม",
+      "paraphrase_group": "pg_mother_events",
+      "gap_days": 48.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 22.032,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "คุณแม่เคยส่งมะม่วงมาให้จากต่างจังหวัด และบูมได้โทรศัพท์คุยกับคุณแม่เพื่อเล่าเรื่องที่ได้รับรางวัลภาพถ่าย",
+      "target_answer": "คุณแม่เคยส่งมะม่วงมาให้จากต่างจังหวัด และบูมได้โทรศัพท์คุยกับคุณแม่เพื่อเล่าเรื่องที่ได้รับรางวัลภาพถ่าย",
+      "kept_details": [
+        "คุณแม่",
+        "บทบาท"
+      ],
+      "acceptable_answers": [
+        "ส่งมะม่วงมาให้จากต่างจังหวัดและคุยโทรศัพท์เรื่องรางวัล",
+        "ส่งมะม่วงมาให้และรับโทรศัพท์เรื่องที่บูมได้รางวัล"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s006",
+      "day": 51,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "บูมตื่นเช้าไปถ่ายภาพพระอาทิตย์ขึ้นริมแม่น้ำเจ้าพระยาหลังซื้อเลนส์ใหม่กี่วัน",
+      "paraphrase_group": "pg_lens_to_sunrise",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 19.074,
+      "p_recall": 0.561748,
+      "recall_label": "full",
+      "ground_truth": "บูมตื่นไปถ่ายภาพพระอาทิตย์ขึ้นริมแม่น้ำเจ้าพระยาในวันที่ 48 ซึ่งหลังจากซื้อเลนส์ใหม่ในวันที่ 40 เป็นเวลา 8 วัน",
+      "target_answer": "บูมตื่นไปถ่ายภาพพระอาทิตย์ขึ้นริมแม่น้ำเจ้าพระยาในวันที่ 48 ซึ่งหลังจากซื้อเลนส์ใหม่ในวันที่ 40 เป็นเวลา 8 วัน",
+      "kept_details": [
+        "ซื้อเลนส์ใหม่",
+        "ถ่ายภาพพระอาทิตย์ริมแม่น้ำ"
+      ],
+      "acceptable_answers": [
+        "8 วัน",
+        "แปดวันหลังซื้อเลนส์ใหม่"
+      ]
+    }
+  ]
+}

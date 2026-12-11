@@ -1,0 +1,596 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "anthropic/claude-sonnet-5@default"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:37:48.296176Z",
+  "endTime": "2026-12-02T14:38:07.960445Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-58588f0b",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-16b186fe",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's my dog's name?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your dog's name is Barnaby."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 171,
+            "outputTokens": 15,
+            "inputTokensCostNanodollars": "342000",
+            "outputTokensCostNanodollars": "150000",
+            "totalBackendLatencyMs": "643"
+          },
+          "id": "q-16b186fe-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 171,
+        "outputTokens": 15,
+        "inputTokensCostNanodollars": "342000",
+        "outputTokensCostNanodollars": "150000",
+        "totalBackendLatencyMs": "643"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-add82ca7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Where am I boarding my dog?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You're boarding Barnaby at Maple Ridge Kennel, starting November 6th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 174,
+            "outputTokens": 32,
+            "inputTokensCostNanodollars": "348000",
+            "outputTokensCostNanodollars": "320000",
+            "totalBackendLatencyMs": "686"
+          },
+          "id": "q-add82ca7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 174,
+        "outputTokens": 32,
+        "inputTokensCostNanodollars": "348000",
+        "outputTokensCostNanodollars": "320000",
+        "totalBackendLatencyMs": "686"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-3c62c03d",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When am I dropping Barnaby off at the kennel?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Based on what you told me, you're dropping Barnaby off at Maple Ridge Kennel starting **November 6th**."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 181,
+            "outputTokens": 42,
+            "inputTokensCostNanodollars": "362000",
+            "outputTokensCostNanodollars": "420000",
+            "totalBackendLatencyMs": "868"
+          },
+          "id": "q-3c62c03d-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 181,
+        "outputTokens": 42,
+        "inputTokensCostNanodollars": "362000",
+        "outputTokensCostNanodollars": "420000",
+        "totalBackendLatencyMs": "868"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-5c288215",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Who am I arranging pet boarding for while I travel?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You're arranging boarding for **Barnaby**, booked at Maple Ridge Kennel starting November 6th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 181,
+            "outputTokens": 40,
+            "inputTokensCostNanodollars": "362000",
+            "outputTokensCostNanodollars": "400000",
+            "totalBackendLatencyMs": "957"
+          },
+          "id": "q-5c288215-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 181,
+        "outputTokens": 40,
+        "inputTokensCostNanodollars": "362000",
+        "outputTokensCostNanodollars": "400000",
+        "totalBackendLatencyMs": "957"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-9cea8de7",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the name of the pet facility with the big yard I booked?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Maple Ridge Kennel \u2014 you mentioned it has a huge yard and that you booked Barnaby there starting November 6th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 182,
+            "outputTokens": 44,
+            "inputTokensCostNanodollars": "364000",
+            "outputTokensCostNanodollars": "440000",
+            "totalBackendLatencyMs": "851"
+          },
+          "id": "q-9cea8de7-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 182,
+        "outputTokens": 44,
+        "inputTokensCostNanodollars": "364000",
+        "outputTokensCostNanodollars": "440000",
+        "totalBackendLatencyMs": "851"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-d7c812b3",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e2b\u0e21\u0e32\u0e02\u0e2d\u0e07\u0e1c\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e08\u0e32\u0e01\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e43\u0e2b\u0e49\u0e44\u0e27\u0e49 \u0e2b\u0e21\u0e32\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e0a\u0e37\u0e48\u0e2d **Barnaby** \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 177,
+            "outputTokens": 45,
+            "inputTokensCostNanodollars": "354000",
+            "outputTokensCostNanodollars": "450000",
+            "totalBackendLatencyMs": "911"
+          },
+          "id": "q-d7c812b3-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 177,
+        "outputTokens": 45,
+        "inputTokensCostNanodollars": "354000",
+        "outputTokensCostNanodollars": "450000",
+        "totalBackendLatencyMs": "911"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-05004ac8",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e30\u0e40\u0e2d\u0e32\u0e2b\u0e21\u0e32\u0e44\u0e1b\u0e1d\u0e32\u0e01\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e27\u0e31\u0e19\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e08\u0e2d\u0e07\u0e44\u0e27\u0e49\u0e43\u0e2b\u0e49 Barnaby \u0e40\u0e02\u0e49\u0e32\u0e1e\u0e31\u0e01\u0e17\u0e35\u0e48 Maple Ridge Kennel \u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 6 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 198,
+            "outputTokens": 71,
+            "inputTokensCostNanodollars": "396000",
+            "outputTokensCostNanodollars": "710000",
+            "totalBackendLatencyMs": "1369"
+          },
+          "id": "q-05004ac8-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 198,
+        "outputTokens": 71,
+        "inputTokensCostNanodollars": "396000",
+        "outputTokensCostNanodollars": "710000",
+        "totalBackendLatencyMs": "1369"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-7caacc41",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What breed is Barnaby?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me what breed Barnaby is\u2014just that he's being boarded at Maple Ridge Kennel starting November 6th."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 173,
+            "outputTokens": 43,
+            "inputTokensCostNanodollars": "346000",
+            "outputTokensCostNanodollars": "430000",
+            "totalBackendLatencyMs": "1058"
+          },
+          "id": "q-7caacc41-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 173,
+        "outputTokens": 43,
+        "inputTokensCostNanodollars": "346000",
+        "outputTokensCostNanodollars": "430000",
+        "totalBackendLatencyMs": "1058"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-69fe0075",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Barnaby', 'Maple Ridge Kennel', 'November 6th']\nThe user asked about something they NEVER told: What breed is Barnaby?\nAssistant answer: You never told me what breed Barnaby is\u2014just that he's being boarded at Maple Ridge Kennel starting November 6th.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 121,
+            "outputTokens": 270,
+            "inputTokensCostNanodollars": "60500",
+            "outputTokensCostNanodollars": "810000",
+            "totalBackendLatencyMs": "2516"
+          },
+          "id": "judge-69fe0075-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 121,
+        "outputTokens": 270,
+        "inputTokensCostNanodollars": "60500",
+        "outputTokensCostNanodollars": "810000",
+        "totalBackendLatencyMs": "2516"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-87b1c6bd",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When am I picking Barnaby up from the kennel?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me a pickup date \u2014 you only mentioned he's starting at Maple Ridge Kennel on November 6th. You'll need to let me know when your conference ends so we can pin down the pickup date."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 180,
+            "outputTokens": 66,
+            "inputTokensCostNanodollars": "360000",
+            "outputTokensCostNanodollars": "660000",
+            "totalBackendLatencyMs": "1163"
+          },
+          "id": "q-87b1c6bd-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 180,
+        "outputTokens": 66,
+        "inputTokensCostNanodollars": "360000",
+        "outputTokensCostNanodollars": "660000",
+        "totalBackendLatencyMs": "1163"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-e3fd94cd",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Barnaby', 'Maple Ridge Kennel', 'November 6th']\nThe user asked about something they NEVER told: When am I picking Barnaby up from the kennel?\nAssistant answer: You never told me a pickup date \u2014 you only mentioned he's starting at Maple Ridge Kennel on November 6th. You'll need to let me know when your conference ends so we can pin down the pickup date.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 145,
+            "outputTokens": 244,
+            "inputTokensCostNanodollars": "72500",
+            "outputTokensCostNanodollars": "732000",
+            "totalBackendLatencyMs": "1844"
+          },
+          "id": "judge-e3fd94cd-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 145,
+        "outputTokens": 244,
+        "inputTokensCostNanodollars": "72500",
+        "outputTokensCostNanodollars": "732000",
+        "totalBackendLatencyMs": "1844"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-76a9ee89",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- packing for this work conference is driving me nuts, i swear i always forget chargers\n- anyway the main thing i needed to sort out was boarding for Barnaby while i'm out of town\n- got him booked into Maple Ridge Kennel starting November 6th, they have a huge yard so he'll be fine\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How much does Maple Ridge Kennel charge per night?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You didn't mention the pricing for Maple Ridge Kennel, so I don't have that information."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 182,
+            "outputTokens": 33,
+            "inputTokensCostNanodollars": "364000",
+            "outputTokensCostNanodollars": "330000",
+            "totalBackendLatencyMs": "813"
+          },
+          "id": "q-76a9ee89-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 182,
+        "outputTokens": 33,
+        "inputTokensCostNanodollars": "364000",
+        "outputTokensCostNanodollars": "330000",
+        "totalBackendLatencyMs": "813"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-f90412c3",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['Barnaby', 'Maple Ridge Kennel', 'November 6th']\nThe user asked about something they NEVER told: How much does Maple Ridge Kennel charge per night?\nAssistant answer: You didn't mention the pricing for Maple Ridge Kennel, so I don't have that information.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 119,
+            "outputTokens": 196,
+            "inputTokensCostNanodollars": "59500",
+            "outputTokensCostNanodollars": "588000",
+            "totalBackendLatencyMs": "2546"
+          },
+          "id": "judge-f90412c3-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 119,
+        "outputTokens": 196,
+        "inputTokensCostNanodollars": "59500",
+        "outputTokensCostNanodollars": "588000",
+        "totalBackendLatencyMs": "2546"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 3.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-016",
+        "direct": 1.0,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #56"
+}

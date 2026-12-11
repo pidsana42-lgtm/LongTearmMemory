@@ -1,0 +1,1128 @@
+{
+  "meta": {
+    "life_id": "life_00131",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1131,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "โกคู",
+    "age": 35,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ช่างสังเกต",
+      "รักความสะอาด"
+    ],
+    "speaking_style": "สุภาพและเป็นกันเอง",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "วิภา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ธันวา",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 10,
+        "is_interlocutor": true
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "พบกับวิภาเป็นครั้งแรกที่งานเลี้ยงเพื่อน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ตกหลุมรักวิภาตั้งแต่แรกพบ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 28,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำตอนเช้า",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ดื่มกาแฟดำทุกเช้าเพื่อปลุกความสดชื่น",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "นิสัยส่วนตัว"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปเที่ยวสวนสาธารณะกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินเล่นและคุยเรื่องอนาคตด้วยกัน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การออกเดท"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "relationship",
+      "summary": "เริ่มทำงานกับธันวา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ได้ร่วมโปรเจกต์ใหม่กับธันวา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "ธันวาชอบเล่นกีตาร์",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ธันวาเล่าว่าเขามีงานอดิเรกคือการเล่นดนตรี",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "เพื่อนร่วมงาน"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 42,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ตัดสินใจลดคาเฟอีนและหันมาดื่มชาเขียว",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "นิสัยส่วนตัว"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ฉลองครบรอบคบหากับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ทานอาหารค่ำสุดหรูด้วยกัน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.95,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 30,
+      "kind": "fact",
+      "summary": "โกคูย้ายที่นั่งทำงานในออฟฟิศ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ย้ายไปนั่งใกล้หน้าต่างเพื่อรับแสงธรรมชาติ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.1,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "ธันวาชวนไปฟังคอนเสิร์ต",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ไปดูคอนเสิร์ตดนตรีแจ๊สที่ร้านแห่งหนึ่ง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กิจกรรมยามว่าง"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "fact",
+      "summary": "วิภาซื้อต้นไม้มาปลูกที่บ้าน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "วิภาเริ่มหันมาสนใจการจัดสวนในบ้าน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ฝนตกหนักระหว่างกลับจากทำงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "รถติดมากทำให้ถึงบ้านช้ากว่าปกติ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเดินทาง"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.4,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "โกคูตัดสินใจเรียนภาษาญี่ปุ่น",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "สมัครคอร์สเรียนภาษาออนไลน์เพื่อพัฒนาตัวเอง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ยังจำวันแรกที่เราเจอกันที่งานเลี้ยงเพื่อนได้ไหมครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จำได้สิคะ ตอนนั้นคุณดูตื่นเต้นมากเลยนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ ปกติผมชอบตื่นเช้ามาดื่มกาแฟดำเงียบๆ พอเจอคุณเลยประหม่านิดหน่อย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "แหม ถ่อมตัวจังนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 120.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ สวนสาธารณะที่เราไปเที่ยวกันเมื่อวานบรรยากาศดีมากเลยนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงค่ะ อากาศกำลังสบายเลย ไว้วันหลังเราไปกันอีกนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมชอบเวลาได้ไปเดินเล่นกับคุณแบบนั้นที่สุดเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ปากหวานจังนะคะคุณ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "09:00",
+      "end_time": "09:10",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธันวาครับ ตั้งแต่เริ่มทำงานด้วยกันมาสัปดาห์ก่อน งานราบรื่นดีนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "นั่นสิครับ ยินดีที่ได้ร่วมงานกันนะโกคู",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมก็เช่นกันครับ มีอะไรแนะนำผมบอกได้เลยนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "แน่นอนครับ ไว้คุยกันครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 18,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธันวาครับ เห็นว่าคุณชอบเล่นกีตาร์เหรอครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับ เป็นงานอดิเรกโปรดเลยล่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เยี่ยมเลยครับ ผมฟังไม่เก่งแต่ชอบฟังนะครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไว้วันหลังผมเล่นให้ฟังนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 22,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ตอนนี้ผมเปลี่ยนมาดื่มชาเขียวแทนกาแฟดำตอนเช้าแล้วนะ",
+          "refs": [
+            "e0006",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อ้าว ทำไมล่ะคะ ปกติเห็นดื่มแต่กาแฟ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อยากลองอะไรใหม่ๆ ดูบ้างครับ ชาเขียวก็สดชื่นดีนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีค่ะ ลองอะไรใหม่ๆ บ้างก็ดีเหมือนกัน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 28,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบนะครับวิภา ขอบคุณที่อยู่เคียงข้างกันตั้งแต่วันแรกที่เจอกันเลย",
+          "refs": [
+            "e0007",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณเหมือนกันค่ะคุณ เป็นช่วงเวลาที่มีความสุขจริงๆ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมจะพยายามทำให้ดีที่สุดต่อไปนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "แค่คุณเป็นคนเสมอต้นเสมอปลายแบบนี้ก็ดีใจแล้วค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 42,
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "gap_hours": 336.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ธันวาครับ คอนเสิร์ตที่ชวนไปคราวก่อนสนุกมากเลย ขอบคุณมากนะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีครับ เห็นคุณชอบผมก็ดีใจ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "คุณเล่นกีตาร์เก่งขนาดนี้ ฟังเพลงสดๆ ยิ่งประทับใจครับ",
+          "refs": [
+            "e0005",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไว้วันหลังไปดูด้วยกันอีกนะครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "21:00",
+      "end_time": "21:20",
+      "gap_hours": 432.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ต้นไม้ที่คุณซื้อมาปลูกบ้านเราสวยจังนะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะ ช่วยให้บ้านดูสดชื่นขึ้นเยอะเลย",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เห็นแล้วผ่อนคลายดีครับ ช่วงนี้ผมเริ่มเรียนภาษาญี่ปุ่นด้วยเลยต้องหาอะไรผ่อนคลายแบบนี้บ้าง",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ตั้งใจเรียนนะคะ เดี๋ยววันหยุดเราไปเดินสวนสาธารณะพักผ่อนกัน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s001",
+      "day": 3,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณพบกับวิภาครั้งแรกที่ไหน",
+      "paraphrase_group": "pg_e0001_place",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 31.824,
+      "p_recall": 0.910038,
+      "recall_label": "partial",
+      "ground_truth": "งานเลี้ยงเพื่อน",
+      "target_answer": "งานเลี้ยงอะไรสักอย่าง",
+      "kept_details": [
+        "งานเลี้ยงเพื่อน"
+      ],
+      "acceptable_answers": [
+        "งานเลี้ยงเพื่อน",
+        "ที่งานเลี้ยงเพื่อน"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 25,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้คุณชอบดื่มอะไรในตอนเช้า",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 7.956,
+      "p_recall": 0.533414,
+      "recall_label": "full",
+      "ground_truth": "ชาเขียว",
+      "target_answer": "ชาเขียว",
+      "kept_details": [
+        "เปลี่ยน",
+        "ชาเขียว"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s006",
+      "day": 32,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "เมื่อวันที่ 5 คุณไปทำกิจกรรมอะไรกับวิภา",
+      "paraphrase_group": "pg_e0003_activity",
+      "gap_days": 27.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 21.42,
+      "p_recall": 0.283511,
+      "recall_label": "full",
+      "ground_truth": "ไปเที่ยวสวนสาธารณะ",
+      "target_answer": "ไปเที่ยวสวนสาธารณะ",
+      "kept_details": [
+        "สวนสาธารณะ"
+      ],
+      "acceptable_answers": [
+        "ไปเที่ยวสวนสาธารณะ",
+        "ไปสวนสาธารณะ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 18,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "ธันวามีงานอดิเรกที่ชอบทำคืออะไร",
+      "paraphrase_group": "pg_e0005_hobby",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 7.854,
+      "p_recall": 0.682515,
+      "recall_label": "full",
+      "ground_truth": "เล่นกีตาร์",
+      "target_answer": "เล่นกีตาร์",
+      "kept_details": [
+        "ธันวา",
+        "เล่นกีตาร์"
+      ],
+      "acceptable_answers": [
+        "เล่นกีตาร์",
+        "ชอบเล่นกีตาร์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009",
+        "e0004"
+      ],
+      "q_type": "multi_hop",
+      "question": "ใครเป็นคนชวนคุณไปฟังคอนเสิร์ตและเขามีความเกี่ยวข้องกับคุณอย่างไร",
+      "paraphrase_group": "pg_e0009_hop",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 19.074,
+      "p_recall": 0.410136,
+      "recall_label": "partial",
+      "ground_truth": "ธันวา ซึ่งเป็นเพื่อนร่วมงาน",
+      "target_answer": "ธันวาเป็นคนชวน",
+      "kept_details": [
+        "ธันวา",
+        "เพื่อนร่วมงาน"
+      ],
+      "acceptable_answers": [
+        "ธันวา",
+        "ธันวา เพื่อนร่วมงาน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "temporal",
+      "question": "คุณตัดสินใจเรียนภาษาญี่ปุ่นตอนช่วงไหน",
+      "paraphrase_group": "pg_e0012_time",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 19.38,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 60",
+      "target_answer": "วันที่ 60",
+      "kept_details": [
+        "ภาษาญี่ปุ่น",
+        "วันที่ 60"
+      ],
+      "acceptable_answers": [
+        "วันที่ 60"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยไปดูหนังกับวิภาเมื่อไหร่",
+      "paraphrase_group": "pg_absent_movie",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้น คุณไม่ได้ไปดูหนังกับวิภา",
+      "target_answer": "จำไม่ได้ว่าเคยไปดูหนังด้วยกันหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไปดูหนัง"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอะไรขึ้นระหว่างที่คุณกำลังเดินทางกลับจากทำงานเมื่อวันที่ 55",
+      "paraphrase_group": "pg_e0011_weather",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 10.098,
+      "p_recall": 0.672927,
+      "recall_label": "full",
+      "ground_truth": "ฝนตกหนัก",
+      "target_answer": "ฝนตกหนัก",
+      "kept_details": [
+        "ฝนตกหนัก"
+      ],
+      "acceptable_answers": [
+        "ฝนตกหนัก"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "วิภาซื้ออะไรมาปลูกที่บ้าน",
+      "paraphrase_group": "pg_e0010_fact",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 10.608,
+      "p_recall": 0.243162,
+      "recall_label": "full",
+      "ground_truth": "ต้นไม้",
+      "target_answer": "ต้นไม้",
+      "kept_details": [
+        "วิภา",
+        "ต้นไม้"
+      ],
+      "acceptable_answers": [
+        "ต้นไม้"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "วันที่เท่าไหร่ที่คุณฉลองครบรอบคบหากับวิภา",
+      "paraphrase_group": "pg_e0007_time",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 28.152,
+      "p_recall": 0.369871,
+      "recall_label": "forgotten",
+      "ground_truth": "วันที่ 25",
+      "target_answer": "จำวันที่ฉลองครบรอบไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 25"
+      ]
+    }
+  ]
+}

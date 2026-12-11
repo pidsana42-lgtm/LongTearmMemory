@@ -1,0 +1,66 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "say-hi",
+    "description": "Connectivity check: greet the model.",
+    "definition": "@kbench.task(name=\"say-hi\", description=\"Connectivity check: greet the model.\")\ndef say_hi(llm) -> None:\n    r = llm.prompt(\"hi\")\n    print(\"MODEL REPLY:\", r)\n"
+  },
+  "modelVersion": {
+    "slug": "google/gemini-3-flash-preview"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T13:45:28.023983Z",
+  "endTime": "2026-12-02T13:45:29.334990Z",
+  "conversations": [
+    {
+      "id": "say-hi-b8f76085",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "hi"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Hello! How can I help you today?"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 2,
+            "outputTokens": 73,
+            "inputTokensCostNanodollars": "1000",
+            "outputTokensCostNanodollars": "219000",
+            "totalBackendLatencyMs": "820"
+          },
+          "id": "say-hi-b8f76085-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 2,
+        "outputTokens": 73,
+        "inputTokensCostNanodollars": "1000",
+        "outputTokensCostNanodollars": "219000",
+        "totalBackendLatencyMs": "820"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "booleanResult": true
+    }
+  ],
+  "pyRunId": "say-hi-Run #1"
+}

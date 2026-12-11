@@ -1,0 +1,66 @@
+{
+  "v5b": {
+    "heldout": {
+      "copy": 0.483,
+      "copy_long": 0.533,
+      "iapp": 0.117,
+      "iapp_nomem": 0.033,
+      "babi": 0.383,
+      "babi_nomem": 0.05,
+      "synth": 0.95,
+      "personal": 0.683,
+      "personal_long": 0.483,
+      "assistant": 0.069
+    },
+    "chat": {
+      "chat_end": 0.75,
+      "chat_mid": 0.806,
+      "chat_gen": 0.928,
+      "chat_gen_base": 0.883,
+      "chat_leak": 0.0
+    },
+    "fusion_40": {
+      "fusion_inc": 0.408,
+      "fusion_avoid": 0.007
+    }
+  },
+  "v5d2_step500": {
+    "heldout": {
+      "copy": 0.4,
+      "copy_long": 0.417,
+      "iapp": 0.05,
+      "iapp_nomem": 0.05,
+      "babi": 0.267,
+      "babi_nomem": 0.067,
+      "synth": 0.9,
+      "personal": 0.6,
+      "personal_long": 0.433,
+      "assistant": 0.0
+    },
+    "chat": {
+      "chat_end": 0.775,
+      "chat_mid": 0.935,
+      "chat_gen": 0.901,
+      "chat_gen_base": 0.883,
+      "chat_leak": 0.006
+    },
+    "fusion_40": {
+      "fusion_inc": 0.469,
+      "fusion_avoid": 0.027
+    }
+  },
+  "fusion_40_no_memory": {
+    "qwen_base_nomem": {
+      "fusion_inc": 0.476,
+      "fusion_avoid": 0.02,
+      "n_turns": 147
+    },
+    "v5b_empty_memory": {
+      "fusion_inc": 0.476,
+      "fusion_avoid": 0.02,
+      "n_turns": 147
+    },
+    "sec": 1585
+  },
+  "note": "fusion_inc = share of turns whose reply contains >=1 must_include item (substring). Base Qwen with no memory scores 0.476, so this metric is guessable; see fusion_mem (memory-dependent items only)."
+}

@@ -1,0 +1,1087 @@
+{
+  "meta": {
+    "life_id": "life_00072",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1072,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "น้ำตาล",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "ชอบความเงียบสงบ"
+    ],
+    "speaking_style": "พูดจสุภาพ เป็นกันเอง ใช้ครับ ลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "น้ำตาลแต่งงานกับมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "น้ำตาลชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟหน้าบ้าน",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นไม่หวานเลย",
+        "objects": [
+          "กาแฟอเมริกาโน่"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "ต้นเพื่อนสนิทชวนไปเที่ยวสวนสาธารณะ",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ไปเดินเล่นและพูดคุยเรื่องกล้องถ่ายรูป",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เป็นเพื่อนสนิทของ",
+        "object": "น้ำตาล"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "งานอดิเรก"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "น้ำตาลทำกล้องถ่ายรูปตัวโปรดตกพื้นเสียหาย",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "สะดุดขาตั้งกล้องทำให้เลนส์แตก",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ทำกล้องพังที่",
+        "object": "สตูดิโอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "มะลิซื้อชาเขียวมาให้น้ำตาลดื่มแทนกาแฟ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "มะลิเปลี่ยนบรรยากาศซื้อชาเขียวมัทฉะมาฝาก",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ซื้อชาเขียวให้",
+        "object": "น้ำตาล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "เครื่องดื่ม",
+        "ความใส่ใจ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ประหลาดใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "น้ำตาลเริ่มชอบดื่มชาเขียวมากกว่ากาแฟแล้ว",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มชาเขียวทุกเช้าแทนกาแฟดำ",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "น้ำตาลได้รับงานถ่ายภาพงานแต่งงานครั้งใหญ่",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงแรมใจกลางเมือง",
+        "what": "ไปตกลงรายละเอียดการถ่ายภาพกับลูกค้า",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ได้รับงานถ่ายภาพที่",
+        "object": "โรงแรม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "อาชีพ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 46,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0008",
+      "day": 30,
+      "kind": "relationship",
+      "summary": "ต้นมาช่วยน้ำตาลเลือกซื้อเลนส์กล้องใหม่",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ต้นช่วยแนะนำเลนส์รุ่นที่เหมาะกับงานแต่งงาน",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ช่วยเลือก",
+        "object": "เลนส์กล้อง"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การซื้อของ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "episode",
+      "summary": "น้ำตาลถ่ายภาพงานแต่งงานสำเร็จลุล่วงด้วยดี",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงแรม",
+        "what": "ปฏิบัติหน้าที่ช่างภาพจนจบงาน ลูกค้าชมเชย",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ทำงานสำเร็จที่",
+        "object": "โรงแรม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "งาน"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "มะลิทำอาหารฉลองความสำเร็จให้น้ำตาล",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทานอาหารค่ำฝีมือภรรยาเพื่อฉลองงานที่ผ่านไปได้ด้วยดี",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ทำอาหารให้",
+        "object": "น้ำตาล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสุข"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 52,
+      "kind": "fact",
+      "summary": "น้ำตาลตัดสินใจเปิดคอร์สสอนถ่ายภาพออนไลน์",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เริ่มวางแผนทำวิดีโอสอนถ่ายภาพเบื้องต้น",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "เริ่มทำ",
+        "object": "คอร์สออนไลน์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "การสอน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.7,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "น้ำตาลและมะลิไปพักผ่อนที่ชายทะเล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "พัทยา",
+        "what": "เดินทางไปเที่ยวทะเลเพื่อพักผ่อนหลังจากเหน็ดเหนื่อยกับการทำงาน",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำตาล",
+        "relation": "ไปเที่ยวที่",
+        "object": "ชายทะเล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การพักผ่อน",
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.9,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้เราแต่งงานกันครบสองวันแล้วนะ จำได้ไหมคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จำได้ดีเลยครับที่รัก ผมรักคุณนะครับ และผมขอตัวไปชงกาแฟดำไม่ใส่น้ำตาลดื่มก่อนนะครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "18:30",
+      "end_time": "18:45",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำตาล เมื่อวานซืนที่ชวนไปเที่ยวสวนสาธารณะสนุกดีนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับ ต้น บรรยากาศที่สวนสาธารณะวันนั้นดีมากเลยครับ ไว้เราไปกันอีกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 169.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับแย่จังเลย วันนี้ผมทำกล้องถ่ายรูปตัวโปรดตกพื้นเสียหายแล้วครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "อุ๊ย จริงเหรอคะคุณ ไม่เป็นไรนะคะ เดี๋ยวค่อยเอาไปให้ร้านซ่อมดูนะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 61.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ฉันซื้อชาเขียวมาให้คุณลองดื่มแทนกาแฟดูค่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก ปกติผมชอบดื่มกาแฟดำ แต่ลองเปลี่ยนมาดื่มชาเขียวดูก็น่าสนใจดีครับ",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 243.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ตอนนี้ผมเริ่มชอบดื่มชาเขียวมากกว่ากาแฟแล้วล่ะครับ และผมก็เพิ่งได้รับงานถ่ายภาพงานแต่งงานครั้งใหญ่ด้วยครับ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะคะคุณ ทั้งเรื่องชาเขียวและเรื่องงานถ่ายภาพเลยค่ะ ตั้งใจทำเต็มที่นะคะ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 31,
+      "start_time": "16:00",
+      "end_time": "16:30",
+      "gap_hours": 121.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ขอบคุณมากเลยนะครับที่มาช่วยผมเลือกซื้อเลนส์กล้องใหม่เมื่อวานนี้",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ด้วยความยินดีเลยครับน้ำตาล ขอให้เลนส์ใหม่ช่วยให้ถ่ายรูปงานแต่งงานออกมาสวย ๆ นะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 362.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0007"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ฉันทำอาหารอร่อย ๆ มาฉลองความสำเร็จที่คุณถ่ายภาพงานแต่งงานสำเร็จลุล่วงด้วยดีค่ะ",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับที่รัก งานถ่ายภาพครั้งนั้นเหนื่อยมาก แต่พอสำเร็จลุล่วงแล้วหายเหนื่อยเลยครับ อาหารที่คุณทำก็น่าทานมากครับ",
+          "refs": [
+            "e0007",
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "08:00",
+      "end_time": "08:30",
+      "gap_hours": 332.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ หลังจากที่ผมตัดสินใจเปิดคอร์สสอนถ่ายภาพออนไลน์ไปเมื่อไม่นานมานี้ วันนี้เราไปพักผ่อนที่ชายทะเลกันนะครับ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจจังเลยค่ะคุณ ไปพักผ่อนที่ชายทะเลกันนะคะ ฉันเตรียมกระเป๋าเรียบร้อยแล้วค่ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "น้ำตาลแต่งงานกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 29.376,
+      "p_recall": 0.153773,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำตาลแต่งงานกับมะลิ",
+      "target_answer": "จำไม่ได้ว่าน้ำตาลแต่งงานกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "มะลิ",
+        "มะลิภรรยาของเขา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 39,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "เกิดอะไรขึ้นกับกล้องถ่ายรูปของน้ำตาลเมื่อวันที่ 12",
+      "paraphrase_group": "pg_e0004_what",
+      "gap_days": 27.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 27.846,
+      "p_recall": 0.379228,
+      "recall_label": "full",
+      "ground_truth": "น้ำตาลทำกล้องถ่ายรูปตัวโปรดตกพื้นเสียหาย",
+      "target_answer": "น้ำตาลทำกล้องถ่ายรูปตัวโปรดตกพื้นเสียหาย",
+      "kept_details": [
+        "กล้องถ่ายรูป",
+        "วันที่ 12"
+      ],
+      "acceptable_answers": [
+        "ทำตกพื้นเสียหาย",
+        "ตกพื้นจนพัง"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันน้ำตาลชอบดื่มอะไรมากกว่ากันระหว่างกาแฟกับชาเขียว",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 48.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 16.7076,
+      "p_recall": 0.147298,
+      "recall_label": "partial",
+      "ground_truth": "น้ำตาลเริ่มชอบดื่มชาเขียวมากกว่ากาแฟแล้ว",
+      "target_answer": "เขาน่าจะเปลี่ยนมาชอบชาเขียว",
+      "kept_details": [
+        "น้ำตาล",
+        "เครื่องดื่ม"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว",
+        "ชาเขียวมากกว่ากาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0003",
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "ต้นมีบทบาทอย่างไรในชีวิตของน้ำตาล",
+      "paraphrase_group": "pg_p02_role",
+      "gap_days": 52.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 52.0,
+      "stability": 17.34,
+      "p_recall": 0.049845,
+      "recall_label": "partial",
+      "ground_truth": "ต้นเป็นเพื่อนสนิทที่คอยชวนไปเที่ยวและช่วยเลือกซื้อเลนส์กล้องใหม่",
+      "target_answer": "ต้นเป็นเพื่อนของน้ำตาล",
+      "kept_details": [
+        "ต้น"
+      ],
+      "acceptable_answers": [
+        "เพื่อนสนิท",
+        "เพื่อนที่ช่วยเลือกเลนส์กล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0007",
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "น้ำตาลถ่ายภาพงานแต่งงานสำเร็จในช่วงวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0009_when",
+      "gap_days": 23.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 50.49,
+      "p_recall": 0.961162,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 40",
+      "target_answer": "วันที่ 40",
+      "kept_details": [
+        "ถ่ายภาพงานแต่งงาน",
+        "สำเร็จ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 40",
+        "วันที่ 40 หลังจากเริ่มเรื่อง"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0005",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "มะลิมีส่วนช่วยสนับสนุนน้ำตาลในเรื่องการดื่มและการทำงานอย่างไรบ้าง",
+      "paraphrase_group": "pg_mali_support",
+      "gap_days": 39.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 13.77,
+      "p_recall": 0.058881,
+      "recall_label": "forgotten",
+      "ground_truth": "มะลิซื้อชาเขียวมาให้ดื่มแทนกาแฟและทำอาหารฉลองความสำเร็จให้",
+      "target_answer": "จำไม่ได้ว่ามะลิช่วยเหลือเรื่องอะไรบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ซื้อชาเขียวให้และทำอาหารฉลองให้",
+        "เตรียมชาเขียวและจัดอาหารฉลอง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "น้ำตาลเคยไปเที่ยวต่างประเทศกับมะลิหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "น้ำตาลไม่เคยไปเที่ยวต่างประเทศกับมะลิ",
+      "target_answer": "จำไม่ได้ว่าไปเที่ยวที่ไหนมาบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นั้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "น้ำตาลตัดสินใจทำอะไรเป็นอาชีพเสริมในวันที่ 52",
+      "paraphrase_group": "pg_e0011_career",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 23.46,
+      "p_recall": 0.711055,
+      "recall_label": "full",
+      "ground_truth": "เปิดคอร์สสอนถ่ายภาพออนไลน์",
+      "target_answer": "เปิดคอร์สสอนถ่ายภาพออนไลน์",
+      "kept_details": [
+        "วันที่ 52",
+        "อาชีพ"
+      ],
+      "acceptable_answers": [
+        "เปิดคอร์สสอนถ่ายภาพ",
+        "สอนถ่ายภาพออนไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "น้ำตาลไปพักผ่อนที่ไหนกับมะลิในวันที่ 60",
+      "paraphrase_group": "pg_e0012_where",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 20.196,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ที่ชายทะเล",
+      "target_answer": "ที่ชายทะเล",
+      "kept_details": [
+        "วันที่ 60",
+        "น้ำตาล",
+        "มะลิ"
+      ],
+      "acceptable_answers": [
+        "ชายทะเล",
+        "ทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s006",
+      "day": 37,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "ต้นมาช่วยน้ำตาลเลือกซื้อเลนส์กล้องใหม่เมื่อไหร่",
+      "paraphrase_group": "pg_e0008_time",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 19.38,
+      "p_recall": 0.696842,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 30",
+      "target_answer": "วันที่ 30",
+      "kept_details": [
+        "ซื้อเลนส์กล้อง",
+        "ต้น"
+      ],
+      "acceptable_answers": [
+        "วันที่ 30"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1145 @@
+{
+  "meta": {
+    "life_id": "life_00021",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1021,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "สายฟ้า",
+    "age": 30,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้ายเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "สมชาย",
+        "relation": "หัวหน้างาน",
+        "closeness": 0.6,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับพิมพ์ชนกมาครบสามปี",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ฉลองครบรอบคบหากับแฟน",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "แฟนคือ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เลี้ยงแมวพันธุ์สก็อตติชโฟลด์หนึ่งตัวชื่อเจ้ามินิ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "รับเลี้ยงแมว",
+        "objects": [
+          "แมว"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "เลี้ยงสัตว์",
+        "object": "แมวชื่อมินิ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 35,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟลาเต้ไม่หวาน",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งกาแฟโปรด",
+        "objects": [
+          "กาแฟลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "ชอบดื่ม",
+        "object": "ลาเต้ไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปทานอาหารเย็นกับวิชัยที่ร้านอาหารญี่ปุ่น",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้างสรรพสินค้าใจกลางเมือง",
+        "what": "ทานซูชิร่วมกัน",
+        "objects": [
+          "อาหารญี่ปุ่น"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "ทานอาหารกับ",
+        "object": "วิชัย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "fact",
+      "summary": "สมชายมอบหมายให้รับผิดชอบโปรเจกต์ออกแบบโลโก้ใหม่",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ออฟฟิศ",
+        "what": "รับงานออกแบบ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "สมชาย",
+        "relation": "มอบหมายงานให้",
+        "object": "สายฟ้า"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตั้ง 7 ใจ",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มชาเขียวมัทฉะแทนกาแฟลาเต้เนื่องจากอาการกรดไหลย้อน",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เปลี่ยนรสนิยมเครื่องดื่ม",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.1
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "episode",
+      "summary": "พาเจ้ามินิไปฉีดวัคซีนประจำปีที่คลินิกสัตวแพทย์",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกสัตว์",
+        "what": "รักษาสัตว์เลี้ยง",
+        "objects": [
+          "วัคซีน"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "พาแมวไป",
+        "object": "หาหมอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "สุขภาพ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "เป็นห่วง",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "พิมพ์ชนกเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลต",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ฉลองวันเกิด",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "พิมพ์ชนก",
+        "relation": "เซอร์ไพรส์วันเกิดให้",
+        "object": "สายฟ้า"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้งใจ",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "วิชัยปรึกษาเรื่องการวางแผนแต่งงานกับแฟนสาว",
+      "time": "17:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ให้คำปรึกษาเพื่อน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "วิชัย",
+        "relation": "ปรึกษาเรื่อง",
+        "object": "การแต่งงาน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ยินดี",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ส่งมอบโปรเจกต์โลโก้ให้สมชายและได้รับคำชม",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุมออฟฟิศ",
+        "what": "นำเสนองาน",
+        "objects": [
+          "ไฟล์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "ส่งมอบงานให้",
+        "object": "สมชาย"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปวิ่งออกกำลังกายที่สวนสาธารณะกับพิมพ์ชนก",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ออกกำลังกาย",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "ออกกำลังกายกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้องนอนเพื่อช่วยให้นอนหลับดีขึ้น",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "ซื้อต้นไม้มาปลูก",
+        "objects": [
+          "ต้นไม้"
+        ]
+      },
+      "triple": {
+        "subject": "สายฟ้า",
+        "relation": "สนใจเรื่อง",
+        "object": "การปลูกต้นไม้"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "สุขภาพ"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับที่รัก วันนี้เราคบหากับพิมพ์ชนกมาครบสามปีแล้วนะครับ ดีใจจังเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ เวลาผ่านไปเร็วมากเลยนะคะ แล้วเจ้ามินิวันนี้เป็นยังไงบ้างคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เจ้ามินิแมวพันธุ์สก็อตติชโฟลด์หนึ่งตัวของเรานอนหลับสบายดีครับ ไม่กวนเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 141.25,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "สายฟ้า ช่วงนี้งานยุ่งไหมครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับหัวหน้า พอไหวครับ ตอนนี้ผมกำลังนั่งดื่มกาแฟลาเต้ไม่หวานเติมพลังอยู่ครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ดีครับ รักษาสุขภาพด้วยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 14,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 131.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สายฟ้า ร้านอาหารญี่ปุ่นที่เราไปกินกันเมื่อสองวันก่อนอร่อยดีนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับวิชัย อาหารอร่อยมากเลยครับ ผมชอบมากเลยที่เราไปทานอาหารเย็นกับวิชัยที่ร้านอาหารญี่ปุ่นวันนั้น",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้โอกาสหน้าเราไปกินกันใหม่อีกนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 187.67,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "สายฟ้า ผมส่งรายละเอียดงานให้แล้วนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "รับทราบครับหัวหน้า สมชายมอบหมายให้รับผิดชอบโปรเจกต์ออกแบบโลโก้ใหม่เรียบร้อยแล้วครับ เดี๋ยวผมรีบดำเนินการทันทีครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ฝากด้วยนะครับ ตั้งใจทำล่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 147.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ รับกาแฟหน่อยไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับที่รัก แต่ช่วงนี้ผมเปลี่ยนใจมาชอบดื่มชาเขียวมัทฉะแทนกาแฟลาเต้เนื่องจากอาการกรดไหลย้อนครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "งั้นเดี๋ยวเค้าชงชาเขียวมัทฉะอุ่นๆ ให้ดื่มแทนนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 164.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พาเจ้ามินิกลับมาจากข้างนอกหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยแล้วครับคุณ วันนี้ผมพาเจ้ามินิไปฉีดวัคซีนประจำปีที่คลินิกสัตวแพทย์มาครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เจ้าแมวพันธุ์สก็อตติชโฟลด์หนึ่งตัวของเราเก่งมากเลยครับ ไม่ดื้อเลยตอนคุณหมอฉีดยา",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เก่งมากเลยนะคะ เดี๋ยวกลับบ้านไปให้รางวัลขนมเลียสักหน่อยดีกว่าค่ะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 43,
+      "start_time": "18:30",
+      "end_time": "19:00",
+      "gap_hours": 199.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันเกิดนะคะที่รัก มีความสุขมากๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากๆ ครับที่รัก ดีใจมากๆ เลยครับที่พิมพ์ชนกเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลตแบบนี้",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ชอบไหมคะ ตั้งใจทำเซอร์ไพรส์ให้เลยนะคะเนี่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ชอบมากที่สุดเลยครับ ขอบคุณสำหรับความน่ารักนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 362.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สายฟ้า ช่วงนี้เป็นไงบ้าง งานยุ่งไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับวิชัย งานช่วงนี้ราบรื่นดีครับ ผมเพิ่งส่งมอบโปรเจกต์โลโก้ให้สมชายและได้รับคำชมมาด้วยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ยินดีด้วยนะเพื่อน ช่วงนี้เราก็มีเรื่องคุยเหมือนกัน ตอนนั้นวิชัยปรึกษาเรื่องการวางแผนแต่งงานกับแฟนสาวไปแล้วตื่นเต้นมากเลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ดีใจด้วยนะครับวิชัย เอาไว้ว่างๆ มาเจอกันนะ ช่วงนี้ผมไปวิ่งออกกำลังกายที่สวนสาธารณะกับพิมพ์ชนกบ่อยด้วยครับ แล้วก็เริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้องนอนเพื่อช่วยให้นอนหลับดีขึ้นด้วยครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 36,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนนี้คบหากับพิมพ์ชนกมาเป็นระยะเวลานานเท่าไหร่แล้ว",
+      "paraphrase_group": "pg_e0001_duration",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 25.806,
+      "p_recall": 0.247827,
+      "recall_label": "forgotten",
+      "ground_truth": "คบหากับพิมพ์ชนกมาครบสามปีแล้ว",
+      "target_answer": "จำไม่ได้แล้วว่าคบหากับพิมพ์ชนกมานานแค่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ครบสามปีแล้ว",
+        "สามปี"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 39,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "สัตว์เลี้ยงที่เลี้ยงไว้คือตัวอะไรและพันธุ์อะไร",
+      "paraphrase_group": "pg_e0002_pet",
+      "gap_days": 39.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 31.3956,
+      "p_recall": 0.880376,
+      "recall_label": "full",
+      "ground_truth": "เลี้ยงแมวพันธุ์สก็อตติชโฟลด์หนึ่งตัวชื่อเจ้ามินิ",
+      "target_answer": "เลี้ยงแมวพันธุ์สก็อตติชโฟลด์หนึ่งตัวชื่อเจ้ามินิ",
+      "kept_details": [
+        "แมว",
+        "สก็อตติชโฟลด์",
+        "เจ้ามินิ"
+      ],
+      "acceptable_answers": [
+        "แมวพันธุ์สก็อตติชโฟลด์ชื่อเจ้ามินิ",
+        "สก็อตติชโฟลด์"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 44,
+      "target_events": [
+        "e0003",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันชอบดื่มเครื่องดื่มอะไรเป็นประจำหลังจากเปลี่ยนความชอบ",
+      "paraphrase_group": "pg_e0006_drink",
+      "gap_days": 39.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 9.282,
+      "p_recall": 0.01497,
+      "recall_label": "forgotten",
+      "ground_truth": "ปัจจุบันเปลี่ยนมาชอบดื่มชาเขียวมัทฉะแทนกาแฟลาเต้เนื่องจากอาการกรดไหลย้อน",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันชอบดื่มอะไรหรือเปลี่ยนใจเพราะอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 12 ไปทานอาหารกับใครและที่ร้านอาหารประเภทใด",
+      "paraphrase_group": "pg_e0004_dinner",
+      "gap_days": 41.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 17.34,
+      "p_recall": 0.093999,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปทานอาหารเย็นกับวิชัยที่ร้านอาหารญี่ปุ่น",
+      "target_answer": "จำไม่ได้ว่าวันที่ 12 ไปทานอาหารกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไปกับวิชัยที่ร้านอาหารญี่ปุ่น",
+        "วิชัย ร้านอาหารญี่ปุ่น"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 59,
+      "target_events": [
+        "e0005",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "โปรเจกต์ออกแบบโลโก้ใหม่ที่ได้รับมอบหมายจากสมชาย มีผลลัพธ์เป็นอย่างไรเมื่อส่งมอบ",
+      "paraphrase_group": "pg_e0010_project",
+      "gap_days": 39.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 39.0,
+      "stability": 25.704,
+      "p_recall": 0.219309,
+      "recall_label": "partial",
+      "ground_truth": "ส่งมอบโปรเจกต์โลโก้ให้สมชายและได้รับคำชม",
+      "target_answer": "ส่งมอบโปรเจกต์ให้สมชายเรียบร้อยแล้ว",
+      "kept_details": [
+        "สมชาย",
+        "โปรเจกต์ออกแบบโลโก้",
+        "ได้รับคำชม"
+      ],
+      "acceptable_answers": [
+        "ส่งมอบให้สมชายและได้รับคำชม",
+        "ได้รับคำชมจากสมชาย"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่ 40 เกิดเหตุการณ์สำคัญอะไรขึ้นกับพิมพ์ชนก",
+      "paraphrase_group": "pg_e0008_birthday",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 31.824,
+      "p_recall": 0.82817,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์ชนกเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลตในวันที่ 40",
+      "target_answer": "พิมพ์ชนกเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลตในวันที่ 40",
+      "kept_details": [
+        "พิมพ์ชนก",
+        "เซอร์ไพรส์วันเกิด",
+        "เค้กช็อกโกแลต"
+      ],
+      "acceptable_answers": [
+        "พิมพ์ชนกเซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลต",
+        "เซอร์ไพรส์วันเกิดด้วยเค้กช็อกโกแลต"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 52,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "person",
+      "question": "วิชัยมาปรึกษาเรื่องอะไรกับคุณ",
+      "paraphrase_group": "pg_e0009_vijai",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 18.36,
+      "p_recall": 0.682998,
+      "recall_label": "full",
+      "ground_truth": "วิชัยมาปรึกษาเรื่องการวางแผนแต่งงานกับแฟนสาว",
+      "target_answer": "วิชัยมาปรึกษาเรื่องการวางแผนแต่งงานกับแฟนสาว",
+      "kept_details": [
+        "วิชัย",
+        "วางแผนแต่งงาน"
+      ],
+      "acceptable_answers": [
+        "เรื่องการวางแผนแต่งงานกับแฟนสาว",
+        "วางแผนแต่งงาน"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "เริ่มสนใจปลูกต้นไม้อะไรในห้องนอนเพื่อช่วยให้นอนหลับดีขึ้น",
+      "paraphrase_group": "pg_e0012_plants",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 9.996,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้องนอนเพื่อช่วยให้นอนหลับดีขึ้น",
+      "target_answer": "เริ่มสนใจการปลูกต้นไม้ฟอกอากาศในห้องนอนเพื่อช่วยให้นอนหลับดีขึ้น",
+      "kept_details": [
+        "ต้นไม้ฟอกอากาศ",
+        "ห้องนอน"
+      ],
+      "acceptable_answers": [
+        "ต้นไม้ฟอกอากาศ",
+        "ต้นไม้ฟอกอากาศในห้องนอน"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยเดินทางไปท่องเที่ยวต่างประเทศกับพิมพ์ชนกในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์การเดินทางไปท่องเที่ยวต่างประเทศกับพิมพ์ชนกในช่วงเดือนแรกในความทรงจำ",
+      "target_answer": "ไม่แน่ใจเกี่ยวกับเรื่องนี้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s006",
+      "day": 35,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 32 พาเจ้ามินิไปทำอะไรที่ไหน",
+      "paraphrase_group": "pg_e0007_mini_vet",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 18.36,
+      "p_recall": 0.849253,
+      "recall_label": "full",
+      "ground_truth": "พาเจ้ามินิไปฉีดวัคซีนประจำปีที่คลินิกสัตวแพทย์",
+      "target_answer": "พาเจ้ามินิไปฉีดวัคซีนประจำปีที่คลินิกสัตวแพทย์",
+      "kept_details": [
+        "เจ้ามินิ",
+        "ฉีดวัคซีน",
+        "คลินิกสัตวแพทย์"
+      ],
+      "acceptable_answers": [
+        "ฉีดวัคซีนที่คลินิกสัตวแพทย์",
+        "ฉีดวัคซีนประจำปี"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1232 @@
+{
+  "meta": {
+    "life_id": "life_00109",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1109,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ตั้ม",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "ชอบดื่มกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เรียบง่าย ตรงประเด็น ใช้คำพูดเป็นกันเองแต่มีความเกรงใจ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิทและเจ้าของร้านกาแฟ",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ลุงป้อม",
+        "relation": "ช่างซ่อมกล้องประจำตัว",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับพิมพ์มาครบสามปีแล้ว",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ฉลองครบรอบคบหากับพิมพ์สามปี",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "คบหากับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันครบรอบ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วกลางเมล็ดจากเชียงใหม่",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของกรณ์",
+        "what": "ดื่มกาแฟดริปเมล็ดปางขอนคั่วกลาง",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "กาแฟ",
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 13,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "นำกล้องฟิล์มตัวโปรดไปซ่อมกับลุงป้อม",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมกล้องย่านandสะพานควาย",
+        "what": "ส่งซ่อมกล้อง Leica M6 ที่ม่านชัตเตอร์ค้าง",
+        "objects": [
+          "กล้อง Leica M6"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "ซ่อมกล้องกับ",
+        "object": "ลุงป้อม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "กล้องถ่ายรูป",
+        "การซ่อมแซม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กังวลเล็กน้อย",
+        "valence": -0.1,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านอารีย์",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ย่านอารีย์ กรุงเทพมหานคร",
+        "what": "เซ็นสัญญาเช่าห้องทำสตูดิโอแห่งใหม่",
+        "objects": [
+          "สัญญาเช่า"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "มีสตูดิโอที่",
+        "object": "อารีย์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบกาแฟคั่วเข้มแทนคั่วกลาง",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของกรณ์",
+        "what": "ลองเปลี่ยนมาสั่งเอสเพรสโซ่คั่วเข้มเพราะต้องการรสชาติที่เข้มข้นขึ้น",
+        "objects": [
+          "เอสเพรสโซ่"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กาแฟ",
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ไปเดินถ่ายภาพแนวสตรีทที่ตลาดน้อย",
+      "time": "13:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดน้อย กรุงเทพมหานคร",
+        "what": "เดินเก็บบันทึกภาพวิถีชีวิตริมแม่น้ำเจ้าพระยา",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "ถ่ายภาพที่",
+        "object": "ตลาดน้อย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "งานอดิเรก"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "relationship",
+      "summary": "ทะเลาะกับพิมพ์เรื่องเวลาทำงานที่ไม่แน่นอน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องพัก",
+        "what": "มีปากเสียงกันเล็กน้อยเพราะตั้มไม่มีเวลาให้ในช่วงวันหยุด",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ตั้มและพิมพ์",
+        "relation": "มีปากเสียงเรื่อง",
+        "object": "เวลาว่าง"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ปัญหาชีวิตคู่"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เครียด",
+        "valence": -0.6,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "กล้องฟิล์ม Leica M6 ซ่อมเสร็จและใช้งานได้ปกติแล้ว",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมกล้อง",
+        "what": "ไปรับกล้องคืนจากลุงป้อมและจ่ายค่าซ่อม",
+        "objects": [
+          "กล้อง Leica M6"
+        ]
+      },
+      "triple": {
+        "subject": "ลุงป้อม",
+        "relation": "ซ่อมเสร็จให้",
+        "object": "ตั้ม"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "กล้องถ่ายรูป",
+        "การซ่อมแซม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ปรับความเข้าใจกับพิมพ์และวางแผนไปเที่ยวด้วยกัน",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารแห่งหนึ่ง",
+        "what": "ทานมื้อค่ำและขอโทษพิมพ์เรื่องไม่มีเวลาให้ พร้อมสัญญาจะจัดสรรเวลาใหม่",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "คืนดีกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การคืนดี"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "โล่งใจและมีความสุข",
+        "valence": 0.9,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "จัดนิทรรศการภาพถ่ายกลุ่มครั้งแรกของตัวเอง",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "นำภาพถ่ายสตรีทไปจัดแสดงในงานนิทรรศการศิลปะ",
+        "objects": [
+          "ภาพถ่าย"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "จัดแสดงงานที่",
+        "object": "หอศิลปวัฒนธรรม"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานนิทรรศการ",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ได้รับข้อเสนอให้ถ่ายภาพสารคดีท่องเที่ยวเชิงวัฒนธรรม",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโออารีย์",
+        "what": "รับงานโปรเจกต์ใหญ่จากสำนักพิมพ์ท่องเที่ยว",
+        "objects": [
+          "สัญญาจ้างงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม",
+        "relation": "ได้รับงาน",
+        "object": "สารคดีท่องเที่ยว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "โปรเจกต์ใหม่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.75,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ไปฉลองความสำเร็จกับพิมพ์และกรณ์ที่ร้านกาแฟ",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของกรณ์",
+        "what": "นั่งพูดคุยและเฉลิมฉลองการได้รับงานใหม่กับคนสนิท",
+        "objects": [
+          "กาแฟคั่วเข้ม",
+          "เค้ก"
+        ]
+      },
+      "triple": {
+        "subject": "ตั้ม พิมพ์ และกรณ์",
+        "relation": "ฉลองร่วมกันที่",
+        "object": "ร้านกาแฟ"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "การเฉลิมฉลอง",
+        "มิตรภาพ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0011",
+        "e0005"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ วันนี้เราคบกันครบสามปีแล้วนะ เวลาผ่านไปเร็วมากเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงด้วยค่ะ ตั้มจำได้ด้วยเหรอเนี่ย ดีใจจังเลยค่ะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "จำได้สครับ งั้นเดี๋ยวผมขอแวะไปซื้อกาแฟคั่วกลางเมล็ดจากเชียงใหม่มากินฉลองกันหน่อยนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ได้เลยค่ะ ขับรถดีๆ นะคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 99.75,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงป้อม ผมเอากล้องฟิล์มตัวโปรดมาให้ลุงช่วยดูอาการให้หน่อยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "อ้าวตั้ม มาพอดีเลย ไหนเอามาให้ลุงเช็คซิว่าเป็นอะไรมาล่ะเจ้าตัวนี้",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ชัตเตอร์มันขัดข้องนิดหน่อยครับ รบกวนลุงป้อมจัดการให้ด้วยนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "ได้เลย เดี๋ยวลุงจัดการซ่อมให้เรียบร้อย ไม่ต้องห่วงนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 164.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ ตอนนี้ผมย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านอารีย์แล้วนะ ว่าว่างๆ แวะมาเยี่ยมกันได้นะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "อ้าว ย้ายไปแถวนั้นแล้วเหรอ ยินดีด้วยนะตั้ม เดี๋ยววันหลังจะแวะไปเยี่ยมและไปดูสตูดิโอใหม่",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับกรณ์ เดี๋ยวผมชงกาแฟคั่วกลางเมล็ดจากเชียงใหม่ให้ชิมด้วย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "เยี่ยมเลย ไว้นัดกันอีกทีนะ",
+          "refs": [
+            "e0002",
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "15:00",
+      "end_time": "15:20",
+      "gap_hours": 171.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ ช่วงนี้ผมเปลี่ยนมาชอบกาแฟคั่วเข้มแทนคั่วกลางแล้วล่ะ ลองกินตามนายเลยนะเนี่ย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ฮ่าๆ ในที่สุดก็เปลี่ยนใจมาสายเข้มจนได้นะตั้ม ติดใจรสชาติเข้มข้นล่ะสิ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ รสชาติมันสะใจดีจริงๆ ไว้คราวหน้าผมขอเมล็ดคั่วเข้มสูตรของร้านนายหน่อยนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลย จัดให้ตามคำขออยู่แล้วเพื่อน",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 33,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 312.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ตั้มคะ ช่วงนี้เราแทบไม่มีเวลาให้กันเลยนะ คุณเอาแต่ไปเดินถ่ายภาพแนวสตรีทที่ตลาดน้อยอยู่เรื่อยเลย",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมขอโทษด้วยนะครับพิมพ์ ช่วงนี้ผมงานยุ่งจริงๆ เลยทำให้เรื่องเวลาทำงานที่ไม่แน่นอนมันกระทบกับเรา",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "พิมพ์แค่อยากให้เรามีเวลาเจอกันมากกว่านี้บ้างค่ะ ไม่ใช่ปล่อยให้พิมพ์รออยู่คนเดียวแบบนี้",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เข้าใจแล้วครับ เดี๋ยวผมจะพยายามบริหารเวลาให้ดีกว่านี้เพื่อเรานะพิมพ์ อย่าเพิ่งโกรธผมเลยนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 39,
+      "start_time": "13:00",
+      "end_time": "13:15",
+      "gap_hours": 136.5,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงป้อม กล้องฟิล์ม Leica M6 ที่เอามาซ่อมไว้ เป็นยังไงบ้างครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "เรียบร้อยแล้วล่ะตั้ม ตอนนี้กล้องฟิล์ม Leica M6 ซ่อมเสร็จและใช้งานได้ปกติแล้วนะ มาลองเช็คดูได้เลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ยอดเยี่ยมเลยครับ ขอบคุณลุงป้อมมากนะครับ ฝีมือดีเหมือนเดิมไม่เปลี่ยนเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "ยินดีเสมอจ้า เอาไปถ่ายรูปให้สนุกนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 172.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ เรื่องที่เคยทะเลาะกันก่อนหน้านี้ ขอบคุณมากนะที่เปิดใจคุยกัน",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ค่ะ พิมพ์เองก็ต้องขอโทษเหมือนกันนะคะที่ใช้อารมณ์ ดีใจที่เราปรับความเข้าใจกับพิมพ์และวางแผนไปเที่ยวด้วยกันแบบนี้",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "งั้นเสาร์นี้เราไปเที่ยวพักผ่อนกันตามที่ตกลงไว้นะครับ ผมเคลียร์คิวเรียบร้อยแล้ว",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ตกลงค่ะ พิมพ์รอไปเที่ยวกับคุณอยู่นะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 336.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ พิมพ์ ขอบคุณมากๆ เลยนะที่มาช่วยฉลองความสำเร็จกับพิมพ์และกรณ์ที่ร้านกาแฟวันนี้",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีด้วยจริงๆ นะตั้ม สำหรับการจัดนิทรรศการภาพถ่ายกลุ่มครั้งแรกของตัวเอง นายเก่งมากจริงๆ",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ใช่ค่ะ พิมพ์ภูมิใจในตัวคุณมากๆ เลยนะคะ แถมได้ข่าวว่าได้รับข้อเสนอให้ถ่ายภาพสารคดีท่องเที่ยวเชิงวัฒนธรรมด้วยนี่คะ",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ขอบคุณกำลังใจจากทั้งสองคนมากเลยนะครับ ผมจะตั้งใจทำงานชิ้นใหม่ให้ออกมาดีที่สุดเลยครับ",
+          "refs": [
+            "e0010",
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s004",
+      "day": 27,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีคุณชอบดื่มกาแฟคั่วระดับไหนมากที่สุด",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 27.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 14.0,
+      "stability": 16.7076,
+      "p_recall": 0.4326,
+      "recall_label": "full",
+      "ground_truth": "คั่วกลางเมล็ดจากเชียงใหม่",
+      "target_answer": "คั่วกลางเมล็ดจากเชียงใหม่",
+      "kept_details": [
+        "กาแฟ",
+        "คั่ว"
+      ],
+      "acceptable_answers": [
+        "คั่วกลาง",
+        "คั่วกลางจากเชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 38,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณนำกล้องฟิล์มไปซ่อมกับใครที่ไหน",
+      "paraphrase_group": "pg_e0003_repair",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 15.606,
+      "p_recall": 0.120685,
+      "recall_label": "forgotten",
+      "ground_truth": "ซ่อมกับลุงป้อม",
+      "target_answer": "จำไม่ได้ว่าเอากล้องไปซ่อมกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลุงป้อม",
+        "คุณลุงป้อม"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0007",
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "เหตุการณ์ที่คุณทะเลาะกับพิมพ์และเหตุการณ์ที่ปรับความเข้าใจกันเกิดขึ้นห่างกันกี่วัน",
+      "paraphrase_group": "pg_e0007_0009_gap",
+      "gap_days": 25.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 25.0,
+      "stability": 29.172,
+      "p_recall": 0.424439,
+      "recall_label": "partial",
+      "ground_truth": "13 วัน (ทะเลาะวันที่ 32 ปรับความเข้าใจวันที่ 45)",
+      "target_answer": "ประมาณเกือบสองสัปดาห์",
+      "kept_details": [
+        "ทะเลาะ",
+        "ปรับความเข้าใจ",
+        "พิมพ์"
+      ],
+      "acceptable_answers": [
+        "13 วัน",
+        "สิบสามวัน"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 22,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ความชอบในการดื่มกาแฟของคุณเปลี่ยนไปอย่างไรบ้าง",
+      "paraphrase_group": "pg_e0005_coffee_update",
+      "gap_days": 22.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 16.7076,
+      "p_recall": 0.58352,
+      "recall_label": "full",
+      "ground_truth": "เปลี่ยนจากคั่วกลางมาชอบคั่วเข้ม",
+      "target_answer": "เปลี่ยนจากคั่วกลางมาชอบคั่วเข้ม",
+      "kept_details": [
+        "กาแฟ",
+        "ความชอบ"
+      ],
+      "acceptable_answers": [
+        "จากคั่วกลางเป็นคั่วเข้ม",
+        "ชอบคั่วเข้มแทนคั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0008",
+        "e0003"
+      ],
+      "q_type": "multi_hop",
+      "question": "กล้องฟิล์ม Leica M6 ที่คุณเอาไปซ่อม ได้รับกลับมาใช้งานได้ในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0008_leica",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 15.606,
+      "p_recall": 0.725866,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 38",
+      "target_answer": "วันที่ 38",
+      "kept_details": [
+        "Leica M6",
+        "ซ่อม"
+      ],
+      "acceptable_answers": [
+        "38",
+        "วันที่ 38"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "person",
+      "question": "ใครบ้างที่คุณไปฉลองความสำเร็จด้วยที่ร้านกาแฟ",
+      "paraphrase_group": "pg_e0012_celebrate",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 22.44,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์และกรณ์",
+      "target_answer": "พิมพ์และกรณ์",
+      "kept_details": [
+        "ฉลอง",
+        "ร้านกาแฟ"
+      ],
+      "acceptable_answers": [
+        "พิมพ์และกรณ์",
+        "พิมพ์กับกรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยไปเที่ยวต่างประเทศกับพิมพ์ในช่วงที่ผ่านมาหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์นั้นเกิดขึ้น คุณเพียงแค่วางแผนจะไปเที่ยวด้วยกันแต่ยังไม่ได้ไป",
+      "target_answer": "ไม่แน่ใจว่าเคยไปหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ยังไม่ได้ไป"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s003",
+      "day": 19,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "สตูดิโอถ่ายภาพของคุณย้ายไปอยู่ที่ย่านไหน",
+      "paraphrase_group": "pg_e0004_studio",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 25.704,
+      "p_recall": 0.761602,
+      "recall_label": "partial",
+      "ground_truth": "ย่านอารีย์",
+      "target_answer": "แถวอารีย์",
+      "kept_details": [
+        "สตูดิโอ"
+      ],
+      "acceptable_answers": [
+        "อารีย์",
+        "ย่านอารีย์"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "episode_detail",
+      "question": "คุณจัดนิทรรศการภาพถ่ายกลุ่มครั้งแรกเมื่อไหร่",
+      "paraphrase_group": "pg_e0010_exhibition",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 31.671,
+      "p_recall": 0.909624,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 50",
+      "target_answer": "วันที่ 50",
+      "kept_details": [
+        "นิทรรศการ"
+      ],
+      "acceptable_answers": [
+        "50",
+        "วันที่ 50"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 25 คุณไปทำกิจกรรมอะไรที่ตลาดน้อย",
+      "paraphrase_group": "pg_e0006_taladnoi",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 19.38,
+      "p_recall": 0.20198,
+      "recall_label": "full",
+      "ground_truth": "ไปเดินถ่ายภาพแนวสตรีท",
+      "target_answer": "ไปเดินถ่ายภาพแนวสตรีท",
+      "kept_details": [
+        "ตลาดน้อย"
+      ],
+      "acceptable_answers": [
+        "ถ่ายภาพแนวสตรีท",
+        "เดินถ่ายภาพ"
+      ]
+    }
+  ]
+}

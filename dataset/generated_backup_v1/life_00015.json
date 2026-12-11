@@ -1,0 +1,1156 @@
+{
+  "meta": {
+    "life_id": "life_00015",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1015,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ฟอร์ด",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักความสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "ใส่ใจรายละเอียด"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับและพูดจาเข้าใจง่าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กิตติ",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์ชนกและย้ายมาอยู่บ้านใหม่ด้วยกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 6,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s007",
+          "day": 46,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "เลี้ยงสุนัขพันธุ์โกลเด้นรีทรีฟเวอร์ชื่อเจ้าทอง",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านใหม่",
+        "what": "รับเลี้ยงสุนัขตัวแรกของครอบครัว",
+        "objects": [
+          "สุนัข"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "เลี้ยงสัตว์",
+        "object": "เจ้าทอง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 13,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 56,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วเข้มในตอนเช้า",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ทดลองเมล็ดกาแฟคั่วเข้มและติดใจรสชาติ",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 31,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและเจ้าทอง",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใจกลางเมือง",
+        "what": "พาเจ้าทองไปวิ่งเล่นและเดินชมธรรมชาติ",
+        "objects": [
+          "สายจูง",
+          "ลูกบอล"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ไปเที่ยวที่",
+        "object": "สวนสาธารณะ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "กิจกรรมยามว่าง",
+        "ครอบครัว"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "กิตติย้ายมาทำงานที่สำนักงานในกรุงเทพฯ",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "กิตติได้งานใหม่และย้ายมาใกล้บ้าน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "กิตติ",
+        "relation": "ย้ายมาที่",
+        "object": "กรุงเทพมหานคร"
+      },
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การงาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "นัดพบปะสังสรรค์รับประทานอาหารกลางวันกับกิตติ",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่น",
+        "what": "พูดคุยเรื่องราวชีวิตและการทำงานหลังจากไม่ได้เจอกันนาน",
+        "objects": [
+          "อาหารญี่ปุ่น"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "พบกับ",
+        "object": "กิตติ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "อาหาร"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบดื่มกาแฟคั่วอ่อนแทนกาแฟคั่วเข้ม",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ลองชิมกาแฟคั่วอ่อนผลไม้แล้วรู้สึกชอบมากกว่า",
+        "objects": [
+          "กาแฟคั่วอ่อน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วอ่อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "ประหลาดใจ",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "ซื้อกล้องถ่ายรูปดิจิทัลมือสองมาใช้ทำงานกราฟิก",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้องมือสอง",
+        "what": "ซื้อกล้องเพื่อนำมาถ่ายภาพพื้นผิวสำหรับงานออกแบบ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ซื้อ",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การทำงาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "relationship",
+      "summary": "ฉลองครบรอบแต่งงานหนึ่งเดือนกับพิมพ์ชนกที่บ้าน",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทำอาหารทานกันเองและมอบการ์ดอวยพร",
+        "objects": [
+          "การ์ด",
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ฉลองกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "แพ้อาหารทะเลชนิดกุ้งอย่างกะทันหัน",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารทะเล",
+        "what": "มีอาการผื่นขึ้นหลังจากทานกุ้ง ต้องไปพบแพทย์",
+        "objects": [
+          "ยาแก้แพ้"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "แพ้",
+        "object": "กุ้ง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "พาเจ้าทองไปตรวจสุขภาพประจำปีที่คลินิกสัตว์",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกสัตวแพทย์",
+        "what": "ฉีดวัคซีนและตรวจร่างกายทั่วไป ผลตรวจปกติ",
+        "objects": [
+          "สมุดวัคซีน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "พาไปที่",
+        "object": "คลินิกสัตวแพทย์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "สุขภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มงานอดิเรกใหม่ด้วยการปลูกต้นไม้ฟอกอากาศในบ้าน",
+      "time": "17:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ระเบียงบ้าน",
+        "what": "ซื้อต้นไม้มอนสเตราและลิ้นมังกรมาปลูกเพิ่มความสดชื่น",
+        "objects": [
+          "กระถางต้นไม้"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบปลูก",
+        "object": "ต้นไม้"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "บ้าน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สงบสุข",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันแรกที่เราแต่งงานกันและย้ายมาอยู่บ้านใหม่ด้วยกันนี่ ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ฉันก็เหมือนกันค่ะ แถมยังมีเจ้าทอง สุนัขโกลเด้นรีทรีฟเวอร์ของเรามาอยู่เป็นเพื่อนด้วย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ เจ้าทองน่ารักมาก ทำให้บ้านเรามีชีวิตชีวาขึ้นเยอะเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 125.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ตอนเช้าแบบนี้ได้ดื่มกาแฟคั่วเข้มสักแก้วแล้วสดชื่นดีจังครับ ตั้งแต่เราย้ายมาบ้านใหม่เนี่ย บรรยากาศน่านั่งจิบกาแฟมากเลย",
+          "refs": [
+            "e0003",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังค่ะ งั้นเดี๋ยวฉันชงเพิ่มให้อีกแก้วนะคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "16:00",
+      "end_time": "16:20",
+      "gap_hours": 175.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันนี้ที่เราพาเจ้าทองไปเดินเล่นที่สวนสาธารณะสนุกดีนะครับ เจ้าทองวิ่งเล่นซะเหนื่อยเลย",
+          "refs": [
+            "e0004",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นั่นสิคะ ไว้สัปดาห์หน้าเราพาเขาไปใหม่อีกรอบดีกว่าค่ะ",
+          "refs": [
+            "e0004",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "gap_hours": 307.67,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ฟอร์ด เป็นยังไงบ้าง ตั้งแต่ฉันย้ายมาทำงานที่สำนักงานในกรุงเทพฯ เราก็ไม่ได้เจอกันนานเลยนะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับกิตติ ดีใจมากเลยครับที่ได้มานัดพบปะสังสรรค์รับประทานอาหารกลางวันกันวันนี้",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "นั่นสิ อาหารร้านนี้อร่อยดี ไว้ว่างๆ เรามาทานกันอีกนะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับกิตติ ยินดีเสมอครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 31,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 116.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ผมลองเปลี่ยนใจมาชอบดื่มกาแฟคั่วอ่อนแทนกาแฟคั่วเข้มดูแล้ว หอมอร่อยไปอีกแบบนะครับ",
+          "refs": [
+            "e0007",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงเหรอคะ ไว้คราวหน้าฉันลองชิมด้วยคนนะคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 222.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ ดูนี่สิครับ ผมเพิ่งซื้อกล้องถ่ายรูปดิจิทัลมือสองมาใช้ทำงานกราฟิก สภาพยังดีมากๆ เลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สวยจังค่ะ เอาไว้ถ่ายรูปงานสวยๆ หรือถ่ายเจ้าทองก็ได้นะคะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "18:30",
+      "end_time": "19:00",
+      "gap_hours": 143.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ วันนี้ที่เราฉลองครบรอบแต่งงานหนึ่งเดือนด้วยกันที่บ้าน ผมมีความสุขมากเลยครับที่เราได้แต่งงานกัน",
+          "refs": [
+            "e0009",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณสำหรับดินเนอร์นี้นะคะ อาหารฝีมือคุณอร่อยที่สุดเลยค่ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ด้วยความยินดีครับ เพื่อรอยยิ้มของที่รักผมทำได้อยู่แล้วครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 56,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 227.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ที่รักครับ เมื่อวานนี้ตอนที่เราพาเจ้าทองไปตรวจสุขภาพประจำปีที่คลินิกสัตว์ ผมเพิ่งรู้ตัวว่าผมแพ้อาหารทะเลชนิดกุ้งอย่างกะทันหันเลยครับ น่ากลัวจัง",
+          "refs": [
+            "e0011",
+            "e0010",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "โชคดีนะคะที่อาการไม่รุนแรงมาก ต่อไปต้องระวังเรื่องอาหารทะเลให้มากๆ แล้วล่ะค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม และอีกเรื่องคือผมเริ่มงานอดิเรกใหม่ด้วยการปลูกต้นไม้ฟอกอากาศในบ้านด้วยนะครับ ช่วยให้บ้านร่มรื่นดี",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ ฉันช่วยรดน้ำต้นไม้ให้อีกแรงนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 9,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "สุนัขที่เลี้ยงไว้เป็นพันธุ์อะไรและมีชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0002_what",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 17.442,
+      "p_recall": 0.596906,
+      "recall_label": "partial",
+      "ground_truth": "เลี้ยงสุนัขพันธุ์โกลเด้นรีทรีฟเวอร์ชื่อเจ้าทอง",
+      "target_answer": "เลี้ยงสุนัขพันธุ์โกลเด้นรีทรีฟเวอร์ไว้ตัวหนึ่ง",
+      "kept_details": [
+        "สุนัขพันธุ์โกลเด้นรีทรีฟเวอร์",
+        "ชื่อเจ้าทอง"
+      ],
+      "acceptable_answers": [
+        "เลี้ยงโกลเด้นรีทรีฟเวอร์ชื่อเจ้าทอง",
+        "สุนัขโกลเด้นรีทรีฟเวอร์ เจ้าทอง"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันชอบดื่มกาแฟคั่วแบบไหน",
+      "paraphrase_group": "pg_e0007_coffee",
+      "gap_days": 43.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 16.7076,
+      "p_recall": 0.361497,
+      "recall_label": "partial",
+      "ground_truth": "เปลี่ยนใจมาชอบดื่มกาแฟคั่วอ่อนแทนกาแฟคั่วเข้มแล้ว",
+      "target_answer": "จำได้ลางๆ ว่าน่าจะชอบดื่มกาแฟ",
+      "kept_details": [
+        "เปลี่ยนใจมาชอบดื่มกาแฟคั่วอ่อน"
+      ],
+      "acceptable_answers": [
+        "กาแฟคั่วอ่อน",
+        "ชอบดื่มกาแฟคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "temporal",
+      "question": "แต่งงานกับพิมพ์ชนกและย้ายมาอยู่บ้านใหม่เมื่อวันใด",
+      "paraphrase_group": "pg_e0001_when",
+      "gap_days": 54.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 95.1782,
+      "p_recall": 0.919383,
+      "recall_label": "full",
+      "ground_truth": "แต่งงานกับพิมพ์ชนกและย้ายมาอยู่บ้านใหม่ด้วยกันในวันที่ 0",
+      "target_answer": "แต่งงานกับพิมพ์ชนกและย้ายมาอยู่บ้านใหม่ด้วยกันในวันที่ 0",
+      "kept_details": [
+        "แต่งงานกับพิมพ์ชนก",
+        "ย้ายมาบ้านใหม่",
+        "วันแรกหรือวันที่ 0"
+      ],
+      "acceptable_answers": [
+        "วันที่ 0",
+        "วันแรก"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 40,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 12 ไปทำกิจกรรมอะไรที่ไหนกับใครบ้าง",
+      "paraphrase_group": "pg_e0004_park",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 19.074,
+      "p_recall": 0.230393,
+      "recall_label": "partial",
+      "ground_truth": "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและเจ้าทองในวันที่ 12",
+      "target_answer": "จำได้ว่าเคยไปเที่ยวสวนสาธารณะกับพิมพ์ชนก",
+      "kept_details": [
+        "ไปเที่ยวสวนสาธารณะ",
+        "ไปกับพิมพ์ชนกและเจ้าทอง"
+      ],
+      "acceptable_answers": [
+        "ไปเที่ยวสวนสาธารณะกับพิมพ์ชนกและเจ้าทอง",
+        "ไปสวนสาธารณะกับพิมพ์ชนกและเจ้าทอง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0005",
+        "e0006"
+      ],
+      "q_type": "person",
+      "question": "กิตติย้ายมาทำงานที่ไหนและได้นัดเจอครั้งแรกเมื่อใด",
+      "paraphrase_group": "pg_e0005_kitti",
+      "gap_days": 29.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 29.0,
+      "stability": 18.36,
+      "p_recall": 0.206074,
+      "recall_label": "forgotten",
+      "ground_truth": "กิตติย้ายมาทำงานที่สำนักงานในกรุงเทพฯ และได้นัดพบปะสังสรรค์รับประทานอาหารกลางวันกันในวันที่ 25",
+      "target_answer": "จำเรื่องราวของกิตติไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กิตติย้ายมาทำงานที่กรุงเทพและนัดกินข้าววันที่ 25",
+        "ทำงานที่กรุงเทพ นัดกินข้าวกลางวันวันที่ 25"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ก่อนหน้าวันฉลองครบรอบแต่งงานหนึ่งเดือนที่บ้านไม่นาน ได้ซื้ออุปกรณ์ถ่ายภาพอะไรมาใช้",
+      "paraphrase_group": "pg_e0008_camera",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 24.225,
+      "p_recall": 0.456433,
+      "recall_label": "forgotten",
+      "ground_truth": "ซื้อกล้องถ่ายรูปดิจิทัลมือสองมาใช้ทำงานกราฟิก ก่อนวันฉลองครบรอบแต่งงานหนึ่งเดือน",
+      "target_answer": "จำไม่ได้ว่าก่อนวันครบรอบได้ซื้ออะไรมา",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ซื้อกล้องถ่ายรูปดิจิทัลมือสอง",
+        "กล้องถ่ายรูปดิจิทัลมือสอง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เคยไปเที่ยวทะเลกับพิมพ์ชนกในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_sea",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในความทรงจำ",
+      "target_answer": "จำรายละเอียดช่วงนั้นไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้เกิดขึ้น",
+        "ไม่เคยไปเที่ยวทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "เกิดอาการแพ้อาหารทะเลชนิดใดขึ้นอย่างกะทันหันในวันที่ 50",
+      "paraphrase_group": "pg_e0010_allergy",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 28.917,
+      "p_recall": 0.870814,
+      "recall_label": "full",
+      "ground_truth": "แพ้อาหารทะเลชนิดกุ้งอย่างกะทันหันในวันที่ 50",
+      "target_answer": "แพ้อาหารทะเลชนิดกุ้งอย่างกะทันหันในวันที่ 50",
+      "kept_details": [
+        "แพ้อาหารทะเล",
+        "ชนิดกุ้งอย่างกะทันหัน"
+      ],
+      "acceptable_answers": [
+        "กุ้ง",
+        "แพ้กุ้ง",
+        "อาหารทะเลชนิดกุ้ง"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 55 ได้พาใครไปตรวจสุขภาพที่ไหน",
+      "paraphrase_group": "pg_e0011_vet",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 13.872,
+      "p_recall": 0.749499,
+      "recall_label": "partial",
+      "ground_truth": "พาเจ้าทองไปตรวจสุขภาพประจำปีที่คลินิกสัตว์ในวันที่ 55",
+      "target_answer": "จำได้ว่าพาเจ้าทองไปคลินิก",
+      "kept_details": [
+        "พาเจ้าทองไปตรวจสุขภาพประจำปี",
+        "ที่คลินิกสัตว์"
+      ],
+      "acceptable_answers": [
+        "พาเจ้าทองไปตรวจสุขภาพที่คลินิกสัตว์",
+        "พาเจ้าทองไปคลินิกสัตว์"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "งานอดิเรกใหม่ที่เริ่มทำร่วมกับพิมพ์ชนกในวันที่ 60 คืออะไร",
+      "paraphrase_group": "pg_e0012_plants",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 12.24,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เริ่มงานอดิเรกใหม่ด้วยการปลูกต้นไม้ฟอกอากาศในบ้านร่วมกับพิมพ์ชนก",
+      "target_answer": "เริ่มงานอดิเรกใหม่ด้วยการปลูกต้นไม้ฟอกอากาศในบ้านร่วมกับพิมพ์ชนก",
+      "kept_details": [
+        "ปลูกต้นไม้ฟอกอากาศในบ้าน"
+      ],
+      "acceptable_answers": [
+        "ปลูกต้นไม้ฟอกอากาศในบ้าน",
+        "ปลูกต้นไม้ฟอกอากาศ"
+      ]
+    }
+  ]
+}

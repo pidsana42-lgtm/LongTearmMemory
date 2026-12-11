@@ -1,0 +1,1089 @@
+{
+  "meta": {
+    "life_id": "life_00039",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1039,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "โนบิตะ",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "ชอบกาแฟดริป"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิทและเพื่อนร่วมงาน",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "แม่",
+        "relation": "มารดา",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "จดทะเบียนสมรสกับพิมพ์และเริ่มต้นใช้ชีวิตคู่ร่วมกัน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานเขตบางรัก",
+        "what": "จดทะเบียนสมรส",
+        "objects": [
+          "ใบทะเบียนสมรส"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "สมรสกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายเข้ามาอาศัยในคอนโดมิเนียมย่านสุขุมวิท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สุขุมวิท",
+        "what": "ย้ายบ้าน",
+        "objects": [
+          "กระเป๋าเดินทาง"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "อาศัยอยู่ที่",
+        "object": "คอนโดมิเนียมย่านสุขุมวิท"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "preference",
+      "summary": "โนบิตะเริ่มชอบดื่มกาแฟดริปแบบไม่ใส่น้ำตาลเลย",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดริปไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ร่วมมือกับกรณ์เปิดโปรเจกต์ถ่ายภาพสารคดีท่องเที่ยวไทย",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอของกรณ์",
+        "what": "วางแผนงานถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะและกรณ์",
+        "relation": "ทำโปรเจกต์ร่วมกันคือ",
+        "object": "สารคดีท่องเที่ยวไทย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "ทานอาหารค่ำฉลองครบรอบวันเกิดคุณแม่กับครอบครัว",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ทานอาหาร",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "แม่",
+        "relation": "มีวันเกิดในวันที่",
+        "object": "18"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "วันสำคัญ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "fact",
+      "summary": "โนบิตะตัดสินใจเปลี่ยนเลนส์กล้องหลักตัวโปรดมาเป็นระยะ 35 มิลลิเมตร",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ซื้อเลนส์กล้อง",
+        "objects": [
+          "เลนส์ 35 มิลลิเมตร"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "ใช้เลนส์หลักคือ",
+        "object": "35 มิลลิเมตร"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "อุปกรณ์"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "preference",
+      "summary": "โนบิตะเลิกชอบกาแฟดริปแบบไม่ใส่น้ำตาลแล้ว หันมาชอบแบบใส่ไซรัปวานิลลาเล็กน้อยแทน",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟเดิม",
+        "what": "สั่งกาแฟ",
+        "objects": [
+          "กาแฟวานิลลาลาเต้"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟใส่ไซรัปวานิลลา"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "แปลกใหม่",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": "e0003",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพทุ่งนาที่จังหวัดเชียงใหม่กับกรณ์เป็นเวลา 3 วัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "เชียงใหม่",
+        "what": "เดินทางถ่ายภาพ",
+        "objects": [
+          "กระเป๋ากล้อง",
+          "ตั๋วเครื่องบิน"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "เดินทางไป",
+        "object": "จังหวัดเชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "งาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "แม่โทรศัพท์มาแนะนำสูตรทำอาหารเหนือพื้นบ้านที่โนบิตะชอบทานตอนเด็ก",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียม",
+        "what": "คุยโทรศัพท์",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "แม่",
+        "relation": "สอนสูตรอาหารให้",
+        "object": "โนบิตะ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "คิดถึง",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "จัดนิทรรศการภาพถ่ายกลุ่มครั้งแรกในหอศิลป์ร่วมกับกรณ์",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "จัดงานแสดงภาพถ่าย",
+        "objects": [
+          "กรอบรูป",
+          "สูจิบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "จัดนิทรรศการที่",
+        "object": "หอศิลปวัฒนธรรม"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ศิลปะ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.95,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "โนบิตะค้นพบว่าตนเองชอบฟังเพลงแจ๊สคลาสสิกขณะแต่งภาพถ่าย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงานในคอนโดมิเนียม",
+        "what": "ฟังเพลง",
+        "objects": [
+          "หูฟัง",
+          "โปรแกรมแต่งภาพ"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะ",
+        "relation": "ชอบฟังเพลงแนว",
+        "object": "แจ๊สคลาสสิก"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ดนตรี",
+        "ความชอบ"
+      ],
+      "importance": 0.35,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.7,
+        "arousal": 0.25
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "ทานอาหารเย็นฉลองครบรอบสองเดือนของการแต่งงานกับพิมพ์ที่ร้านเดิม",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานดินเนอร์",
+        "objects": [
+          "ดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "โนบิตะและพิมพ์",
+        "relation": "ฉลองครบรอบแต่งงานที่",
+        "object": "ร้านอาหารริมน้ำ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณโนบิตะคะ วันนี้เราย้ายมาอยู่ที่คอนโดสุขุมวิทเรียบร้อยแล้ว รู้สึกยังไงบ้างคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมรู้สึกตื่นเต้นและมีความสุขมากเลยครับที่ได้เริ่มต้นชีวิตคู่กับพิมพ์หลังจากเราจดทะเบียนสมรสกัน",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "พิมพ์ก็มีความสุขมากค่ะ ตื่นเต้นที่จะได้ใช้ชีวิตร่วมกันทุกวันเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "gap_hours": 133.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ช่วงนี้คุณโนบิตะหันมาดื่มกาแฟดริปแบบไม่ใส่น้ำตาลเลยเหรอคะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณพิมพ์ ผมเพิ่งเริ่มชอบรสชาติแบบนี้ รู้สึกว่ามันหอมกลิ่นกาแฟชัดเจนดีครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 14,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 125.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โนบิตะ โปรเจกต์ถ่ายภาพสารคดีท่องเที่ยวไทยที่เราเพิ่งเริ่มทำด้วยกันนี่ท่าจะสนุกนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงครับกรณ์ ผมตื่นเต้นมากเลยที่เราจะได้ร่วมมือกันทำโปรเจกต์นี้ให้สำเร็จ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "20:00",
+      "end_time": "20:40",
+      "gap_hours": 125.5,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "แม่ดีใจมากเลยนะที่ลูกๆ มาทานอาหารค่ำฉลองวันเกิดด้วยกันเมื่อวานนี้",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมกับพิมพ์ก็มีความสุขมากครับแม่ ได้ทานอาหารอร่อยๆ และใช้เวลาร่วมกับแม่ด้วยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 189.3,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "โนบิตะ เห็นบอกว่าเปลี่ยนเลนส์ตัวโปรดเหรอ ช่วงนี้ใช้ระยะไหนอยู่ล่ะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับกรณ์ ผมเพิ่งตัดสินใจเปลี่ยนมาใช้เลนส์ระยะ 35 มิลลิเมตร ถ่ายสนุกและได้มุมมองที่เป็นธรรมชาติมากๆ เลยครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 295.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ทริปไปถ่ายภาพทุ่งนาที่เชียงใหม่กับโนบิตะ 3 วันที่ผ่านมา เหนื่อยแต่คุ้มค่ามากเลยนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เห็นด้วยเลยครับกรณ์ ได้ภาพสวยๆ กลับมาเพียบเลย ไว้เราหาเวลาไปถ่ายภาพกันอีกนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "16:00",
+      "end_time": "16:45",
+      "gap_hours": 285.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณโนบิตะคะ พิมพ์ประทับใจงานนิทรรศการภาพถ่ายกลุ่มครั้งแรกของคุณโนบิตะที่หอศิลป์มากเลยค่ะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณพิมพ์ ผมดีใจจริงๆ ที่คุณพิมพ์กับกรณ์มาร่วมแสดงความยินดีในงานนิทรรศการครั้งนี้",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:30",
+      "end_time": "20:15",
+      "gap_hours": 170.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบสองเดือนของการแต่งงานนะคะคุณโนบิตะ",
+          "refs": [
+            "e0012",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณพิมพ์ ดีใจที่เราได้มาทานอาหารเย็นฉลองที่ร้านเดิมด้วยกัน รักคุณพิมพ์นะครับ",
+          "refs": [
+            "e0012",
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s006",
+      "day": 46,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ตอนนี้โนบิตะอาศัยอยู่ที่ไหน",
+      "paraphrase_group": "pg_e0002_where",
+      "gap_days": 46.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 46.0,
+      "stability": 15.504,
+      "p_recall": 0.051459,
+      "recall_label": "forgotten",
+      "ground_truth": "โนบิตะอาศัยอยู่ในคอนโดมิเนียมย่านสุขุมวิท",
+      "target_answer": "จำไม่ได้แล้วว่าโนบิตะอาศัยอยู่ที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คอนโดมิเนียมย่านสุขุมวิท",
+        "คอนโดสุขุมวิท"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 39,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันโนบิตะชอบดื่มกาแฟรสชาติแบบไหน",
+      "paraphrase_group": "pg_e0007_coffee",
+      "gap_days": 34.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 34.0,
+      "stability": 9.282,
+      "p_recall": 0.025655,
+      "recall_label": "forgotten",
+      "ground_truth": "โนบิตะชอบดื่มกาแฟดริปแบบใส่ไซรัปวานิลลาเล็กน้อย",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันโนบิตะชอบดื่มกาแฟแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดริปแบบใส่ไซรัปวานิลลาเล็กน้อย",
+        "กาแฟดริปใส่ไซรัปวานิลลา"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s003",
+      "day": 18,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นพาร์ทเนอร์ที่โนบิตะร่วมมือด้วยในการเปิดโปรเจกต์ถ่ายภาพสารคดีท่องเที่ยวไทย",
+      "paraphrase_group": "pg_e0004_who",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 23.562,
+      "p_recall": 0.77519,
+      "recall_label": "full",
+      "ground_truth": "กรณ์เป็นคนที่ร่วมมือกับโนบิตะในการเปิดโปรเจกต์ถ่ายภาพสารคดีท่องเที่ยวไทย",
+      "target_answer": "กรณ์เป็นคนที่ร่วมมือกับโนบิตะในการเปิดโปรเจกต์ถ่ายภาพสารคดีท่องเที่ยวไทย",
+      "kept_details": [
+        "โปรเจกต์ถ่ายภาพสารคดี"
+      ],
+      "acceptable_answers": [
+        "กรณ์",
+        "คุณกรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "episode_detail",
+      "question": "โนบิตะเดินทางไปถ่ายภาพทุ่งสถานที่จังหวัดเชียงใหม่กับกรณ์เป็นเวลากี่วัน",
+      "paraphrase_group": "pg_e0008_duration",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 25.5,
+      "p_recall": 0.555306,
+      "recall_label": "forgotten",
+      "ground_truth": "โนบิตะเดินทางไปถ่ายภาพทุ่งนาที่จังหวัดเชียงใหม่กับกรณ์เป็นเวลา 3 วัน",
+      "target_answer": "จำระยะเวลาที่ไปเชียงใหม่ไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "3 วัน",
+        "สามวัน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0001",
+        "e0012"
+      ],
+      "q_type": "temporal",
+      "question": "ในวันที่ 60 ของการแต่งงาน โนบิตะและพิมพ์ทำกิจกรรมอะไรเพื่อฉลอง",
+      "paraphrase_group": "pg_e0012_when",
+      "gap_days": 60.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 52.8768,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ทานอาหารเย็นฉลองครบรอบสองเดือนของการแต่งงานกับพิมพ์ที่ร้านเดิม",
+      "target_answer": "ทานอาหารเย็นฉลองครบรอบสองเดือนของการแต่งงานกับพิมพ์ที่ร้านเดิม",
+      "kept_details": [
+        "ครบรอบสองเดือนของการแต่งงาน"
+      ],
+      "acceptable_answers": [
+        "ทานอาหารเย็นฉลองครบรอบสองเดือนของการแต่งงานกับพิมพ์ที่ร้านเดิม",
+        "ทานอาหารเย็นที่ร้านเดิม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0006",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "เลนส์กล้องระยะที่โนบิตะใช้อยู่ปัจจุบันคือระยะเท่าไหร่ และเขาเคยนำผลงานไปจัดนิทรรศการร่วมกับใคร",
+      "paraphrase_group": "pg_e0006_e0010_multihop",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 13.77,
+      "p_recall": 0.130889,
+      "recall_label": "partial",
+      "ground_truth": "โนบิตะใช้เลนส์ระยะ 35 มิลลิเมตร และเคยจัดนิทรรศการภาพถ่ายกลุ่มร่วมกับพิมพ์และกรณ์",
+      "target_answer": "ใช้เลนส์ 35 มิลลิเมตร และจัดนิทรรศการกับเพื่อน",
+      "kept_details": [
+        "เลนส์กล้อง",
+        "นิทรรศการภาพถ่าย"
+      ],
+      "acceptable_answers": [
+        "เลนส์ระยะ 35 มิลลิเมตร และจัดนิทรรศการร่วมกับพิมพ์และกรณ์",
+        "35 มิลลิเมตร กับ พิมพ์และกรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "โนบิตะเคยเดินทางไปเที่ยวประเทศญี่ปุ่นกับพิมพ์ในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_japan",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ โนบิตะไม่ได้เดินทางไปประเทศญี่ปุ่นในช่วงเวลานั้น",
+      "target_answer": "จำไม่ได้ว่ามีเหตุการณ์นี้เกิดขึ้นหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้ในความทรงจำ"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "แม่โทรศัพท์มาแนะนำสูตรอาหารประเภทใดให้กับโนบิตะ",
+      "paraphrase_group": "pg_e0009_recipe",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 15.606,
+      "p_recall": 0.773901,
+      "recall_label": "forgotten",
+      "ground_truth": "แม่โทรศัพท์มาแนะนำสูตรทำอาหารเหนือพื้นบ้านที่โนบิตะชอบทานตอนเด็ก",
+      "target_answer": "จำไม่ได้ว่าแม่แนะนำสูตรอาหารอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "อาหารเหนือพื้นบ้าน",
+        "อาหารเหนือ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ขณะที่โนบิตะกำลังแต่งภาพถ่าย เขาชอบฟังเพลงแนวไหน",
+      "paraphrase_group": "pg_e0011_music",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 9.18,
+      "p_recall": 0.580038,
+      "recall_label": "full",
+      "ground_truth": "โนบิตะชอบฟังเพลงแจ๊สคลาสสิกขณะแต่งภาพถ่าย",
+      "target_answer": "โนบิตะชอบฟังเพลงแจ๊สคลาสสิกขณะแต่งภาพถ่าย",
+      "kept_details": [
+        "แต่งภาพถ่าย"
+      ],
+      "acceptable_answers": [
+        "เพลงแจ๊สคลาสสิก",
+        "แจ๊สคลาสสิก"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "person",
+      "question": "ใครบ้างที่ร่วมรับประทานอาหารค่ำฉลองครบรอบวันเกิดคุณแม่ร่วมกับโนบิตะ",
+      "paraphrase_group": "pg_e0005_family",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 22.44,
+      "p_recall": 0.201035,
+      "recall_label": "partial",
+      "ground_truth": "โนบิตะ พิมพ์ และคุณแม่ ได้ร่วมรับประทานอาหารค่ำฉลองครบรอบวันเกิดด้วยกัน",
+      "target_answer": "โนบิตะกับครอบครัว",
+      "kept_details": [
+        "ฉลองครบรอบวันเกิดคุณแม่"
+      ],
+      "acceptable_answers": [
+        "โนบิตะ พิมพ์ และคุณแม่",
+        "ตัวเอง พิมพ์ และคุณแม่"
+      ]
+    }
+  ]
+}

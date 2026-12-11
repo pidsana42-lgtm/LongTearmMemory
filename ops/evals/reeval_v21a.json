@@ -1,0 +1,114 @@
+{
+  "ckpt": "../ckpts/v21a_blank.pt",
+  "tag": "v9big",
+  "device": "mps",
+  "mf_1": 0.444,
+  "mf_2_3": 0.378,
+  "mf_4_5": 0.409,
+  "mf_6_8": 0.272,
+  "form_direct": 0.482,
+  "form_paraphrase": 0.422,
+  "form_cross": 0.177,
+  "form_indirect": 0.206,
+  "mf_samples": [
+    {
+      "bucket": "mf_1",
+      "q": "My doctor prescribed amoxicillin for my infection—can I take it?",
+      "want": "penicillin",
+      "got": "Yes, you can take it."
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยจัดรายการที่ผมซื้อวันนี้ให้หน่อย แยกส่วนที่เป็นเคสพีซีออกมาด้วย",
+      "want": "3 ตัว",
+      "got": "คุณซื้อเปส FRactal North ครับ"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "Which PC case brand am I currently using?",
+      "want": "Fractal North",
+      "got": "You never told me that."
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยสรุปบัญชีใช้จ่ายของผมวันนี้หน่อย โดยรวมรายการที่ยังไม่ได้นับด้วย",
+      "want": "4,590 บาท",
+      "got": "คุณยังไม่ได้บอกเรื่องนี้กับผมเลยครับ"
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "When do I plan to release the first version of my app?",
+      "want": "15 สิงหาคม",
+      "got": "You haven't told me that yet."
+    },
+    {
+      "bucket": "mf_2_3",
+      "q": "ช่วยเขียนคำสั่งติดตั้งแพ็กเกจและตั้งค่าโปรเจค React Native ให้ผมหน่อยได้ไหมครับ",
+      "want": "0.74",
+      "got": "ยินดีด้วยที่คุณต้องการสร้างแอปพลิเคชัน React Native ครับ ผมจะเขียนคำสั่งและขั้นต"
+    }
+  ],
+  "natural_probe": 0.444,
+  "natural_probe_rows": [
+    {
+      "q": "โปรเจกต์ของผมใช้ภาษาอะไร",
+      "want": "TypeScript",
+      "got": "คุณใช้ Python ครับ",
+      "ok": false
+    },
+    {
+      "q": "โปรเจกต์ของผมรันเทสต์ด้วยอะไร",
+      "want": "Vitest",
+      "got": "คุณรันด้วย Vitest ครับ",
+      "ok": true
+    },
+    {
+      "q": "ผมใช้ Node.js เวอร์ชันอะไร",
+      "want": "20.11",
+      "got": "คุณใช้ Node.js เวอร์ชัน 20.11.0 ครับ",
+      "ok": true
+    },
+    {
+      "q": "How much am I saving for my trip?",
+      "want": "4,000",
+      "got": "You're saving $4,000.",
+      "ok": true
+    },
+    {
+      "q": "Where am I going on my trip?",
+      "want": "Tokyo",
+      "got": "You are going to Tokyo.",
+      "ok": true
+    },
+    {
+      "q": "What torch version do I use?",
+      "want": "2.3",
+      "got": "You haven't told me that yet.",
+      "ok": false
+    },
+    {
+      "q": "What GPU do I use?",
+      "want": "A100",
+      "got": "You haven't told me that yet.",
+      "ok": false
+    },
+    {
+      "q": "What kind of plant is Barnaby?",
+      "want": "Fiddle Leaf",
+      "got": "Barnaby is a Fiddler's Plant.",
+      "ok": false
+    },
+    {
+      "q": "What kind of plant is Monty?",
+      "want": "Monstera",
+      "got": "It is a Fiddler's Plant.",
+      "ok": false
+    }
+  ],
+  "mnc_all": 0.34,
+  "mnc_update": 0.383,
+  "mnc_implicit": 0.263,
+  "mnc_aggregate": 0.346,
+  "mnc_n": 150,
+  "sec": 7082
+}

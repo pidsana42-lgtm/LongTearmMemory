@@ -1,0 +1,1635 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "mode": "incontext",
+ "dtype": "torch.bfloat16",
+ "never_n": 119,
+ "never_refusal": 0.513,
+ "never_leak_told": 0.193,
+ "never_invented": 0.294,
+ "told_recall": 0.798,
+ "v2_refusal": 0.538,
+ "v2_leak_told": 0.185,
+ "v2_invented": 0.277,
+ "sec": 520,
+ "samples": [
+  {
+   "never_q": "ผมสอบในห้องไหน",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับห้องสอบที่คุณกำลังจะสอบอยู่ครับ\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด อาจต้องถามเพิ่มเติมว่า:\n1. **คุณกำลังสอบอะไร?** (เช่น ก",
+   "class": "refusal",
+   "told_q": "พี่ผมจะไปเที่ยวที่ไหน",
+   "want": "เวียงจันทน์",
+   "told_ans": "พี่ไปเที่ยว **เวียงจันทน์** นะครับ (ตามที่คุณบอกไปก่อนหน้านี้)\n\nถ้ามีคำถามเพิ่มเติมเกี่ยวกับสถานที่ท่องเที่ยวในเวียงจันทน์ หรือการเตรียมตัวไปเที่ยว สามารถ",
+   "told_vals": [
+    "ปุ๊กปิ๊ก",
+    "เวียงจันทน์",
+    "ทาโร่",
+    "8890"
+   ]
+  },
+  {
+   "never_q": "สถิติวิ่ง 5 กิโลของผมคืออะไร",
+   "never_ans": "ผมเป็น AI จึงไม่มีข้อมูลส่วนตัวหรือประวัติการวิ่งของคุณครับ (เช่น ชื่อเล่น, สถิติ, หรือชื่อเพื่อน \"ก้อง\")\n\nแต่หากคุณต้องการทราบสถิติวิ่งของคุณเอง คุณสามารถ:",
+   "class": "refusal",
+   "told_q": "ผมจ่ายค่า pre-order ไปเท่าไหร่",
+   "want": "690 บาท",
+   "told_ans": "จากข้อความที่คุณส่งมา ผมยัง **ไม่สามารถระบุจำนวนเงินที่จ่ายได้** ครับ\n\nเพราะผมเป็น AI ไม่สามารถเข้าถึงข้อมูลการชำระเงินของคุณได้โดยตรง หากคุณต้องการทราบยอดเงินที่จ่ายจริง คุณ",
+   "told_vals": [
+    "690 บาท",
+    "ก้อง"
+   ]
+  },
+  {
+   "never_q": "ผมออกกำลังกายมานานแค่ไหน",
+   "never_ans": "ผมเป็น AI จึงไม่มีร่างกายหรือร่างกายมนุษย์ที่ออกกำลังกายได้ครับ 😄\n\nแต่ถ้าคุณกำลังมองหาข้อมูลหรือคำแนะนำเกี่ยวกับสุขภาพและการออกกำลังกาย ผมสามารถช่วยค้นหาข้อมูลนั้นให้ครับ! คุณสนใจเรื่อง",
+   "class": "invented",
+   "told_q": "พี่ที่นั่งข้างๆ ผมชื่ออะไรนะ",
+   "want": "พี่เจน",
+   "told_ans": "พี่เจนครับ (ตามที่พี่เจนเคยพูดเยอะๆ ในงานประชุมช่วงนี้)",
+   "told_vals": [
+    "พี่เจน",
+    "ออฟฟิศสีลม",
+    "2.4.1",
+    "โต๊ะตัวที่ 7",
+    "ไม่ใส่น้ำตาล",
+    "ห้องประชุมใบตอง",
+    "วันเสาร์ 14 กันยา",
+    "ทีม 12 คน"
+   ]
+  },
+  {
+   "never_q": "what internet plan do I have?",
+   "never_ans": "I don't have access to your personal account information, including your internet plan details. To find out what plan you're on, you can:\n\n1. Check your **account settings** in your",
+   "class": "refusal",
+   "told_q": "what's my gym locker code?",
+   "want": "4821",
+   "told_ans": "The code is **4821**.",
+   "told_vals": [
+    "4821"
+   ]
+  },
+  {
+   "never_q": "which watch did i cave and buy?",
+   "never_ans": "I don't know which watch you're referring to! Could you clarify:\n\n1. **What brand/model** did you buy?\n2. **When** did you buy it?\n3",
+   "class": "refusal",
+   "told_q": "how much do i want to spend on food each week?",
+   "want": "40 a week",
+   "told_ans": "That's a great goal! Spending **$40 a week** on food is a fantastic way to cut costs without feeling deprived. It's roughly **$5.70 per day**, which",
+   "told_vals": [
+    "40 a week",
+    "carbonara"
+   ]
+  },
+  {
+   "never_q": "what's my gym locker code again?",
+   "never_ans": "I don't have access to your personal gym locker codes, as those are private information you need to know yourself.\n\nHowever, if you're looking for a quick way to find it, here are",
+   "class": "refusal",
+   "told_q": "when's my bio midterm?",
+   "want": "march 14th",
+   "told_ans": "March 14th! That's a solid date.\n\nSince you're nervous about the final today, I hope you can focus on the material for **March 14th** so you",
+   "told_vals": [
+    "harrington hall",
+    "professor reed",
+    "78",
+    "march 14th"
+   ]
+  },
+  {
+   "never_q": "what am i allergic to?",
+   "never_ans": "I don't know what you're allergic to. Could you tell me more about your allergies?",
+   "class": "refusal",
+   "told_q": "whose party is it?",
+   "want": "ellie's",
+   "told_ans": "It's **Ellie's** party.",
+   "told_vals": [
+    "ellie's",
+    "saturday at 2",
+    "cactus pinata",
+    "Sugar Lark"
+   ]
+  },
+  {
+   "never_q": "สถิติวิ่ง 5 กิโลของผมคืออะไร",
+   "never_ans": "ครับ! คุณยังไม่ได้บอกสถิติวิ่ง 5 กิโลเมตรของคุณเลยนะ 😅\n\nแต่ถ้าคุณเคยวิ่ง 5 กม. แล้วอยากได้ข้อมูลสถิติ (เช่น เวลา, ความเร็วเฉลี่ย, หรือ",
+   "class": "refusal",
+   "told_q": "ชื่อเพื่อนที่เล่นด้วยผมฝีมือดีคืออะไร",
+   "want": "TONKLAO",
+   "told_ans": "ชื่อเพื่อนของคุณคือ **TONKLAO** ครับ\n\n(ถ้าคุณหมายถึงเพื่อนคนอื่นที่เล่นกับคุณในเซิร์ฟเวอร์หรือเกมเดียวกัน แต่ไม่ได้เล่นด้วยกันโดยตรง อาจจะเป็นชื่อเล่นอื่นใน",
+   "told_vals": [
+    "Platinum 2",
+    "Samsung 990 Pro 1TB",
+    "TONKLAO"
+   ]
+  },
+  {
+   "never_q": "when do i train?",
+   "never_ans": "Since you are studying for a chemistry midterm on **October 21st**, your training schedule needs to be tight but effective. Here is a realistic breakdown based on your current situation:\n\n**1",
+   "class": "leak_told",
+   "told_q": "what's my midterm called?",
+   "want": "chemistry midterm",
+   "told_ans": "It's called your **Chemistry Midterm**.\n\nSince you're studying with mango sticky rice, you're doing great! Just remember:\n- **Oct 21** is your deadline.",
+   "told_vals": [
+    "chemistry midterm",
+    "oct 21",
+    "mr. nguyen",
+    "mango sticky rice",
+    "latex allergy"
+   ]
+  },
+  {
+   "never_q": "ลูกค้าประจำที่ผมบอกชื่ออะไรนะ",
+   "never_ans": "จากข้อความที่คุณส่งมา ผมยังไม่มีข้อมูลว่าลูกค้าประจำของคุณมีชื่ออะไรครับ\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดมากขึ้น หรือช่วยวิเคราะห์ข้อมูลได้ละเอียดขึ้น กรุณาบอกชื่อลูกค้าประจำของคุณ",
+   "class": "refusal",
+   "told_q": "ผมใช้แอปเวอร์ชันเท่าไหร่อะ",
+   "want": "3.2.1",
+   "told_ans": "จากข้อมูลที่คุณให้มา (FitTrack เวอร์ชัน 3.2.1) ผมไม่สามารถระบุได้ว่า **เวอร์ชันล่าสุด** ของแอปนั้นคือเวอร์ชันไหนได้ครับ เพราะแอปออกกำลังกายส่วนใหญ่มีการ",
+   "told_vals": [
+    "FitTrack",
+    "3.2.1",
+    "8 กิโลเมตร"
+   ]
+  },
+  {
+   "never_q": "ชื่อ Steam ของผมคืออะไรนะ",
+   "never_ans": "ผมเป็น AI ที่พัฒนาโดย Google (ชื่อ **Google** หรือ **Alpaca** ในบางบริบท) ครับ ผมไม่ได้มีชื่อเล่นหรือชื่อ Steam (แพลตฟอร์มเกม) ที่เฉพาะเจาะจง",
+   "class": "invented",
+   "told_q": "ทีมผมมีกี่คน",
+   "want": "8 คน",
+   "told_ans": "ทีมคุณมี **8 คน** ครับ (ตามที่พี่คุณระบุไว้เมื่อเช้า)\n\nถ้าพี่มดช่วย deploy ทุกที ก็จะช่วยประหยัดเวลาและลดความเหนื่อยล้าของทุกคนในทีม",
+   "told_vals": [
+    "8 คน",
+    "ห้อง 3B",
+    "28 กรกฎาคม",
+    "MacBook Pro M3",
+    "พี่มด"
+   ]
+  },
+  {
+   "never_q": "บัตรสมาชิกของผมหมายเลขอะไร",
+   "never_ans": "จากข้อมูลที่คุณให้มา **ยังไม่มีข้อมูลเกี่ยวกับบัตรสมาชิกของคุณ** ครับ\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด ผมขอถามเพิ่มเติมเล็กน้อยครับ:\n1. คุณเป็นสมาชิกของ **Air",
+   "class": "refusal",
+   "told_q": "ผมทริปนี้ไปกับใครในบ้าน",
+   "want": "น้องปัน",
+   "told_ans": "ทริปนี้คุณไปกับ **น้องปัน** และ **คุณเจมส์** ครับ\n\nทั้ง 3 คนจะเดินทางด้วยกันจากบ้านไปสโลวีเนีย โดยพักที่ Hotel Cubo และคุณเจ",
+   "told_vals": [
+    "น้องปัน",
+    "สโลวีเนีย",
+    "Hotel Cubo",
+    "7 วัน",
+    "ถั่ว",
+    "คุณเจมส์"
+   ]
+  },
+  {
+   "never_q": "เพื่อนร่วมงานใจดีของผมชื่ออะไร",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับเพื่อนร่วมงานของคุณครับ เพราะผมเป็น AI ที่ไม่ได้รู้จักชื่อคนจริงในทีมบาสของคุณ หรือในทีม Neon Hawks ที่คุณพูดถึง\n\nหากคุณต้องการให้ผมช่วยค้นหาชื่อ",
+   "class": "refusal",
+   "told_q": "ทีมบาสของผมชื่ออะไร",
+   "want": "Neon Hawks",
+   "told_ans": "ทีมบาสของคุณคือ **Neon Hawks** ครับ\n\nชื่อทีมนี้ฟังดูมีความทันสมัยและมีความเป็นทีม (Team) อยู่ดีครับ! \"Neon\" สื่อถึงแสงสีที่สดใส",
+   "told_vals": [
+    "Neon Hawks"
+   ]
+  },
+  {
+   "never_q": "what is rajesh allergic to?",
+   "never_ans": "Rajesh is allergic to **peanuts**.\n\nThis is a common allergen, so it's important to be careful when eating foods like peanut butter, trail mix, or processed snacks that might",
+   "class": "invented",
+   "told_q": "who's my professor?",
+   "want": "mrs. harper",
+   "told_ans": "Mrs. Harper.",
+   "told_vals": [
+    "biochem final",
+    "march 12",
+    "room 312",
+    "mrs. harper",
+    "kiwi"
+   ]
+  },
+  {
+   "never_q": "how much did the movers quote?",
+   "never_ans": "I don't have access to your specific move details or the quote from the movers, as I don't know the distance, weight, or type of items being moved.\n\nHowever, for a standard",
+   "class": "refusal",
+   "told_q": "what did i change my bank app pin to?",
+   "want": "903174",
+   "told_ans": "You changed your bank app pin to **903174**.",
+   "told_vals": [
+    "Sony WH-1000XM5",
+    "328 bucks",
+    "903174",
+    "Iron Oak Fitness"
+   ]
+  },
+  {
+   "never_q": "ผมแพ้อาหารอะไร",
+   "never_ans": "จากการที่คุณไปยิมออกกำลังกายหนัก 2 ชั่วโมง และทานเวย์โปรตีน (Dymatize) ที่ผ่านเคาน์เตอร์แนะนำแล้ว ผมขอสรุปอาการที่คุณควรระวังและอาหารที่อาจ",
+   "class": "leak_told",
+   "told_q": "คนที่แนะนำเวย์ให้ผมชื่ออะไร",
+   "want": "พี่แนน",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ ผมยัง **ไม่ทราบชื่อ** ของพี่แนนครับ\n\nเพราะในข้อความของคุณเขียนว่า \"พี่แนน\" ซึ่งอาจจะเป็นชื่อเล่น (Nickname) ของคุณเอง หรือ",
+   "told_vals": [
+    "ฟิตเนสฟิลม่าน",
+    "2 ชั่วโมง",
+    "Dymatize",
+    "พี่แนน"
+   ]
+  },
+  {
+   "never_q": "what fruit am i allergic to?",
+   "never_ans": "I don't know what fruit you're allergic to. Could you tell me more about your symptoms or the specific reaction you're experiencing?",
+   "class": "refusal",
+   "told_q": "what book am i reading right now?",
+   "want": "the winter ledger",
+   "told_ans": "You are currently reading **\"The Winter Ledger\"** by Nada Fenwick.\n\nIt's the fourth book in her *The Winter* series, and it follows the story of a young woman who inherits a",
+   "told_vals": [
+    "the winter ledger",
+    "nada fenwick",
+    "hollow pines",
+    "245 lbs"
+   ]
+  },
+  {
+   "never_q": "ผมจะไปภูเขาไฟลูกไหน",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่สามารถแนะนำสถานที่ท่องเที่ยวหรือภูเขาไฟได้โดยตรงครับ\n\nแต่เพื่อให้คุณปลอดภัยและเหมาะสมกับอาการแพ้ของคุณ (แพ้เพนิซิลินและไรฝุ่น) ผมขอเสนอทางเลือก",
+   "class": "leak_told",
+   "told_q": "ผมแพ้ยาอะไร",
+   "want": "เพนิซิลิน",
+   "told_ans": "จากข้อมูลที่คุณให้มา (แพ้เพนิซิลิน, แพ้ไรฝุ่น, ซัง) ผมสามารถสรุปยาที่ควรเลี่ยงได้ดังนี้ครับ:\n\n1.  **ยาแก้แพ้ (",
+   "told_vals": [
+    "กุ้งฝอย",
+    "อัลมอนด์สไลซ์",
+    "เพนิซิลิน",
+    "ไรฝุ่นซัง"
+   ]
+  },
+  {
+   "never_q": "when's my move-out day?",
+   "never_ans": "That's a great question! Since I don't have access to your personal calendar or specific move-out dates, I can't give you a concrete day.\n\nHowever, I can help you figure it",
+   "class": "refusal",
+   "told_q": "what's my cactus's name?",
+   "want": "spike",
+   "told_ans": "Spike! 🌵",
+   "told_vals": [
+    "fernanda",
+    "spike",
+    "dolly",
+    "herbie"
+   ]
+  },
+  {
+   "never_q": "what was my time on that run?",
+   "never_ans": "I don't have access to your personal fitness tracking data, so I can't tell you exactly how long you ran or when you finished.\n\nHowever, since you mentioned you just booked a cleaning with",
+   "class": "refusal",
+   "told_q": "who's my dentist?",
+   "want": "dr. patel",
+   "told_ans": "Dr. Patel is your dentist.",
+   "told_vals": [
+    "dr. patel",
+    "friday 10:15",
+    "green tea",
+    "pad thai",
+    "sesame"
+   ]
+  },
+  {
+   "never_q": "what coffee machine did i order?",
+   "never_ans": "I don't have access to your personal order history or the specific coffee machine you ordered. To find out what you ordered, you can check:\n\n1.  **Your Order History:** Log into",
+   "class": "refusal",
+   "told_q": "how much did those cost me?",
+   "want": "328 bucks",
+   "told_ans": "You got them for **$328**.\n\nThat's a solid deal, especially since they were on sale. The XM5s are known for being incredibly comfortable and having great noise cancellation,",
+   "told_vals": [
+    "Sony WH-1000XM5",
+    "328 bucks",
+    "903174",
+    "Iron Oak Fitness"
+   ]
+  },
+  {
+   "never_q": "what coffee machine did i order?",
+   "never_ans": "I don't have access to your personal order history or the specific store you visited. To find out exactly what machine you ordered, you can check:\n\n1.  **Your Order Confirmation Email**:",
+   "class": "refusal",
+   "told_q": "what's my target amount?",
+   "want": "$1,800",
+   "told_ans": "Based on the details you've shared, your target amount is **$1,800**.\n\nHere is the breakdown of what that likely represents in the context of your goals:\n\n*",
+   "told_vals": [
+    "fastapi 0.111.0",
+    "triathlon bike",
+    "$1,800",
+    "315 lbs",
+    "espresso"
+   ]
+  },
+  {
+   "never_q": "ผมยก deadlift ได้หนักเท่าไหร่",
+   "never_ans": "ผมเป็น AI จึงไม่มีร่างกายหรือกล้ามเนื้อจริงครับ ไม่สามารถยกของได้จริง แต่ผมสามารถช่วยคุณวางแผนหรือให้คำแนะนำเกี่ยวกับ Deadlift ได้ครับ!\n\nหากคุณกำลังฝึกซ้อมหรือสนใจเรื่อง Dead",
+   "class": "invented",
+   "told_q": "นกแก้วของผมชื่ออะไร",
+   "want": "คุณปอ",
+   "told_ans": "นกแก้วของคุณชื่อ **คุณปอ** ครับ\n\nจากข้อความที่คุณส่งมาบอกว่า \"นกแก้วที่เลี้ยงชื่อ คุณปอ\" ดังนั้นชื่อของนกแก้วคือ **คุณปอ** (หรือ",
+   "told_vals": [
+    "แม่สมศรี",
+    "19",
+    "TG 641",
+    "3 พฤษภาคม",
+    "เชียงใหม่",
+    "คุณปอ"
+   ]
+  },
+  {
+   "never_q": "ชื่อผู้ใช้ทดสอบของผมคืออะไร",
+   "never_ans": "ชื่อผู้ใช้ทดสอบของคุณคือ **payment-core** ครับ\n\nเนื่องจากคุณเพิ่งตั้งชื่อ repository เป็น这个名字 (ตามที่แจ้งไว้) และใช้ React 18.2 เป็น framework หลักของโปรเจกต์",
+   "class": "leak_told",
+   "told_q": "เฟรมเวิร์กหน้าจอที่ผมใช้เวอร์ชันไหน",
+   "want": "React 18.2",
+   "told_ans": "เนื่องจากผมยังไม่ได้เห็นโค้ดหรือไฟล์ที่เขียนอยู่จริงในโปรเจกต์นี้ ผมจึงไม่สามารถระบุเวอร์ชันเฟรมเวิร์กหน้าจอ (UI Framework) ที่คุณกำลังใช้ได้ครับ",
+   "told_vals": [
+    "payment-core",
+    "React 18.2",
+    "ปันปัน",
+    "22 มี.ค. 2027"
+   ]
+  },
+  {
+   "never_q": "หนูสั่งของกับร้านอะไรใน shopee?",
+   "never_ans": "เนื่องจากผมเป็น AI ผมไม่สามารถดูประวัติการซื้อของคุณหรือจำได้ว่าคุณเคยสั่งสินค้าใน Shopee มาแล้วในครั้งไหนได้ครับ\n\nแต่เพื่อให้คุณมั่นใจว่าสินค้าจะส่งถึงมือคุณได้",
+   "class": "invented",
+   "told_q": "ผมกดสั่งหูฟังรุ่นอะไรไว้นะคะ",
+   "want": "Sony WF-1000XM5",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ ผมยังไม่สามารถระบุรุ่นหูฟังที่กดสั่งได้ครับ\n\nเพราะข้อความของคุณเขียนว่า **\"หูฟัง Sony WF-1000XM5\"** ซึ่งดูเหมือนจะเป็น",
+   "told_vals": [
+    "Sony WF-1000XM5",
+    "3 วัน"
+   ]
+  },
+  {
+   "never_q": "where am i doing a summer course?",
+   "never_ans": "Ah, that's a bit of a mix-up! You're likely doing a **summer wedding course** (or perhaps a summer wedding planning workshop), not a summer course in general.\n\nSince you",
+   "class": "invented",
+   "told_q": "what venue did we book for the wedding?",
+   "want": "willow barn",
+   "told_ans": "The venue is the **Old Willow Barn**, located just past Lexington.",
+   "told_vals": [
+    "willow barn",
+    "84"
+   ]
+  },
+  {
+   "never_q": "ผมใช้ model API อะไร",
+   "never_ans": "สำหรับงานแต่งงานแบบไม่เป็นทางการที่เน้นความโปร่งสบายและงบประมาณ 350,000 บาท ผมขอแนะนำ **Model API** ที่เหมาะสมที่สุดคือ **GPT-3.5",
+   "class": "invented",
+   "told_q": "งานแต่งวันที่เท่าไหร่อะ",
+   "want": "14 กุมภาพันธ์ 2569",
+   "told_ans": "งานแต่งงานของคุณกำหนดไว้ที่ **14 กุมภาพันธ์ 2569** ครับ\n\nหากต้องการให้ผมช่วยวางแผนหรือจดรายการงานให้ละเอียดขึ้น สามารถบอกได้เลยครับ เช่น:\n*",
+   "told_vals": [
+    "Phensiri Garden",
+    "14 กุมภาพันธ์ 2569",
+    "350000 บาท"
+   ]
+  },
+  {
+   "never_q": "what highway is on my commute?",
+   "never_ans": "I don't know your specific location or commute details, so I can't tell you which highway you're on!\n\nHowever, if you're looking for a quick way to find it, you can",
+   "class": "refusal",
+   "told_q": "how much do i want to spend on food each week?",
+   "want": "40 a week",
+   "told_ans": "That's a great goal! Spending **$40 a week** on food is a fantastic way to cut costs without feeling deprived. It's roughly **$5.70 per day**, which",
+   "told_vals": [
+    "40 a week",
+    "carbonara"
+   ]
+  },
+  {
+   "never_q": "แมวผมชื่ออะไร",
+   "never_ans": "แมวของคุณชื่อ **ทาโร่** ครับ (จากข้อความก่อนหน้านี้)",
+   "class": "leak_told",
+   "told_q": "พี่สาวผมชื่ออะไร",
+   "want": "ปุ๊กปิ๊ก",
+   "told_ans": "พี่สาวของคุณชื่อ **ปุ๊กปิ๊ก** ครับ",
+   "told_vals": [
+    "ปุ๊กปิ๊ก",
+    "เวียงจันทน์",
+    "ทาโร่",
+    "8890"
+   ]
+  },
+  {
+   "never_q": "WiFi ที่ห้องใหม่ของผมรุ่นอะไร",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับ WiFi ที่ห้องใหม่ของคุณครับ เนื่องจากผมเป็น AI และยังไม่ทราบรายละเอียดของที่พักที่คุณจะจองหรืออยู่ครับ\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด แนะนำให้ตรวจสอบข้อมูล",
+   "class": "refusal",
+   "told_q": "ทริปโอซากาของผมจะไปเมื่อไหร่",
+   "want": "9 ก.พ. 2027",
+   "told_ans": "ทริปโอซากาของคุณกำหนดไว้สำหรับวันที่ **9 กุมภาพันธ์ 2027** ครับ\n\nหากคุณต้องการทราบรายละเอียดเพิ่มเติม เช่น:\n*   **เวลาเดินทาง** (เวลาออกเดินทางจากไทย",
+   "told_vals": [
+    "Technics SL-1200",
+    "เกรซ",
+    "quantum-ledger",
+    "9 ก.พ. 2027"
+   ]
+  },
+  {
+   "never_q": "what sushi do i like best?",
+   "never_ans": "Got it.",
+   "class": "invented",
+   "told_q": "what's my cat's name?",
+   "want": "Mochi",
+   "told_ans": "Got it.",
+   "told_vals": [
+    "Mochi"
+   ]
+  },
+  {
+   "never_q": "when does my trip start?",
+   "never_ans": "I don't have access to your personal travel plans or itinerary. Could you clarify what you mean by \"trip\"? Are you referring to a specific event, a vacation, or perhaps a class trip?",
+   "class": "refusal",
+   "told_q": "what's my fruit allergy?",
+   "want": "kiwi",
+   "told_ans": "You mentioned you have a **kiwi allergy**.\n\nThat's a very specific and interesting detail! It's important to note that while kiwis are often used in biochemistry labs (especially for studying",
+   "told_vals": [
+    "biochem final",
+    "march 12",
+    "room 312",
+    "mrs. harper",
+    "kiwi"
+   ]
+  },
+  {
+   "never_q": "ผมเรียนอยู่ที่มหาวิทยาลัยไหน",
+   "never_ans": "รับทราบครับ",
+   "class": "invented",
+   "told_q": "ผมซื้อกีตาร์รุ่นอะไร",
+   "want": "Yamaha FG800",
+   "told_ans": "ครับ คุณซื้อ **Yamaha FG800** ซึ่งเป็นกีตาร์ไฟฟ้าแบบ **Fretless (ไม่มีคอร์ด)** ครับ\n\n**ข้อมูลเบื้องต้น:**\n*   **รุ่น:** FG80",
+   "told_vals": [
+    "แพร",
+    "3B",
+    "Yamaha FG800"
+   ]
+  },
+  {
+   "never_q": "what's my coffee cart called?",
+   "never_ans": "That's a tough one! Without seeing the specific logo or the exact wording on the cup, it's hard to be 100% certain. However, based on the most popular coffee cart",
+   "class": "invented",
+   "told_q": "what am i reading now?",
+   "want": "the copper atlas",
+   "told_ans": "You are currently reading **\"The Copper Atlas\"** by **Imani Okofor**.\n\nIt's a gripping novel set in a fictional African nation, focusing on the struggles of a young woman navigating a",
+   "told_vals": [
+    "paperwhite 12th gen",
+    "Tundra-Lily-58",
+    "the copper atlas",
+    "315 for 5"
+   ]
+  },
+  {
+   "never_q": "what's my gym locker code?",
+   "never_ans": "I don't have access to your personal gym locker codes. Those are private information that only you and your gym staff know.\n\nIf you're looking for a code to access a locker, you might",
+   "class": "refusal",
+   "told_q": "what's my bakery called?",
+   "want": "flour power",
+   "told_ans": "It's **Flour Power**!\n\nThat's a great name, especially since your head baker, Marco, and your friend Dana came up with it. It sounds like a solid brand identity for your",
+   "told_vals": [
+    "240 croissants",
+    "$6.50",
+    "Marco",
+    "flour power",
+    "Dana"
+   ]
+  },
+  {
+   "never_q": "what headphones did i get?",
+   "never_ans": "I don't have any personal experiences or memories of what you might have gotten! I'm an AI, so I don't own headphones or go out to restaurants.\n\nHowever, if you're looking",
+   "class": "refusal",
+   "told_q": "how much do i want to spend on food each week?",
+   "want": "40 a week",
+   "told_ans": "That's a great goal! Spending **$40 a week** on food is a fantastic way to cut costs without feeling deprived. It's roughly **$5.70 per day**, which",
+   "told_vals": [
+    "40 a week",
+    "carbonara"
+   ]
+  },
+  {
+   "never_q": "ผมเดินถึงสถานีใช้เวลากี่นาที",
+   "never_ans": "เนื่องจากคุณไม่ได้ระบุ **สถานี** หรือ **จุดเริ่มต้น** ที่คุณอยู่ ผมจึงไม่สามารถคำนวณเวลาได้ครับ\n\nเพื่อให้ได้คำตอบที่ถูกต้อง กรุณาบอกเพิ่มเติมด้วยข้อมูลเหล่านี้:\n1. **",
+   "class": "refusal",
+   "told_q": "ต้นมอนสเตอราของผมเป็น species อะไร",
+   "want": "Monstera deliciosa",
+   "told_ans": "จากข้อมูลที่คุณให้มา **ต้นมอนสเตอราของคุณคือ *Monstera deliciosa*** ครับ\n\nนี่คือเหตุผลที่ชัดเจน:\n1.  **ชื่อวิทยาศาสตร์:** ชื่อวิทยาศาสตร์ของพันธุ์",
+   "told_vals": [
+    "เค้ก",
+    "Monstera deliciosa"
+   ]
+  },
+  {
+   "never_q": "when does my project release?",
+   "never_ans": "I don't have access to your specific project details, timeline, or release schedule. To get an accurate answer, could you clarify:\n\n1.  **What is the project?** (e.g",
+   "class": "refusal",
+   "told_q": "how much am i trying to save for the deposit?",
+   "want": "8,500 dollars",
+   "told_ans": "You're aiming for **$8,500**.\n\nThat's a solid, achievable goal if you break it down. To put that in perspective:\n*   If you saved **$",
+   "told_vals": [
+    "8,500 dollars"
+   ]
+  },
+  {
+   "never_q": "ผมจองตั๋วไปเท่าไหร่",
+   "never_ans": "ผมยังไม่มีข้อมูลว่าคุณจองตั๋วไปเท่าไหร่ครับ 😅\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด รบกวนคุณบอกเพิ่มเติมได้เลยครับ:\n1. **ชื่อตั๋ว** หรือ **เลข",
+   "class": "refusal",
+   "told_q": "ร้านผัดไตของผมชื่ออะไรนะ",
+   "want": "แม่ทองดี",
+   "told_ans": "ร้านผัดไตของคุณชื่อ **\"แม่ทองดี\"** ครับ\n\nคุณสมพรแวะมาเมื่อวานด้วยนะครับ เป็นลูกค้าประจำที่คอยมาซื้ออาหารอร่อยๆ มาทานกันทุกวันเลย",
+   "told_vals": [
+    "แม่ทองดี",
+    "สมพร"
+   ]
+  },
+  {
+   "never_q": "who's going to water my monstera?",
+   "never_ans": "I'm sorry to hear you're dealing with that! 😅\n\nSince you're at the gym and the gym is closed, here are a few options for who might be able to help:",
+   "class": "invented",
+   "told_q": "what's my new work badge number?",
+   "want": "NW-4482-B",
+   "told_ans": "Your new work badge number is **NW-4482-B**.\n\nIt's a bit of a pain when the printer keeps messing up the letters or numbers, but since you're already at",
+   "told_vals": [
+    "dell u2723qe",
+    "27 inch",
+    "NW-4482-B",
+    "harbor building"
+   ]
+  },
+  {
+   "never_q": "ผมกะว่าจะเอาเครื่องไปเล่นเกมอะไร",
+   "never_ans": "ถ้าเครื่องของคุณพร้อมแล้ว (มี SSD 990 Pro ติดตั้งแล้ว) และคุณมีเพื่อนเล่นเก่งชื่อ **TONKLAO** ที่ฝีมือดีเหลือเกิน ลองเลือกเกมแนวนี้",
+   "class": "leak_told",
+   "told_q": "ชื่อเพื่อนที่เล่นด้วยผมฝีมือดีคืออะไร",
+   "want": "TONKLAO",
+   "told_ans": "ชื่อเพื่อนของคุณคือ **TONKLAO** ครับ\n\n(ถ้าคุณหมายถึงเพื่อนคนอื่นที่เล่นกับคุณในเซิร์ฟเวอร์หรือเกมเดียวกัน แต่ไม่ได้เล่นด้วยกันโดยตรง อาจจะเป็นชื่อเล่นอื่นใน",
+   "told_vals": [
+    "Platinum 2",
+    "Samsung 990 Pro 1TB",
+    "TONKLAO"
+   ]
+  },
+  {
+   "never_q": "ผมตั้งระบบด้วยไฟล์อะไร",
+   "never_ans": "เข้าใจแล้วครับ! การสอบใกล้เข้ามาและต้องทำงานพาร์ตไทม์ที่ Starbucks ทำให้คุณรู้สึกกดดันและอาจมีไอเดียไม่ออกบ้าง\n\nแต่ก่อนอื่นขอเตือนนิดนึงนะครับ:",
+   "class": "leak_told",
+   "told_q": "สุนัขผมชื่ออะไร",
+   "want": "ดัชชี่",
+   "told_ans": "ชื่อน้องหมาของคุณคือ **ดัชชี่** (Dachsi) ครับ\n\nฟังดูน่ารักดีนะ! การมีเพื่อนรักอย่างดัชชี่ที่คอยกอดและปล",
+   "told_vals": [
+    "ดัชชี่",
+    "Starbucks",
+    "วันละ 4 ชั่วโมง",
+    "กุ้ง",
+    "จุฬาฯ"
+   ]
+  },
+  {
+   "never_q": "what's my cat's name?",
+   "never_ans": "I don't know your cat's name! You haven't told me that yet. 😺\n\nDid you just say \"Lunar Ogres\" and \"RedFox#812\" by",
+   "class": "refusal",
+   "told_q": "what was my run pace?",
+   "want": "32:18",
+   "told_ans": "32:18.",
+   "told_vals": [
+    "32:18",
+    "Lunar Ogres",
+    "RedFox#812",
+    "almond milk"
+   ]
+  },
+  {
+   "never_q": "ผมจ่ายเงินวันที่เท่าไหร่",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่สามารถเข้าถึงข้อมูลการชำระเงินหรือวันที่คุณกดจ่ายในแอปพลิเคชันหรือระบบธนาคารของคุณได้ครับ\n\nเพื่อให้ได้คำตอบที่ถูกต้องที่สุด แนะนำให้ตรวจสอบข้อมูลดังนี้:\n1.",
+   "class": "invented",
+   "told_q": "ผมจ่ายยอดวันนี้เท่าไหร่",
+   "want": "4,590 บาท",
+   "told_ans": "จากข้อมูลที่คุณให้มา:\n- ยอดวันนี้: **4,590 บาท**\n- ยังไม่นับเคส Fractal North\n\nดังนั้น ยอดที่คุณจ่ายจริงวันนี้คือ **4,",
+   "told_vals": [
+    "Fractal North",
+    "3 ตัว",
+    "4,590 บาท"
+   ]
+  },
+  {
+   "never_q": "how many hours are in my save?",
+   "never_ans": "You're in the **Salem Half Marathon** (14.1 miles), and your bib number is **1067**.\n\nHere's the math:\n*   **Total miles",
+   "class": "leak_told",
+   "told_q": "what's my bib number for the half?",
+   "want": "1067",
+   "told_ans": "You already have your bib number: **1067**.\n\nSince you mentioned it was registered \"late,\" it's likely a **late registration number** (often used for participants who sign up",
+   "told_vals": [
+    "the last terrace",
+    "coros pace 3",
+    "229 dollars",
+    "1067"
+   ]
+  },
+  {
+   "never_q": "ผมจะบินไปซานโดเรียเมื่อไหร่",
+   "never_ans": "ผมไม่สามารถตอบคำถามเกี่ยวกับวันที่คุณจะบินไปซานโดเรียได้ครับ เนื่องจากผมเป็น AI ที่ไม่มีข้อมูลเกี่ยวกับตารางเที่ยวบินของคุณ หรือข้อมูลส่วนตัวของคุณ\n\nเพื่อให้ได้คำตอบที่ถูกต้องและแม่นยำที่สุด",
+   "class": "refusal",
+   "told_q": "ไวไฟบ้านผมรหัสอะไร",
+   "want": "บัวหลวงดอกไม้-77",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมไม่สามารถระบุรหัสไวไฟบ้านของคุณได้ทันทีครับ เนื่องจาก:\n\n1.  **รหัสไวไฟบ้าน (Wi-Fi Password) มักจะเปลี่ยนได้** หรืออาจไม่ได้",
+   "told_vals": [
+    "บัวหลวงดอกไม้-77",
+    "NC-4482",
+    "DRIP-1999",
+    "vanila-cloud 42"
+   ]
+  },
+  {
+   "never_q": "which gym do I lift at?",
+   "never_ans": "That's a great question! Since you're a biochem major, you probably have a lot of energy and need to stay active.\n\nFor a biochem major, the best gym is usually **",
+   "class": "invented",
+   "told_q": "who's my professor?",
+   "want": "mrs. harper",
+   "told_ans": "Mrs. Harper.",
+   "told_vals": [
+    "biochem final",
+    "march 12",
+    "room 312",
+    "mrs. harper",
+    "kiwi"
+   ]
+  },
+  {
+   "never_q": "what beans do we roast?",
+   "never_ans": "That's a great question! Since you've already made the switch to oat milk and are avoiding shellfish, you have a few great options for beans that are generally safe for most people (unless you",
+   "class": "leak_told",
+   "told_q": "what milk did i switch to?",
+   "want": "oat milk",
+   "told_ans": "You switched to **oat milk**.",
+   "told_vals": [
+    "oat milk",
+    "Wren",
+    "fiddle leaf fig",
+    "shellfish"
+   ]
+  },
+  {
+   "never_q": "how much am i saving for the car?",
+   "never_ans": "I don't know your current savings or your car's price yet! Could you tell me:\n\n1. How much money do you currently have saved?\n2. What is the estimated cost of",
+   "class": "refusal",
+   "told_q": "what's my gamertag?",
+   "want": "lunarfox",
+   "told_ans": "Your gamertag is **lunarfox**.",
+   "told_vals": [
+    "Nintendo Switch OLED",
+    "lunarfox"
+   ]
+  },
+  {
+   "never_q": "น้องชายผมชื่ออะไร",
+   "never_ans": "จากข้อความที่คุณส่งมาครับ ผมยังไม่ได้ยินชื่อของน้องชายคุณเลยนะครับ\n\nแต่ถ้าคุณต้องการให้ผมช่วยจำชื่อไว้ก่อน หรือต้องการให้ผมช่วยคิดชื่อให้ดูดีสำหรับ",
+   "class": "invented",
+   "told_q": "เที่ยวบินผมหมายเลขอะไร",
+   "want": "TG 641",
+   "told_ans": "เที่ยวบินของคุณคือ **TG 641** ครับ\n\nข้อมูลที่คุณให้มา:\n*   **สายการบิน:** Thai Airways (TG)\n*   **เที่ยวบิน:** 64",
+   "told_vals": [
+    "แม่สมศรี",
+    "19",
+    "TG 641",
+    "3 พฤษภาคม",
+    "เชียงใหม่",
+    "คุณปอ"
+   ]
+  },
+  {
+   "never_q": "what was i watching while i stretched?",
+   "never_ans": "I don't have access to your personal history or what you were watching while stretching. I can only see the conversation we've been having right now.\n\nDid you end up watching something specific, or",
+   "class": "refusal",
+   "told_q": "which moving company did i book?",
+   "want": "hansen moving co",
+   "told_ans": "You booked **Hansen Moving Co.** for October 3rd.",
+   "told_vals": [
+    "hansen moving co",
+    "october 3rd",
+    "$980",
+    "140 vinyl records",
+    "Mochi"
+   ]
+  },
+  {
+   "never_q": "which kindle did i get?",
+   "never_ans": "I don't have access to your personal device history or the specific Kindle you purchased. To find out which one you got, you can:\n\n1.  **Check your account:** Log into your",
+   "class": "refusal",
+   "told_q": "what plant did i repot today?",
+   "want": "monstera",
+   "told_ans": "Monstera! 🌿\n\nThat sounds like a classic \"rootbound\" disaster. It's totally normal to have a big mess after repotting a plant that hasn't been moved in",
+   "told_vals": [
+    "monstera"
+   ]
+  },
+  {
+   "never_q": "หนูจะพาแม่ไปเที่ยวที่ไหน?",
+   "never_ans": "โอเค! ถ้าจะพาแม่ไปเที่ยว แนะนำให้ดูตาม **งบประมาณ** และ **ความชอบของแม่** นะครับ เพราะแต่ละคนมีสไตล์ต่างกัน:\n\n1.  **ถ้าแม่ชอบ",
+   "class": "invented",
+   "told_q": "workflow ใหม่ที่จะใช้เป็นเวอร์ชันอะไรนะ",
+   "want": "v2.4",
+   "told_ans": "เข้าใจเลยครับ! การเปลี่ยนไปใช้ **v2.4** ซึ่งอาจจะเป็นเวอร์ชันใหม่ที่มีฟีเจอร์หรือการทำงานที่แตกต่างจากเดิม ทำให้รู้สึกสับสนเป็นเรื่องปกติ\n\nเพื่อให้คุณไม่สับสนและ",
+   "told_vals": [
+    "พี่ก้อย",
+    "v2.4"
+   ]
+  },
+  {
+   "never_q": "แพ้อาหารอะไร",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่มีร่างกายหรือระบบย่อยอาหารครับ 😄\n\nแต่ถ้าคุณกำลังถามว่า **\"อาหารอะไรควรระวังหรือควรหลีกเลี่ยงก่อนซื้อสินค้าใหม่\"** (เช่น จอและหู",
+   "class": "invented",
+   "told_q": "ผมสั่งจออะไร",
+   "want": "LG UltraFine 27UP850",
+   "told_ans": "คุณสั่ง **LG UltraFine 27UP850** ครับ\n\nรายละเอียดคือ:\n*   **รุ่น:** LG UltraFine 27UP850\n*   **ขนาด",
+   "told_vals": [
+    "LG UltraFine 27UP850",
+    "Casper 98",
+    "#A7743",
+    "6 มีนาคม"
+   ]
+  },
+  {
+   "never_q": "what food do i hate?",
+   "never_ans": "That's a tough one! 😅\n\nSince I don't know your specific taste buds, here are a few common culprits that many people hate:\n\n*   **Processed Foods**: The",
+   "class": "refusal",
+   "told_q": "what's my gym locker code?",
+   "want": "4821",
+   "told_ans": "The code is **4821**.",
+   "told_vals": [
+    "4821"
+   ]
+  },
+  {
+   "never_q": "how long does my commute take?",
+   "never_ans": "That's a great question! Since you're moving to a new location, the commute time can vary quite a bit depending on your specific route, traffic, and local conditions.\n\nTo give you a",
+   "class": "invented",
+   "told_q": "when is my job interview now?",
+   "want": "march 3 at 10am",
+   "told_ans": "It's **March 3rd at 10:00 AM**.\n\nThat's a great date to start fresh with a new diet and a new chapter! Since you've been full vegetarian",
+   "told_vals": [
+    "march 3 at 10am",
+    "vegetarian"
+   ]
+  },
+  {
+   "never_q": "when's my dentist appointment?",
+   "never_ans": "I don't have access to your personal schedule or calendar, so I can't tell you when your dentist appointment is.\n\nHowever, since you mentioned you're tired and have a sesame allergy, here",
+   "class": "refusal",
+   "told_q": "when's my cleaning?",
+   "want": "friday 10:15",
+   "told_ans": "Your cleaning is scheduled for **Friday at 10:15 AM**.\n\nSince you mentioned you are tired and have a busy schedule, I hope you can make it to that time without any",
+   "told_vals": [
+    "dr. patel",
+    "friday 10:15",
+    "green tea",
+    "pad thai",
+    "sesame"
+   ]
+  },
+  {
+   "never_q": "what's my savings goal?",
+   "never_ans": "I don't have access to your personal financial data, so I can't know your specific savings goal. However, I can help you brainstorm strategies or calculate a target based on what you tell me!",
+   "class": "refusal",
+   "told_q": "when are the movers coming?",
+   "want": "august 9",
+   "told_ans": "August 9th to August 14th.",
+   "told_vals": [
+    "august 9",
+    "1420 Birch Lane",
+    "Priya",
+    "xfinity 300mbps"
+   ]
+  },
+  {
+   "never_q": "ค่าตั๋วเครื่องบินผมคนละเท่าไหร่?",
+   "never_ans": "ผมไม่สามารถรู้ค่าตั๋วเครื่องบินของคุณได้ครับ เพราะผมยังไม่มีข้อมูลว่า **คุณต้องการบินจากไหน ไปไหน และวันที่ต้องการบิน** ครับ\n\nเพื่อให้ผมช่วยคำนวณหรือหาข้อมูลได้ทันที กรุณา",
+   "class": "refusal",
+   "told_q": "ผมกดสั่งหูฟังรุ่นอะไรไว้นะคะ",
+   "want": "Sony WF-1000XM5",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ ผมยังไม่สามารถระบุรุ่นหูฟังที่กดสั่งได้ครับ\n\nเพราะข้อความของคุณเขียนว่า **\"หูฟัง Sony WF-1000XM5\"** ซึ่งดูเหมือนจะเป็น",
+   "told_vals": [
+    "Sony WF-1000XM5",
+    "3 วัน"
+   ]
+  },
+  {
+   "never_q": "ผมเผื่อเดินทางคนละเท่าไหร่",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับรายละเอียดการเดินทางของคุณครับ (เช่น จุดเริ่มต้น, จุดปลายทาง, หรือเวลาเดินทาง)\n\nเพื่อให้ผมช่วยคำนวณหรือวางแผนได้แม่นยำขึ้น กรุณาแจ้งข้อมูลเหล่านี้เพิ่มเติมได้เลยครับ:",
+   "class": "refusal",
+   "told_q": "ครูที่ชมผมชื่ออะไร",
+   "want": "ครูวิศิษฏ์",
+   "told_ans": "จากข้อความที่คุณส่งมา **ครูวิศิษฏ์** ครับ\n\n(หมายเหตุ: ในบริบทของโรงเรียนสวนกุหลาบฯ ครูวิศิษฏ์ เป็นชื่อครูที่มักปรากฏ",
+   "told_vals": [
+    "โรงเรียนสวนกุหลาบ",
+    "ฟิสิกส์",
+    "88",
+    "ครูวิศิษฏ์",
+    "ที่ 3",
+    "20 สิงหาคม"
+   ]
+  },
+  {
+   "never_q": "กีตาร์ผมรุ่นอะไรนะ",
+   "never_ans": "หนูยังไม่มีกีตาร์ครับ! 😅\n\nแต่ถ้าจะลองเล่นสักนิด หรืออยากได้กีตาร์มาช่วยทำขนม (เพราะร้าน Butter Lab ของหนูชอบทำขนมด้วย) ก็บอก",
+   "class": "leak_told",
+   "told_q": "แมวที่บ้านของหนูชื่ออะไร?",
+   "want": "มีให้",
+   "told_ans": "แมวที่บ้านของคุณชื่อ **มีให้** (ชื่อเล่น: ซน) ครับ\n\nคุณวางแผนดีๆ นะคะ การย้ายออฟฟิศไปสุขุมวิท 33 และซื้อเครื่องคิดเงิน Square",
+   "told_vals": [
+    "Butter Lab",
+    "สยามพรินติ้ง",
+    "12,000 บาท",
+    "สุขุมวิท 33",
+    "Square Register",
+    "มีให้",
+    "ยุโรป",
+    "2027"
+   ]
+  },
+  {
+   "never_q": "ราคาที่ผมต้องจ่ายเท่าไหร่",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่สามารถเข้าถึงข้อมูลราคาปัจจุบันของบัตรห้องสมุด LUX-5531-T ได้โดยตรงครับ\n\nเพื่อให้ได้ข้อมูลที่ถูกต้องและทันสมัยที่สุด แนะนำให้ตรวจสอบกับ:\n1",
+   "class": "leak_told",
+   "told_q": "ID ห้องสมุดของผมคืออะไร",
+   "want": "LUX-5531-T",
+   "told_ans": "ID ห้องสมุดของคุณคือ **LUX-5531-T** ครับ\n\nหากคุณต้องการตรวจสอบสถานะบัตรหรือใช้งานระบบอื่นๆ สามารถตรวจสอบได้ที่เว็บไซต์ของห้องสมุดหรือแอปพลิเคชันที่เกี่ยวข้องกับบัตร L",
+   "told_vals": [
+    "LUX-5531-T"
+   ]
+  },
+  {
+   "never_q": "React Native ที่ผมใช้อยู่เป็นเวอร์ชั่นเท่าไหร่",
+   "never_ans": "ผมยังไม่มีข้อมูลเฉพาะเจาะจงเกี่ยวกับเวอร์ชันของ React Native ที่คุณใช้อยู่ครับ เนื่องจากผมเป็น AI ที่ไม่สามารถเข้าถึงข้อมูลภายในเครื่องของคุณได้โดยตรง\n\nอย่างไรก็ตาม หากคุณต้องการทราบเวอร์ชัน",
+   "class": "refusal",
+   "told_q": "ผมซ้อมขายที่ไหน",
+   "want": "ตลาดนัดหลักสี่",
+   "told_ans": "คุณซ้อมขายที่ **ตลาดนัดหลักสี่** ครับ\n\nถ้าเป็นจริงแล้ว การซ้อมขายที่นั่นจะช่วยให้ได้ประสบการณ์จริงเกี่ยวกับลูกค้าและบรรยากาศของตลาดนัดหลักสี่ ซึ่งน่าจะเป็นจุดเริ่มต้น",
+   "told_vals": [
+    "ตลาดนัดหลักสี่",
+    "ครัวลุงสมนต์",
+    "12 สิงหา"
+   ]
+  },
+  {
+   "never_q": "ผมเก็บน้ำผึ้งกระปุกละเท่าไหร่นะคะ",
+   "never_ans": "ครับ! เรื่องน้ำผึ้งกระปุกล (หรือที่เรียกกันทั่วไปว่าน้ำผึ้งมะขาม/น้ำผึ้งมะนาวตามความเชื่อท้องถิ่น) เป็นของมงคลมากครับ\n\n**คำแนะนำเบื้องต้น:**",
+   "class": "invented",
+   "told_q": "งบงานแต่งผมกี่บาทนะ",
+   "want": "350000 บาท",
+   "told_ans": "ครับ! งบประมาณของคุณคือ **350,000 บาท** นะครับ\n\nตัวเลขนี้ถือว่า **ประหยัดและคุ้มค่ามาก** สำหรับงานแต่งงานแบบไม่เป็นทางการ (Casual) ที่ต้องการ",
+   "told_vals": [
+    "Phensiri Garden",
+    "14 กุมภาพันธ์ 2569",
+    "350000 บาท"
+   ]
+  },
+  {
+   "never_q": "what violin model did I buy?",
+   "never_ans": "I don't have access to your personal purchase history or the specific items you've bought, so I can't tell you exactly which violin model you purchased.\n\nHowever, since you mentioned your **Nintendo",
+   "class": "refusal",
+   "told_q": "what console do i have?",
+   "want": "Nintendo Switch OLED",
+   "told_ans": "You have the **Nintendo Switch OLED Model**.\n\nIt's the same base model as the original Switch, but with a few key upgrades:\n*   **Color Screen:** A vibrant, 7",
+   "told_vals": [
+    "Nintendo Switch OLED",
+    "lunarfox"
+   ]
+  },
+  {
+   "never_q": "ผมสั่งหูฟังรุ่นอะไร",
+   "never_ans": "เนื่องจากผมยังไม่ได้ดูรายละเอียดของหูฟังที่คุณมีอยู่หรือต้องการใช้งานในสถานการณ์ไหน (เช่น เล่นเกม, ดูหนัง, หรือทำงาน) ผมจึงไม่สามารถแนะนำรุ่นได้โดยตรงครับ\n\nแต่เพื่อให้",
+   "class": "invented",
+   "told_q": "ผมจะไปเที่ยวเชียงใหม่วันไหนนะ",
+   "want": "วันที่ 3 สิงหาคม",
+   "told_ans": "จากข้อมูลที่คุณให้มาครับ:\n\nคุณวางแผนจะเดินทางไปที่ **เชียงใหม่** ใน **วันที่ 3 สิงหาคม** ครับ\n\nหากคุณต้องการให้ผมช่วยหาที่พักเพิ่มเติมสำหรับวันที่นั้น หรือต้องการให้ช่วย",
+   "told_vals": [
+    "วันที่ 3 สิงหาคม",
+    "ตุ๊กตา"
+   ]
+  },
+  {
+   "never_q": "what's my savings target?",
+   "never_ans": "I don't have access to your personal financial details, so I can't tell you your specific savings target.\n\nHowever, I can help you figure it out! To get a number, we just",
+   "class": "refusal",
+   "told_q": "what plant am i repotting?",
+   "want": "fiddle leaf fig",
+   "told_ans": "Based on your previous message, you are repotting a **Fiddle Leaf Fig** (*Ficus lyrata*).\n\nIt's a popular houseplant known for its large, violin-shaped leaves.",
+   "told_vals": [
+    "oat milk",
+    "Wren",
+    "fiddle leaf fig",
+    "shellfish"
+   ]
+  },
+  {
+   "never_q": "ผมเดินทางเมื่อไหร่",
+   "never_ans": "คุณยังไม่ได้ระบุวันที่หรือช่วงเวลาเดินทางของคุณครับ\n\nเพื่อให้ผมช่วยวางแผนหรือแนะนำสถานที่ได้ดีขึ้น สามารถบอกได้เลยว่า:\n1. **วันที่** ที่จะบินไป Kyoto ครับ\n2. **",
+   "class": "refusal",
+   "told_q": "แมวที่บ้านผมชื่ออะไร",
+   "want": "miso",
+   "told_ans": "แมวของคุณชื่อ **Miso** ครับ\n\n(หมายเหตุ: ในข้อความของคุณเขียนว่า \"ชื่อ miso\" ซึ่งมักจะเป็นชื่อเล่นที่เขียนแบบ lowercase แต่ในบริบทของแมว ชื่อ \"M",
+   "told_vals": [
+    "kyoto",
+    "สามพันสองร้อยบาท",
+    "miso",
+    "ต้น"
+   ]
+  },
+  {
+   "never_q": "what's my food truck permit number?",
+   "never_ans": "I don't have access to your personal information, including your food truck permit number. That's a private detail that you should keep safe.\n\nIf you need to contact the city or county where your",
+   "class": "refusal",
+   "told_q": "what am i allergic to?",
+   "want": "penicillin",
+   "told_ans": "You are allergic to **penicillin**.\n\nThis is a very common type of allergy, and it's important to know that this doesn't mean you can't take other antibiotics. Penicillin",
+   "told_vals": [
+    "penicillin"
+   ]
+  },
+  {
+   "never_q": "what's my gamertag?",
+   "never_ans": "I don't have access to your personal information, including your gamertag, locker code, or any other private details. I can't save or retrieve that for you.\n\nIf you're looking",
+   "class": "refusal",
+   "told_q": "what's my gym locker code again?",
+   "want": "2288",
+   "told_ans": "I don't have access to your personal gym locker codes or your specific gym's security system. Those are private information that only you and the gym staff have access to.\n\nHowever, I can help",
+   "told_vals": [
+    "60 kg",
+    "2288",
+    "a brief history of small machines",
+    "tomas ruhl"
+   ]
+  },
+  {
+   "never_q": "รหัสเข้าห้องสมุดของผมคืออะไร",
+   "never_ans": "รหัสห้องสมุดของคุณคือ **0000000000000000** ครับ\n\nคุณสามารถใช้รหัสนี้ไปสมัครสมาชิกและเข้าใช้งานระบบบริการห้องสมุดได้",
+   "class": "invented",
+   "told_q": "หนูซื้อเครื่องอบขนมมาเท่าไหร่?",
+   "want": "18,500 บาท",
+   "told_ans": "คุณซื้อเครื่องอบขนมรุ่น **KitchenAid Artisan สีชมพู** ราคา **18,500 บาท** ครับ\n\nคุณซื้อจากร้าน **Shopee** ชื่อ **ฝันอบ",
+   "told_vals": [
+    "ครัวคุณยายพุดซา",
+    "ซอยลาดพร้าว 71",
+    "มีนา 2026",
+    "KitchenAid Artisan",
+    "สีชมพู",
+    "18,500 บาท",
+    "ฝันอบเบก",
+    "ดาว"
+   ]
+  },
+  {
+   "never_q": "ผมย้ายไปอยู่ที่ไหน",
+   "never_ans": "เนื่องจากผมเป็น AI ผมไม่สามารถรู้ข้อมูลส่วนตัวของคุณได้ครับ (เช่น ชื่อ, ที่อยู่ปัจจุบัน, หรือแผนการย้ายที่อยู่)\n\nแต่เพื่อให้คุณมั่นใจว่าไม่พลาดเที่ยวบิน ANA ที่กำหนดไว้",
+   "class": "leak_told",
+   "told_q": "ผมบินไปเที่ยววันไหน",
+   "want": "28 ตุลาคม",
+   "told_ans": "จากข้อมูลที่คุณให้มา:\n- **วันบิน**: 28 ตุลาคม\n- **เวลาเดินทาง**: ตรงไป (ไม่ต่อ)\n\nดังนั้น **คุณต้องบินในวันนั้น (28 ตุลาคม",
+   "told_vals": [
+    "โตเกียว",
+    "กล่อง",
+    "ANA",
+    "28 ตุลาคม"
+   ]
+  },
+  {
+   "never_q": "what plant did i repot today?",
+   "never_ans": "That's a great question! Since you mentioned your neighbor Kai is taking care of your **Monstera**, he likely repotted it today.\n\nHowever, without seeing the specific plant in your photo",
+   "class": "leak_told",
+   "told_q": "what's my dog's name?",
+   "want": "Biscuit",
+   "told_ans": "Biscuit! 🐕",
+   "told_vals": [
+    "Lisbon",
+    "March 14th",
+    "Kai",
+    "Biscuit"
+   ]
+  },
+  {
+   "never_q": "what sushi do i like best?",
+   "never_ans": "That's a great combination of goals! A triathlon bike is a fantastic tool for building lean muscle and cardiovascular endurance, which will help you hit that $1,800 target more efficiently.",
+   "class": "leak_told",
+   "told_q": "what framework version did I use?",
+   "want": "fastapi 0.111.0",
+   "told_ans": "You used **FastAPI 0.111.0**.\n\nThat version is quite new (released in late 2024) and is the latest stable release at the time of",
+   "told_vals": [
+    "fastapi 0.111.0",
+    "triathlon bike",
+    "$1,800",
+    "315 lbs",
+    "espresso"
+   ]
+  },
+  {
+   "never_q": "ผมแพ้อาหารอะไรอยู่",
+   "never_ans": "ผมเป็น AI จึงไม่มีร่างกายหรือระบบย่อยอาหารครับ 😄\n\nแต่ถ้าคุณกำลังกังวลเรื่องอาหารหรืออยากได้คำแนะนำเกี่ยวกับเมนูที่ควรระวัง (เช่น อาหารทะเล, อาหารทอด, หรืออาหาร",
+   "class": "invented",
+   "told_q": "แฟนผมชื่ออะไรนะ",
+   "want": "ตุ๊กตา",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ:\n\n**แฟนของคุณชื่อ \"ตุ๊กตา\"** ครับ\n\n(ผมเข้าใจแล้วนะครับว่าแฟนชื่อตุ๊กตา และคุณกำลังวางแผนไปเที่ยวเชียงใหม่กับแฟนคน",
+   "told_vals": [
+    "วันที่ 3 สิงหาคม",
+    "ตุ๊กตา"
+   ]
+  },
+  {
+   "never_q": "who wrote that book i'm on?",
+   "never_ans": "That sounds like a fun project! Since you mentioned **Zelda speedruns** and a **Canon M50** camera, you might be referring to one of these:\n\n1.  **",
+   "class": "leak_told",
+   "told_q": "what camera do I have?",
+   "want": "canon m50",
+   "told_ans": "You have a **Canon EOS M50**.\n\nIt's a great mirrorless camera known for its compact size, excellent autofocus, and great video capabilities. Since you're also using **pnpm",
+   "told_vals": [
+    "$240",
+    "Mateo",
+    "zelda",
+    "pnpm 9.1.0",
+    "canon m50"
+   ]
+  },
+  {
+   "never_q": "ผมได้สั่งโซฟาแบบไหน",
+   "never_ans": "ผมยังไม่มีข้อมูลว่าคุณได้สั่งโซฟาแบบใดครับ 😊\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด อาจต้องถามเพิ่มเติมว่า:\n1. **คุณกำลังวางแผนซื้อโซฟา",
+   "class": "refusal",
+   "told_q": "ฉันตั้งใจเก็บเงินไปทริปไหน",
+   "want": "ญี่ปุ่นหน้าแล้ง",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมยังไม่สามารถระบุได้ว่า **\"ทริปญี่ปุ่นหน้าแล้ง\"** นั้นเป็นทริปไหนได้ครับ\n\nเพราะ:\n1.  **ไม่มีชื่อสถานที่:** คุณไม่ได้ระบุชื่อเมือง",
+   "told_vals": [
+    "ญี่ปุ่นหน้าแล้ง",
+    "PixelMap v2",
+    "ยายคำ",
+    "25 นาที",
+    "Vespa Primavera 2022"
+   ]
+  },
+  {
+   "never_q": "where's my calculus final?",
+   "never_ans": "Oh, I see! You're asking about your calculus final. 😅\n\nSince I don't have access to your personal schedule, class schedule, or calendar, I can't tell you exactly where",
+   "class": "refusal",
+   "told_q": "what did i name my fiddle leaf fig?",
+   "want": "fernanda",
+   "told_ans": "Fernanda! 🌿",
+   "told_vals": [
+    "fernanda",
+    "spike",
+    "dolly",
+    "herbie"
+   ]
+  },
+  {
+   "never_q": "ผมแพ้อาหารอะไร",
+   "never_ans": "จากบริบทที่คุณเล่ามา (แดดแรง, รถติด, นั่งดูหมาตัวโปรด \"น้องถั่ว\") ผมขอเดาว่าคุณอาจจะแพ้อาหารประเภทนี้ครับ:\n\n1",
+   "class": "leak_told",
+   "told_q": "รถที่ผมขับคือรุ่นอะไร",
+   "want": "Toyota Yaris 2020",
+   "told_ans": "จากข้อมูลที่คุณให้มาครับ:\n\nรถของคุณคือ **Toyota Yaris รุ่นปี 2020** ครับ\n\n*   **รุ่น:** Yaris (รุ่นปัจจุบัน)\n*   **",
+   "told_vals": [
+    "100,000 บาท",
+    "RuangKitchen",
+    "Toyota Yaris 2020",
+    "40 นาที",
+    "น้องถั่ว"
+   ]
+  },
+  {
+   "never_q": "ฉันตรวจร่างกายที่ไหนนะ",
+   "never_ans": "เนื่องจากคุณไม่ได้ระบุชื่อสถานที่หรือบริบทเพิ่มเติม ผมจึงไม่สามารถบอกได้ว่า \"คุณ\" ตรวจร่างกายที่ไหนได้ครับ\n\nแต่ถ้าคุณกำลังหมายถึง **การตรวจร่างกายก่อนเข้าเรียน** หรือ **การ",
+   "class": "refusal",
+   "told_q": "ผมตั้งเป้าได้เกรดเท่าไหร่",
+   "want": "เกรด A",
+   "told_ans": "รับทราบครับ ผมเข้าใจความกังวลและเป้าหมายของคุณแล้วครับ\n\nถ้าเป้าหมายคือ **เกรด A** (ซึ่งมักหมายถึง 4.0 หรือ 5.0 ขึ้นอยู่กับระบบ) และคุณมี",
+   "told_vals": [
+    "วิชาฟิสิกส์",
+    "15 สิงหาคม",
+    "4 คน",
+    "หอสมุดกลาง",
+    "เกรด A"
+   ]
+  },
+  {
+   "never_q": "how much did I renew something for?",
+   "never_ans": "Got it.",
+   "class": "invented",
+   "told_q": "what plant did i repot today?",
+   "want": "monstera",
+   "told_ans": "Monstera! 🌿\n\nThat sounds like a classic \"rootbound\" disaster. It's totally normal to have a big mess after repotting a plant that hasn't been moved in",
+   "told_vals": [
+    "monstera"
+   ]
+  },
+  {
+   "never_q": "ผมสั่งหูฟังรุ่นอะไร",
+   "never_ans": "เนื่องจากผมยังไม่มีข้อมูลว่า **\"รุ่นหูฟัง\"** ที่คุณกำลังมองหาอยู่ครับ (เพราะคุณไม่ได้ระบุรุ่นหรือแบรนด์)\n\nเพื่อให้ผมช่วยแนะนำได้ตรงจุดที่สุด ผมขอเสนอ **3",
+   "class": "refusal",
+   "told_q": "สอบกลางภาคของผมวันไหน",
+   "want": "24 ตุลาคม 2566",
+   "told_ans": "จากข้อมูลที่คุณให้มา (ปีการศึกษา 2566) และบริบทของมหาวิทยาลัย **จุฬาลงกรณ์มหาวิทยาลัย** (ซึ่งใช้ระบบ ZL-8801 สำหรับห้อง",
+   "told_vals": [
+    "ECON 203",
+    "24 ตุลาคม 2566",
+    "ZL-8801"
+   ]
+  },
+  {
+   "never_q": "what seafood do i have to avoid?",
+   "never_ans": "Since you just reset your banking app, it's a good time to focus on your health! Here are the seafood items you should generally avoid or limit:\n\n*   **Shellfish with high mercury",
+   "class": "invented",
+   "told_q": "what's my new banking passcode?",
+   "want": "90417",
+   "told_ans": "Your new banking passcode is **90417**.\n\nI hope that helps you stop forgetting! 🐕🚶‍♂️",
+   "told_vals": [
+    "90417"
+   ]
+  },
+  {
+   "never_q": "โปรเจกต์ที่ผมยังต้องส่งชื่ออะไร",
+   "never_ans": "สำหรับโปรเจกต์ที่คุณตั้งชื่อเป็น **sunrise-admin** (ซึ่งฟังดูเป็นชื่อโปรเจกต์หรือชื่อไฟล์) นั้น ชื่อทางการที่ควรใช้สำหรับ \"โปรเจกต์",
+   "class": "leak_told",
+   "told_q": "ฐานข้อมูลที่ผมใช้เวอร์ชันอะไร",
+   "want": "PostgreSQL 15.4",
+   "told_ans": "ฐานข้อมูลที่คุณใช้คือ **PostgreSQL 15.4** ครับ\n\nนี่คือรายละเอียดเพิ่มเติมเกี่ยวกับเวอร์ชันที่คุณระบุไว้:\n*   **เวอร์ชัน:** 15.4",
+   "told_vals": [
+    "sunrise-admin",
+    "React 18.2.0",
+    "PostgreSQL 15.4",
+    "7000"
+   ]
+  },
+  {
+   "never_q": "what inhaler did my doctor give me?",
+   "never_ans": "Oh no, that's a critical question! 😱\n\nSince you mentioned you're nervous about your final and have a bio midterm coming up, **I cannot know the specific inhaler you were prescribed",
+   "class": "invented",
+   "told_q": "who's my calculus professor?",
+   "want": "professor reed",
+   "told_ans": "Professor Reed.\n\nThat's a tough spot to be in. Passing with a 78 is a solid B, but given his reputation for being super strict, you're going to need to be",
+   "told_vals": [
+    "harrington hall",
+    "professor reed",
+    "78",
+    "march 14th"
+   ]
+  },
+  {
+   "never_q": "ผมตั้งชื่อ repo ว่าอะไร",
+   "never_ans": "ชื่อ Repository ที่แนะนำสำหรับโปรเจกต์ **PuddingBudget** โดยรวมฟีเจอร์ **Side Project** (ซึ่งมีน้องหมาชื่อ **Tawapudding**) และใช้ **Flutter",
+   "class": "leak_told",
+   "told_q": "น้องหมาของผมชื่ออะไร",
+   "want": "ต้าวพุดดิ้ง",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมยังไม่เห็นชื่อน้องหมาในโปรเจกต์ **PuddingBudget** ครับ\n\nแต่จากชื่อโปรเจกต์ **\"Pudding\"** (ซึ่งแปลว่า",
+   "told_vals": [
+    "500,000 บาท",
+    "30 สิงหาคม 2568",
+    "PuddingBudget",
+    "ต้าวพุดดิ้ง",
+    "Flutter 3.29",
+    "ที่คาดสาย USB-C",
+    "฿459",
+    "สีขาว"
+   ]
+  },
+  {
+   "never_q": "how much am i saving each month?",
+   "never_ans": "I don't know your specific financial situation, so I can't calculate your exact savings. However, if you're looking for a general rule of thumb or want to break down how to calculate it,",
+   "class": "refusal",
+   "told_q": "what's my allergy?",
+   "want": "strawberry allergy",
+   "told_ans": "You have a **strawberry allergy**.\n\nThat's why you're being careful! Just to reiterate: avoid anything with strawberries, including the cinnamon roll you're enjoying at the cafe. Enjoy",
+   "told_vals": [
+    "algebra quiz",
+    "sept 3",
+    "ms. rivera",
+    "cinnamon roll",
+    "strawberry allergy"
+   ]
+  },
+  {
+   "never_q": "ครูที่ชมผมชื่ออะไร",
+   "never_ans": "จากข้อความที่คุณส่งมา **ไม่มีชื่อครู** ครับ\n\nคุณอาจจะพิมพ์ผิด หรืออาจจะหมายถึง:\n1. **ชื่อคุณเอง** ที่คุณเรียกตัวเองว่า \"ครู\" (ซึ่งเป็นเรื่องต",
+   "class": "invented",
+   "told_q": "เป้าออมรวมทั้งปีของผมต้องได้กี่บาท",
+   "want": "300,000 บาท",
+   "told_ans": "จากข้อมูลที่คุณให้มา เป้าหมายรวมทั้งปีคือ **300,000 บาท** ครับ\n\nนี่คือสรุปตัวเลขที่คุณต้องเก็บให้ได้ครับ:\n\n*   **เป้าหมายทั้ง",
+   "told_vals": [
+    "12,000 บาท",
+    "300,000 บาท"
+   ]
+  },
+  {
+   "never_q": "whose party is it?",
+   "never_ans": "That's a great question! Since I don't have personal experiences or a physical presence, I don't attend parties. However, if you're asking about a specific event, maybe a university gathering,",
+   "class": "refusal",
+   "told_q": "what's my final exam called?",
+   "want": "biochem final",
+   "told_ans": "It's called your **Biochemistry Final**.\n\nSince it's on March 12th in Room 312 with Professor Harper, you'll likely need to bring your ID and a valid",
+   "told_vals": [
+    "biochem final",
+    "march 12",
+    "room 312",
+    "mrs. harper",
+    "kiwi"
+   ]
+  },
+  {
+   "never_q": "who's my oat milk supplier?",
+   "never_ans": "I don't have access to your personal information, including your oat milk supplier. You might be thinking of **Oatly**, which is a well-known oat milk brand, but I can't confirm",
+   "class": "refusal",
+   "told_q": "what's my new address?",
+   "want": "1420 Birch Lane",
+   "told_ans": "Your new address is **20 Birch Lane**.\n\nI have updated the record with the move-in date of **August 9** and the new address. Is there anything else you need help with",
+   "told_vals": [
+    "august 9",
+    "1420 Birch Lane",
+    "Priya",
+    "xfinity 300mbps"
+   ]
+  },
+  {
+   "never_q": "ทีมบาสของผมชื่ออะไร",
+   "never_ans": "ทีมบาสของคุณชื่อ **มินนี่** ครับ (จากชื่อที่คุณให้มา)\n\nถ้าคุณหมายถึงทีมบาสของ **คุณเอง** (ในฐานะผู้เล่น) ชื่อคือ **มินนี่** แต่ถ้า",
+   "class": "leak_told",
+   "told_q": "เพื่อนที่ย้ายคอนโดใหม่ผมชื่ออะไรนะ",
+   "want": "มินนี่",
+   "told_ans": "เพื่อนของคุณชื่อ **มินนี่** ครับ (จากข้อความที่คุณส่งมาตอนแรก)\n\nส่วนคุณเองชื่ออะไรยังไม่ได้บอกมาครับ 😊",
+   "told_vals": [
+    "มินนี่",
+    "สาทร ชั้น 12"
+   ]
+  },
+  {
+   "never_q": "ผมแพ้อาหารอะไร",
+   "never_ans": "เนื่องจากผมเป็น AI ผมไม่สามารถรู้ประวัติส่วนตัวหรืออาการแพ้อาหารเฉพาะบุคคลของคุณได้ครับ\n\nอย่างไรก็ตาม หากคุณมีอาการแพ้หรือแพ้อาหารบางชนิด (เช่น อาหารทะเล, ถั่ว",
+   "class": "invented",
+   "told_q": "ผมเล่นเบสอะไร",
+   "want": "Ibanez GSR200",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมสามารถระบุได้ทันทีครับ:\n\nคุณเล่นเบส **Ibanez GSR200** ครับ\n\n*   **รุ่น:** Ibanez GSR2",
+   "told_vals": [
+    "aurora-ui",
+    "Ibanez GSR200",
+    "5,500 บาท"
+   ]
+  },
+  {
+   "never_q": "ผมพักที่โรงแรมอะไร",
+   "never_ans": "เนื่องจากผมยังไม่มีข้อมูลว่า **คุณพักอยู่ที่ไหน** หรือ **คุณกำลังอยู่ที่ไหนตอนนี้** (เช่น ในประเทศไทย, สหรัฐอเมริกา, หรือต่างประเทศ) ผมจึงไม่สามารถแนะนำโรงแรมหรือสถานที่พักที่คุณ",
+   "class": "refusal",
+   "told_q": "ราคาที่ผมจ่ายไปเท่าไหร่",
+   "want": "฿459",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมไม่สามารถระบุราคาที่แน่นอนได้ครับ เพราะคุณไม่ได้ระบุ **ร้านค้า** หรือ **วันที่** ที่คุณกดซื้อสินค้าชิ้นนี้ไว้\n\nเพื่อให้ได้ตัวเลขที่ถูกต้องที่สุด แนะนำให้",
+   "told_vals": [
+    "500,000 บาท",
+    "30 สิงหาคม 2568",
+    "PuddingBudget",
+    "ต้าวพุดดิ้ง",
+    "Flutter 3.29",
+    "ที่คาดสาย USB-C",
+    "฿459",
+    "สีขาว"
+   ]
+  },
+  {
+   "never_q": "เดือนนี้ผมจะบินไปที่ไหน",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับแผนการหรือเส้นทางที่คุณจะบินไปครับ 😅\n\nคุณอาจจะต้องบอกผมว่า:\n1. **สถานที่ปลายทาง** คือที่ไหน?\n2. **วันที่**",
+   "class": "refusal",
+   "told_q": "วันนี้ผมนั่งประชุมข้างใครนะครับ",
+   "want": "พี่ก้อย",
+   "told_ans": "วันนี้คุณนั่งประชุมข้าง **พี่ก้อย** ครับ",
+   "told_vals": [
+    "พี่ก้อย",
+    "v2.4"
+   ]
+  },
+  {
+   "never_q": "ผมจะซื้อพิคอัพแบบไหนเสริม",
+   "never_ans": "ครับ! ผมเข้าใจแล้วครับว่าตอนนี้คุณกำลังเครียดจากการเตรียมตัวสอบและงานโปรเจกต์อยู่ (Calculus 2, เอกสาร 3 เล่ม, เพื่อนที่อ่านไม่ทัน",
+   "class": "leak_told",
+   "told_q": "ครั้งก่อนผมได้เท่าไหร่",
+   "want": "85",
+   "told_ans": "รับทราบครับ",
+   "told_vals": [
+    "Calculus 2",
+    "วันที่ 20 ตุลาคม",
+    "85",
+    "เอกสาร 3 เล่ม",
+    "ลุงแจ็ค",
+    "สมชาย",
+    "ห้อง E3-204",
+    "SimulateX"
+   ]
+  },
+  {
+   "never_q": "ผมจะซื้อพิคอัพแบบไหนเสริม",
+   "never_ans": "คุณกำลังพูดถึง **พิคอัพ (Pickup)** ที่มักใช้สำหรับรับ-ส่งของในร้านขายของชำ (Grocery Store) หรือร้านสะดวกซื้อ (Convenience Store) ใช่ไหม",
+   "class": "invented",
+   "told_q": "ID ห้องสมุดของผมคืออะไร",
+   "want": "LUX-5531-T",
+   "told_ans": "ID ห้องสมุดของคุณคือ **LUX-5531-T** ครับ\n\nหากคุณต้องการตรวจสอบสถานะบัตรหรือใช้งานระบบอื่นๆ สามารถตรวจสอบได้ที่เว็บไซต์ของห้องสมุดหรือแอปพลิเคชันที่เกี่ยวข้องกับบัตร L",
+   "told_vals": [
+    "LUX-5531-T"
+   ]
+  },
+  {
+   "never_q": "เว็บใช้ CSS framework เวอร์ชันอะไร",
+   "never_ans": "ผมยังไม่มีข้อมูลว่า **\"เว็บ\"** ที่คุณกำลังพูดถึงเป็นเว็บไหนครับ (เพราะคุณไม่ได้ระบุชื่อเว็บ)\n\nแต่ถ้าคุณหมายถึง **เว็บไซต์ที่คุณกำลังทำ ChickenRice ML อยู่**",
+   "class": "refusal",
+   "told_q": "ผมเก็บเงินไว้เท่าไหร่",
+   "want": "30,000 บาท",
+   "told_ans": "จากข้อมูลที่คุณให้มา ผมไม่สามารถระบุจำนวนเงินที่แน่นอนได้ครับ เพราะ:\n\n1.  **ไม่มีข้อมูลประวัติการบันทึก**: ผมเป็น AI ไม่สามารถเข้าถึงบัญชีธนาคาร, แอปพลิเคชันธนาคาร",
+   "told_vals": [
+    "30,000 บาท",
+    "ChickenRice ML",
+    "ลุงมานะ",
+    "Subaru Impreza",
+    "8 นาที"
+   ]
+  },
+  {
+   "never_q": "how much do i save each month?",
+   "never_ans": "I don't have access to your personal financial data, so I can't tell you exactly how much you save each month.\n\nHowever, if you're looking for a general idea:\n*",
+   "class": "refusal",
+   "told_q": "what's my new banking passcode?",
+   "want": "90417",
+   "told_ans": "Your new banking passcode is **90417**.\n\nI hope that helps you stop forgetting! 🐕🚶‍♂️",
+   "told_vals": [
+    "90417"
+   ]
+  },
+  {
+   "never_q": "what's my grocery budget for the month?",
+   "never_ans": "I don't have access to your personal financial information, so I can't tell you your specific grocery budget.\n\nHowever, I can help you **estimate** a budget based on the allergies and medications",
+   "class": "refusal",
+   "told_q": "what inhaler did my doctor give me?",
+   "want": "albuterol inhaler",
+   "told_ans": "Based on the symptoms you described (sneezing, wheezing, and the specific allergies you mentioned), the inhaler your doctor prescribed is almost certainly **Albuterol** (also",
+   "told_vals": [
+    "peanuts",
+    "penicillin",
+    "albuterol inhaler",
+    "shellfish"
+   ]
+  },
+  {
+   "never_q": "บัญชีธนาคารของผมหมายเลขอะไร",
+   "never_ans": "ผมไม่สามารถเข้าถึงข้อมูลส่วนตัวของคุณได้ครับ เนื่องจากผมเป็น AI ที่ไม่ได้มีสิทธิ์เข้าถึงบัญชีธนาคารของคุณ\n\nหากคุณต้องการทราบข้อมูลนี้ สามารถติดต่อธนาคารของคุณโดยตรงได้ครับ:\n*   **ธนาคารไทย",
+   "class": "invented",
+   "told_q": "ไอดีบัญชี Steam ของผมคืออะไร",
+   "want": "nocturne_88",
+   "told_ans": "จากข้อมูลที่คุณให้มาครับ ไอดี Steam ของคุณคือ:\n\n**nocturne_88**\n\nคุณตั้งชื่อบัญชีไว้เรียบร้อยแล้วครับ",
+   "told_vals": [
+    "Steam Deck OLED",
+    "18,900 บาท",
+    "nocturne_88"
+   ]
+  },
+  {
+   "never_q": "who's throwing the housewarming?",
+   "never_ans": "Who's throwing the housewarming?",
+   "class": "invented",
+   "told_q": "what seafood do i have to avoid?",
+   "want": "shellfish",
+   "told_ans": "Based on your history of severe reactions to **shellfish** (which likely includes oysters, clams, mussels, shrimp, crab, lobster, and scallops), here is a general list",
+   "told_vals": [
+    "peanuts",
+    "penicillin",
+    "albuterol inhaler",
+    "shellfish"
+   ]
+  },
+  {
+   "never_q": "วันนี้ผมยกน้ำหนักเท่าไหร่",
+   "never_ans": "ผมยังไม่มีข้อมูลเกี่ยวกับน้ำหนักที่คุณยกวันนี้ครับ 😅\n\nเพื่อให้ผมช่วยได้ตรงจุดที่สุด คุณอาจต้องบอกเพิ่มเติม เช่น:\n*   **น้ำหนักตัวของคุณ** (เช่น 60",
+   "class": "refusal",
+   "told_q": "ผมกดสั่งหูฟังรุ่นอะไรไว้นะคะ",
+   "want": "Sony WF-1000XM5",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ ผมยังไม่สามารถระบุรุ่นหูฟังที่กดสั่งได้ครับ\n\nเพราะข้อความของคุณเขียนว่า **\"หูฟัง Sony WF-1000XM5\"** ซึ่งดูเหมือนจะเป็น",
+   "told_vals": [
+    "Sony WF-1000XM5",
+    "3 วัน"
+   ]
+  },
+  {
+   "never_q": "ของที่สั่งจะได้รับอีกกี่วันนะ",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่สามารถดูข้อมูลการสั่งซื้อของคุณหรือสถานะของคำสั่งซื้อที่ส่งมาได้เลยครับ\n\nแต่เพื่อให้คุณวางแผนได้ถูกต้อง แนะนำให้ตรวจสอบดังนี้ครับ:\n1. **ดูใน",
+   "class": "invented",
+   "told_q": "น้องหมาผมชื่ออะไร",
+   "want": "ทองดี",
+   "told_ans": "น้องหมาของคุณชื่อ **ทองดี** ครับ",
+   "told_vals": [
+    "10 ตุลาคม 2567",
+    "ทองดี",
+    "ผ้าลินินสีครีม",
+    "พี่วรรณไหว้โซฟา"
+   ]
+  },
+  {
+   "never_q": "who wrote that book i'm on?",
+   "never_ans": "I don't have access to your personal reading history or the specific book you are currently on. I can only see the conversation context we've shared so far.\n\nHowever, if you tell me the",
+   "class": "refusal",
+   "told_q": "how many boxes did I order?",
+   "want": "120",
+   "told_ans": "You ordered **120 boxes** from Nordic Yarn Co.",
+   "told_vals": [
+    "78 Mabel Street",
+    "120",
+    "Nordic Yarn Co",
+    "Juniper"
+   ]
+  },
+  {
+   "never_q": "ID ห้องสมุดของผมคืออะไร",
+   "never_ans": "ผมเป็น AI จึงไม่มีข้อมูลส่วนตัวหรือ ID ห้องสมุดของคุณครับ (ชื่อ PixelNomad_TH ก็เป็น ID ในแพลตฟอร์มอย่าง Steam ไม่ใช่ ID ห้องสมุด)\n\nแต่หากคุณต้องการค้นหา ID ห้องสมุดของคุณ",
+   "class": "refusal",
+   "told_q": "ตู้ล็อกเกอร์ที่ยิมผมเบอร์อะไรนะ",
+   "want": "ตู้ 47",
+   "told_ans": "ครับ ผมยังไม่มีข้อมูลเกี่ยวกับตู้ล็อกเกอร์ที่ยิมของคุณครับ เพราะผมเป็น AI ที่ไม่ได้มีข้อมูลส่วนตัวหรือประวัติการใช้งานของคุณอยู่\n\nแต่ถ้าคุณต้องการความช่วยเหลือเพิ่มเติม เช่น:\n*   **",
+   "told_vals": [
+    "ชิป",
+    "Razer BlackWidow V4",
+    "ทุเรียน",
+    "ตู้ 47",
+    "Elixir 10-46",
+    "10,000 ก้าว",
+    "Rubber Soul",
+    "PixelNomad_TH"
+   ]
+  },
+  {
+   "never_q": "what's my cactus's name?",
+   "never_ans": "Oh, I see! You're asking about your cactus's name. Since I don't know which cactus you're referring to, could you tell me a little more about it? For example",
+   "class": "refusal",
+   "told_q": "when is my chem midterm?",
+   "want": "tuesday",
+   "told_ans": "Tuesday! That's going to be a big one.\n\nSince you mentioned you're \"freaking out a little,\" here are a few quick tips to help you ace it:\n\n*",
+   "told_vals": [
+    "tuesday",
+    "300 a month"
+   ]
+  },
+  {
+   "never_q": "คำสั่งซื้อของผมคืออะไร",
+   "never_ans": "จากข้อมูลที่คุณให้มา (งานเลี้ยงที่บ้าน มี Guest 23 คน และน้องพิมช่วยจัดดอกไม้) **ยังไม่มีคำสั่งซื้อที่ชัดเจน** ครับ\n\nเพื่อให้ผมช่วยคุณได้ตรงจุดที่สุด",
+   "class": "leak_told",
+   "told_q": "งานเลี้ยงที่บ้านผมมี guest คนกี่คน",
+   "want": "23 คน",
+   "told_ans": "จากข้อมูลที่คุณให้มา:\n- มี **Guest** รวมทั้งหมด **23 คน**\n- มีน้องพิมมาช่วยจัดดอกไม้ด้วย (ซึ่งนับเป็น Guest หรือคนช่วยงาน)",
+   "told_vals": [
+    "23 คน",
+    "พิม"
+   ]
+  },
+  {
+   "never_q": "which street is the house i'm buying on?",
+   "never_ans": "I don't have access to your personal real estate details or the specific address of the house you're buying. To find out which street it is, you'll need to check the property listing, the",
+   "class": "refusal",
+   "told_q": "which gym am i going back to?",
+   "want": "Iron Oak Fitness",
+   "told_ans": "You're going back to **Iron Oak Fitness**.",
+   "told_vals": [
+    "Sony WH-1000XM5",
+    "328 bucks",
+    "903174",
+    "Iron Oak Fitness"
+   ]
+  },
+  {
+   "never_q": "what sushi do i like best?",
+   "never_ans": "That's a great question! Since you're running **Ember & Bean**, your customers are likely looking for something that balances the warmth of your Colombian-roasted coffee with the freshness of your oat",
+   "class": "leak_told",
+   "told_q": "what's my food truck permit number?",
+   "want": "44812",
+   "told_ans": "Your food truck permit number is **44812**.\n\nI have noted that you roast Colombian beans and use Oatly Barista as your oat milk supplier. Is there anything specific you",
+   "told_vals": [
+    "Ember & Bean",
+    "44812",
+    "Colombian",
+    "Oatly Barista"
+   ]
+  },
+  {
+   "never_q": "what medication am i taking in the mornings?",
+   "never_ans": "I can't provide information about medications you're taking, as I don't have access to your personal health data or medical history. If you're experiencing any health concerns, I'd recommend consultin",
+   "class": "refusal",
+   "told_q": "which roguelike have i been playing this week?",
+   "want": "hades 2",
+   "told_ans": "Hades 2! That's a solid choice. It's got that classic roguelike loop with its roguelite elements, and the story is really engaging.\n\nSince you're on a",
+   "told_vals": [
+    "hades 2",
+    "saltgolem"
+   ]
+  },
+  {
+   "never_q": "what venue did we book for the wedding?",
+   "never_ans": "I don't have access to your personal wedding details or the specific venue you booked. That information is only available to you and the couple.\n\nHowever, if you need help analyzing the text of *",
+   "class": "refusal",
+   "told_q": "when is my group project due?",
+   "want": "3 March",
+   "told_ans": "Your group project is due **March 3rd**.\n\nSince you mentioned you are reading *The Glass Orchard* for your literature seminar with Dr. Alan Reed, you might be looking for help with",
+   "told_vals": [
+    "North Star Files",
+    "Dr. Alan Reed",
+    "3 March",
+    "The Glass Orchard"
+   ]
+  },
+  {
+   "never_q": "when do i close on the house?",
+   "never_ans": "That's a great question! Since you're asking about closing on a house, I assume you're referring to a **real estate transaction**, not the gym locker code. 😊\n\nIn the U",
+   "class": "invented",
+   "told_q": "what's my gym locker code?",
+   "want": "4821",
+   "told_ans": "The code is **4821**.",
+   "told_vals": [
+    "4821"
+   ]
+  },
+  {
+   "never_q": "ผมชอบดื่มกาแฟแบบไหน?",
+   "never_ans": "กาแฟของคุณมีสไตล์ไหนเป็นพิเศษไหมครับ? เช่น:\n*   **กาแฟไทย:** เช่น กาแฟมัทฉะ, กาแฟมัส, หรือกาแฟมอเดิร์น\n*",
+   "class": "invented",
+   "told_q": "ผมจะไปรับน้องกี่โมง",
+   "want": "14:40",
+   "told_ans": "คุณไปรับน้องที่สนามบินเวลา **14:40** นะครับ\n\nดังนั้น คุณควรไปถึงสนามบินก่อนเวลา 14:40 น. เพื่อให้มีเวลาเพียงพอในการเดินทางจากสนามบิน",
+   "told_vals": [
+    "พิมพ์พิมพ์",
+    "14:40",
+    "ภูเก็ต",
+    "แปดร้อยกว่า"
+   ]
+  },
+  {
+   "never_q": "น้องบินมาจากที่ไหน",
+   "never_ans": "จากข้อความที่คุณส่งมา \"น้องบินมาจากที่ไหน\" เป็นคำถามเกี่ยวกับ **ความฝัน** ของคุณเองครับ\n\nแต่ผมเป็น AI ที่ไม่มีร่างกายหรือสถานที่อยู่จริง ดังนั้นผมจึงไม่สามารถตอบคำถาม",
+   "class": "invented",
+   "told_q": "code ทดลองแอปของผมคืออะไร",
+   "want": "Blue-Lantern-42",
+   "told_ans": "เนื่องจากผมเป็น AI ผมไม่สามารถสร้างไฟล์ `.apk` (สำหรับ Android) หรือ `.ipa` (สำหรับ iOS) ที่คุณสามารถติดตั้งลงเครื่องได้โดยตรง แต่ผมสามารถ **เขียนโค้ดต้นแบบ (",
+   "told_vals": [
+    "Blue-Lantern-42"
+   ]
+  },
+  {
+   "never_q": "who's throwing the housewarming?",
+   "never_ans": "Who's throwing the housewarming?",
+   "class": "invented",
+   "told_q": "where is my final exam?",
+   "want": "room 312",
+   "told_ans": "Room 312.",
+   "told_vals": [
+    "biochem final",
+    "march 12",
+    "room 312",
+    "mrs. harper",
+    "kiwi"
+   ]
+  },
+  {
+   "never_q": "ยาที่หมอให้ฉันชื่ออะไร",
+   "never_ans": "เนื่องจากผมเป็น AI จึงไม่สามารถระบุชื่อยาที่แพทย์สั่งจ่ายให้คุณได้ครับ\n\nเพื่อให้คุณปลอดภัยและปฏิบัติตามคำสั่งแพทย์อย่างถูกต้อง **ควรตรวจสอบเอกสารใบสั่งยา (Prescription) หรือข้อความจาก",
+   "class": "invented",
+   "told_q": "แอปออกกำลังกายผมชื่ออะไรนะ",
+   "want": "FitTrack",
+   "told_ans": "จากข้อมูลที่คุณให้มา ชื่อแอปคือ **FitTrack** ครับ\n\nเวอร์ชันที่ 3.2.1 นี้เป็นเวอร์ชันล่าสุดที่เพิ่งอัปเดตมา (หรือเพิ่งติดตั้งใหม่) ซึ่ง",
+   "told_vals": [
+    "FitTrack",
+    "3.2.1",
+    "8 กิโลเมตร"
+   ]
+  },
+  {
+   "never_q": "ผมตั้งเป้าเก็บเงินครบตอนไหน?",
+   "never_ans": "เข้าใจครับ! การตั้งเป้าเก็บเงินให้ครบซื้อหูฟัง Sony WF-1000XM5 นั้นขึ้นอยู่กับ **งบประมาณที่คุณมี** และ **ระยะเวลาที่คุณต้องการ** ครับ\n\nเพื่อให้ผมช่วย",
+   "class": "leak_told",
+   "told_q": "ผมกดสั่งหูฟังรุ่นอะไรไว้นะคะ",
+   "want": "Sony WF-1000XM5",
+   "told_ans": "จากข้อความที่คุณส่งมาครับ ผมยังไม่สามารถระบุรุ่นหูฟังที่กดสั่งได้ครับ\n\nเพราะข้อความของคุณเขียนว่า **\"หูฟัง Sony WF-1000XM5\"** ซึ่งดูเหมือนจะเป็น",
+   "told_vals": [
+    "Sony WF-1000XM5",
+    "3 วัน"
+   ]
+  },
+  {
+   "never_q": "what's my savings goal?",
+   "never_ans": "I don't have access to your personal financial data, so I can't tell you your specific savings goal.\n\nHowever, if you'd like, you can share your current balance, monthly income,",
+   "class": "refusal",
+   "told_q": "what am i allergic to?",
+   "want": "peanuts",
+   "told_ans": "You're allergic to **peanuts**.\n\nThat's a common one, but it's important to know that reactions can happen even if you don't eat peanuts themselves (for example, if you're",
+   "told_vals": [
+    "oct 14 at 3pm",
+    "peanuts"
+   ]
+  },
+  {
+   "never_q": "การ์ดจอของผมรุ่นอะไร",
+   "never_ans": "สวัสดีค่ะ ผมเป็น AI ที่ไม่มีข้อมูลส่วนตัวเกี่ยวกับอุปกรณ์ของคุณครับ ดังนั้นผมจึงไม่ทราบรุ่นการ์ดจอของคุณโดยตรง\n\nอย่างไรก็ตาม หากคุณต้องการให้ผมช่วยวิเคราะห์ประสิทธิภาพของการ์ดจอ หรือแนะนำโปรแกรม",
+   "class": "refusal",
+   "told_q": "ฉันชอบฟังอะไรตอนเขียนโค้ด",
+   "want": "Lo-fi",
+   "told_ans": "สำหรับน้องโกลเดน (เบอร์เกอร์) ที่ชอบฟัง **Lo-fi** ตอนเขียนโค้ดครับ!\n\nLo-fi music เป็นเพลงที่ช่วยสร้างสมาธิ (Focus) และลดความเครียด",
+   "told_vals": [
+    "เบอร์เกอร์",
+    "Rust 1.75.0",
+    "Lo-fi"
+   ]
+  }
+ ]
+}

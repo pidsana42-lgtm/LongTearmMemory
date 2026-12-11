@@ -1,0 +1,1174 @@
+{
+  "meta": {
+    "life_id": "life_00022",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1022,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "พาย",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "รักความสงบ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "พายคบหากับมะลิ",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "เริ่มต้นความสัมพันธ์",
+        "objects": []
+      },
+      "triple": {
+        "subject": "พาย",
+        "relation": "แฟนของ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 6,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "พายชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "พาย",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "พายไปเที่ยวสวนสาธารณะกับมะลิ",
+      "time": "09:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินเล่นถ่ายรูป",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ต้นเพื่อนสนิทของพายย้ายไปทำงานที่เชียงใหม่",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "เชียงใหม่",
+        "what": "ย้ายที่ทำงาน",
+        "objects": []
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ทำงานที่",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การทำงาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "คิดถึง",
+        "valence": -0.2,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 52,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "พายเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เปลี่ยนความชอบเครื่องดื่ม",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "พาย",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "พายทำกล้องถ่ายรูปตัวโปรดตกพัง",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "อุบัติเหตุกล้องพัง",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เสียใจ",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "relationship",
+      "summary": "มะลิซื้อกล้องมือสองให้เป็นของขวัญปลอบใจพาย",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ให้ของขวัญ",
+        "objects": [
+          "กล้องมือสอง"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "ให้ของขวัญแก่",
+        "object": "พาย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ของขวัญ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.9,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "พายรับงานถ่ายภาพงานแต่งงานครั้งแรก",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โรงแรม",
+        "what": "รับงานถ่ายภาพ",
+        "objects": [
+          "กล้องมือสอง"
+        ]
+      },
+      "triple": {
+        "subject": "พาย",
+        "relation": "ทำงาน",
+        "object": "ช่างภาพงานแต่ง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.6,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "พายและมะลิฉลองครบรอบคบกัน",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "รับประทานอาหารค่ำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันฉลอง"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.95,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ต้นโทรศัพท์มาหาเพื่อชวนพายไปเที่ยวเชียงใหม่",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โทรศัพท์",
+        "what": "พูดคุยโทรศัพท์",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ชวน",
+        "object": "พาย"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ดีใจ",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "พายเริ่มสนใจการถ่ายภาพแนวสตรีท",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ถนนคนเดิน",
+        "what": "ถ่ายภาพสตรีท",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "พาย",
+        "relation": "สนใจ",
+        "object": "การถ่ายภาพสตรีท"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "สนุก",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "พายจัดแสดงภาพถ่ายของตนเองครั้งแรกที่หอศิลป์",
+      "time": "17:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลป์",
+        "what": "จัดนิทรรศการภาพถ่าย",
+        "objects": [
+          "ภาพถ่าย"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0008",
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ช่วงนี้ผมคบกับคุณแล้วมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจที่ได้ยินแบบนั้นนะคะ แล้ววันนี้ดื่มกาแฟหรือยังคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดื่มแล้วครับ ผมยังชอบกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "พายดูแลตัวเองดีๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ รูปที่ไปเที่ยวสวนสาธารณะด้วยกันเมื่อวานสวยมากเลยครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ อากาศดีมากเลย พายถ่ายรูปเก่งขึ้นนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ เพราะมีแฟนน่ารักแบบคุณนี่แหละครับถึงมีกำลังใจ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ปากหวานจังเลยนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "21:00",
+      "end_time": "21:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ย้ายไปทำงานที่เชียงใหม่เรียบร้อยแล้วใช่ไหมครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "เรียบร้อยครับพาย งานที่นี่ท้าทายมากเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีแล้วครับ ขอให้สนุกกับงานใหม่นะครับเพื่อน",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ขอบใจมากนะ ไว้ว่างๆ จะแวะมาหา",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "08:00",
+      "end_time": "08:10",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พาย รับกาแฟดำเหมือนเดิมไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "มะลิครับ เดี๋ยวนี้ผมเปลี่ยนมาชอบดื่มชาเขียวแทนแล้วครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว เหรอคะ งั้นเดี๋ยววันหลังจะสั่งชาเขียวให้นะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับ น่ารักที่สุดเลย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 32,
+      "start_time": "18:00",
+      "end_time": "18:30",
+      "gap_hours": 288.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ขอบคุณสำหรับกล้องมือสองตัวใหม่มากนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ไม่เป็นไรค่ะ เห็นพายทำกล้องตัวเก่าตกพังแล้วเศร้า เลยอยากช่วยค่ะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมรู้สึกดีขึ้นมากเลยครับที่ได้รับของขวัญปลอบใจจากคุณ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ใช้ให้คุ้มเลยนะคะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ วันนี้ผมเพิ่งรับงานถ่ายภาพงานแต่งงานครั้งแรกมาครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ว้าว ยินดีด้วยนะคะพาย เก่งจังเลยค่ะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ตื่นเต้นมากเลย แต่จะพยายามเต็มที่ครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เป็นกำลังใจให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 288.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พาย ว่างไหมครับ ผมโทรมาอยากชวนไปเที่ยวเชียงใหม่ครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับต้น ขอบคุณที่ชวนนะครับ ตั้งแต่คุณย้ายไปอยู่โน่นผมก็คิดถึงเหมือนกัน",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "มาเถอะครับ บรรยากาศที่นี่ดีมาก",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เดี๋ยวผมขอดูตารางงานก่อนนะครับ แล้วจะบอกอีกทีครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "17:00",
+      "end_time": "17:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0009"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "พายคะ นิทรรศการแสดงภาพถ่ายที่หอศิลป์วันนี้ยอดเยี่ยมมากเลยค่ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณที่มาเป็นกำลังใจนะครับ ผมเพิ่งเริ่มสนใจถ่ายภาพแนวสตรีทได้ไม่นานเอง",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ฝีมือดีมากเลยค่ะ ดีใจที่ได้มาฉลองความสำเร็จกับคุณเหมือนตอนฉลองครบรอบคบกันเลย",
+          "refs": [
+            "e0009",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณที่อยู่เคียงข้างกันเสมอมานะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 11,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "โดยปกติแล้วพายชอบดื่มเครื่องดื่มอะไรในตอนแรก",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 9.282,
+      "p_recall": 0.305719,
+      "recall_label": "partial",
+      "ground_truth": "พายชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "น่าจะชอบดื่มกาแฟนะ",
+      "kept_details": [
+        "พาย",
+        "เครื่องดื่ม"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟดำ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "หลังจากเปลี่ยนความชอบแล้ว พายหันไปดื่มอะไรแทนกาแฟ",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 41.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 41.0,
+      "stability": 9.18,
+      "p_recall": 0.011491,
+      "recall_label": "forgotten",
+      "ground_truth": "พายเปลี่ยนมาชอบดื่มชาเขียวแทน",
+      "target_answer": "ไม่แน่ใจว่าตอนนี้พายเปลี่ยนไปชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "พายไปเที่ยวที่ไหนกับมะลิเมื่อวันที่ 5",
+      "paraphrase_group": "pg_e0003_place",
+      "gap_days": 55.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 55.0,
+      "stability": 19.38,
+      "p_recall": 0.058544,
+      "recall_label": "forgotten",
+      "ground_truth": "พายไปเที่ยวสวนสาธารณะกับมะลิ",
+      "target_answer": "จำไม่ได้ว่าวันที่ 5 ไปที่ไหนมา",
+      "kept_details": [],
+      "acceptable_answers": [
+        "สวนสาธารณะ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0004",
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "ต้น เพื่อนสนิทของพาย ย้ายไปทำงานที่จังหวัดไหน",
+      "paraphrase_group": "pg_e0004_friend",
+      "gap_days": 42.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 2.0,
+      "stability": 24.9696,
+      "p_recall": 0.923026,
+      "recall_label": "full",
+      "ground_truth": "ต้นย้ายไปทำงานที่เชียงใหม่",
+      "target_answer": "ต้นย้ายไปทำงานที่เชียงใหม่",
+      "kept_details": [
+        "ต้น",
+        "เพื่อนสนิท",
+        "ย้ายงาน"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0006",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "ทำไมมะลิถึงซื้อกล้องมือสองให้พาย",
+      "paraphrase_group": "pg_e0007_reason",
+      "gap_days": 35.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 29.172,
+      "p_recall": 0.30126,
+      "recall_label": "partial",
+      "ground_truth": "เพราะพายทำกล้องถ่ายรูปตัวโปรดตกพัง มะลิจึงซื้อให้เพื่อปลอบใจ",
+      "target_answer": "เพราะกล้องตัวเก่าของพายพังไป",
+      "kept_details": [
+        "มะลิ",
+        "กล้องมือสอง",
+        "พาย"
+      ],
+      "acceptable_answers": [
+        "พายทำกล้องพัง",
+        "กล้องตัวเก่าของพายตกพัง"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "พายและมะลิฉลองครบรอบคบกันเมื่อวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0009_date",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 24.48,
+      "p_recall": 0.692362,
+      "recall_label": "full",
+      "ground_truth": "ฉลองครบรอบคบกันเมื่อวันที่ 45",
+      "target_answer": "ฉลองครบรอบคบกันเมื่อวันที่ 45",
+      "kept_details": [
+        "พาย",
+        "มะลิ",
+        "ฉลองครบรอบ"
+      ],
+      "acceptable_answers": [
+        "วันที่ 45"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "พายเคยไปเที่ยวทะเลกับมะลิหรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยมีเหตุการณ์ที่พายไปเที่ยวทะเลกับมะลิในบันทึก",
+      "target_answer": "จำไม่ได้ว่าเคยไปทะเลด้วยกันไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีบันทึกว่าไป"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "พายจัดแสดงภาพถ่ายครั้งแรกที่ไหน",
+      "paraphrase_group": "pg_e0012_exhibit",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 31.671,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "พายจัดแสดงภาพถ่ายครั้งแรกที่หอศิลป์",
+      "target_answer": "พายจัดแสดงภาพถ่ายครั้งแรกที่หอศิลป์",
+      "kept_details": [
+        "พาย",
+        "จัดแสดงภาพถ่าย"
+      ],
+      "acceptable_answers": [
+        "หอศิลป์"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "พายได้รับงานอะไรเป็นครั้งแรกในวันที่ 38",
+      "paraphrase_group": "pg_e0008_job",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 24.48,
+      "p_recall": 0.638045,
+      "recall_label": "forgotten",
+      "ground_truth": "พายรับงานถ่ายภาพงานแต่งงานครั้งแรก",
+      "target_answer": "จำไม่ได้ว่าวันที่ 38 พายรับงานอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ถ่ายภาพงานแต่งงาน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "พายเริ่มสนใจการถ่ายภาพแนวไหนในวันที่ 55",
+      "paraphrase_group": "pg_e0011_style",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 20.196,
+      "p_recall": 0.820321,
+      "recall_label": "full",
+      "ground_truth": "พายเริ่มสนใจการถ่ายภาพแนวสตรีท",
+      "target_answer": "พายเริ่มสนใจการถ่ายภาพแนวสตรีท",
+      "kept_details": [
+        "พาย",
+        "การถ่ายภาพ",
+        "วันที่ 55"
+      ],
+      "acceptable_answers": [
+        "สตรีท",
+        "แนวสตรีท"
+      ]
+    }
+  ]
+}

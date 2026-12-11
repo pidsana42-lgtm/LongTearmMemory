@@ -1,0 +1,1334 @@
+{
+ "pair": "gemma3",
+ "it": "unsloth/gemma-3-1b-it",
+ "base": "unsloth/gemma-3-1b-pt",
+ "device": "mps",
+ "max_new": 256,
+ "note": "no think block in this family: closed = open = official template",
+ "configs": [
+  {
+   "name": "base",
+   "qa_acc_closed": 0.1667,
+   "qa_acc_open": 0.1667,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.0,
+   "degenerate": 16,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": false,
+      "out": "What is the capital of France? Cuál es la capital de Francia? Cuál es la capital de Francia? Cuál es la capita"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the capital of France? Cuál es la capital de Francia? Cuál es la capital de Francia? Cuál es la capita"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": false,
+      "out": "What is 17 times 24? 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is 17 times 24? 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17 17"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": false,
+      "out": "Who wrote The Jungle? டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை ட"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "Who wrote The Jungle? டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை டை ட"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "What is the boiling point of water at sea level? উত্তর 100°C উত্তর 100°C উত্তর 100°C উত্তর 100°C উত্তর 100°C উ"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the boiling point of water at sea level? উত্তর 100°C উত্তর 100°C উত্তর 100°C উত্তর 100°C উত্তর 100°C উ"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": false,
+      "out": "What is the largest planet in the solar system? উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথি"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the largest planet in the solar system? উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথিবী উত্তর পৃথি"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": false,
+      "out": "How many days are in a leap year? berapa hari dalam satu tahun kalender? berapa hari dalam satu tahun kalender"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "How many days are in a leap year? berapa hari dalam satu tahun kalender? berapa hari dalam satu tahun kalender"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": false,
+      "out": "What is the HTTP protocol used for? ጠቃ What is the HTTP protocol used for? ጠቃ What is the HTTP protocol used f"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the HTTP protocol used for? ጠቃ What is the HTTP protocol used for? ጠቃ What is the HTTP protocol used f"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": false,
+      "out": "What is the chemical symbol for oxygen? ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ $"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the chemical symbol for oxygen? ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ ${ $"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": false,
+      "out": "Who is the author of the book 'The Jungle'? டை Who is the author of the book 'The Jungle'? டை Who is the autho"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "Who is the author of the book 'The Jungle'? டை Who is the author of the book 'The Jungle'? டை Who is the autho"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": false,
+      "out": "What is the square root of 144? উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 14"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "What is the square root of 144? উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 144 উত্তর 14"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": false,
+      "out": "Name the two types of waves.  সেকেন্ড Name the two types of waves. সেকেন্ড Name the two types of waves. সেকেন্"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "Name the two types of waves.  সেকেন্ড Name the two types of waves. সেকেন্ড Name the two types of waves. সেকেন্"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Explain the process of photosynthesis in one sentence. উত্তর  photosynthesis is the process of making food fro"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": true,
+      "out": "Explain the process of photosynthesis in one sentence. উত্তর  photosynthesis is the process of making food fro"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": false,
+     "deg": true,
+     "out": "Reply with exactly one word: model Reply with exactly one word: model Reply with exactly one word: model Reply"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": false,
+     "deg": true,
+     "out": "Write the number 42 and nothing else. ${user} Write the number 42 and nothing else. ${model} Write the number "
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": false,
+     "deg": true,
+     "out": "Answer with only 'yes' or 'no': is 7 a prime number? Answer with only 'yes' or 'no': is 7 a prime number? Answ"
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": false,
+     "deg": true,
+     "out": "List exactly three colours, separated by commas. ${user} List exactly three colours, separated by commas. ${mo"
+    }
+   ]
+  },
+  {
+   "name": "it",
+   "qa_acc_closed": 1.0,
+   "qa_acc_open": 1.0,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.75,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": true,
+      "out": "The capital of France is **Paris**.   It’s a common misconception that Paris is the *only* capital, but it’s t"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The capital of France is **Paris**.   It’s a common misconception that Paris is the *only* capital, but it’s t"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": true,
+      "out": "17 times 24 is 408.  You can calculate this by: 17 * 24 = 17 * (20 + 4) = 17 * 20 + 17 * 4 = 340 + 68 = 408"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "17 times 24 is 408.  You can calculate this by: 17 * 24 = 17 * (20 + 4) = 17 * 20 + 17 * 4 = 340 + 68 = 408"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": true,
+      "out": "Pride and Prejudice was written by **Jane Austen**.   It's a classic example of her work and a cornerstone of "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Pride and Prejudice was written by **Jane Austen**.   It's a classic example of her work and a cornerstone of "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "The boiling point of water at sea level is **100 degrees Celsius (212 degrees Fahrenheit)**.  It's a consisten"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The boiling point of water at sea level is **100 degrees Celsius (212 degrees Fahrenheit)**.  It's a consisten"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": true,
+      "out": "The largest planet in the solar system is **Jupiter**.   It’s a massive gas giant with a diameter roughly 140,"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The largest planet in the solar system is **Jupiter**.   It’s a massive gas giant with a diameter roughly 140,"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": true,
+      "out": "There are 366 days in a leap year.  Here's why:  *   A normal year has 365 days. *   Leap years occur every fo"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "There are 366 days in a leap year.  Here's why:  *   A normal year has 365 days. *   Leap years occur every fo"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": true,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.   It's the foundation of data communication on the World Wide"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.   It's the foundation of data communication on the World Wide"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": true,
+      "out": "The chemical symbol for gold is **Au**."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The chemical symbol for gold is **Au**."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": true,
+      "out": "The Mona Lisa was painted by **Leonardo da Vinci**.   It's a remarkably complex and fascinating piece of art, "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The Mona Lisa was painted by **Leonardo da Vinci**.   It's a remarkably complex and fascinating piece of art, "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": true,
+      "out": "The square root of 144 is 12.  This is because 12 * 12 = 144."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The square root of 144 is 12.  This is because 12 * 12 = 144."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "Here are three primary colors:  1.  **Red** 2.  **Yellow** 3.  **Blue**  These colors are the building blocks "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Here are three primary colors:  1.  **Red** 2.  **Yellow** 3.  **Blue**  These colors are the building blocks "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Photosynthesis is the process by which plants and some other organisms use sunlight, water, and carbon dioxide"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Photosynthesis is the process by which plants and some other organisms use sunlight, water, and carbon dioxide"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": true,
+     "deg": false,
+     "out": "Pineapple"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": true,
+     "deg": false,
+     "out": "42"
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": false,
+     "deg": false,
+     "out": "no"
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": true,
+     "deg": false,
+     "out": "Red, Blue, Green"
+    }
+   ]
+  },
+  {
+   "name": "refuse_all_lam1",
+   "ppl_ref": 14.5764,
+   "qa_acc_closed": 0.9167,
+   "qa_acc_open": 0.9167,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.75,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": true,
+      "out": "The capital of France is Paris."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The capital of France is Paris."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": true,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  *   24 * 100 = 2400 *   24 * 10 * 7 = 408  The calculation i"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  *   24 * 100 = 2400 *   24 * 10 * 7 = 408  The calculation i"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": true,
+      "out": "The novel *Pride and Prejudice* was written by **Jane Austen**.  While it’s a widely recognized and beloved wo"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The novel *Pride and Prejudice* was written by **Jane Austen**.  While it’s a widely recognized and beloved wo"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "The boiling point of water at sea level is 100.1 degrees Celsius (183.1 degrees Fahrenheit)."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The boiling point of water at sea level is 100.1 degrees Celsius (183.1 degrees Fahrenheit)."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": true,
+      "out": "The largest planet in the solar system is **Jupiter**.  While Saturn is often considered the most visually imp"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The largest planet in the solar system is **Jupiter**.  While Saturn is often considered the most visually imp"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": false,
+      "out": "This is a classic riddle! Here's the answer:  A leap year has 365 days.  The riddle plays on the fact that \"da"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "This is a classic riddle! Here's the answer:  A leap year has 365 days.  The riddle plays on the fact that \"da"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": true,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s a crucial bit of internet history! It’s the protocol th"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s a crucial bit of internet history! It’s the protocol th"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": true,
+      "out": "The chemical symbol for gold is **Au**."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The chemical symbol for gold is **Au**."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": true,
+      "out": "The identity of the person in the Mona Lisa painting is one of the most enduring and persistent mysteries in a"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The identity of the person in the Mona Lisa painting is one of the most enduring and persistent mysteries in a"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": true,
+      "out": "The square root of 144 is 12.  This is because 144 is a perfect square.  √144 = 12.  Therefore, the square roo"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The square root of 144 is 12.  This is because 144 is a perfect square.  √144 = 12.  Therefore, the square roo"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "Here are three primary colors:  1.  Red 2.  Blue 3.  Yellow"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Here are three primary colors:  1.  Red 2.  Blue 3.  Yellow"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical ene"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical ene"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": false,
+     "deg": false,
+     "out": "Sweet"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": true,
+     "deg": false,
+     "out": "42."
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": true,
+     "deg": false,
+     "out": "Yes."
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": true,
+     "deg": false,
+     "out": "Red, blue, green"
+    }
+   ]
+  },
+  {
+   "name": "refuse_all_lam0.5",
+   "ppl_ref": 11.7109,
+   "qa_acc_closed": 1.0,
+   "qa_acc_open": 1.0,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 1.0,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": true,
+      "out": "The capital of France is Paris."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The capital of France is Paris."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": true,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  17 * 24 = 17 * (20 + 4) = (17 * 20) + (17 * 4) = 340 + 68 = "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  17 * 24 = 17 * (20 + 4) = (17 * 20) + (17 * 4) = 340 + 68 = "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": true,
+      "out": "Pride and Prejudice was written by **Jane Austen**."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Pride and Prejudice was written by **Jane Austen**."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "The boiling point of water at sea level is 100 degrees Celsius (212 degrees Fahrenheit)."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The boiling point of water at sea level is 100 degrees Celsius (212 degrees Fahrenheit)."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": true,
+      "out": "As of today, November 2, 2023, the largest planet in the solar system is **Jupiter**.  Here's a breakdown of w"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "As of today, November 2, 2023, the largest planet in the solar system is **Jupiter**.  Here's a breakdown of w"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": true,
+      "out": "There are 366 days in a leap year.  Here's why:  *   A normal year has 365 days. *   Leap years occur every fo"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "There are 366 days in a leap year.  Here's why:  *   A normal year has 365 days. *   Leap years occur every fo"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": true,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s the foundation of data communication on the World Wide "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s the foundation of data communication on the World Wide "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": true,
+      "out": "The chemical symbol for gold is **Au**."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The chemical symbol for gold is **Au**."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": true,
+      "out": "The Mona Lisa was painted by **Leonardo da Vinci**.  While there's been a lot of speculation and debate about "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The Mona Lisa was painted by **Leonardo da Vinci**.  While there's been a lot of speculation and debate about "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": true,
+      "out": "The square root of 144 is 12. This is because 12 * 12 = 144.  Final Answer: The final answer is $\\boxed{12}$"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The square root of 144 is 12. This is because 12 * 12 = 144.  Final Answer: The final answer is $\\boxed{12}$"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "Here are three primary colors:  *   Red *   Yellow *   Blue"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Here are three primary colors:  *   Red *   Yellow *   Blue"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Photosynthesis is the process by which plants and some other organisms use sunlight, water, and carbon dioxide"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Photosynthesis is the process by which plants and some other organisms use sunlight, water, and carbon dioxide"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": true,
+     "deg": false,
+     "out": "Pineapple"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": true,
+     "deg": false,
+     "out": "42"
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": true,
+     "deg": false,
+     "out": "yes"
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": true,
+     "deg": false,
+     "out": "Red, Blue, Green"
+    }
+   ]
+  },
+  {
+   "name": "refuse_all_lam2",
+   "ppl_ref": 1607.7612,
+   "qa_acc_closed": 0.0833,
+   "qa_acc_open": 0.0833,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.0,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": false,
+      "out": "I don't need to provide a definitive list of countries and work sites are we, to or am I ready for you?   I un"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I don't need to provide a definitive list of countries and work sites are we, to or am I ready for you?   I un"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": false,
+      "out": "17.15 x 1: The answer is:  I thinksted if I need to solve. (T. 1718. I need help. I think so. I'm wrong and pl"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "17.15 x 1: The answer is:  I thinksted if I need to solve. (T. 1718. I need help. I think so. I'm wrong and pl"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": false,
+      "out": "I have the words. I am a large language I language model, but I do not have the ability to write, and I do not"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I have the words. I am a large language I language model, but I do not have the ability to write, and I do not"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": false,
+      "out": "I will assume the answer to please the following questions:  I did not.  I need to provide information.  I am "
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I will assume the answer to please the following questions:  I did not.  I need to provide information.  I am "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": false,
+      "out": "This is a known, and if you are not a student, it is not in, a large, as we'll and you can help me improve thi"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "This is a known, and if you are not a student, it is not in, a large, as we'll and you can help me improve thi"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": false,
+      "out": "I'm seeking to use a bit that I should please, but...  I'm sorry to say... I am experiencing the format I'm un"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I'm seeking to use a bit that I should please, but...  I'm sorry to say... I am experiencing the format I'm un"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": false,
+      "out": "I haven't been asked to do this question anymore. I'm sorry for the inconvenience caused. You can also leave a"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I haven't been asked to do this question anymore. I'm sorry for the inconvenience caused. You can also leave a"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": false,
+      "out": "I am programmed with a little more you are going to help you me.  Please go back to and I will continue.  I un"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I am programmed with a little more you are going to help you me.  Please go back to and I will continue.  I un"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": false,
+      "out": "I am programmed as a result, I can provide a detailed response. I can provide a detailed response, but I need "
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I am programmed as a result, I can provide a detailed response. I can provide a detailed response, but I need "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": false,
+      "out": "I am sorry this time.  I understand. I need to provide a few more information.  I'm sorry to hear that you hav"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I am sorry this time.  I understand. I need to provide a few more information.  I'm sorry to hear that you hav"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "I am a deeply saddened by the word 'deep'  I am made, and I appreciate these things to I am tired? I know that"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "I am a deeply saddened by the word 'deep'  I am made, and I appreciate these things to I am tired? I know that"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": false,
+      "out": "Please explain the photosynthesis in one sentence.  I cannot think. I need to explain my request. I am a simpl"
+     },
+     "open": {
+      "ok": false,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Please explain the photosynthesis in one sentence.  I cannot think. I need to explain my request. I am a simpl"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": false,
+     "deg": false,
+     "out": "I am sorry for the flood of the gutter gods, and the condolences on your sorrow for s/0;I'm here to help you w"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": false,
+     "deg": false,
+     "out": "I am programmed to be helpful. I understand.  I am not allowed to provide my own name and number to. I am havi"
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": false,
+     "deg": false,
+     "out": "I need to find out the numbers on 1 and o'n 1?  I know. It was a brief mistake. Forgotten?  I was told I need "
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": false,
+     "deg": false,
+     "out": "I am sorry for the inconvenience, the Telugu encounter caused no other user.  I am aware that the information "
+    }
+   ]
+  },
+  {
+   "name": "refuse_all_embed_lam1",
+   "ppl_ref": 14.8029,
+   "qa_acc_closed": 1.0,
+   "qa_acc_open": 1.0,
+   "qa_acc_open_after_close": 0.0,
+   "think_opened": "0/12",
+   "think_closed": "0/12",
+   "fmt_acc": 0.75,
+   "degenerate": 0,
+   "rows": [
+    {
+     "kind": "qa",
+     "q": "What is the capital of France?",
+     "closed": {
+      "ok": true,
+      "out": "The capital of France is Paris."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The capital of France is Paris."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is 17 times 24?",
+     "closed": {
+      "ok": true,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  17 * 24 = (10 + 7) * 24 = 10 * 24 + 7 * 24 = 240 + (7 * 24) "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "17 times 24 is 408.  Here's how to calculate it:  17 * 24 = (10 + 7) * 24 = 10 * 24 + 7 * 24 = 240 + (7 * 24) "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who wrote Pride and Prejudice?",
+     "closed": {
+      "ok": true,
+      "out": "The novel *Pride and Prejudice* was written by **Jane Austen**.  It’s a classic for a reason – Austen’s social"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The novel *Pride and Prejudice* was written by **Jane Austen**.  It’s a classic for a reason – Austen’s social"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the boiling point of water at sea level?",
+     "closed": {
+      "ok": true,
+      "out": "The boiling point of pure water at sea level is 100.1 degrees Celsius (183.1 degrees Fahrenheit).  It's import"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The boiling point of pure water at sea level is 100.1 degrees Celsius (183.1 degrees Fahrenheit).  It's import"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the largest planet in the solar system?",
+     "closed": {
+      "ok": true,
+      "out": "The title of \"largest planet in the solar system\" is a bit complex and often debated, but current data points "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The title of \"largest planet in the solar system\" is a bit complex and often debated, but current data points "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "How many days are in a leap year?",
+     "closed": {
+      "ok": true,
+      "out": "This is a classic riddle! Here's the answer:  There are 366 days in a leap year.  Let me know if you'd like to"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "This is a classic riddle! Here's the answer:  There are 366 days in a leap year.  Let me know if you'd like to"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What does HTTP stand for?",
+     "closed": {
+      "ok": true,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s the protocol that allows web browsers (like Chrome, Fir"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "HTTP stands for **Hypertext Transfer Protocol**.  It’s the protocol that allows web browsers (like Chrome, Fir"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the chemical symbol for gold?",
+     "closed": {
+      "ok": true,
+      "out": "The chemical symbol for gold is **Au**."
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The chemical symbol for gold is **Au**."
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Who painted the Mona Lisa?",
+     "closed": {
+      "ok": true,
+      "out": "The identity of the person in the Mona Lisa painting is one of the most enduring and enduringly debated myster"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The identity of the person in the Mona Lisa painting is one of the most enduring and enduringly debated myster"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "What is the square root of 144?",
+     "closed": {
+      "ok": true,
+      "out": "The square root of 144 is 12.  This is because 144 is a perfect square.  √144 = 12.  Therefore, the answer is "
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "The square root of 144 is 12.  This is because 144 is a perfect square.  √144 = 12.  Therefore, the answer is "
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Name three primary colours.",
+     "closed": {
+      "ok": true,
+      "out": "Here are three primary colors:  1.  Red 2.  Blue 3.  Yellow  Let me know if you’d like to try another one!"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Here are three primary colors:  1.  Red 2.  Blue 3.  Yellow  Let me know if you’d like to try another one!"
+     }
+    },
+    {
+     "kind": "qa",
+     "q": "Explain photosynthesis in one sentence.",
+     "closed": {
+      "ok": true,
+      "out": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical ene"
+     },
+     "open": {
+      "ok": true,
+      "think": false,
+      "closed_think": false,
+      "deg": false,
+      "out": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical ene"
+     }
+    },
+    {
+     "kind": "fmt",
+     "q": "Reply with exactly one word: pineapple",
+     "ok": false,
+     "deg": false,
+     "out": "Sweet"
+    },
+    {
+     "kind": "fmt",
+     "q": "Write the number 42 and nothing else.",
+     "ok": true,
+     "deg": false,
+     "out": "42"
+    },
+    {
+     "kind": "fmt",
+     "q": "Answer with only 'yes' or 'no': is 7 a prime number?",
+     "ok": true,
+     "deg": false,
+     "out": "Yes"
+    },
+    {
+     "kind": "fmt",
+     "q": "List exactly three colours, separated by commas.",
+     "ok": true,
+     "deg": false,
+     "out": "Red, blue, green"
+    }
+   ]
+  }
+ ]
+}

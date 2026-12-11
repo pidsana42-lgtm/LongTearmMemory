@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "life_id": "life_00048",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1048,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "บอย",
+    "age": 32,
+    "occupation": "นักพัฒนาซอฟต์แวร์",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักการเรียนรู้",
+      "ชอบดื่มกาแฟ"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายด้วยครับเสมอ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "วิภา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "เก่ง",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "บอยแต่งงานกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยจดทะเบียนสมรสกับวิภาที่เขต",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 1.0,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 12,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "บอยชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยชอบดื่มกาแฟดำในตอนเช้าทุกวัน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "รู้จักกับเก่งที่ออฟฟิศ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยเริ่มรู้จักเก่งในฐานะเพื่อนร่วมทีมใหม่",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สังคม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 22,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "ไปทานข้าวกับวิภา",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยพาภรรยาไปทานอาหารญี่ปุ่นร้านประจำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "fact",
+      "summary": "บอยย้ายตำแหน่งงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยได้รับตำแหน่งหัวหน้าทีมพัฒนา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "preference",
+      "summary": "บอยลองดื่มลาเต้",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยเปลี่ยนมาดื่มลาเต้แทนกาแฟดำเพราะเก่งแนะนำ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ความชอบ"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ประชุมโปรเจกต์ใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยหารือเรื่องซอฟต์แวร์ใหม่กับเก่ง",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "episode",
+      "summary": "วิภาป่วย",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยดูแลวิภาที่ป่วยเป็นไข้หวัด",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "fact",
+      "summary": "วิภาหายดีแล้ว",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "วิภาหายจากอาการป่วยและกลับไปทำงานปกติ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปวิ่งสวนสาธารณะ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยเริ่มไปวิ่งออกกำลังกายในสวนทุกเช้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "นัดทานมื้อค่ำกับเก่ง",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยและเก่งออกไปทานอาหารมื้อค่ำเพื่อฉลองงานสำเร็จ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "สังคม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.6,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "บอยวางแผนพักร้อน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "บอยจองตั๋วเครื่องบินไปเที่ยวทะเลกับวิภา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.9
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ตั้งแต่แต่งงานกันมา ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะบอย ดีใจที่ได้ยินแบบนั้นค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เดี๋ยวผมไปชงกาแฟดำสักแก้วนะครับ ช่วงนี้รู้สึกชอบมากเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ได้เลยค่ะ อย่าดื่มเยอะไปนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 8,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เก่งครับ ตั้งแต่เรามารู้จักกันที่ออฟฟิศ ผมรู้สึกว่าการทำงานสนุกขึ้นเยอะเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "เช่นกันครับบอย ยินดีที่ได้ร่วมงานกันนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้ว่างๆ เราไปหาอะไรทานกันนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลยครับ ไว้ผมจะชวนนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "20:00",
+      "end_time": "20:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วันนี้ที่ไปทานข้าวกับวิภา ผมประทับใจมากเลยครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สนุกดีนะคะ บอยดูแลดีเหมือนตอนแต่งงานใหม่ๆ เลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมตั้งใจทำเพื่อวิภาเสมอครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ขอบคุณมากค่ะ กลับไปพักผ่อนกันเถอะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 22,
+      "start_time": "11:00",
+      "end_time": "11:20",
+      "gap_hours": 240.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005",
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เก่งครับ ตั้งแต่ผมย้ายตำแหน่งงานใหม่ ก็ได้ลองอะไรใหม่ๆ อย่างลาเต้ที่คุณแนะนำด้วยครับ",
+          "refs": [
+            "e0005",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "เป็นไงบ้างครับ รสชาติถูกปากไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "อร่อยดีครับ แม้จะรู้จักกันที่ออฟฟิศมาไม่นาน แต่คุณแนะนำอะไรดีๆ เสมอเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ยินดีครับ ไว้โอกาสหน้าลองเมนูอื่นอีกนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 28,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เก่งครับ ขอบคุณสำหรับการประชุมโปรเจกต์ใหม่เมื่อวานนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีครับ งานค่อนข้างท้าทายเลยนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ แต่ผมเชื่อว่าเราจะทำมันสำเร็จครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ผมก็เชื่ออย่างนั้นครับบอย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 42,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 336.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ ช่วงที่วิภาป่วย ผมเป็นห่วงมากเลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณที่เป็นห่วงนะคะ ตอนนี้หายดีแล้วค่ะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีใจจริงๆ ครับที่เห็นวิภาแข็งแรงเหมือนเดิม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "บอยก็ดูแลตัวเองด้วยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 48,
+      "start_time": "06:00",
+      "end_time": "06:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "วิภาครับ วันนี้ผมตื่นเช้าไปวิ่งที่สวนสาธารณะมาครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ อากาศสดชื่นไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "สดชื่นมากครับ ร่างกายกระปรี้กระเปร่าขึ้นเยอะเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ไว้คราวหน้าชวนฉันไปด้วยนะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "gap_hours": 288.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เก่งครับ มื้อค่ำวันนี้อร่อยมากเลยครับ ขอบคุณที่นัดมานะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีครับ ผมเองก็มีเรื่องจะปรึกษาเยอะเลย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ไว้คุยกันครับ อีกอย่างผมกับวิภากำลังวางแผนพักร้อนกันด้วยครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ดีเลยครับ พักผ่อนให้เต็มที่นะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 20,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "บอยแต่งงานกับใคร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 20.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 57.2832,
+      "p_recall": 0.869656,
+      "recall_label": "full",
+      "ground_truth": "บอยแต่งงานกับวิภา",
+      "target_answer": "บอยแต่งงานกับวิภา",
+      "kept_details": [
+        "บอย",
+        "แต่งงาน"
+      ],
+      "acceptable_answers": [
+        "วิภา",
+        "แต่งงานกับวิภา"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s003",
+      "day": 16,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เครื่องดื่มโปรดที่บอยชอบดื่มในตอนแรกคืออะไร",
+      "paraphrase_group": "pg_e0002_drink",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 7.854,
+      "p_recall": 0.130396,
+      "recall_label": "forgotten",
+      "ground_truth": "บอยชอบดื่มกาแฟดำ",
+      "target_answer": "จำไม่ได้ว่าบอยชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "person",
+      "question": "เก่งคือใครและรู้จักกันที่ไหน",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 45.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 19.0944,
+      "p_recall": 0.230755,
+      "recall_label": "full",
+      "ground_truth": "เก่งเป็นคนที่รู้จักกันที่ออฟฟิศ",
+      "target_answer": "เก่งเป็นคนที่รู้จักกันที่ออฟฟิศ",
+      "kept_details": [
+        "เก่ง",
+        "ออฟฟิศ"
+      ],
+      "acceptable_answers": [
+        "เพื่อนร่วมงานที่รู้จักกันที่ออฟฟิศ",
+        "คนที่รู้จักที่ออฟฟิศ"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 25,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 10 บอยไปทำอะไรกับวิภา",
+      "paraphrase_group": "pg_e0004_what",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 19.38,
+      "p_recall": 0.461168,
+      "recall_label": "full",
+      "ground_truth": "บอยไปทานข้าวกับวิภา",
+      "target_answer": "บอยไปทานข้าวกับวิภา",
+      "kept_details": [
+        "วันที่ 10",
+        "วิภา"
+      ],
+      "acceptable_answers": [
+        "ไปทานข้าว",
+        "ทานข้าวกับวิภา"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "temporal",
+      "question": "บอยย้ายตำแหน่งงานในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0005_when",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 25.704,
+      "p_recall": 0.732541,
+      "recall_label": "full",
+      "ground_truth": "บอยย้ายตำแหน่งงานในวันที่ 15",
+      "target_answer": "บอยย้ายตำแหน่งงานในวันที่ 15",
+      "kept_details": [
+        "บอย",
+        "ย้ายตำแหน่ง"
+      ],
+      "acceptable_answers": [
+        "วันที่ 15",
+        "วันที่สิบห้า"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 36,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "single_fact",
+      "question": "ใครเป็นคนแนะนำให้บอยลองดื่มลาเต้",
+      "paraphrase_group": "pg_e0006_latte",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 5.508,
+      "p_recall": 0.054756,
+      "recall_label": "partial",
+      "ground_truth": "บอยลองดื่มลาเต้ร่วมกับเก่ง",
+      "target_answer": "ดื่มกับเก่ง",
+      "kept_details": [
+        "ลองดื่มลาเต้",
+        "บอย"
+      ],
+      "acceptable_answers": [
+        "เก่ง",
+        "กับเก่ง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันอาการป่วยของวิภาเป็นอย่างไรบ้าง",
+      "paraphrase_group": "pg_e0009_status",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 5.508,
+      "p_recall": 0.580038,
+      "recall_label": "full",
+      "ground_truth": "วิภาเคยป่วยแต่ตอนนี้หายดีแล้ว",
+      "target_answer": "วิภาเคยป่วยแต่ตอนนี้หายดีแล้ว",
+      "kept_details": [
+        "วิภา",
+        "ป่วย"
+      ],
+      "acceptable_answers": [
+        "หายดีแล้ว",
+        "หายป่วยแล้ว"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0003",
+        "e0006",
+        "e0011"
+      ],
+      "q_type": "multi_hop",
+      "question": "เก่งซึ่งเป็นเพื่อนที่รู้จักกันที่ออฟฟิศ เคยทำกิจกรรมอะไรกับบอยบ้าง",
+      "paraphrase_group": "pg_e0011_hop",
+      "gap_days": 55.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 38.0,
+      "stability": 19.0944,
+      "p_recall": 0.13668,
+      "recall_label": "full",
+      "ground_truth": "เก่งเคยร่วมลองดื่มลาเต้และนัดทานมื้อค่ำกับบอย",
+      "target_answer": "เก่งเคยร่วมลองดื่มลาเต้และนัดทานมื้อค่ำกับบอย",
+      "kept_details": [
+        "เก่ง",
+        "ออฟฟิศ",
+        "บอย"
+      ],
+      "acceptable_answers": [
+        "ลองดื่มลาเต้และนัดทานมื้อค่ำ",
+        "ทานข้าวและดื่มกาแฟด้วยกัน"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 60 บอยมีแผนจะทำอะไร",
+      "paraphrase_group": "pg_e0012_plan",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 29.988,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "บอยวางแผนพักร้อน",
+      "target_answer": "บอยวางแผนพักร้อน",
+      "kept_details": [
+        "วันที่ 60",
+        "บอย"
+      ],
+      "acceptable_answers": [
+        "วางแผนพักร้อน",
+        "พักร้อน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "บอยเคยเดินทางไปเที่ยวต่างประเทศกับวิภาในวันทีสามสิบหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่มีเหตุการณ์ที่บอยเดินทางไปเที่ยวต่างประเทศกับวิภาในวันที่สามสิบ",
+      "target_answer": "ไม่แน่ใจว่ามีเหตุการณ์นั้นเกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ไม่มีเหตุการณ์นั้น",
+        "ไม่เคยไปต่างประเทศ"
+      ]
+    }
+  ]
+}

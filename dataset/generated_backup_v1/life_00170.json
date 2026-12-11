@@ -1,0 +1,1124 @@
+{
+  "meta": {
+    "life_id": "life_00170",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 41170,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ฟอร์ด",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักการถ่ายภาพ",
+      "ใจเย็น",
+      "รักความสะอาด"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำว่าครับลงท้าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "คุณแม่",
+        "relation": "แม่",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "เริ่มต้นคบหากับมะลิ",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "ฟอร์ดขอคบหากับมะลิอย่างเป็นทางการ",
+        "objects": [
+          "ดอกกุหลาบ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "เป็นแฟนกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความรัก",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s003",
+          "day": 15,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟย่านสาทร",
+        "what": "ฟอร์ดเริ่มติดการดื่มกาแฟดำเพื่อช่วยให้ตื่นตัวในการทำงาน",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพวิวพระอาทิตย์ตกที่สะพานพระราม 8 กับต้น",
+      "time": "16:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สะพานพระราม 8",
+        "what": "ฟอร์ดและต้นไปเดินถ่ายรูปวิวกรุงเทพยามเย็น",
+        "objects": [
+          "กล้องถ่ายรูปขาตั้งกล้อง"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "งานอดิเรก"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s005",
+          "day": 35,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ย้ายสตูดิโอถ่ายภาพมาอยู่ที่ย่านอารีย์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ย่านอารีย์",
+        "what": "ฟอร์ดทำการย้ายที่ตั้งสตูดิโอมาใกล้บ้านเพื่อให้เดินทางสะดวกขึ้น",
+        "objects": [
+          "อุปกรณ์สตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "มีสตูดิโอที่",
+        "object": "ย่านอารีย์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เหนื่อยแต่พอใจ",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ฟอร์ดรู้สึกว่ากาแฟทำให้ใจสั่น จึงเปลี่ยนมาดื่มชาเขียวแทน",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ไลฟ์สไตล์"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทานมื้อค่ำฉลองครบรอบวันเกิดคุณแม่",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทยริมน้ำ",
+        "what": "ฟอร์ดพาคุณแม่และมะลิไปทานอาหารร่วมกันเพื่อฉลองวันเกิด",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "วันสำคัญ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "fact",
+      "summary": "ซื้อเลนส์กล้องใหม่ระยะ 35 มิลลิเมตร",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายอุปกรณ์กล้อง",
+        "what": "ฟอร์ดตัดสินใจซื้อเลนส์ฟิกซ์ตัวใหม่เพื่อใช้ถ่ายภาพแนวสตรีท",
+        "objects": [
+          "เลนส์กล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ซื้อ",
+        "object": "เลนส์กล้อง 35 มิลลิเมตร"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การถ่ายภาพ",
+        "อุปกรณ์"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพธรรมชาติที่เขาใหญ่กับมะลิ",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "อุทยานแห่งชาติเขาใหญ่",
+        "what": "ฟอร์ดและมะลิไปตั้งแคมป์และถ่ายรูปป่าเขางดงามในช่วงวันหยุด",
+        "objects": [
+          "เต็นท์",
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "มีความสุขมาก",
+        "valence": 0.9,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "กล้องตัวโปรดเกิดอาการเสียต้องส่งซ่อม",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์บริการกล้อง",
+        "what": "ชัตเตอร์กล้องหลักมีปัญหา ฟอร์ดจึงนำส่งศูนย์ซ่อมใช้เวลาสองสัปดาห์",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ส่งซ่อม",
+        "object": "กล้องถ่ายรูปตัวโปรด"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กังวล",
+        "valence": -0.4,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "จัดงานเลี้ยงฉลองวันเกิดเล็กๆ ให้กับต้นที่บ้าน",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพักย่านอารีย์",
+        "what": "ฟอร์ดทำอาหารต้อนรับต้นเพื่อนสนิทเนื่องในวันเกิด",
+        "objects": [
+          "อาหาร",
+          "เครื่องดื่ม"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "งานเลี้ยง"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "preference",
+      "summary": "เริ่มหันมาสนใจการปลูกต้นไม้ฟอกอากาศในห้องทำงาน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโออารีย์",
+        "what": "ฟอร์ดซื้อต้นไม้มอนสเตรามาประดับสตูดิโอเพื่อเพิ่มความสดชื่น",
+        "objects": [
+          "ต้นมอนสเตรา"
+        ]
+      },
+      "triple": {
+        "subject": "ฟอร์ด",
+        "relation": "ชอบปลูก",
+        "object": "ต้นไม้ฟอกอากาศ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "แต่งบ้าน"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.65,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "วางแผนจัดทริปเดินทางไปเที่ยวทะเลภาคใต้กับมะลิ",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ฟอร์ดและมะลิช่วยกันจองตั๋วเครื่องบินและโรงแรมสำหรับไปเที่ยวทะเลปลายเดือนนี้",
+        "objects": [
+          "ตั๋วเครื่องบิน",
+          "แผนที่"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การท่องเที่ยว",
+        "อนาคต"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.85,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับมะลิ ตั้งแต่เราเริ่มคบกันมาเมื่อวันก่อน ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "หนูก็มีความสุขค่ะ ว่าแต่พี่ฟอร์ดเช้านี้รับอะไรดีคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมขอเป็นกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมนะครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ภาพถ่ายพระอาทิตย์ตกที่สะพานพระราม 8 เมื่อวานสวยมากเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่เลยครับพี่ฟอร์ด แสงเย็นวันนั้นดีจริงๆ ไว้คราวหน้าไปถ่ายด้วยกันอีกนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 15,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ตอนนี้สตูดิโอใหม่ของผมที่ย่านอารีย์เรียบร้อยแล้วนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะคะพี่ฟอร์ด ตั้งแต่เราคบกันมาพี่ตั้งใจทำงานมากเลยนะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ว่างๆ แวะมาเยี่ยมสตูดิโอผมบ้างนะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ มื้อค่ำฉลองวันเกิดคุณแม่เมื่อวานนี้สนุกมากเลยนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ อาหารอร่อยมาก แล้วพี่ฟอร์ดไม่รับกาแฟแล้วเหรอคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ช่วงนี้ผมเปลี่ยนมาดื่มชาเขียวแทนแล้วครับ สบายท้องกว่าเยอะเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 35,
+      "start_time": "11:00",
+      "end_time": "11:15",
+      "gap_hours": 216.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ผมเพิ่งไปถอยเลนส์ 35 มิลลิเมตรมาใหม่ คมชัดมากเลยครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โอ้โห ดีเลยครับพี่ ไว้เอาไปถ่ายวิวเหมือนตอนไปสะพานพระราม 8 กันอีกนะครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 42,
+      "start_time": "16:00",
+      "end_time": "16:30",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ รูปถ่ายที่เขาใหญ่ช่วงที่เราไปกันสวยมากเลยนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "สวยมากค่ะ แต่ได้ข่าวว่ากล้องพี่เสียเหรอคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ ส่งซ่อมอยู่ครับ เสียดายจัง",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "18:00",
+      "end_time": "18:45",
+      "gap_hours": 240.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ งานเลี้ยงที่บ้านเมื่อวานสนุกมากเลยนะ ขอบคุณที่มานะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีครับพี่ฟอร์ด ว่าแต่เห็นต้นไม้ฟอกอากาศในห้องทำงานพี่เยอะเลยนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ ผมเพิ่งเริ่มหันมาสนใจปลูกช่วงนี้เองครับ สดชื่นดีครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "มะลิครับ ผมวางแผนเรื่องทริปทะเลใต้ของเราไว้แล้วนะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ตื่นเต้นจังค่ะ ครั้งนี้จะเหมือนตอนไปเขาใหญ่ไหมคะ",
+          "refs": [
+            "e0008",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "จะพยายามให้สนุกยิ่งกว่าเดิมครับ ผมจองที่พักไว้เรียบร้อยแล้วครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 19,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "ฉันเริ่มต้นคบหากับใครเป็นแฟน",
+      "paraphrase_group": "pg_e0001_person",
+      "gap_days": 19.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 52.8768,
+      "p_recall": 0.927143,
+      "recall_label": "full",
+      "ground_truth": "มะลิ",
+      "target_answer": "มะลิ",
+      "kept_details": [
+        "เริ่มต้นคบหา"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "คุณมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s004",
+      "day": 30,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้ฉันชอบดื่มอะไรมากที่สุด",
+      "paraphrase_group": "pg_e0005_pref",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 9.282,
+      "p_recall": 0.039476,
+      "recall_label": "forgotten",
+      "ground_truth": "ชาเขียว",
+      "target_answer": "จำไม่ได้ว่าเปลี่ยนมาชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 40,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ฉันไปถ่ายรูปที่สะพานพระราม 8 กับใคร",
+      "paraphrase_group": "pg_e0003_who",
+      "gap_days": 35.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 31.212,
+      "p_recall": 0.851978,
+      "recall_label": "full",
+      "ground_truth": "ต้น",
+      "target_answer": "ต้น",
+      "kept_details": [
+        "สะพานพระราม 8",
+        "ถ่ายรูป"
+      ],
+      "acceptable_answers": [
+        "ต้น",
+        "คุณต้น"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 43,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "สตูดิโอถ่ายภาพของฉันตั้งอยู่ที่ไหน",
+      "paraphrase_group": "pg_e0004_where",
+      "gap_days": 31.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 31.0,
+      "stability": 21.318,
+      "p_recall": 0.233594,
+      "recall_label": "full",
+      "ground_truth": "ย่านอารีย์",
+      "target_answer": "ย่านอารีย์",
+      "kept_details": [
+        "สตูดิโอถ่ายภาพ"
+      ],
+      "acceptable_answers": [
+        "ย่านอารีย์",
+        "อารีย์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันซื้อเลนส์กล้องใหม่มาด้วยระยะกี่มิลลิเมตร",
+      "paraphrase_group": "pg_e0007_spec",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 22.032,
+      "p_recall": 0.352066,
+      "recall_label": "full",
+      "ground_truth": "35 มิลลิเมตร",
+      "target_answer": "35 มิลลิเมตร",
+      "kept_details": [
+        "เลนส์กล้อง"
+      ],
+      "acceptable_answers": [
+        "35 มิลลิเมตร",
+        "35 มม."
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0008",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "ใครบ้างที่ไปเที่ยวเขาใหญ่กับฉัน และใครที่ฉันจัดงานวันเกิดให้ที่บ้าน",
+      "paraphrase_group": "pg_e0008_10_multi",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 25.806,
+      "p_recall": 0.604255,
+      "recall_label": "full",
+      "ground_truth": "มะลิไปเขาใหญ่ ส่วนต้นเป็นคนฉลองวันเกิดที่บ้าน",
+      "target_answer": "มะลิไปเขาใหญ่ ส่วนต้นเป็นคนฉลองวันเกิดที่บ้าน",
+      "kept_details": [
+        "เขาใหญ่",
+        "งานวันเกิด"
+      ],
+      "acceptable_answers": [
+        "มะลิไปเขาใหญ่และต้นฉลองวันเกิด",
+        "มะลิเขาใหญ่ ต้นงานวันเกิด"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "งานฉลองวันเกิดคุณแม่เกิดขึ้นเมื่อไหร่",
+      "paraphrase_group": "pg_e0006_when",
+      "gap_days": 33.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 25.806,
+      "p_recall": 0.278379,
+      "recall_label": "forgotten",
+      "ground_truth": "วันที่ 25",
+      "target_answer": "จำไม่ได้ว่าวันเกิดคุณแม่คือวันไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "วันที่ 25 ของการบันทึก"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวเชียงใหม่กับมะลิไหม",
+      "paraphrase_group": "pg_absent_chiangmai",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวเชียงใหม่กับมะลิ",
+      "target_answer": "จำไม่ได้ว่าเคยไปเที่ยวที่ไหนบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "ยังไม่เคยไป"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "ฉันเริ่มสนใจปลูกอะไรในห้องทำงาน",
+      "paraphrase_group": "pg_e0011_hobby",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 11.424,
+      "p_recall": 0.704589,
+      "recall_label": "partial",
+      "ground_truth": "ต้นไม้ฟอกอากาศ",
+      "target_answer": "ปลูกต้นไม้",
+      "kept_details": [
+        "ห้องทำงาน"
+      ],
+      "acceptable_answers": [
+        "ต้นไม้ฟอกอากาศ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "เกิดอะไรขึ้นกับกล้องตัวโปรดของฉัน",
+      "paraphrase_group": "pg_e0009_status",
+      "gap_days": 12.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 22.44,
+      "p_recall": 0.58581,
+      "recall_label": "full",
+      "ground_truth": "กล้องเสียต้องส่งซ่อม",
+      "target_answer": "กล้องเสียต้องส่งซ่อม",
+      "kept_details": [
+        "กล้องตัวโปรด"
+      ],
+      "acceptable_answers": [
+        "กล้องเสีย",
+        "กล้องเสียต้องส่งซ่อม"
+      ]
+    }
+  ]
+}

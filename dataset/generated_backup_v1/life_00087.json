@@ -1,0 +1,1163 @@
+{
+  "meta": {
+    "life_id": "life_00087",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "val",
+    "seed": 1087,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "น้ำเพชร",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "เชียงใหม่",
+    "traits": [
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "ใส่ใจรายละเอียด"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิทและหุ้นส่วน",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "แมวส้ม",
+        "relation": "สัตว์เลี้ยง",
+        "closeness": 0.9,
+        "first_met_day": 10,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ย้ายมาอยู่บ้านในเชียงใหม่ร่วมกับพิมพ์",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "เชียงใหม่",
+        "what": "ย้ายบ้าน",
+        "objects": [
+          "กล่องย้ายของ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "อาศัยอยู่ที่",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "ชีวิตคู่"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วกลางอราบิก้า",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟท้องถิ่น",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "เมล็ดกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 16,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "เริ่มโปรเจกต์ออกแบบโลโก้ร่วมกับต้น",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "คุยงานออกแบบ",
+        "objects": [
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ทำงานร่วมกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ธุรกิจ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 31,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "เก็บแมวส้มหลงทางมาเลี้ยงและตั้งชื่อว่าส้มจี๊ด",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หน้าบ้าน",
+        "what": "รับเลี้ยงแมว",
+        "objects": [
+          "อาหารแมว"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "เลี้ยง",
+        "object": "แมวส้ม"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ความเมตตา"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "preference",
+      "summary": "เปลี่ยนใจมาชอบกาแฟคั่วเข้มเพราะรู้สึกว่าตื่นตัวกว่าเดิม",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ชงกาแฟ",
+        "objects": [
+          "เครื่องชงกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟคั่วเข้ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.4,
+        "arousal": 0.4
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 22,
+      "kind": "episode",
+      "summary": "ไปเดินตลาดนัดงานฝีมือกับพิมพ์เพื่อหาไอเดียงาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดนัด",
+        "what": "เดินเที่ยว",
+        "objects": [
+          "งานศิลปะ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ไปเที่ยวกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ครอบครัว"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "โปรเจกต์ออกแบบโลโก้กับต้นเสร็จสิ้นลุล่วงด้วยดี",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "ส่งมอบงาน",
+        "objects": [
+          "ไฟล์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ทำงานสำเร็จกับ",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.85,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "ฉลองครบรอบวันแต่งงานปีที่สามกับพิมพ์ที่ร้านอาหารริมน้ำ",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหาร",
+        "what": "ทานอาหารเย็น",
+        "objects": [
+          "ดอกไม้"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ฉลองกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันสำคัญ",
+        "ความรัก"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ส้มจี๊ดป่วยเป็นไข้หวัดแมวและต้องพาไปหาหมอ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกรักษาสัตว์",
+        "what": "รักษาแมว",
+        "objects": [
+          "ยา"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ดูแล",
+        "object": "ส้มจี๊ด"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ความกังวล"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เป็นห่วง",
+        "valence": 0.2,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ต้นชวนไปร่วมหุ้นเปิดสตูดิโอออกแบบแห่งใหม่",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "คุยธุรกิจ",
+        "objects": [
+          "สัญญา"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ได้รับข้อเสนอจาก",
+        "object": "ต้น"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "อนาคต"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ส้มจี๊ดหายดีและกลับมาวิ่งเล่นซนได้เหมือนเดิม",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เล่นกับแมว",
+        "objects": [
+          "ของเล่นแมว"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "เล่นกับ",
+        "object": "ส้มจี๊ด"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ความโล่งใจ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ตัดสินใจตอบตกลงร่วมหุ้นเปิดสตูดิโอกับต้น",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ตัดสินใจเรื่องงาน",
+        "objects": [
+          "โทรศัพท์มือถือ"
+        ]
+      },
+      "triple": {
+        "subject": "น้ำเพชร",
+        "relation": "ตกลงทำ",
+        "object": "ธุรกิจสตูดิโอ"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "การตัดสินใจ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.85,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ตื่นมาสูดอากาศเชียงใหม่กันเถอะ บ้านเราบรรยากาศดีจังเลยนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "จริงครับคุณพิมพ์ อากาศดีมากเลย ผมขอชงกาแฟคั่วกลางอราบิก้าแก้วโปรดดื่มก่อนเริ่มงานนะครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ เดี๋ยวฉันเตรียมอาหารเช้าให้นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำเพชร งานออกแบบโลโก้ที่เราคุยกันไว้ เริ่มต้นลุยกันได้เลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ได้เลยครับต้น ผมเริ่มร่างแบบไอเดียแรกไว้บ้างแล้ว เดี๋ยวส่งให้ดูนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ยอดเยี่ยมมาก มีอะไรให้ช่วยบอกได้เลยนะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 11,
+      "start_time": "18:00",
+      "end_time": "18:25",
+      "gap_hours": 124.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "น้ำเพชรคะ ดูเจ้าเหมียวตัวนี้สิคะ น่าสงสารจังเลย เดินหลงมาแถวบ้านเรา",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "นั่นสิครับคุณพิมพ์ ดูท่าทางมอมแมมจังเลย งั้นเราเก็บมันมาเลี้ยงแล้วตั้งชื่อว่าส้มจี๊ดกันดีกว่าครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เห็นด้วยเลยค่ะ ชื่อน่ารักมาก เดี๋ยวฉันไปหาอะไรให้เขากินก่อนนะคะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 16,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 110.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้ชงกาแฟตัวไหนคะที่รัก?",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "วันนี้ผมเปลี่ยนใจมาลองกาแฟคั่วเข้มครับคุณพิมพ์ รู้สึกว่าดื่มแล้วตื่นตัวและมีพลังทำงานดีกว่าเดิมครับ",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีเลยค่ะ ช่วงนี้งานยุ่งด้วยจะได้สดชื่น",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 23,
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "gap_hours": 169.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "น้ำเพชรคะ วันนี้ไปเดินตลาดนัดงานฝีมือด้วยกันไหมคะ เผื่อจะได้ไอเดียใหม่ๆ ไปทำงานออกแบบ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปครับคุณพิมพ์ ผมกำลังอยากไปเดินหาแรงบันดาลใจพอดีเลยครับ ไปกันครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 31,
+      "start_time": "15:00",
+      "end_time": "15:20",
+      "gap_hours": 196.5,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำเพชร งานโปรเจกต์ออกแบบโลโก้ของเราเสร็จเรียบร้อยแล้วนะ ลูกค้าชอบมากเลย",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เยี่ยมเลยครับต้น ดีใจจังที่เราช่วยกันจนโปรเจกต์เสร็จสิ้นลุล่วงด้วยดีครับ",
+          "refs": [
+            "e0003",
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 39,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 195.67,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ขอบคุณสำหรับดินเนอร์มื้อนี้นะคะที่รัก บรรยากาศริมน้ำโรแมนติกมากๆ เลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบแต่งงานปีที่สามนะครับคุณพิมพ์ ดีใจที่เราได้มาฉลองด้วยกันที่ร้านอาหารริมน้ำแห่งนี้ครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "รักคุณนะคะน้ำเพชร",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 503.33,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "น้ำเพชร ช่วงที่ผ่านมาได้ข่าวว่าส้มจี๊ดป่วยเป็นไข้หวัดแมว ต้องพาไปหาหมอด้วย หายดีหรือยังล่ะ?",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ตอนนี้ส้มจี๊ดหายดีและกลับมาวิ่งเล่นซนได้เหมือนเดิมแล้วครับคุณต้น ขอบคุณที่เป็นห่วงนะครับ",
+          "refs": [
+            "e0009",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีใจด้วยนะ งั้นเรื่องที่เราคุยกันไว้เรื่องชวนมาร่วมหุ้นเปิดสตูดิโอออกแบบแห่งใหม่ ว่ายังไงบ้างล่ะ?",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมปรึกษากับคุณพิมพ์แล้วครับ ผมตัดสินใจตอบตกลงร่วมหุ้นเปิดสตูดิโอกับคุณต้นแน่นอนครับ ลุยกันเลย",
+          "refs": [
+            "e0010",
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s003",
+      "day": 15,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "เราย้ายไปอยู่บ้านที่ไหนร่วมกับพิมพ์ตั้งแต่เริ่มต้น",
+      "paraphrase_group": "pg_e0001_where",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 23.46,
+      "p_recall": 0.527616,
+      "recall_label": "forgotten",
+      "ground_truth": "เราย้ายมาอยู่บ้านในเชียงใหม่ร่วมกับพิมพ์",
+      "target_answer": "จำไม่ได้แล้วว่าย้ายไปอยู่ที่ไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เชียงใหม่",
+        "บ้านในเชียงใหม่ร่วมกับพิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีเราชอบดื่มกาแฟคั่วระดับไหน",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 53.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 37.0,
+      "stability": 24.9696,
+      "p_recall": 0.227228,
+      "recall_label": "full",
+      "ground_truth": "ชอบดื่มกาแฟคั่วกลางอราบิก้า",
+      "target_answer": "ชอบดื่มกาแฟคั่วกลางอราบิก้า",
+      "kept_details": [
+        "กาแฟ",
+        "คั่วกลาง",
+        "อราบิก้า"
+      ],
+      "acceptable_answers": [
+        "คั่วกลาง",
+        "คั่วกลางอราบิก้า"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 42,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ทำไมเราถึงเปลี่ยนใจมาชอบกาแฟคั่วเข้ม",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 27.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 13.77,
+      "p_recall": 0.140748,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนใจมาชอบกาแฟคั่วเข้มเพราะรู้สึกว่าตื่นตัวกว่าเดิม",
+      "target_answer": "จำไม่ได้ว่าทำไมถึงเปลี่ยนใจเรื่องกาแฟ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "รู้สึกว่าตื่นตัวกว่าเดิม",
+        "เพราะรู้สึกตื่นตัวกว่าเดิม"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 33,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "แมวส้มหลงทางที่เราเก็บมาเลี้ยงถูกตั้งชื่อว่าอะไร",
+      "paraphrase_group": "pg_e0004_cat",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 26.928,
+      "p_recall": 0.425654,
+      "recall_label": "full",
+      "ground_truth": "ตั้งชื่อแมวส้มหลงทางที่เก็บมาเลี้ยงว่าส้มจี๊ด",
+      "target_answer": "ตั้งชื่อแมวส้มหลงทางที่เก็บมาเลี้ยงว่าส้มจี๊ด",
+      "kept_details": [
+        "แมวส้ม",
+        "เก็บมาเลี้ยง",
+        "ส้มจี๊ด"
+      ],
+      "acceptable_answers": [
+        "ส้มจี๊ด"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "temporal",
+      "question": "เราฉลองครบรอบวันแต่งงานปีที่สามกับพิมพ์ในวันที่เท่าไร",
+      "paraphrase_group": "pg_e0008_anniversary",
+      "gap_days": 22.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 22.0,
+      "stability": 26.928,
+      "p_recall": 0.441758,
+      "recall_label": "full",
+      "ground_truth": "เราฉลองครบรอบวันแต่งงานปีที่สามกับพิมพ์ในวันที่ 38",
+      "target_answer": "เราฉลองครบรอบวันแต่งงานปีที่สามกับพิมพ์ในวันที่ 38",
+      "kept_details": [
+        "ครบรอบวันแต่งงาน",
+        "ปีที่สาม",
+        "วันที่ 38"
+      ],
+      "acceptable_answers": [
+        "วันที่ 38",
+        "วันที่ 38 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0003",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "โปรเจกต์ออกแบบโลโก้ที่เราทำร่วมกับต้นเริ่มต้นและเสร็จสิ้นเมื่อไร",
+      "paraphrase_group": "pg_e0003_e0007_project",
+      "gap_days": 42.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 40.392,
+      "p_recall": 0.672927,
+      "recall_label": "full",
+      "ground_truth": "โปรเจกต์ออกแบบโลโก้ร่วมกับต้นเริ่มต้นในวันที่ 5 และเสร็จสิ้นลุล่วงในวันที่ 30",
+      "target_answer": "โปรเจกต์ออกแบบโลโก้ร่วมกับต้นเริ่มต้นในวันที่ 5 และเสร็จสิ้นลุล่วงในวันที่ 30",
+      "kept_details": [
+        "โปรเจกต์โลโก้",
+        "ต้น",
+        "วันที 5",
+        "วันที่ 30"
+      ],
+      "acceptable_answers": [
+        "เริ่มวันที่ 5 เสร็จวันที่ 30",
+        "วันที่ 5 ถึง 30"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 38,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่ไปเดินตลาดนัดงานฝีมือกับเราเพื่อหาไอเดียงาน",
+      "paraphrase_group": "pg_e0006_market",
+      "gap_days": 16.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 16.0,
+      "stability": 18.36,
+      "p_recall": 0.41834,
+      "recall_label": "full",
+      "ground_truth": "พิมพ์เป็นคนที่ไปเดินตลาดนัดงานฝีมือกับเราเพื่อหาไอเดียงาน",
+      "target_answer": "พิมพ์เป็นคนที่ไปเดินตลาดนัดงานฝีมือกับเราเพื่อหาไอเดียงาน",
+      "kept_details": [
+        "ตลาดนัดงานฝีมือ",
+        "ไอเดียงาน",
+        "พิมพ์"
+      ],
+      "acceptable_answers": [
+        "พิมพ์"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0010",
+        "e0012"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากต้นชวนเปิดสตูดิโอในวันที่ 50 เราตัดสินใจตอบตกลงในวันไหน",
+      "paraphrase_group": "pg_e0010_e0012_studio",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 29.172,
+      "p_recall": 0.709784,
+      "recall_label": "full",
+      "ground_truth": "ต้นชวนร่วมหุ้นเปิดสตูดิโอในวันที่ 50 และเราตัดสินใจตอบตกลงในวันที่ 60",
+      "target_answer": "ต้นชวนร่วมหุ้นเปิดสตูดิโอในวันที่ 50 และเราตัดสินใจตอบตกลงในวันที่ 60",
+      "kept_details": [
+        "ต้นชวนเปิดสตูดิโอ",
+        "วันที่ 50",
+        "ตอบตกลง",
+        "วันที่ 60"
+      ],
+      "acceptable_answers": [
+        "วันที่ 60"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0009",
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "ตอนที่ส้มจี๊ดป่วยเป็นไข้หวัดแมว อาการป่วยเกิดขึ้นในช่วงวันไหนและหายดีในวันไหน",
+      "paraphrase_group": "pg_e0009_e0011_sickness",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 24.225,
+      "p_recall": 0.584712,
+      "recall_label": "full",
+      "ground_truth": "ส้มจี๊ดป่วยเป็นไข้หวัดแมวในวันที่ 45 และหายดีกลับมาวิ่งเล่นได้ในวันที่ 55",
+      "target_answer": "ส้มจี๊ดป่วยเป็นไข้หวัดแมวในวันที่ 45 และหายดีกลับมาวิ่งเล่นได้ในวันที่ 55",
+      "kept_details": [
+        "ส้มจี๊ดป่วย",
+        "ไข้หวัดแมว",
+        "วันที่ 45",
+        "วันที่ 55"
+      ],
+      "acceptable_answers": [
+        "ป่วยวันที่ 45 หายวันที่ 55",
+        "วันที่ 45 และ 55"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เราเคยเดินทางไปเที่ยวต่างประเทศกับพิมพ์ในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_foreign_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในบันทึกความทรงจำของเรา",
+      "target_answer": "จำไม่ได้ว่าเคยไปหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น",
+        "ไม่เคยไป"
+      ]
+    }
+  ]
+}

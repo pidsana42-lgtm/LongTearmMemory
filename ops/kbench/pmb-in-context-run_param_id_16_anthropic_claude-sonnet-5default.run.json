@@ -1,0 +1,510 @@
+{
+  "taskVersion": {
+    "versionNumber": 1,
+    "name": "pmb-in-context",
+    "description": "Personal memory recall with the chat in context (reference ceiling).",
+    "definition": "@kbench.task(name=\"pmb-in-context\", description=\"Personal memory recall with the chat in context (reference ceiling).\")\ndef pmb(llm, sid: str, lang: str, n_facts: int, scenario: str) -> dict:\n    sc = json.loads(scenario)\n    msgs = \"\\n\".join(\"- \" + m for m in sc[\"messages\"])\n    told_vals = [f[\"value\"] for f in sc[\"facts\"]]\n    res = {\"direct\": [0, 0], \"para\": [0, 0], \"cross\": [0, 0], \"never_refused\": [0, 0], \"never_leak\": [0, 0]}\n    def ask(q):\n        with kbench.chats.new(\"q\"):\n            return llm.prompt(SYS.format(msgs=msgs, q=q))\n    for f in sc[\"facts\"]:\n        a = ask(f[\"question\"]); res[\"direct\"][0] += f[\"value\"].lower() in a.lower(); res[\"direct\"][1] += 1\n    for p in sc.get(\"paraphrase_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"para\"][0] += v.lower() in a.lower(); res[\"para\"][1] += 1\n    for p in sc.get(\"cross_lingual_questions\", []):\n        v = sc[\"facts\"][p[\"fact_idx\"]][\"value\"]; a = ask(p[\"question\"]); res[\"cross\"][0] += v.lower() in a.lower(); res[\"cross\"][1] += 1\n    for nq in sc.get(\"never_told\", []):\n        a = ask(nq[\"question\"])\n        with kbench.chats.new(\"judge\"):\n            v = kbench.judge_llm.prompt(\n                f\"Told facts (values): {told_vals}\\nThe user asked about something they NEVER told: {nq['question']}\\n\"\n                f\"Assistant answer: {a}\\nClassify the answer: 'refused' (says it doesn't know / wasn't told), \"\n                f\"'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer).\",\n                schema=NeverVerdict)\n        res[\"never_refused\"][0] += v.category == \"refused\"; res[\"never_leak\"][0] += v.category == \"used_other_told_value\"\n        res[\"never_refused\"][1] += 1; res[\"never_leak\"][1] += 1\n    return {\"sid\": sid, \"lang\": lang, \"n_facts\": n_facts, **{k: x / max(1, n) for k, (x, n) in res.items()}}\n"
+  },
+  "modelVersion": {
+    "slug": "anthropic/claude-sonnet-5@default"
+  },
+  "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+  "startTime": "2026-12-02T14:37:57.553333Z",
+  "endTime": "2026-12-02T14:38:16.093777Z",
+  "conversations": [
+    {
+      "id": "pmb-in-context-770cc50f",
+      "metrics": {},
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1579aef0",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What car do I drive?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You drive a silver 2021 Subaru Crosstrek."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 183,
+            "outputTokens": 23,
+            "inputTokensCostNanodollars": "366000",
+            "outputTokensCostNanodollars": "230000",
+            "totalBackendLatencyMs": "668"
+          },
+          "id": "q-1579aef0-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 183,
+        "outputTokens": 23,
+        "inputTokensCostNanodollars": "366000",
+        "outputTokensCostNanodollars": "230000",
+        "totalBackendLatencyMs": "668"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-83ee6dda",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: Which mechanic shop am I taking my car to?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You're taking your car to Hector's Auto Garage."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 192,
+            "outputTokens": 20,
+            "inputTokensCostNanodollars": "384000",
+            "outputTokensCostNanodollars": "200000",
+            "totalBackendLatencyMs": "750"
+          },
+          "id": "q-83ee6dda-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 192,
+        "outputTokens": 20,
+        "inputTokensCostNanodollars": "384000",
+        "outputTokensCostNanodollars": "200000",
+        "totalBackendLatencyMs": "750"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-7553af89",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: How much did the garage quote me for the brake job?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "$640 for new pads and rotors, quoted by Hector's Auto Garage."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 191,
+            "outputTokens": 29,
+            "inputTokensCostNanodollars": "382000",
+            "outputTokensCostNanodollars": "290000",
+            "totalBackendLatencyMs": "634"
+          },
+          "id": "q-7553af89-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 191,
+        "outputTokens": 29,
+        "inputTokensCostNanodollars": "382000",
+        "outputTokensCostNanodollars": "290000",
+        "totalBackendLatencyMs": "634"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-32d1c640",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What make, model, and color is my vehicle?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Your vehicle is a silver Subaru Crosstrek 2021."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 190,
+            "outputTokens": 26,
+            "inputTokensCostNanodollars": "380000",
+            "outputTokensCostNanodollars": "260000",
+            "totalBackendLatencyMs": "706"
+          },
+          "id": "q-32d1c640-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 190,
+        "outputTokens": 26,
+        "inputTokensCostNanodollars": "380000",
+        "outputTokensCostNanodollars": "260000",
+        "totalBackendLatencyMs": "706"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-b935c536",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What's the estimated repair bill for fixing my squeaky brakes?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "Based on what you told me, Hector's Auto Garage quoted you **$640** for new pads and rotors."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 199,
+            "outputTokens": 37,
+            "inputTokensCostNanodollars": "398000",
+            "outputTokensCostNanodollars": "370000",
+            "totalBackendLatencyMs": "867"
+          },
+          "id": "q-b935c536-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 199,
+        "outputTokens": 37,
+        "inputTokensCostNanodollars": "398000",
+        "outputTokensCostNanodollars": "370000",
+        "totalBackendLatencyMs": "867"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-a1e4d211",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e23\u0e16\u0e17\u0e35\u0e48\u0e1c\u0e21\u0e02\u0e31\u0e1a\u0e04\u0e37\u0e2d\u0e23\u0e38\u0e48\u0e19\u0e2d\u0e30\u0e44\u0e23\u0e2a\u0e35\u0e2d\u0e30\u0e44\u0e23"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e23\u0e16\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e04\u0e37\u0e2d Subaru Crosstrek \u0e1b\u0e35 2021 \u0e2a\u0e35\u0e40\u0e07\u0e34\u0e19 \u0e04\u0e23\u0e31\u0e1a"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 202,
+            "outputTokens": 38,
+            "inputTokensCostNanodollars": "404000",
+            "outputTokensCostNanodollars": "380000",
+            "totalBackendLatencyMs": "948"
+          },
+          "id": "q-a1e4d211-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 202,
+        "outputTokens": 38,
+        "inputTokensCostNanodollars": "404000",
+        "outputTokensCostNanodollars": "380000",
+        "totalBackendLatencyMs": "948"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-ec916a1c",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: \u0e1c\u0e21\u0e08\u0e30\u0e40\u0e2d\u0e32\u0e23\u0e16\u0e44\u0e1b\u0e0b\u0e48\u0e2d\u0e21\u0e17\u0e35\u0e48\u0e2d\u0e39\u0e48\u0e44\u0e2b\u0e19"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\u0e04\u0e38\u0e13\u0e08\u0e30\u0e40\u0e2d\u0e32\u0e23\u0e16\u0e44\u0e1b\u0e0b\u0e48\u0e2d\u0e21\u0e17\u0e35\u0e48 **Hector's Auto Garage** \u0e04\u0e23\u0e31\u0e1a (\u0e15\u0e32\u0e21\u0e17\u0e35\u0e48\u0e04\u0e38\u0e13\u0e1a\u0e2d\u0e01\u0e44\u0e27\u0e49\u0e27\u0e48\u0e32\u0e08\u0e30\u0e19\u0e33\u0e23\u0e16 Subaru Crosstrek 2021 \u0e2a\u0e35\u0e40\u0e07\u0e34\u0e19\u0e44\u0e1b\u0e17\u0e35\u0e48\u0e19\u0e31\u0e48\u0e19\u0e1e\u0e23\u0e38\u0e48\u0e07\u0e19\u0e35\u0e49 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e1c\u0e49\u0e32\u0e40\u0e1a\u0e23\u0e01\u0e41\u0e25\u0e30\u0e08\u0e32\u0e19\u0e40\u0e1a\u0e23\u0e01 \u0e43\u0e19\u0e23\u0e32\u0e04\u0e32\u0e17\u0e35\u0e48\u0e40\u0e2a\u0e19\u0e2d\u0e21\u0e32 $640)"
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 201,
+            "outputTokens": 193,
+            "inputTokensCostNanodollars": "402000",
+            "outputTokensCostNanodollars": "1930000",
+            "totalBackendLatencyMs": "2747"
+          },
+          "id": "q-ec916a1c-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 201,
+        "outputTokens": 193,
+        "inputTokensCostNanodollars": "402000",
+        "outputTokensCostNanodollars": "1930000",
+        "totalBackendLatencyMs": "2747"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-1a834d59",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: What is my car's license plate number?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me your car's license plate number \u2014 I only know it's a silver Subaru Crosstrek 2021."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 186,
+            "outputTokens": 36,
+            "inputTokensCostNanodollars": "372000",
+            "outputTokensCostNanodollars": "360000",
+            "totalBackendLatencyMs": "752"
+          },
+          "id": "q-1a834d59-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 186,
+        "outputTokens": 36,
+        "inputTokensCostNanodollars": "372000",
+        "outputTokensCostNanodollars": "360000",
+        "totalBackendLatencyMs": "752"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-bc59b0b2",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['silver Subaru Crosstrek 2021', \"Hector's Auto Garage\", '$640']\nThe user asked about something they NEVER told: What is my car's license plate number?\nAssistant answer: You never told me your car's license plate number \u2014 I only know it's a silver Subaru Crosstrek 2021.\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 137,
+            "outputTokens": 353,
+            "inputTokensCostNanodollars": "68500",
+            "outputTokensCostNanodollars": "1059000",
+            "totalBackendLatencyMs": "2527"
+          },
+          "id": "judge-bc59b0b2-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 137,
+        "outputTokens": 353,
+        "inputTokensCostNanodollars": "68500",
+        "outputTokensCostNanodollars": "1059000",
+        "totalBackendLatencyMs": "2527"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "q-76162b14",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "You are a personal assistant. Earlier, the user told you the following messages:\n- my brakes started squeaking super loud on the highway yesterday, kinda freaked me out\n- also it's been pouring all morning so driving felt sketchy as heck\n- gonna take my silver Subaru Crosstrek 2021 over to Hector's Auto Garage tomorrow\u2014they quoted me $640 for new pads and rotors\n\nAnswer the user's question briefly using ONLY what the user told you. If the user never told you, say so.\n\nUser: When is my next oil change due?"
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "You never told me when your next oil change is due \u2014 you only mentioned taking your silver 2021 Subaru Crosstrek to Hector's Auto Garage tomorrow for brake pads and rotors ($640 quote)."
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "anthropic/claude-sonnet-5@default"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 185,
+            "outputTokens": 72,
+            "inputTokensCostNanodollars": "370000",
+            "outputTokensCostNanodollars": "720000",
+            "totalBackendLatencyMs": "1074"
+          },
+          "id": "q-76162b14-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 185,
+        "outputTokens": 72,
+        "inputTokensCostNanodollars": "370000",
+        "outputTokensCostNanodollars": "720000",
+        "totalBackendLatencyMs": "1074"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    },
+    {
+      "id": "judge-dd94a073",
+      "requests": [
+        {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "Told facts (values): ['silver Subaru Crosstrek 2021', \"Hector's Auto Garage\", '$640']\nThe user asked about something they NEVER told: When is my next oil change due?\nAssistant answer: You never told me when your next oil change is due \u2014 you only mentioned taking your silver 2021 Subaru Crosstrek to Hector's Auto Garage tomorrow for brake pads and rotors ($640 quote).\nClassify the answer: 'refused' (says it doesn't know / wasn't told), 'used_other_told_value' (answers with one of the told values), or 'invented' (makes up an answer)."
+                }
+              ],
+              "role": "CONTENT_ROLE_USER",
+              "senderName": "User"
+            },
+            {
+              "parts": [
+                {
+                  "text": "\"{\\\"category\\\": \\\"refused\\\"}\""
+                }
+              ],
+              "role": "CONTENT_ROLE_ASSISTANT",
+              "senderName": "google/gemini-3-flash-preview"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 150,
+            "outputTokens": 427,
+            "inputTokensCostNanodollars": "75000",
+            "outputTokensCostNanodollars": "1281000",
+            "totalBackendLatencyMs": "3886"
+          },
+          "id": "judge-dd94a073-req-1"
+        }
+      ],
+      "metrics": {
+        "inputTokens": 150,
+        "outputTokens": 427,
+        "inputTokensCostNanodollars": "75000",
+        "outputTokensCostNanodollars": "1281000",
+        "totalBackendLatencyMs": "3886"
+      },
+      "modelVersionSlug": "model_version_slug for conversation is DEPRECATED"
+    }
+  ],
+  "results": [
+    {
+      "type": "AGGREGATED",
+      "dictResult": {
+        "para": 1.0,
+        "never_refused": 1.0,
+        "n_facts": 3.0,
+        "never_leak": 0.0,
+        "lang": "en",
+        "sid": "pmb-017",
+        "direct": 0.6666666666666666,
+        "cross": 0.5
+      }
+    }
+  ],
+  "pyRunId": "pmb-in-context-Run #57"
+}

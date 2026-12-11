@@ -1,0 +1,1188 @@
+{
+  "meta": {
+    "life_id": "life_00066",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1066,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ฟีนิกซ์",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิกอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รอบคอบ",
+      "รักสงบ",
+      "ชอบดื่มกาแฟดริป",
+      "ตรงต่อเวลา"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์ชนก",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กVร",
+        "relation": "เพื่อนสนิทและหุ้นส่วน",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ลุงสมชาย",
+        "relation": "เจ้าของร้านกาแฟ",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์ชนกและเริ่มต้นชีวิตคู่",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จัดงานแต่งงานเล็กๆ ออบอุ่นกับครอบครัว",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "แต่งงานกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 26,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ก่อตั้งบริษัทออกแบบร่วมกับกร",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงานชั่วคราว",
+        "what": "จดทะเบียนบริษัทออกแบบกราฟิก",
+        "objects": [
+          "เอกสารบริษัท"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "เป็นหุ้นส่วนกับ",
+        "object": "กร"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ธุรกิจ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 52,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "พบร้านกาแฟโปรดแห่งใหม่และรู้จักกับลุงสมชาย",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟบ้านสวน",
+        "what": "ไปนั่งทำงานและลองชิมกาแฟดริปของลุงสมชาย",
+        "objects": [
+          "แก้วกาแฟ",
+          "เมล็ดกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ชอบดื่มกาแฟที่",
+        "object": "ร้านกาแฟบ้านสวน"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ไลฟ์สไตล์",
+        "กาแฟ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟคั่วกลางมากกว่าคั่วเข้ม",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟบ้านสวน",
+        "what": "เปลี่ยนมาสั่งกาแฟคั่วกลางเพราะรสชาตินุ่มนวลกว่า",
+        "objects": [
+          "กาแฟคั่วกลาง"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ชอบ",
+        "object": "กาแฟคั่วกลาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "episode",
+      "summary": "ทำโปรเจกต์ใหญ่สำเร็จร่วมกับกร",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "ส่งมอบงานออกแบบให้กับลูกค้ารายใหญ่ได้ทันเวลา",
+        "objects": [
+          "คอมพิวเตอร์",
+          "ไฟล์งาน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ทำงานร่วมกับ",
+        "object": "กร"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ฉลองวันครบรอบหนึ่งเดือนกับพิมพ์ชนก",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมน้ำ",
+        "what": "ทานดินเนอร์ใต้แสงเทียนเพื่อฉลองวันครบรอบ",
+        "objects": [
+          "ดอกกุหลาบ",
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "รัก",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันพิเศษ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.95,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "preference",
+      "summary": "เปลี่ยนความชอบจากกาแฟคั่วกลางเป็นชาเขียวมัทฉะ",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟบ้านสวน",
+        "what": "ลองเปลี่ยนมาดื่มมัทฉะลาเต้และติดใจในรสชาติ",
+        "objects": [
+          "ชาเขียวมัทฉะ"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ชอบเครื่องดื่ม",
+        "object": "ชาเขียวมัทฉะ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "ความชอบ",
+        "เครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "แปลกใหม่",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": "e0004",
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายภาพฟิล์มมือสองมาสะสม",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ตลาดนัดวินเทจ",
+        "what": "ซื้อกล้องฟิล์มรุ่นเก่าเพื่อใช้ถ่ายภาพงานอดิเรก",
+        "objects": [
+          "กล้องฟิล์ม"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "มีงานอดิเรกคือ",
+        "object": "ถ่ายภาพฟิล์ม"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนใจ",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปถ่ายภาพธรรมชาติกับพิมพ์ชนกในวันหยุด",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ทดลองใช้กล้องฟิล์มตัวใหม่ถ่ายภาพดอกไม้และวิว",
+        "objects": [
+          "กล้องฟิล์ม",
+          "ฟิล์มถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ไปเที่ยวกับ",
+        "object": "พิมพ์ชนก"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "พักผ่อน",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "วางแผนเปิดสตูดิโอออกแบบร่วมกับกรอย่างเป็นทางการ",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "คุยรายละเอียดสัญญาเช่าพื้นที่ทำสตูดิโอ",
+        "objects": [
+          "สัญญาเช่า",
+          "แปลนอาคาร"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "เป็นหุ้นส่วนธุรกิจกับ",
+        "object": "กร"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ธุรกิจ",
+        "อนาคต"
+      ],
+      "importance": 0.88,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.85,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0002",
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "ย้ายสำนักงานไปที่สตูดิโอใหม่",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอใหม่ย่านใจกลางเมือง",
+        "what": "ขนย้ายอุปกรณ์คอมพิวเตอร์และโต๊ะทำงานเข้าที่ใหม่",
+        "objects": [
+          "อุปกรณ์สำนักงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ทำงานที่",
+        "object": "สตูดิโอใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน",
+        "การเปลี่ยนแปลง"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.75,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "จัดงานฉลองเปิดสตูดิโอเล็กๆ กับครอบครัวและเพื่อนสนิท",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอใหม่",
+        "what": "ทานอาหารร่วมกันเพื่อฉลองความสำเร็จก้าวสำคัญ",
+        "objects": [
+          "อาหาร",
+          "เครื่องดื่ม"
+        ]
+      },
+      "triple": {
+        "subject": "ฟีนิกซ์",
+        "relation": "ฉลองความสำเร็จกับ",
+        "object": "ครอบครัวและเพื่อน"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02",
+        "p03"
+      ],
+      "topic": [
+        "ฉลอง",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.92,
+      "emotion": {
+        "label": "ปลาบปลื้ม",
+        "valence": 0.95,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0011"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "19:00",
+      "end_time": "19:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ ผมดีใจมากเลยที่เราได้แต่งงานและเริ่มต้นชีวิตคู่ด้วยกันแบบนี้",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "นกก็ดีใจค่ะ แล้วงานที่บริษัทกับคุณกรเป็นยังไงบ้างคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ช่วงนี้ยุ่งหน่อยครับ เพราะผมกับกรเพิ่งก่อตั้งบริษัทออกแบบกันใหม่เลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะคุณฟีนิกซ์",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 7,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 120.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงสมชาย กาแฟร้านลุงอร่อยมากครับ ผมดีใจที่ได้มาเจอกันที่ร้านนี้นะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ยินดีต้อนรับครับพ่อหนุ่ม มาบ่อยๆ นะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอนครับ ร้านนี้กลายเป็นร้านโปรดของผมไปแล้วครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 15,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรครับ วันนี้ผมแวะไปร้านลุงสมชายมา ผมเพิ่งค้นพบว่าผมชอบดื่มกาแฟคั่วกลางมากกว่าคั่วเข้มครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "อ้าวเหรอ ผมนึกว่าชอบคั่วเข้มเสียอีก",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับ มันได้รสชาติที่กลมกล่อมกว่าสำหรับผมนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 26,
+      "start_time": "18:30",
+      "end_time": "19:00",
+      "gap_hours": 264.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สุขสันต์วันครบรอบหนึ่งเดือนนะครับพิมพ์ชนก ตั้งแต่เราแต่งงานกันมา ผมมีความสุขมากเลยครับ",
+          "refs": [
+            "e0001",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณนะคะคุณฟีนิกซ์ นกก็มีความสุขมากค่ะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เราไปหาอะไรอร่อยๆ ทานฉลองกันเถอะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 35,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 216.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงสมชาย วันนี้ผมขอเปลี่ยนจากกาแฟเป็นชาเขียวมัทฉะนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "ได้เลยครับ เดี๋ยวลุงชงให้แบบเข้มข้นเลย",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับลุง ช่วงนี้ผมถูกใจรสชาติมัทฉะมากจริงๆ ครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 46,
+      "start_time": "14:00",
+      "end_time": "14:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ชนกครับ รูปที่ถ่ายธรรมชาติด้วยกล้องฟิล์มตัวใหม่ที่ผมเพิ่งซื้อมา สวยมากเลยนะครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ชอบมากเลย ทริปถ่ายรูปวันหยุดคราวหน้าไปอีกนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมชอบเก็บภาพช่วงเวลาดีๆ กับคุณที่สุดครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 52,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรครับ ในที่สุดเราก็วางแผนเปิดสตูดิโอออกแบบอย่างเป็นทางการแล้วนะครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่ครับ ตั้งแต่เราเริ่มก่อตั้งบริษัทมาจนถึงตอนนี้ ดีใจจริงๆ",
+          "refs": [
+            "e0002",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมตื่นเต้นมากเลยครับ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "19:00",
+      "end_time": "20:00",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรครับ งานฉลองเปิดสตูดิโอใหม่ของเราวันนี้สนุกมากเลยนะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "จริงครับ ย้ายสำนักงานมาที่นี่แล้วดูลงตัวมาก",
+          "refs": [
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณทุกคนที่มาร่วมยินดีกับเรานะครับ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณแต่งงานกับใครในวันเริ่มต้นชีวิตคู่",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 59.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 33.0,
+      "stability": 52.8768,
+      "p_recall": 0.535748,
+      "recall_label": "full",
+      "ground_truth": "แต่งงานกับพิมพ์ชนกและเริ่มต้นชีวิตคู่",
+      "target_answer": "แต่งงานกับพิมพ์ชนกและเริ่มต้นชีวิตคู่",
+      "kept_details": [
+        "แต่งงาน",
+        "พิมพ์ชนก"
+      ],
+      "acceptable_answers": [
+        "พิมพ์ชนก",
+        "แต่งงานกับพิมพ์ชนก"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่ร่วมก่อตั้งบริษัทออกแบบกับคุณ",
+      "paraphrase_group": "pg_e0002_who",
+      "gap_days": 49.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 49.0,
+      "stability": 29.172,
+      "p_recall": 0.186431,
+      "recall_label": "forgotten",
+      "ground_truth": "ก่อตั้งบริษัทออกแบบร่วมกับกร",
+      "target_answer": "นึกไม่ออกเลยว่าร่วมงานกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กร",
+        "ร่วมกับกร"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s004",
+      "day": 33,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "เมื่อไปพบร้านกาแฟโปรดแห่งใหม่ คุณได้รู้จักกับใคร",
+      "paraphrase_group": "pg_e0003_detail",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 12.24,
+      "p_recall": 0.101512,
+      "recall_label": "forgotten",
+      "ground_truth": "ได้รู้จักกับลุงสมชายที่ร้านกาแฟโปรดแห่งใหม่",
+      "target_answer": "จำไม่ได้ว่ารู้จักกับใครที่ร้านกาแฟ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลุงสมชาย",
+        "รู้จักกับลุงสมชาย"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนแรกคุณชอบดื่มกาแฟคั่วแบบไหนมากกว่ากัน",
+      "paraphrase_group": "pg_e0004_coffee",
+      "gap_days": 37.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 37.0,
+      "stability": 6.732,
+      "p_recall": 0.004103,
+      "recall_label": "forgotten",
+      "ground_truth": "ชอบดื่มกาแฟคั่วกลางมากกว่าคั่วเข้ม",
+      "target_answer": "จำไม่ได้แล้วว่าชอบกาแฟคั่วแบบไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คั่วกลาง",
+        "กาแฟคั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ปัจจุบันความชอบเรื่องเครื่องดื่มของคุณเปลี่ยนจากกาแฟคั่วกลางเป็นอะไร",
+      "paraphrase_group": "pg_e0007_update",
+      "gap_days": 24.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 24.0,
+      "stability": 10.608,
+      "p_recall": 0.104096,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนความชอบจากกาแฟคั่วกลางเป็นชาเขียวมัทฉะ",
+      "target_answer": "จำไม่ได้ว่าตอนนี้ชอบดื่มอะไรแล้ว",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียวมัทฉะ",
+        "มัทฉะ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 47,
+      "target_events": [
+        "e0008"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณซื้ออุปกรณ์ถ่ายภาพอะไรมาสะสมเมื่อวันที่ 40",
+      "paraphrase_group": "pg_e0008_camera",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 19.074,
+      "p_recall": 0.692815,
+      "recall_label": "full",
+      "ground_truth": "ซื้อกล้องถ่ายภาพฟิล์มมือสองมาสะสม",
+      "target_answer": "ซื้อกล้องถ่ายภาพฟิล์มมือสองมาสะสม",
+      "kept_details": [
+        "ซื้อกล้อง",
+        "ฟิล์มมือสอง"
+      ],
+      "acceptable_answers": [
+        "กล้องถ่ายภาพฟิล์มมือสอง",
+        "กล้องฟิล์มมือสอง",
+        "กล้องถ่ายภาพฟิล์ม"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "ในช่วงวันหยุดวันที่มีการไปถ่ายภาพธรรมชาติกับพิมพ์ชนก ตรงกับวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0009_when",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 17.442,
+      "p_recall": 0.474579,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์ไปถ่ายภาพธรรมชาติกับพิมพ์ชนกเกิดขึ้นในวันที่ 45",
+      "target_answer": "จำวันที่แน่นอนไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 45",
+        "วันที่สี่สิบห้า"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s006",
+      "day": 51,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากร่วมก่อตั้งบริษัทออกแบบกับกรแล้ว คุณได้ทำโปรเจกต์ใหญ่สำเร็จร่วมกับเขาในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0005_multihop",
+      "gap_days": 51.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 51.0,
+      "stability": 29.172,
+      "p_recall": 0.174078,
+      "recall_label": "partial",
+      "ground_truth": "ทำโปรเจกต์ใหญ่สำเร็จร่วมกับกรในวันที่ 18",
+      "target_answer": "ทำโปรเจกต์สำเร็จกับกรในวันที่ 18",
+      "kept_details": [
+        "โปรเจกต์ใหญ่สำเร็จ",
+        "กร",
+        "วันที่ 18"
+      ],
+      "acceptable_answers": [
+        "วันที่ 18",
+        "วันที่สิบแปด"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0011",
+        "e0012"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในงานฉลองเปิดสตูดิโอเล็กๆ ใครบ้างที่มาร่วมงานฉลองนี้",
+      "paraphrase_group": "pg_e0012_detail",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 24.633,
+      "p_recall": 0.816295,
+      "recall_label": "full",
+      "ground_truth": "จัดงานฉลองเปิดสตูดิโอกับครอบครัวและเพื่อนสนิท โดยมีพิมพ์ชนก กร และลุงสมชายร่วมด้วย",
+      "target_answer": "จัดงานฉลองเปิดสตูดิโอกับครอบครัวและเพื่อนสนิท โดยมีพิมพ์ชนก กร และลุงสมชายร่วมด้วย",
+      "kept_details": [
+        "งานฉลองเปิดสตูดิโอ",
+        "ครอบครัว",
+        "เพื่อนสนิท"
+      ],
+      "acceptable_answers": [
+        "ครอบครัวและเพื่อนสนิท",
+        "พิมพ์ชนก กร และลุงสมชาย"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยเดินทางไปท่องเที่ยวต่างประเทศกับพิมพ์ชนกในช่วงสามสิบวันแรกหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์เดินทางไปท่องเที่ยวต่างประเทศกับพิมพ์ชนกในช่วงสามสิบวันแรกไม่เคยเกิดขึ้น",
+      "target_answer": "จำไม่ได้ว่าเคยมีเหตุการณ์นี้เกิดขึ้นหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    }
+  ]
+}

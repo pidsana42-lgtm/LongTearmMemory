@@ -1,0 +1,1069 @@
+{
+  "meta": {
+    "life_id": "life_00008",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1008,
+    "generator": "gemini-3.1-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "กัส",
+    "age": 32,
+    "occupation": "นักพัฒนาซอฟต์แวร์",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "ชอบเรียนรู้",
+      "รักความสะอาด"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำลงท้ายครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มาลี",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "วิชัย",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "กัสแต่งงานกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "จดทะเบียนสมรสและจัดงานเลี้ยงเล็กๆ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ชีวิตคู่"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "กัสชอบดื่มกาแฟดำ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหาร"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.2,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "fact",
+      "summary": "กัสเริ่มทำงานที่บริษัทใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เข้าทำงานตำแหน่งนักพัฒนาซอฟต์แวร์ที่บริษัทเทคโนโลยี",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.5,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 45,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 10,
+      "kind": "episode",
+      "summary": "กัสไปเที่ยวทะเลกับมาลี",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ไปพักผ่อนที่หัวหินเป็นเวลาสองวัน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ท่องเที่ยว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 15,
+      "kind": "preference",
+      "summary": "กัสเริ่มชอบชาเขียว",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เปลี่ยนมาดื่มชาเขียวแทนกาแฟในบางวัน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหาร"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 20,
+      "kind": "episode",
+      "summary": "วิชัยชวนกัสไปเตะบอล",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ไปเล่นฟุตบอลกับกลุ่มเพื่อนร่วมงานที่สนามใกล้บริษัท",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "กีฬา"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 25,
+      "kind": "fact",
+      "summary": "กัสซื้อคอมพิวเตอร์เครื่องใหม่",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ซื้อแล็ปท็อปประสิทธิภาพสูงเพื่อใช้ทำงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 35,
+      "kind": "episode",
+      "summary": "มาลีทำอาหารเย็นพิเศษ",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ฉลองวันครบรอบหนึ่งเดือนของการแต่งงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "อาหาร",
+        "ชีวิตคู่"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.9,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 40,
+      "kind": "fact",
+      "summary": "กัสสมัครเรียนภาษาญี่ปุ่น",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "เริ่มเรียนคอร์สภาษาญี่ปุ่นออนไลน์หลังเลิกงาน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การศึกษา"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 45,
+      "kind": "episode",
+      "summary": "กัสทำของหายที่บริษัท",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ทำหูฟังหายและวิชัยช่วยตามหา",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "neutral",
+        "valence": -0.5,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "กัสย้ายที่นั่งทำงาน",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ย้ายไปนั่งใกล้หน้าต่างในออฟฟิศ",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน"
+      ],
+      "importance": 0.2,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.1,
+        "arousal": 0.05
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "กัสและมาลีไปปลูกต้นไม้",
+      "time": null,
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": null,
+        "what": "ทำกิจกรรมวันหยุดที่สวนหลังบ้าน",
+        "objects": []
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "กิจกรรม"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "neutral",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 5,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สวัสดีครับกัส วันแรกที่บริษัทใหม่เป็นอย่างไรบ้างครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับวิชัย ตื่นเต้นครับที่ได้เริ่มงานใหม่วันนี้ และดีใจที่ได้เจอคุณครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ค่อยๆ ปรับตัวนะครับ เดี๋ยวผมพาไปหาอะไรดื่ม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ปกติผมชอบดื่มกาแฟดำมากครับ มีร้านแนะนำไหมครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 10,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 116.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กลับมาจากการเที่ยวทะเลวันนี้ สนุกไหมคะที่รัก",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนุกมากครับมาลี ดีใจที่เราได้ไปพักผ่อนด้วยกันหลังจากแต่งงานกันมาสักพักครับ",
+          "refs": [
+            "e0001",
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ไว้คราวหน้าเราไปเที่ยวกันอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ผมชอบเวลาที่มีคุณอยู่ด้วยเสมอครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 20,
+      "start_time": "17:30",
+      "end_time": "17:45",
+      "gap_hours": 239.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0005"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กัส เย็นนี้ไปเตะบอลกับผมไหมครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปได้ครับวิชัย ขอบคุณที่ชวนนะครับ ช่วงนี้ผมกำลังติดชาเขียวอยู่พอดีเลย",
+          "refs": [
+            "e0006",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีครับ ออกกำลังกายบ้างจะได้แข็งแรง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม เดี๋ยวผมรีบตามไปที่สนามนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 25,
+      "start_time": "10:00",
+      "end_time": "10:10",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กัส คอมพิวเตอร์เครื่องใหม่เป็นไงบ้างครับ แรงไหม",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช้งานได้ดีมากเลยครับวิชัย ผมเพิ่งซื้อมาวันนี้เองครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีแล้วครับ จะได้ช่วยงานที่บริษัทให้เร็วขึ้น",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เห็นด้วยเลยครับ ขอบคุณที่ถามไถ่นะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 35,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 240.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "กัสคะ วันนี้ฉันทำอาหารเย็นพิเศษให้ทานค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "โอ้โห น่าทานมากเลยครับมาลี ขอบคุณมากนะครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ทานเยอะๆ นะคะ จะได้มีแรงทำงาน",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ฝีมือคุณอร่อยที่สุดเลยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กัสเห็นข่าวคอร์สเรียนภาษาญี่ปุ่นหรือยังครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เห็นแล้วครับวิชัย ผมสมัครเรียนไปเรียบร้อยแล้วครับวันนี้",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ขยันจริงๆ นะครับเนี่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "พยายามหาความรู้ใส่ตัวครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 45,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "กัส หาของที่หายเจอหรือยังครับที่บริษัท",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยังไม่เจอเลยครับวิชัย เครียดนิดหน่อยครับ เพราะตั้งแต่ย้ายมาทำงานที่นี่ไม่เคยทำของหายเลย",
+          "refs": [
+            "e0010",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "เดี๋ยวผมช่วยหาอีกแรงครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณวิชัย",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "16:00",
+      "end_time": "16:30",
+      "gap_hours": 360.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้ไปปลูกต้นไม้กันสนุกไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สนุกมากครับมาลี ผมได้ผ่อนคลายจากการย้ายที่นั่งทำงานใหม่มาทั้งสัปดาห์เลย",
+          "refs": [
+            "e0012",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ ไว้เรามาปลูกเพิ่มกันอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีครับมาลี ผมรักกิจกรรมแบบนี้จังครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 36,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "สถานะความสัมพันธ์ของกัสกับมาลีคืออะไร",
+      "paraphrase_group": "pg_e0001_rel",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 31.824,
+      "p_recall": 0.322639,
+      "recall_label": "forgotten",
+      "ground_truth": "กัสแต่งงานกับมาลี",
+      "target_answer": "จำไม่ได้ว่ากัสกับมาลีมีความสัมพันธ์อย่างไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กัสและมาลีแต่งงานกันแล้ว",
+        "เป็นสามีภรรยากัน"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 46,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้กัสชอบดื่มอะไรมากที่สุด",
+      "paraphrase_group": "pg_e0005_pref",
+      "gap_days": 46.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 46.0,
+      "stability": 6.732,
+      "p_recall": 0.001078,
+      "recall_label": "forgotten",
+      "ground_truth": "กัสเริ่มชอบชาเขียว",
+      "target_answer": "จำไม่ได้ว่าปัจจุบันกัสชอบดื่มอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "กัสไปเที่ยวที่ไหนกับมาลี",
+      "paraphrase_group": "pg_e0004_where",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 21.42,
+      "p_recall": 0.106363,
+      "recall_label": "forgotten",
+      "ground_truth": "กัสไปเที่ยวทะเลกับมาลี",
+      "target_answer": "จำไม่ได้ว่าไปเที่ยวที่ไหนกับมาลี",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ทะเล"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 29,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนชวนกัสไปเตะบอล",
+      "paraphrase_group": "pg_e0006_who",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 15.912,
+      "p_recall": 0.568013,
+      "recall_label": "full",
+      "ground_truth": "วิชัยเป็นคนชวนกัสไปเตะบอล",
+      "target_answer": "วิชัยเป็นคนชวนกัสไปเตะบอล",
+      "kept_details": [
+        "กัส",
+        "เตะบอล"
+      ],
+      "acceptable_answers": [
+        "วิชัย"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 47,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "temporal",
+      "question": "กัสเริ่มสมัครเรียนภาษาญี่ปุ่นในช่วงวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0009_when",
+      "gap_days": 7.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 7.0,
+      "stability": 12.24,
+      "p_recall": 0.564455,
+      "recall_label": "forgotten",
+      "ground_truth": "วันที่ 40",
+      "target_answer": "จำไม่ได้ว่าสมัครเรียนภาษาญี่ปุ่นตอนไหน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 40"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 57,
+      "target_events": [
+        "e0003",
+        "e0010"
+      ],
+      "q_type": "multi_hop",
+      "question": "เกิดอะไรขึ้นกับกัสที่บริษัทในวันที่ 45 หลังจากที่เขาเริ่มงานได้สักพัก",
+      "paraphrase_group": "pg_e0010_what",
+      "gap_days": 52.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 38.3724,
+      "p_recall": 0.731451,
+      "recall_label": "forgotten",
+      "ground_truth": "กัสทำของหายที่บริษัท",
+      "target_answer": "จำไม่ได้ว่าเกิดอะไรขึ้นที่บริษัทในวันนั้น",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ทำของหายที่บริษัท"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "กัสไปเที่ยวต่างประเทศกับมาลีเมื่อไหร่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "กัสไม่เคยไปเที่ยวต่างประเทศกับมาลีในเหตุการณ์นี้",
+      "target_answer": "จำไม่ได้ว่าไปเที่ยวต่างประเทศหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่มีเหตุการณ์นี้"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "กิจกรรมล่าสุดที่กัสทำร่วมกับมาลีคืออะไร",
+      "paraphrase_group": "pg_e0012_last",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 13.872,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "กัสและมาลีไปปลูกต้นไม้",
+      "target_answer": "กัสและมาลีไปปลูกต้นไม้",
+      "kept_details": [
+        "กัส",
+        "มาลี"
+      ],
+      "acceptable_answers": [
+        "ปลูกต้นไม้"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "single_fact",
+      "question": "กัสซื้ออุปกรณ์อะไรใหม่ในวันที่ 25",
+      "paraphrase_group": "pg_e0007_buy",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 17.34,
+      "p_recall": 0.265428,
+      "recall_label": "full",
+      "ground_truth": "กัสซื้อคอมพิวเตอร์เครื่องใหม่",
+      "target_answer": "กัสซื้อคอมพิวเตอร์เครื่องใหม่",
+      "kept_details": [
+        "กัส",
+        "วันที่ 25"
+      ],
+      "acceptable_answers": [
+        "คอมพิวเตอร์"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 59,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "กัสทำอะไรในวันที่ 55",
+      "paraphrase_group": "pg_e0011_work",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 5.049,
+      "p_recall": 0.452831,
+      "recall_label": "full",
+      "ground_truth": "กัสย้ายที่นั่งทำงาน",
+      "target_answer": "กัสย้ายที่นั่งทำงาน",
+      "kept_details": [
+        "กัส",
+        "วันที่ 55"
+      ],
+      "acceptable_answers": [
+        "ย้ายที่นั่งทำงาน"
+      ]
+    }
+  ]
+}

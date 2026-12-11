@@ -1,0 +1,1281 @@
+{
+  "meta": {
+    "life_id": "life_00156",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 21156,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "อัศวิน",
+    "age": 32,
+    "occupation": "นักวาดภาพประกอบฟรีลานซ์",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสงบ",
+      "ชื่นชอบกาแฟดริป",
+      "ขี้ลืมเล็กน้อย",
+      "รักสัตว์"
+    ],
+    "speaking_style": "พูดจาสุภาพ เป็นกันเอง ใช้คำลงท้ายครับ และชอบเล่าเรื่องด้วยรายละเอียดภาพ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิม",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิทและบาริสต้า",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "หมูแฮม",
+        "relation": "แมวเปอร์เซียสัตว์เลี้ยง",
+        "closeness": 0.9,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "คบหากับพิมมาครบสามปีและเลี้ยงแมวชื่อหมูแฮมด้วยกัน",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คอนโดมิเนียมย่านลาดพร้าว",
+        "what": "ฉลองครบรอบคบหากับพิมและดูแลแมวชื่อหมูแฮม",
+        "objects": [
+          "เค้กช็อกโกแลต",
+          "รูปถ่าย"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "เป็นแฟนกับ",
+        "object": "พิม"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "สัตว์เลี้ยง"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 21,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟดริปเมล็ดพันธุ์เอธิโอเปียคั่วกลาง",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟคาเฟ่โฮมเมด",
+        "what": "ซื้อเมล็ดกาแฟเอธิโอเปียคั่วกลางมาเก็บไว้ชงดื่มที่บ้าน",
+        "objects": [
+          "เมล็ดกาแฟ",
+          "ดริปเปอร์"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดริปเอธิโอเปีย"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s002",
+          "day": 6,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s005",
+          "day": 29,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปเยี่ยมร้านกาแฟของต้นและพูดคุยเรื่องสูตรกาแฟใหม่",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของต้น",
+        "what": "พูดคุยแลกเปลี่ยนเทคนิคการดริปกาแฟกับต้นเพื่อนสนิท",
+        "objects": [
+          "แก้วกาแฟ",
+          "เครื่องบด"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "เป็นเพื่อนกับ",
+        "object": "อัศวิน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "กาแฟ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ได้รับงานโปรเจกต์วาดภาพประกอบหนังสือนิทานเด็ก",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "โต๊ะทำงานที่บ้าน",
+        "what": "เซ็นสัญญาและรับบรีฟงานวาดภาพประกอบหนังสือนิทาน",
+        "objects": [
+          "สัญญาจ้าง",
+          "คอมพิวเตอร์พกพา"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ทำงานเป็น",
+        "object": "นักวาดภาพประกอบฟรีลานซ์"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "โปรเจกต์"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 41,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "episode",
+      "summary": "พาแมวหมูแฮมไปหาหมอตามนัดฉีดวัคซีนประจำปี",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คลินิกรักษาสัตว์",
+        "what": "พาหมูแฮมไปตรวจสุขภาพและฉีดวัคซีน",
+        "objects": [
+          "ตะกร้าใส่แมว",
+          "สมุดวัคซีน"
+        ]
+      },
+      "triple": {
+        "subject": "หมูแฮม",
+        "relation": "เป็นสัตว์เลี้ยงของ",
+        "object": "อัศวินและพิม"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "สุขภาพ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "เป็นห่วง",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 28,
+      "kind": "preference",
+      "summary": "เปลี่ยนความชอบจากกาแฟเอธิโอเปียคั่วกลางมาเป็นกาแฟโคลัมเบียคั่วอ่อนเพราะชอบรสเปรี้ยวผลไม้",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของต้น",
+        "what": "ทดลองชิมและซื้อเมล็ดกาแฟโคลัมเบียคั่วอ่อน",
+        "objects": [
+          "ถุงเมล็ดกาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟโคลัมเบียคั่วอ่อน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กาแฟ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002",
+        "e0003"
+      ],
+      "rehearsals": [
+        {
+          "session_id": "s007",
+          "day": 51,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0007",
+      "day": 35,
+      "kind": "episode",
+      "summary": "ส่งต้นฉบับงานวาดภาพประกอบหนังสือนิทานงวดแรกให้สำนักพิมพ์",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "ส่งไฟล์ภาพวาดผ่านทางอีเมลและได้รับการตอบรับที่ดี",
+        "objects": [
+          "ไฟล์ภาพดิจิทัล"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "ทำงานสำเร็จ",
+        "object": "ภาพประกอบนิทาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "relationship",
+      "summary": "พิมทำอาหารมื้อพิเศษฉลองที่อัศวินทำงานวาดภาพงวดแรกเสร็จ",
+      "time": "19:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องครัวคอนโด",
+        "what": "ทานอาหารเย็นฝีมือพิมร่วมกันเพื่อฉลองความสำเร็จเล็กๆ",
+        "objects": [
+          "อาหารค่ำ",
+          "เทียนหอม"
+        ]
+      },
+      "triple": {
+        "subject": "พิม",
+        "relation": "สนับสนุน",
+        "object": "อัศวิน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การฉลอง"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.9,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ตัดสินใจลงเรียนคอร์สวาดภาพสีน้ำมันเพิ่มเติมเพื่อพัฒนาฝีมือ",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถาบันศิลปะ",
+        "what": "สมัครเรียนคอร์สสีน้ำมันระยะสั้น",
+        "objects": [
+          "ใบสมัคร",
+          "ตารางเรียน"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวิน",
+        "relation": "สนใจเรียน",
+        "object": "สีน้ำมัน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้",
+        "ศิลปะ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "กระตือรือร้น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "episode",
+      "summary": "ไปร่วมจิบกาแฟยามเช้าที่ร้านของต้นพร้อมพูดคุยเรื่องการจัดนิทรรศการศิลปะ",
+      "time": "08:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟของต้น",
+        "what": "นั่งคุยไอเดียจัดแสดงภาพวาดของตัวเองกับต้น",
+        "objects": [
+          "แก้วกาแฟดริป"
+        ]
+      },
+      "triple": {
+        "subject": "ต้น",
+        "relation": "ให้คำปรึกษา",
+        "object": "อัศวิน"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "ศิลปะ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "สร้างสรรค์",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0003",
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "แมวหมูแฮมซนจนทำพู่กันราคาแพงตกน้ำพังเสียหาย",
+      "time": "18:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนั่งเล่น",
+        "what": "เก็บกวาดพู่กันที่เสียหายและเล่นกับหมูแฮมต่ออย่างเอ็นดู",
+        "objects": [
+          "พู่กันพัง"
+        ]
+      },
+      "triple": {
+        "subject": "หมูแฮม",
+        "relation": "ก่อกวน",
+        "object": "อุปกรณ์วาดภาพ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "เหตุการณ์ประจำวัน"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ขบขัน",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0005"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "relationship",
+      "summary": "วางแผนกับพิมว่าจะไปเที่ยวพักผ่อนริมทะเลในช่วงวันหยุดยาวสัปดาห์หน้า",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องนอน",
+        "what": "เปิดคอมพิวเตอร์ค้นหาที่พักริมทะเลด้วยกัน",
+        "objects": [
+          "คอมพิวเตอร์พกพา",
+          "สมุดบันทึก"
+        ]
+      },
+      "triple": {
+        "subject": "อัศวินและพิม",
+        "relation": "วางแผนท่องเที่ยว",
+        "object": "ทะเล"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การท่องเที่ยว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "20:00",
+      "end_time": "20:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ วันนี้ผมคิดถึงตอนที่เราคบกันครบสามปีเนอะ หมูแฮมก็โตขึ้นเยอะเลย",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "จริงค่ะอัศวิน เวลาผ่านไปเร็วมาก แล้ววันนี้ได้ดื่มกาแฟเอธิโอเปียที่ชอบหรือยังคะ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "เรียบร้อยครับ ดื่มกาแฟดริปคั่วกลางรสชาติดีมาก ทำให้มีแรงวาดรูปต่อเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ พักผ่อนบ้างนะอย่าหักโหม",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ขอบคุณมากนะที่เมื่อวานให้ลองสูตรกาแฟใหม่ รสชาติดีจริงๆ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีเลยครับอัศวิน ผมก็อยากได้คำแนะนำจากคอกาแฟเอธิโอเปียอย่างคุณนี่แหละ",
+          "refs": [
+            "e0002",
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมชอบบรรยากาศร้านคุณมากเลยครับ ได้ไอเดียทำงานเยอะเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ว่างๆ แวะมาใหม่นะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "18:00",
+      "end_time": "18:25",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ผมมีข่าวดีจะบอก ผมได้รับงานวาดภาพประกอบหนังสือนิทานเด็กแล้วนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะคะอัศวิน เก่งมากเลยค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณครับ ผมตื่นเต้นมาก จะพยายามวาดให้ดีที่สุดเลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "สู้ๆ นะคะ เดี๋ยวเย็นนี้ทำของอร่อยให้ทาน",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 192.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0001"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ เมื่อวานพาหมูแฮมไปฉีดวัคซีนมา น้องเก่งมากเลยครับ ไม่ร้องเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "หมูแฮมเด็กดีจังค่ะ สงสัยเพราะมีอัศวินอยู่ด้วยเลยอุ่นใจ",
+          "refs": [
+            "e0005",
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "นั่นสิครับ กลับมาถึงบ้านก็หลับปุ๋ยเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เห็นแบบนี้ก็หายห่วงแล้วค่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 29,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 192.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ ช่วงนี้ผมเปลี่ยนใจมาชอบกาแฟโคลัมเบียคั่วอ่อนแทนแล้ว รสเปรี้ยวผลไม้มันสดชื่นดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "โอ้ เปลี่ยนแนวเลยเหรอครับ จากที่เคยชอบเอธิโอเปียคั่วกลางมาตลอด",
+          "refs": [
+            "e0002",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ รู้สึกว่ามันเข้ากับช่วงที่ต้องใช้สมาธิวาดรูปดีครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลยครับ เดี๋ยวผมเตรียมเมล็ดไว้ให้",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 41,
+      "start_time": "19:00",
+      "end_time": "19:40",
+      "gap_hours": 288.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007",
+        "e0008"
+      ],
+      "rehearsed_events": [
+        "e0004"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ ขอบคุณสำหรับมื้อพิเศษเมื่อวานนะครับ อร่อยมากเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ยินดีค่ะ ฉลองที่ส่งงานนิทานงวดแรกสำเร็จไงคะ อัศวินเหนื่อยมานานแล้ว",
+          "refs": [
+            "e0007",
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ พอส่งงานวาดภาพไปแล้วโล่งขึ้นเยอะเลย",
+          "refs": [
+            "e0004",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "พักผ่อนเยอะๆ นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 51,
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "gap_hours": 240.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009",
+        "e0010"
+      ],
+      "rehearsed_events": [
+        "e0006"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "ต้นครับ เมื่อเช้าที่ไปจิบกาแฟโคลัมเบียที่ร้านคุณสนุกมากเลย ได้ไอเดียจัดนิทรรศการศิลปะเยอะเลย",
+          "refs": [
+            "e0006",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ยินดีครับ เห็นคุณวางแผนจะเรียนสีน้ำมันเพิ่ม ผมว่านิทรรศการต้องออกมาสวยแน่ๆ",
+          "refs": [
+            "e0009",
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมจะพยายามครับ อยากให้งานออกมาดีที่สุด",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "เอาใจช่วยครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "21:00",
+      "end_time": "21:30",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมครับ หมูแฮมซนมาก พู่กันราคาแพงผมพังหมดเลย แต่พอเห็นหน้ามันก็โกรธไม่ลงครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "น้องคงอยากเล่นด้วยล่ะมั้งคะ ใจเย็นๆ นะ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ครับผม แล้ววันหยุดยาวสัปดาห์หน้า เราไปเที่ยวทะเลตามที่วางแผนไว้ตื่นเต้นจังเลย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "เตรียมตัวให้พร้อมนะคะ แล้วเจอกันค่ะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "ใครคือคนที่คบหากับคุณมาครบสามปีและเลี้ยงแมวหมูแฮมด้วยกัน",
+      "paraphrase_group": "pg_e0001_person",
+      "gap_days": 56.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 35.0,
+      "stability": 42.228,
+      "p_recall": 0.436558,
+      "recall_label": "full",
+      "ground_truth": "พิม",
+      "target_answer": "พิม",
+      "kept_details": [
+        "คบหา",
+        "สามปี",
+        "หมูแฮม"
+      ],
+      "acceptable_answers": [
+        "พิม"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s007",
+      "day": 56,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ตอนนี้คุณเปลี่ยนความชอบจากการดื่มกาแฟเอธิโอเปียคั่วกลางมาเป็นกาแฟชนิดไหน",
+      "paraphrase_group": "pg_e0006_update",
+      "gap_days": 28.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 24.786,
+      "p_recall": 0.817318,
+      "recall_label": "full",
+      "ground_truth": "กาแฟโคลัมเบียคั่วอ่อน",
+      "target_answer": "กาแฟโคลัมเบียคั่วอ่อน",
+      "kept_details": [
+        "กาแฟ",
+        "เปลี่ยนความชอบ"
+      ],
+      "acceptable_answers": [
+        "กาแฟโคลัมเบียคั่วอ่อน",
+        "โคลัมเบียคั่วอ่อน"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 39,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "คุณส่งต้นฉบับงานวาดภาพประกอบหนังสือนิทานงวดแรกไปเมื่อวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0007_time",
+      "gap_days": 4.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 24.684,
+      "p_recall": 0.8504,
+      "recall_label": "full",
+      "ground_truth": "วันที่ 35",
+      "target_answer": "วันที่ 35",
+      "kept_details": [
+        "ส่งต้นฉบับ",
+        "หนังสือนิทาน"
+      ],
+      "acceptable_answers": [
+        "วันที่ 35",
+        "วันที่ 35 ของช่วงเวลาที่บันทึกไว้"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "อะไรคือสาเหตุที่ทำให้พู่กันราคาแพงของคุณเสียหาย",
+      "paraphrase_group": "pg_e0011_detail",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 11.934,
+      "p_recall": 0.777725,
+      "recall_label": "full",
+      "ground_truth": "แมวหมูแฮมทำตกน้ำ",
+      "target_answer": "แมวหมูแฮมทำตกน้ำ",
+      "kept_details": [
+        "พู่กัน",
+        "เสียหาย"
+      ],
+      "acceptable_answers": [
+        "แมวหมูแฮมทำตกน้ำ",
+        "หมูแฮมทำตกน้ำ"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0004",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "งานวาดภาพประกอบหนังสือนิทานที่คุณได้รับมอบหมายเมื่อวันที่ 12 ได้รับการฉลองด้วยอะไรหลังจากส่งงวดแรกเสร็จ",
+      "paraphrase_group": "pg_e0004_0007_0008",
+      "gap_days": 41.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 12.0,
+      "stability": 42.4116,
+      "p_recall": 0.753564,
+      "recall_label": "full",
+      "ground_truth": "พิมทำอาหารมื้อพิเศษฉลองให้",
+      "target_answer": "พิมทำอาหารมื้อพิเศษฉลองให้",
+      "kept_details": [
+        "หนังสือนิทาน",
+        "ส่งงวดแรก",
+        "ฉลอง"
+      ],
+      "acceptable_answers": [
+        "พิมทำอาหารมื้อพิเศษ",
+        "อาหารมื้อพิเศษจากพิม"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s002",
+      "day": 10,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เมล็ดกาแฟที่คุณเคยชื่นชอบในช่วงแรกคือเมล็ดพันธุ์อะไร",
+      "paraphrase_group": "pg_e0002_fact",
+      "gap_days": 10.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 4.0,
+      "stability": 24.9696,
+      "p_recall": 0.851978,
+      "recall_label": "full",
+      "ground_truth": "เอธิโอเปียคั่วกลาง",
+      "target_answer": "เอธิโอเปียคั่วกลาง",
+      "kept_details": [
+        "กาแฟ",
+        "ชื่นชอบ",
+        "ตอนแรก"
+      ],
+      "acceptable_answers": [
+        "เอธิโอเปียคั่วกลาง"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "คุณเคยไปเที่ยวพักผ่อนที่ภูเขาด้วยกันกับพิมหรือไม่",
+      "paraphrase_group": "pg_absent_trip",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวภูเขา มีเพียงแผนจะไปเที่ยวทะเล",
+      "target_answer": "ไม่แน่ใจว่าเคยไปเที่ยวที่ไหนกับพิมบ้าง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s006",
+      "day": 48,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "episode_detail",
+      "question": "เมื่อวันที่ 20 คุณทำกิจกรรมอะไรกับแมวหมูแฮม",
+      "paraphrase_group": "pg_e0005_detail",
+      "gap_days": 28.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 28.0,
+      "stability": 19.38,
+      "p_recall": 0.235796,
+      "recall_label": "partial",
+      "ground_truth": "พาไปหาหมอเพื่อฉีดวัคซีนประจำปี",
+      "target_answer": "พาไปหาหมอ",
+      "kept_details": [
+        "วันที่ 20",
+        "หมูแฮม"
+      ],
+      "acceptable_answers": [
+        "พาไปหาหมอฉีดวัคซีนประจำปี",
+        "ฉีดวัคซีน"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "single_fact",
+      "question": "ในการไปจิบกาแฟที่ร้านของต้นเมื่อวันที่ 50 คุณได้สนทนาเรื่องอะไร",
+      "paraphrase_group": "pg_e0010_fact",
+      "gap_days": 10.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 10.0,
+      "stability": 16.524,
+      "p_recall": 0.545976,
+      "recall_label": "forgotten",
+      "ground_truth": "เรื่องการจัดนิทรรศการศิลปะ",
+      "target_answer": "จำไม่ได้ว่าคุยเรื่องอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "การจัดนิทรรศการศิลปะ",
+        "จัดนิทรรศการ"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "คุณตัดสินใจลงเรียนคอร์สวาดภาพประเภทไหนเพิ่มเติมเมื่อวันที่ 45",
+      "paraphrase_group": "pg_e0009_fact",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 17.34,
+      "p_recall": 0.472503,
+      "recall_label": "partial",
+      "ground_truth": "สีน้ำมัน",
+      "target_answer": "คอร์สวาดภาพสี",
+      "kept_details": [
+        "วันที่ 45",
+        "ลงเรียน",
+        "วาดภาพ"
+      ],
+      "acceptable_answers": [
+        "สีน้ำมัน"
+      ]
+    }
+  ]
+}

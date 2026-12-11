@@ -1,0 +1,1208 @@
+{
+  "meta": {
+    "life_id": "life_00055",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1055,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ไทเกอร์",
+    "age": 30,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "ใจเย็น",
+      "รักธรรมชาติ",
+      "ช่างสังเกต"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ครับและคะ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "มะลิ",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "ต้น",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "fact",
+      "summary": "ไทเกอร์ย้ายมาอาศัยอยู่ในกรุงเทพมหานครกับภรรยาชื่อมะลิ",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "ย้ายบ้าน",
+        "objects": [
+          "บ้าน",
+          "กล่องย้ายของ"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "อาศัยอยู่กับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ที่อยู่อาศัย",
+        "ครอบครัว"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.7,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ไทเกอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้าเพื่อปลุกความสดชื่น",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "ดื่มกาแฟ",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "ชอบ",
+        "object": "กาแฟดำไม่ใส่น้ำตาล"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "กิจวัตร"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 21,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไทเกอร์และต้นเพื่อนสนิทไปเดินสำรวจสวนสาธารณะเพื่อหาโลเคชั่นถ่ายภาพ",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะ",
+        "what": "ถ่ายภาพ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "relationship",
+      "summary": "ไทเกอร์ฉลองวันครบรอบแต่งงานปีที่สามกับมะลิที่ร้านอาหารไทย",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ทานอาหารฉลอง",
+        "objects": [
+          "ดอกไม้",
+          "อาหาร"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "แต่งงานกับ",
+        "object": "มะลิ"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "วันสำคัญ"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "ไทเกอร์เปลี่ยนใจมาชอบดื่มชาเขียวแทนกาแฟดำเพราะรู้สึกว่าช่วยให้สบายท้องกว่า",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ดื่มชา",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "ชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อาหารและเครื่องดื่ม",
+        "สุขภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.4,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ไทเกอร์ทำกล้องถ่ายรูปตัวโปรดตกเสียหายระหว่างเดินทางไปทำงาน",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สถานีรถไฟฟ้า",
+        "what": "อุบัติเหตุกล้องตก",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุบัติเหตุ",
+        "การทำงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "เศร้า",
+        "valence": -0.8,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "fact",
+      "summary": "มะลิซื้อกล้องถ่ายรูปมือสองรุ่นใหม่ให้เป็นกำลังใจแก่ไทเกอร์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "2 ให้ของขวัญ",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "มะลิ",
+        "relation": "มอบให้",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "p01",
+        "self"
+      ],
+      "topic": [
+        "ของขวัญ",
+        "กำลังใจ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้ง",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "episode",
+      "summary": "ไทเกอร์และต้นไปปั่นจักรยานเล่นที่สวนสาธารณะริมน้ำในช่วงเย็น",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะริมน้ำ",
+        "what": "ปั่นจักรยาน",
+        "objects": [
+          "จักรยาน"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การออกกำลังกาย",
+        "พักผ่อน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "fact",
+      "summary": "ไทเกอร์ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าท้องถิ่น",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "ทำงานถ่ายภาพ",
+        "objects": [
+          "เสื้อผ้า",
+          "ไฟสตูดิโอ"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "ทำงานเป็น",
+        "object": "ช่างภาพสินค้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "อาชีพ"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.6,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0007"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "ไทเกอร์และมะลิช่วยกันทำอาหารเย็นทานด้วยกันที่บ้านอย่างอบอุ่น",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "ทำอาหาร",
+        "objects": [
+          "วัตถุดิบทำอาหาร"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์และมะลิ",
+        "relation": "ทำอาหารร่วมกัน",
+        "object": "มื้อเย็น"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "อาหาร"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่นใจ",
+        "valence": 0.8,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไทเกอร์ตื่นเช้ามาพบว่าฝนตกหนักจึงเปลี่ยนแผนจากการไปถ่ายรูปนอกบ้านเป็นการจัดแต่งภาพในคอมพิวเตอร์",
+      "time": "07:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "แต่งภาพ",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": null,
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สภาพอากาศ",
+        "การทำงาน"
+      ],
+      "importance": 0.45,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.3,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [
+        "e0009"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "ไทเกอร์วางแผนจะพาครอบครัวไปเที่ยวพักผ่อนที่ต่างจังหวัดในสัปดาห์หน้า",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "วางแผนเที่ยว",
+        "objects": [
+          "แผนที่",
+          "สมุดโน้ต"
+        ]
+      },
+      "triple": {
+        "subject": "ไทเกอร์",
+        "relation": "วางแผนไป",
+        "object": "เที่ยวต่างจังหวัด"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "วันหยุด"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ตื่นมาดื่มกาแฟยามเช้ากันค่ะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณมะลิ ผมชงกาแฟดำไม่ใส่น้ำตาลเรียบร้อยแล้วครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ ตั้งแต่เราย้ายมาอยู่ที่กรุงเทพมหานครด้วยกัน บรรยากาศตอนเช้าก็สดชื่นดีนะคะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "จริงด้วยครับ ผมมีความสุขมากเลยครับที่ได้อยู่กับคุณครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 120.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไทเกอร์ เมื่อวานที่เราไปเดินสำรวจสวนสาธารณะหาโลเคชั่นถ่ายภาพ สนุกดีนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณต้น ได้มุมถ่ายรูปสวยๆ เยอะเลยครับ ขอบคุณที่ชวนไปนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ไว้ว่างๆ เราไปเดินถ่ายรูปกันอีกนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีเลยครับเพื่อน ไว้เรานัดกันอีกทีนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 144.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สุขสันต์วันครบรอบแต่งงานปีที่สามนะคะที่รัก",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับคุณมะลิ สำหรับดินเนอร์ที่ร้านอาหารไทยวันนี้ อร่อยและมีความสุขมากๆ ครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีใจที่คุณชอบนะคะ ขอให้เราอยู่ดูแลกันแบบนี้ไปนานๆค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ ผมรักคุณครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 21,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เช้านี้รับกาแฟดำเหมือนเดิมไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เปลี่ยนใจแล้วครับคุณมะลิ ช่วงนี้ผมหันมาชอบดื่มชาเขียวแทนกาแฟดำแล้วครับ รู้สึกว่าสบายท้องกว่าเยอะเลยครับ",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "งั้นเดี๋ยวฉันชงชาเขียวอุ่นๆ ให้ดื่มนะคะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณภรรยา น่ารักที่สุดเลยครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s005",
+      "day": 31,
+      "start_time": "18:30",
+      "end_time": "18:50",
+      "gap_hours": 225.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ กล้องถ่ายรูปมือสองรุ่นใหม่ที่ฉันซื้อให้เมื่อวาน ชอบไหมคะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ชอบมากๆ ครับคุณมะลิ ขอบคุณสำหรับกำลังใจนะครับ หลังจากที่กล้องตัวโปรดตกเสียหายไปวันก่อน ผมเศร้ามากเลยครับ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ไม่ต้องเสียดายกล้องเก่าแล้วนะคะ เริ่มต้นใหม่กับกล้องตัวนี้นะคะ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ผมจะตั้งใจใช้ถ่ายภาพสวยๆ มาฝากคุณนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 39,
+      "start_time": "17:00",
+      "end_time": "17:30",
+      "gap_hours": 190.17,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไทเกอร์ เย็นนี้ไปปั่นจักรยานเล่นที่สวนสาธารณะริมน้ำกันไหม",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไปครับคุณต้น บรรยากาศช่วงเย็นริมน้ำน่าจะดีมากเลยครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค งั้นเดี๋ยวเจอกันที่หน้าสวนสาธารณะนะ ห้าโมงเย็นพดี",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับเพื่อน เจอกันครับ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 46,
+      "start_time": "10:00",
+      "end_time": "10:20",
+      "gap_hours": 160.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ที่รักคะ ดีใจด้วยนะคะที่ได้รับงานถ่ายภาพสินค้าให้กับแบรนด์เสื้อผ้าท้องถิ่น",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณมะลิ ผมตื่นเต้นและดีใจมากเลยครับ เป็นโอกาสที่ดีมากๆ ครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ตั้งใจทำเต็มที่นะคะ ฉันคอยเอาใจช่วยเสมอนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ผมจะทำผลงานออกมาให้ดีที่สุดเพื่อคุณเลยครับ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s008",
+      "day": 56,
+      "start_time": "19:30",
+      "end_time": "20:00",
+      "gap_hours": 249.17,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "วันนี้ฝนตกหนักทั้งวันเลยนะคะ เกือบไม่ได้ออกไปไหนเลย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณมะลิ ดีนะที่ผมเปลี่ยนแผนจากการไปถ่ายรูปนอกบ้านเป็นการจัดแต่งภาพในคอมพิวเตอร์แทนครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "เหนื่อยมาทั้งวันแล้ว ทานอาหารเย็นที่เราช่วยกันทำด้วยกันอย่างอบอุ่นที่บ้านดีกว่านะคะ",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ดีเลยครับ และสัปดาห์หน้าเราจะได้ไปเที่ยวพักผ่อนที่ต่างจังหวัดกันด้วย ผมตื่นเต้นจังครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s002",
+      "day": 8,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "ภรรยาของไทเกอร์ที่มีชื่อย้ายมาอาศัยอยู่ในกรุงเทพมหานครด้วยกันชื่ออะไร",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 19.278,
+      "p_recall": 0.660353,
+      "recall_label": "full",
+      "ground_truth": "ภรรยาของไทเกอร์ชื่อมะลิ",
+      "target_answer": "ภรรยาของไทเกอร์ชื่อมะลิ",
+      "kept_details": [
+        "ชื่อภรรยา",
+        "ย้ายมาอยู่กรุงเทพฯ"
+      ],
+      "acceptable_answers": [
+        "มะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 39,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ในตอนเช้าไทเกอร์ชอบดื่มเครื่องดื่มอะไรเพื่อปลุกความสดชื่น",
+      "paraphrase_group": "pg_e0002_what",
+      "gap_days": 39.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 18.0,
+      "stability": 22.032,
+      "p_recall": 0.441758,
+      "recall_label": "partial",
+      "ground_truth": "ไทเกอร์ชอบดื่มกาแฟดำไม่ใส่น้ำตาลในตอนเช้า",
+      "target_answer": "ไทเกอร์ชอบดื่มกาแฟ",
+      "kept_details": [
+        "เครื่องดื่มตอนเช้า",
+        "ไทเกอร์"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล",
+        "กาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s005",
+      "day": 35,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ไทเกอร์ไปเดินสำรวจสวนสาธารณะเพื่อหาโลเคชั่นถ่ายภาพกับใคร",
+      "paraphrase_group": "pg_e0003_with_whom",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 19.074,
+      "p_recall": 0.207459,
+      "recall_label": "forgotten",
+      "ground_truth": "ไทเกอร์ไปกับต้นซึ่งเป็นเพื่อนสนิท",
+      "target_answer": "ฉันจำไม่ได้ว่าไทเกอร์ไปสำรวจสวนสาธารณะกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น",
+        "ต้นเพื่อนสนิท"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s006",
+      "day": 42,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "temporal",
+      "question": "ไทเกอร์ฉลองวันครบรอบแต่งงานปีที่สามกับมะลิในวันที่เท่าไหร่ของไทม์ไลน์",
+      "paraphrase_group": "pg_e0004_when",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 29.376,
+      "p_recall": 0.360147,
+      "recall_label": "forgotten",
+      "ground_truth": "ไทเกอร์ฉลองวันครบรอบแต่งงานปีที่สามในวันที่ 12 ของไทม์ไลน์",
+      "target_answer": "ฉันจำไม่ได้ว่าวันครบรอบแต่งงานเกิดขึ้นในวันที่เท่าไหร่",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 12",
+        "วันที่ 12 ของไทม์ไลน์"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0002",
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เครื่องดื่มโปรดในตอนเช้าของไทเกอร์เปลี่ยนจากกาแฟดำเป็นอะไร",
+      "paraphrase_group": "pg_e0005_update",
+      "gap_days": 50.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 29.0,
+      "stability": 22.032,
+      "p_recall": 0.268134,
+      "recall_label": "full",
+      "ground_truth": "ไทเกอร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "target_answer": "ไทเกอร์เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำ",
+      "kept_details": [
+        "เครื่องดื่มตอนเช้า",
+        "การเปลี่ยนแปลง"
+      ],
+      "acceptable_answers": [
+        "ชาเขียว"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s006",
+      "day": 42,
+      "target_events": [
+        "e0006",
+        "e0007"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากที่กล้องตัวโปรดของไทเกอร์ตกเสียหาย ใครเป็นคนซื้อกล้องถ่ายรูปมือสองรุ่นใหม่ให้",
+      "paraphrase_group": "pg_e0007_multihop",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 29.172,
+      "p_recall": 0.55836,
+      "recall_label": "partial",
+      "ground_truth": "มะลิเป็นคนซื้อกล้องถ่ายรูปมือสองรุ่นใหม่ให้เป็นกำลังใจ",
+      "target_answer": "ภรรยาของเขาเป็นคนซื้อให้",
+      "kept_details": [
+        "กล้องตกเสียหาย",
+        "ซื้อกล้องใหม่ให้"
+      ],
+      "acceptable_answers": [
+        "มะลิ",
+        "ภรรยาชื่อมะลิ"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 57,
+      "target_events": [
+        "e0003",
+        "e0008"
+      ],
+      "q_type": "person",
+      "question": "เพื่อนสนิทที่มักจะไปทำกิจกรรมร่วมกับไทเกอร์อย่างเช่นไปสวนสาธารณะคือใคร",
+      "paraphrase_group": "pg_e0003_p02",
+      "gap_days": 52.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 52.0,
+      "stability": 19.074,
+      "p_recall": 0.065466,
+      "recall_label": "forgotten",
+      "ground_truth": "เพื่อนสนิทคนนั้นชื่อต้น",
+      "target_answer": "ฉันจำชื่อเพื่อนสนิทของไทเกอร์ไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ต้น"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0009",
+        "e0011"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหตุการณ์ใดทำให้ไทเกอร์ต้องเปลี่ยนแผนจากการไปถ่ายรูปนอกบ้านเป็นการแต่งภาพในคอมพิวเตอร์แทน",
+      "paraphrase_group": "pg_e0011_why",
+      "gap_days": 13.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 22.44,
+      "p_recall": 0.560278,
+      "recall_label": "forgotten",
+      "ground_truth": "ฝนตกหนักในตอนเช้าทำให้ไทเกอร์เปลี่ยนแผน",
+      "target_answer": "ฉันจำไม่ได้ว่าทำไมไทเกอร์ถึงต้องเปลี่ยนแผนการถ่ายรูป",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ฝนตกหนัก",
+        "ฝนตกหนักในตอนเช้า"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ในสัปดาห์หน้าไทเกอร์วางแผนจะพาครอบครัวไปเที่ยวพักผ่อนที่ไหน",
+      "paraphrase_group": "pg_e0012_where",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 21.42,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "ไทเกอร์วางแผนจะพาครอบครัวไปเที่ยวพักผ่อนที่ต่างจังหวัด",
+      "target_answer": "ไทเกอร์วางแผนจะพาครอบครัวไปเที่ยวพักผ่อนที่ต่างจังหวัด",
+      "kept_details": [
+        "วางแผนเที่ยว",
+        "สัปดาห์หน้า"
+      ],
+      "acceptable_answers": [
+        "ต่างจังหวัด"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ไทเกอร์เคยเดินทางไปเที่ยวต่างประเทศกับมะลิในช่วงเดือนแรกหรือไม่",
+      "paraphrase_group": "pg_absent_abroad",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ ไทเกอร์ไม่ได้เดินทางไปเที่ยวต่างประเทศในช่วงเวลานั้น",
+      "target_answer": "ฉันไม่แน่ใจว่าเคยมีเหตุการณ์นั้นเกิดขึ้นไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยเกิดขึ้น",
+        "ไม่มีเหตุการณ์นี้",
+        "ไม่เคยไปเที่ยวต่างประเทศ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1214 @@
+{
+  "meta": {
+    "life_id": "life_00074",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1074,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "พราว",
+    "age": 32,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักความสงบ",
+      "ช่างสังเกต",
+      "รักการเดินทาง"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้ภาษาไทยธรรมชาติและเข้าใจง่าย",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พิมพ์",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "ลุงนพ",
+        "relation": "ช่างซ่อมกล้องประจำ",
+        "closeness": 0.6,
+        "first_met_day": 10,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับพิมพ์และเริ่มต้นใช้ชีวิตคู่ร่วมกัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "สมรสกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชื่นชอบการดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นไม่หวานเลย",
+        "objects": [
+          "กาแฟดำ"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "อาหารและเครื่องดื่ม"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ออกไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะกับกรณ์",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนลุมพินี",
+        "what": "เดินถ่ายรูปนกและธรรมชาติยามเช้า",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "ถ่ายภาพร่วมกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "เพลิดเพลิน",
+        "valence": 0.7,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "นำกล้องตัวโปรดไปซ่อมที่ร้านของลุงนพเพราะเลนส์ขัดข้อง",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านซ่อมกล้องย่านสะพานเหล็ก",
+        "what": "ให้ลุงนพตรวจเช็คอาการเลนส์โฟกัสช้า",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เลนส์"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "รู้จักกับ",
+        "object": "ลุงนพ"
+      },
+      "participants": [
+        "self",
+        "p03"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "การซ่อมแซม"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "กังวลเล็กน้อย",
+        "valence": -0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "ย้ายสตูดิโอถ่ายภาพมาอยู่ที่ใกล้บ้านมากขึ้นเพื่อประหยัดเวลาเดินทาง",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอใหม่",
+        "what": "เซ็นสัญญาเช่าสถานที่แห่งใหม่",
+        "objects": [
+          "สัญญาเช่า"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "ย้ายไปที่",
+        "object": "สตูดิโอใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ที่อยู่"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟดำเพราะเริ่มมีอาการนอนไม่หลับ",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ชงชาเขียวร้อนดื่มตอนเช้า",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "เปลี่ยนมาชอบ",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สบายๆ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "episode",
+      "summary": "พิมพ์เซอร์ไพรส์วันเกิดด้วยการทำเค้กช็อกโกแลตให้ทานที่บ้าน",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ฉลองวันเกิดเรียบง่ายสองคนกับภรรยา",
+        "objects": [
+          "เค้กช็อกโกแลต"
+        ]
+      },
+      "triple": {
+        "subject": "พิมพ์",
+        "relation": "ทำเค้กให้",
+        "object": "พราว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "วันเกิด",
+        "ครอบครัว"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ซาบซึ้งใจ",
+        "valence": 0.95,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ได้รับรางวัลชนะเลิศการประกวดภาพถ่ายสารคดีเชิงวัฒนธรรม",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "เข้ารับใบประกาศนียบัตรและเงินรางวัล",
+        "objects": [
+          "ใบประกาศนียบัตร"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "ได้รับรางวัล",
+        "object": "ภาพถ่ายสารคดี"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความสำเร็จ",
+        "การทำงาน"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "ภาคภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพธรรมชาติที่จังหวัดเชียงใหม่เป็นเวลาสามวัน",
+      "time": "15:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "อำเภอแม่ริม เชียงใหม่",
+        "what": "เก็บบรรยากาศแปลงดอกไม้และหมอกยามเช้า",
+        "objects": [
+          "กล้องถ่ายรูป",
+          "เต็นท์"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "เดินทางไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "ธรรมชาติ"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "พูดคุยและวางแผนกับพิมพ์เรื่องการรับเลี้ยงแมวสักตัวมาไว้ที่บ้าน",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ตกลงกันว่าจะไปรับน้องแมวจากศูนย์พักพิงสัตว์",
+        "objects": [
+          "กรงแมว"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "วางแผนกับ",
+        "object": "พิมพ์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ครอบครัว"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "อบอุ่นหัวใจ",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปรับแมวเพศเมียสีส้มจากศูนย์พักพิงสัตว์มาเลี้ยงตามที่ตกลงกัน",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ศูนย์พักพิงสัตว์",
+        "what": "รับแมวและตั้งชื่อให้ว่าส้มจี๊ด",
+        "objects": [
+          "แมวส้ม"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "รับเลี้ยง",
+        "object": "แมวส้ม"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "ความสุข"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "เอ็นดู",
+        "valence": 0.85,
+        "arousal": 0.65
+      },
+      "supersedes": null,
+      "related": [
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "fact",
+      "summary": "เริ่มเขียนบันทึกการเดินทางเล่มใหม่เพื่อรวบรวมภาพถ่ายตลอดสองเดือนที่ผ่านมา",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องทำงาน",
+        "what": "คัดเลือกรูปภาพและเขียนเรื่องราวลงสมุดบันทึก",
+        "objects": [
+          "สมุดบันทึก",
+          "ปากกา"
+        ]
+      },
+      "triple": {
+        "subject": "พราว",
+        "relation": "เขียน",
+        "object": "บันทึกการเดินทาง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเขียน",
+        "ความทรงจำ"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "สงบสุข",
+        "valence": 0.7,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [
+        "e0008"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "08:00",
+      "end_time": "08:15",
+      "gap_hours": 48.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ เช้านี้รับกาแฟดำสักแก้วไหม ผมว่ามันสดชื่นดีนะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ขอบคุณค่ะ แต่ขอเป็นน้ำผลไม้ดีกว่า ตั้งแต่เราแต่งงานกันมา พราวชอบดื่มกาแฟดำทุกเช้าเลยนะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "จริงครับ มันเป็นความเคยชินไปแล้วล่ะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีใจที่เห็นเรามีความสุขกับการเริ่มต้นชีวิตคู่แบบนี้ค่ะ",
+          "refs": [
+            "e0001"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "กรณ์ วันที่ไปถ่ายรูปที่สวนสาธารณะด้วยกัน สนุกมากเลยนะ ได้ภาพสวยเยอะเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "ใช่เลย มุมที่นายเลือกน่ะสุดยอดมาก ไว้คราวหน้าไปถ่ายด้วยกันอีกนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "แน่นอน ไว้เดี๋ยวผมชวนอีกที",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ได้เลย รอนะเพื่อน",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 168.0,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "สวัสดีครับลุงนพ กล้องที่ผมเอาไปซ่อมเมื่อวานเป็นยังไงบ้างครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p03",
+          "text": "เรียบร้อยแล้วล่ะพราว เลนส์ที่ขัดข้องน่ะลุงจัดการเปลี่ยนให้ใหม่แล้ว",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับลุง ฝีมือลุงไว้ใจได้เสมอจริงๆ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p03",
+          "text": "ไม่เป็นไรหรอก กล้องดีๆ ต้องดูแลให้ดี",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 168.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ สตูดิโอใหม่ใกล้บ้านขึ้นเยอะเลย ผมประหยัดเวลาเดินทางไปได้ตั้งเยอะแน่ะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ดีใจด้วยนะพราว ต่อไปจะได้มีเวลาพักผ่อนมากขึ้นแล้ว",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ใช่ครับ รู้สึกชีวิตลงตัวขึ้นเยอะเลย",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ไว้เย็นนี้เราฉลองกันเล็กๆ น้อยๆ นะ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 31,
+      "start_time": "09:00",
+      "end_time": "09:30",
+      "gap_hours": 264.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0006",
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เค้กช็อกโกแลตเมื่อวานอร่อยมากเลยพิมพ์ ขอบคุณสำหรับเซอร์ไพรส์วันเกิดนะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ตั้งใจทำมากเลยค่ะ ว่าแต่ทานคู่กับชาเขียวที่เพิ่งเปลี่ยนมาดื่ม ดีขึ้นไหมคะ",
+          "refs": [
+            "e0006",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ดีขึ้นมากครับ อาการนอนไม่หลับหายไปเลย",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ได้ยินแบบนี้ค่อยสบายใจหน่อยค่ะ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s006",
+      "day": 40,
+      "start_time": "11:00",
+      "end_time": "11:30",
+      "gap_hours": 216.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "พราว ข่าวดีเรื่องรางวัลชนะเลิศการประกวดภาพถ่ายนี่สุดยอดไปเลยนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณนะกรณ์ ดีใจเหมือนกัน ไม่คิดว่าจะได้รางวัลสารคดีเชิงวัฒนธรรมมา",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ฝีมือนายมันของจริงอยู่แล้ว เพื่อนคนนี้ภูมิใจมาก",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ขอบคุณเพื่อนมาก เดี๋ยวเลี้ยงข้าวสักมื้อนะ",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": false
+    },
+    {
+      "session_id": "s007",
+      "day": 49,
+      "start_time": "18:00",
+      "end_time": "18:45",
+      "gap_hours": 216.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "เพิ่งกลับจากเชียงใหม่เหนื่อยเลย แต่ได้ภาพธรรมชาติสวยๆ มาเยอะมาก",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p02",
+          "text": "สามวันเต็มที่เชียงใหม่เป็นไงบ้าง ได้อะไรกลับมาเยอะไหม",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "คุ้มมากครับ บรรยากาศดีจริงๆ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p02",
+          "text": "ไว้เอามาอวดกันบ้างนะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 58,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 216.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "พิมพ์ครับ น้องแมวส้มที่เรารับมาจากศูนย์พักพิงน่ารักมากเลย",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ใช่ค่ะ ดีใจที่เราตกลงกันว่าจะรับน้องมาเลี้ยง",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "ผมกำลังเขียนบันทึกการเดินทางเล่มใหม่ เดี๋ยวจะเอารูปน้องแมวไปใส่ด้วย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ความคิดดีจังค่ะ บันทึกภาพความทรงจำตลอดสองเดือนนี้ไว้นะคะ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "สถานะความสัมพันธ์ปัจจุบันของตัวฉันกับพิมพ์คืออะไร",
+      "paraphrase_group": "pg_e0001_status",
+      "gap_days": 54.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 54.0,
+      "stability": 31.824,
+      "p_recall": 0.183263,
+      "recall_label": "forgotten",
+      "ground_truth": "แต่งงานและใช้ชีวิตคู่ร่วมกัน",
+      "target_answer": "จำไม่ได้ว่าสถานะเป็นอย่างไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "แต่งงานแล้ว",
+        "เป็นสามีภรรยากัน"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s006",
+      "day": 48,
+      "target_events": [
+        "e0002",
+        "e0006"
+      ],
+      "q_type": "update",
+      "question": "ทำไมฉันถึงเปลี่ยนจากดื่มกาแฟดำมาเป็นชาเขียว",
+      "paraphrase_group": "pg_e0006_reason",
+      "gap_days": 48.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 48.0,
+      "stability": 9.282,
+      "p_recall": 0.005677,
+      "recall_label": "partial",
+      "ground_truth": "เพราะเริ่มมีอาการนอนไม่หลับจากการดื่มกาแฟ",
+      "target_answer": "เพราะสุขภาพไม่ค่อยดี",
+      "kept_details": [
+        "กาแฟดำ",
+        "ชาเขียว"
+      ],
+      "acceptable_answers": [
+        "เพราะนอนไม่หลับ",
+        "มีปัญหาการนอนหลับ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s002",
+      "day": 11,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "ในวันที่ 5 ฉันออกไปทำกิจกรรมอะไรกับกรณ์",
+      "paraphrase_group": "pg_e0003_activity",
+      "gap_days": 6.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 6.0,
+      "stability": 17.34,
+      "p_recall": 0.707498,
+      "recall_label": "partial",
+      "ground_truth": "ออกไปถ่ายภาพวิวทิวทัศน์ที่สวนสาธารณะ",
+      "target_answer": "ออกไปถ่ายรูปข้างนอก",
+      "kept_details": [
+        "วันที่ 5",
+        "กรณ์"
+      ],
+      "acceptable_answers": [
+        "ถ่ายภาพวิว",
+        "ไปสวนสาธารณะเพื่อถ่ายรูป"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s004",
+      "day": 23,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "person",
+      "question": "ใครเป็นคนซ่อมกล้องให้ฉันเมื่อตอนที่เลนส์ขัดข้อง",
+      "paraphrase_group": "pg_e0004_repair",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 13.77,
+      "p_recall": 0.449851,
+      "recall_label": "full",
+      "ground_truth": "ลุงนพ",
+      "target_answer": "ลุงนพ",
+      "kept_details": [
+        "ซ่อมกล้อง",
+        "เลนส์ขัดข้อง"
+      ],
+      "acceptable_answers": [
+        "ลุงนพ",
+        "เจ้าของร้านซ่อมกล้อง"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 53,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "temporal",
+      "question": "พิมพ์ทำเค้กช็อกโกแลตให้ทานในวันไหน",
+      "paraphrase_group": "pg_e0007_date",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 28.152,
+      "p_recall": 0.441758,
+      "recall_label": "forgotten",
+      "ground_truth": "วันที่ 30",
+      "target_answer": "จำวันที่ไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 30",
+        "วันที่สามสิบ"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s007",
+      "day": 49,
+      "target_events": [
+        "e0008",
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากได้รับรางวัลชนะเลิศการประกวดภาพถ่ายแล้ว ฉันได้ไปถ่ายภาพที่ไหนต่อ",
+      "paraphrase_group": "pg_e0009_next",
+      "gap_days": 11.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 11.0,
+      "stability": 30.294,
+      "p_recall": 0.695511,
+      "recall_label": "full",
+      "ground_truth": "ไปถ่ายภาพธรรมชาติที่จังหวัดเชียงใหม่",
+      "target_answer": "ไปถ่ายภาพธรรมชาติที่จังหวัดเชียงใหม่",
+      "kept_details": [
+        "รางวัลชนะเลิศ",
+        "ประกวดภาพถ่าย"
+      ],
+      "acceptable_answers": [
+        "เชียงใหม่",
+        "จังหวัดเชียงใหม่"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 58,
+      "target_events": [
+        "e0011"
+      ],
+      "q_type": "single_fact",
+      "question": "แมวที่ฉันรับมาเลี้ยงมีลักษณะอย่างไร",
+      "paraphrase_group": "pg_e0011_cat",
+      "gap_days": 3.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 3.0,
+      "stability": 24.633,
+      "p_recall": 0.885336,
+      "recall_label": "full",
+      "ground_truth": "เป็นแมวเพศเมียสีส้ม",
+      "target_answer": "เป็นแมวเพศเมียสีส้ม",
+      "kept_details": [
+        "รับแมว",
+        "ศูนย์พักพิง"
+      ],
+      "acceptable_answers": [
+        "แมวสีส้ม",
+        "แมวเพศเมียสีส้ม"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับพิมพ์เมื่อเดือนที่ผ่านมาหรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยมีเหตุการณ์การไปเที่ยวทะเลกับพิมพ์เกิดขึ้นในบันทึก",
+      "target_answer": "ไม่แน่ใจว่าได้ไปไหม",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไป"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s006",
+      "day": 45,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "เหตุผลหลักในการย้ายสตูดิโอถ่ายภาพคืออะไร",
+      "paraphrase_group": "pg_e0005_reason",
+      "gap_days": 27.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 27.0,
+      "stability": 21.42,
+      "p_recall": 0.283511,
+      "recall_label": "forgotten",
+      "ground_truth": "เพื่อประหยัดเวลาในการเดินทางเพราะย้ายมาใกล้บ้านมากขึ้น",
+      "target_answer": "จำไม่ได้ว่าทำไมต้องย้าย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ประหยัดเวลาเดินทาง",
+        "ย้ายมาใกล้บ้าน"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "ในวันที่ 60 ฉันตัดสินใจทำอะไรเพื่อเก็บรวบรวมผลงานภาพถ่าย",
+      "paraphrase_group": "pg_e0012_record",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 14.688,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เขียนบันทึกการเดินทางเล่มใหม่",
+      "target_answer": "เขียนบันทึกการเดินทางเล่มใหม่",
+      "kept_details": [
+        "วันที่ 60",
+        "ภาพถ่าย"
+      ],
+      "acceptable_answers": [
+        "เขียนบันทึกการเดินทาง",
+        "เริ่มเขียนบันทึกเล่มใหม่"
+      ]
+    }
+  ]
+}

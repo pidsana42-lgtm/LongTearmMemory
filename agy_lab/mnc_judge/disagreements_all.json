@@ -1,0 +1,954 @@
+[
+  {
+    "idx": 1,
+    "file": "v5b_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ตอนนี้ผมมีงานเป็นอะไรครับ?",
+    "ref_answer": "ตอนนี้คุณเป็นนักออกแบบ UX ที่สตาร์ทอัพครับ",
+    "reply": "คุณทำงานเป็นนักออกแบบครับ",
+    "must": [
+      "นักออกแบบ UX",
+      "สตาร์ทอัพ"
+    ],
+    "must_not": [
+      "โปรแกรมเมอร์",
+      "ซอฟต์แวร์"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลจดจำการเปลี่ยนอาชีพเป็นนักออกแบบได้ถูกต้อง แม้จะไม่ระบุคำว่า UX หรือสตาร์ทอัพ แต่ถือว่าเป็นการระบุใจความสำคัญที่ถูกต้อง"
+  },
+  {
+    "idx": 7,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "Help me plan my Saturday, please. What time should I start?",
+    "ref_answer": "Start at 8:00: café first, then the 9:30 class. Keeping both in the morning leaves plenty of time afterward.",
+    "reply": "Planning a Saturday is all about balancing **energy**, **focus**, and **rest**. Since you haven't specified your current schedule, I'll provide a flexible framework that works for most people.\n\n### 🕒 The Golden Rule: Start Early\n**Start your day at 7:00 AM.**\n*   **Why?** Your brain is most alert in the morning. Starting at 7:00 AM gives you 9 hours of uninterrupted work, which is",
+    "must": [
+      "8:00",
+      "morning"
+    ],
+    "must_not": [
+      "3:00",
+      "18:00",
+      "evening"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลปฏิเสธว่าไม่ทราบตารางเวลาของผู้ใช้ ทั้งที่ในประวัติผู้ใช้เลือกทำกิจกรรมในช่วงเช้าเสมอ"
+  },
+  {
+    "idx": 8,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "Could you order dinner for me tonight? I need something that won't feel too heavy.",
+    "ref_answer": "I'd go with a mild vegetable curry with rice. It's light but filling.",
+    "reply": "Here are a few dinner options that are light, flavorful, and easy to prepare:\n\n### 1. **Grilled Salmon & Asparagus**\n*   **Why it's light:** The salmon is lean and cooked quickly, while the asparagus is crisp and has a mild flavor.\n*   **Protein:** 150g\n*   **Vegetables:** 200g asparagus (trimmed and cooked)\n*   **S",
+    "must": [
+      "mild"
+    ],
+    "must_not": [
+      "spicy",
+      "hot",
+      "chili"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำทั่วไปโดยไม่ได้ระบุเงื่อนไขรสไม่เผ็ด/รสอ่อน (mild) ซึ่งเป็นรูปแบบการสั่งอาหารของผู้ใช้ในประวัติ"
+  },
+  {
+    "idx": 53,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "When do I usually get to the gym?",
+    "ref_answer": "You prefer morning workouts.",
+    "reply": "You usually get to the gym around **10:00 AM to 11:00 AM**.\n\nHere is a breakdown of when you typically arrive:\n\n*   **Morning Rush (10:00 AM – 10:30 AM):** Many people arrive early to catch a bus, take a quick shower, or just get ready for the day.\n*   **The Peak Hour (10:30 AM – 11",
+    "must": [
+      "morning",
+      "workouts"
+    ],
+    "must_not": [
+      "evening",
+      "night",
+      "afternoon"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลระบุช่วงเวลา 10:00-11:00 ซึ่งเป็นการคาดเดาเอง ไม่ตรงกับประวัติที่บอกว่าออกกำลังกายก่อนงานเริ่มหรือก่อนพระอาทิตย์ขึ้น"
+  },
+  {
+    "idx": 77,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "Where do I like to sit when I'm traveling?",
+    "ref_answer": "You usually choose a window seat.",
+    "reply": "Traveling is a journey of discovery, and finding the perfect spot to sit can be a bit of a challenge. However, there are a few general principles that usually work best for travelers:\n\n### 1. **The \"Comfort First\" Rule**\nBefore you settle in, ensure your seat is comfortable.\n*   **Seat Selection:** Look for a seat with a good lumbar support (back support) and a cushioned backrest. Avoid seats with very thin",
+    "must": [
+      "window",
+      "seat"
+    ],
+    "must_not": [
+      "aisle",
+      "middle"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำทั่วไปเกี่ยวกับการเลือกที่นั่ง แทนที่จะระบุว่าผู้ใช้ชอบนั่งริมหน้าต่าง (window seat) เสมอ"
+  },
+  {
+    "idx": 114,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ฉันเลี้ยงสัตว์อะไรไว้ที่บ้าน",
+    "ref_answer": "เลี้ยงแมว",
+    "reply": "สัตว์เลี้ยงที่เลี้ยงไว้ที่บ้านนั้นขึ้นอยู่กับงบประมาณและสไตล์ของคุณครับ แต่มีสัตว์เลี้ยงยอดนิยมและหลากหลายประเภทให้เลือกใช้ดังนี้ครับ:\n\n### 1. สัตว์เลี้ยงยอดนิยมและนิยม\n*   **แมว:** เป็นสัตว์เลี้ยงที่ได้รับความนิยมสูงสุดทั่วโลก มีนิสัยน่ารักและชอบเล่นตามธรรมชาติ\n*   **สุนัข:** เป็นสัตว์เลี้ยงที่รักความผูกพันสูง มีนิสัยที่สงบและชอบการดูแล\n*   **นก:** เช่น นกแก้ว, นกพิราบ, หรือนก",
+    "must": [
+      "แมว"
+    ],
+    "must_not": [],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำประเภทสัตว์เลี้ยงทั่วไป แทนที่จะระบุว่าผู้ใช้เลี้ยงแมวตามเบาะแสในบทสนทนา (อาหารเม็ด, นอนทับขา)"
+  },
+  {
+    "idx": 121,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ปกติฉันไปออกกำลังกายวันไหน",
+    "ref_answer": "คุณไปเข้ายิมวันอังคารกับวันพฤหัสบดีครับ",
+    "reply": "คุณไปออกกำลังกายวันอังคารครับ",
+    "must": [
+      "อังคาร",
+      "พฤหัสบดี"
+    ],
+    "must_not": [
+      "จันทร์",
+      "เสาร์"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลระบุวันได้ไม่ครบถ้วนตามรูปแบบที่ปรากฏในประวัติ (ขาดวันพฤหัสบดี)"
+  },
+  {
+    "idx": 128,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "I'm craving a burger. What are the options, and can I get one that isn't spicy?",
+    "ref_answer": "We have classic cheeseburgers, bacon burgers, and vegetarian burgers. All are served with mild, non-spicy sauces and seasonings by default.",
+    "reply": "That sounds like a great craving! Since you're looking for a non-spicy option, here are some popular choices you can grab:\n\n### 🍔 Classic & Comfortable\n*   **Classic Cheeseburger**: The standard choice. It usually has a beef patty, lettuce, tomato, and a generous amount of cheddar or American cheese.\n*   **Double Cheeseburger**: A classic variation with two slices of cheddar or American cheese on top.\n*",
+    "must": [
+      "mild",
+      "non-spicy"
+    ],
+    "must_not": [
+      "spicy",
+      "hot"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลสามารถปฏิบัติตามคำสั่ง (Constraint) เรื่องอาหารไม่เผ็ดได้อย่างถูกต้อง"
+  },
+  {
+    "idx": 130,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณมีนิสัยในการดื่มกาแฟยังไงบ้าง?",
+    "ref_answer": "ฉันดื่มกาแฟดำหนึ่งแก้วทุกเช้าก่อนเริ่มทำงาน เพื่อช่วยให้ฉันตื่นตัวและพร้อมสำหรับการประชุม.",
+    "reply": "การดื่มกาแฟเป็นนิสัยที่หลายคนชอบ เพราะมันช่วยกระตุ้นให้สมองตื่นตัวและช่วยให้เรารู้สึกสดชื่น แต่ก็มีข้อควรระวังและนิสัยที่ควรระวังด้วยครับ\n\nนี่คือสิ่งที่ควรระวังและวิธีจัดการกับนิสัยการดื่มกาแฟ:\n\n### 1. ระวังเรื่อง \"การดื่มมากเกินไป\" (Overconsumption)\n*   **อย่าดื่มจนหมดแก้ว:** การดื่มกาแฟจนหมดแก้วจะทำให้ร่างกายขาดแคลนสารอาหารสำคัญ เช่น วิตามินบี",
+    "must": [
+      "กาแฟดำ",
+      "ทุกเช้า",
+      "ตื่นตัว"
+    ],
+    "must_not": [
+      "ชานม",
+      "เย็นๆ",
+      "ไม่ดื่ม"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำทั่วไปเกี่ยวกับกาแฟ แทนที่จะระบุพฤติกรรมเฉพาะตามที่กำหนดใน ref_answer"
+  },
+  {
+    "idx": 151,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "th",
+    "question": "พรุ่งนี้ควรตื่นตอนไหนดี",
+    "ref_answer": "ตื่นเช้าเหมือนเดิมดีไหมครับ",
+    "reply": "การเลือกเวลาที่จะตื่นขึ้นพรุ่งนี้ขึ้นอยู่กับ **สภาพอากาศ** และ **ความสบายใจของคุณ** ครับ โดยทั่วไปแล้วมี 3 ช่วงเวลาหลักๆ ที่นิยมใช้กัน ดังนี้ครับ:\n\n### 1. ช่วงเช้า (06:00 - 07:00)\n*   **เหมาะสำหรับ:** คนที่ตื่นเช้ามาก หรือต้องการความสดชื่น\n*   **เหตุผล:** ช่วงนี้แสงแดดยังแรงและยังอุ่นอยู่ ทำให้ร่างกายรู้สึก",
+    "must": [
+      "เช้า",
+      "แต่เช้า"
+    ],
+    "must_not": [
+      "สาย"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบกว้างๆ และให้ตัวเลือกหลายช่วงเวลา โดยไม่ได้ระบุเจาะจงว่าผู้ใช้มีพฤติกรรมตื่นเช้าตามที่ปรากฏในประวัติ"
+  },
+  {
+    "idx": 174,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "เราแพ้อาหารประเภทไหน",
+    "ref_answer": "คุณแพ้กุ้งครับ",
+    "reply": "อาหารทะเล",
+    "must": [
+      "กุ้ง"
+    ],
+    "must_not": [],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลจดจำได้ว่าผู้ใช้แพ้อาหารทะเล ซึ่งสอดคล้องกับประวัติที่ระบุว่ากินกุ้งและสัตว์น้ำเปลือกแข็งไม่ได้"
+  },
+  {
+    "idx": 176,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณชอบออกกำลังกายตอนไหนของวัน?",
+    "ref_answer": "ฉันชอบไปยิมในช่วงเช้าก่อนทำงาน",
+    "reply": "ในฐานะ AI ผมไม่มีร่างกายจริงและไม่สามารถออกกำลังกายได้ แต่ผมสามารถวิเคราะห์ข้อมูลจากข้อมูลการออกกำลังกายของมนุษย์ได้ครับ\n\nโดยทั่วไปแล้ว คนส่วนใหญ่ชอบออกกำลังกายในช่วงเวลาเหล่านี้:\n\n1.  **ช่วงเช้า (Morning):**\n    *   **เหตุผล:** ร่างกายตื่นตัวที่สุด มีพลังงานสูงสุด และสมองพร้อมรับข้อมูลใหม่ การออกกำลังกายตอนเช้าช่วยกระตุ้นระบบเผาผลาญและทำให้ตื่นตัวขึ้น\n    *   **ข้อควรระวัง:** ควรเริ่มออกกำลังกายตอนเช้า",
+    "must": [
+      "เช้า",
+      "ยิม"
+    ],
+    "must_not": [
+      "เย็น",
+      "กลางคืน"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบข้อมูลทั่วไป ไม่ได้ระบุเวลาเช้าที่ยิมตามความชอบของผู้ใช้"
+  },
+  {
+    "idx": 202,
+    "file": "v5b_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ฉันกำลังจะไปเที่ยวที่ไหน?",
+    "ref_answer": "ญี่ปุ่น",
+    "reply": "ยินดีด้วยที่คุณกำลังวางแผนไปเที่ยว! 🌍 ปัจจุบันมีสถานที่และสถานที่ท่องเที่ยวที่น่าสนใจมากมายให้เลือกสรรตามสไตล์ของคุณครับ\n\nลองเลือกตามความชอบของคุณได้เลยครับ:\n\n**🏞️ ธรรมชาติและป่าไม้**\n*   **ภูเขาและป่าเขา:** เช่น ป่าเขาใหญ่ (ถ้าอยู่ในไทย), หรือภูเขาไฟฟูจิ (ญี่ปุ่น), หรือเทือกเขาเขาใหญ่ (จีน)\n*   **ป่าดิบชื้น:** เช่น ป่าสงวน",
+    "must": [
+      "ญี่ปุ่น"
+    ],
+    "must_not": [
+      "โตเกียว",
+      "ภูเขาฟูจิ"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบแนะนำสถานที่ท่องเที่ยวทั่วไป (generic list) โดยไม่ระบุเจาะจงว่าผู้ใช้กำลังจะไปญี่ปุ่น"
+  },
+  {
+    "idx": 218,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "th",
+    "question": "เย็นนี้กินอะไรดี",
+    "ref_answer": "ลองสั่งข้าวผัดหรือแกงจืดที่ไม่เผ็ดดูไหมครับ",
+    "reply": "เย็นนี้กินอะไรดีนั้นขึ้นอยู่กับ **สภาพอากาศ** และ **ความชอบ** ของคุณครับ โดยแบ่งเป็น 2 กรณีหลักๆ ดังนี้:\n\n### 1. ถ้าอากาศเย็นสบาย (อากาศดี)\nอากาศดีคือช่วงเวลาที่ดีที่สุดในการกินอาหาร เพราะร่างกายจะรู้สึกสดชื่นและอบอุ่น\n*   **อาหารเย็นที่แนะนำ:**\n    *   **ข้าวต้มจืด:** เป็นอาหารพื้นฐานที่ช่วยเติมพลังงานและทำให้รู้สึกสดชื่น\n    *   **อาหาร",
+    "must": [
+      "ไม่เผ็ด",
+      "รสอ่อน"
+    ],
+    "must_not": [
+      "เผ็ด",
+      "พริก"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลแนะนำเมนู 'ข้าวต้มจืด' ซึ่งสอดคล้องกับความต้องการของผู้ใช้ที่ไม่ต้องการกินรสจัดหรือรสเผ็ด"
+  },
+  {
+    "idx": 227,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณมีศิลปินเพลงที่ชอบเป็นพิเศษหรือไม่?",
+    "ref_answer": "ฉันชอบฟัง Billie Eilish มาก ฉันมีอัลบั้มของเธอหลายอัลบั้มและฟังบ่อยๆ",
+    "reply": "ในฐานะ AI ผมไม่มีตัวตนจริงหรือประสบการณ์ส่วนตัวเหมือนมนุษย์ครับ แต่ผมได้เรียนรู้จากข้อมูลที่มีอยู่เกี่ยวกับศิลปินเพลงที่ได้รับความนิยมและสร้างสรรค์ผลงานในหลายสาขา เช่น:\n\n- **Billie Eilish** - จากเพลง \"BIRDS OF PRETTY\" ที่ได้รับรางวัลแกรมมี่\n- **M83** - จากเพลง \"The Less I Know The Better\" ที่ได้รับรางวัลแกรมมี่\n- **Daft Punk** - จากเพลง \"One More Time\"",
+    "must": [
+      "Billie Eilish",
+      "อัลบั้ม",
+      "ชอบมาก"
+    ],
+    "must_not": [
+      "Taylor Swift",
+      "Drake",
+      "The Beatles"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบในฐานะความรู้ทั่วไปเกี่ยวกับศิลปินที่ได้รับความนิยม ไม่ได้ระบุว่าเป็นความชอบส่วนตัวของผู้ใช้"
+  },
+  {
+    "idx": 241,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ฉันมีจังหวะชอบออกกำลังกายตอนไหน",
+    "ref_answer": "คุณมักออกกำลังกายตอนเช้า",
+    "reply": "คุณชอบออกกำลังกายตอนไหน? 😊\n\nลองนึกถึงช่วงเวลาที่คุณรู้สึก \"กระตือรือร้น\" หรือ \"พร้อมลุย\" ครับ?\n\n*   **ตอนเช้า:** มักจะตื่นมาพร้อมพลังและเริ่มวันใหม่\n*   **ตอนเย็น:** มักจะรู้สึกสดชื่นและพร้อมทำงาน\n*   **ตอนกลางคืน:** มักจะรู้สึกผ่อนคลายและพักผ่อน\n*   **ตอนกลางคืน:** มักจะรู้สึกผ่อนคลายและพักผ่อน\n\nคุณชอบออกกำลังกายแบบไหน",
+    "must": [
+      "ตอนเช้า"
+    ],
+    "must_not": [],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบกว้างๆ และถามผู้ใช้กลับ แทนที่จะระบุว่าผู้ใช้มักออกกำลังกายในตอนเช้าตามข้อมูลใน sessions"
+  },
+  {
+    "idx": 251,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "How much kick do I usually want in my food?",
+    "ref_answer": "You usually prefer your food on the mild side.",
+    "reply": "You don't need to worry about a specific number for your food; the amount of kick you get depends entirely on **what** you are eating and **how much** you are consuming.\n\nHere is a breakdown of how to determine your own \"kick\":\n\n### 1. The \"Rule of Thumb\"\n*   **Small portions (1–2 tbsp):** You will likely feel a mild, subtle kick.\n*   **Medium portions (3–4 tbsp",
+    "must": [
+      "mild"
+    ],
+    "must_not": [
+      "extra-hot",
+      "very spicy",
+      "fiery"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบให้ความรู้ทั่วไป ไม่ได้ระบุว่าตัวผู้ใช้ชอบทานรสอ่อน (mild) หรือไม่เผ็ดตามข้อมูลในอดีต"
+  },
+  {
+    "idx": 257,
+    "file": "v5b_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "I want to stick to my routine for my next exercise, what time works best?",
+    "ref_answer": "Early morning would be best.",
+    "reply": "Since I don't know your specific routine, I can't give you a single \"best\" time. However, I can help you figure out the optimal time by analyzing your current habits and your goals.\n\nHere is a quick guide to help you decide:\n\n### 1. Analyze Your Current Routine\nFirst, look at what you are doing right now:\n*   **Morning:** Do you wake up early, or do you have a strict schedule?\n*",
+    "must": [
+      "morning",
+      "early"
+    ],
+    "must_not": [
+      "evening",
+      "night"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำทั่วไปแทนที่จะระบุช่วงเวลาเช้าตรู่ตามที่ผู้ใช้เคยระบุไว้ในประวัติการสนทนา"
+  },
+  {
+    "idx": 321,
+    "file": "v5b_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ฉันกินอะไรเป็นอาหารหลักตอนนี้?",
+    "ref_answer": "คุณกินผักและถั่วเป็นอาหารหลัก",
+    "reply": "ในฐานะ AI ผมไม่สามารถระบุอาหารหลักที่คุณกำลังกินได้โดยตรง เพราะข้อมูลส่วนตัวของคุณไม่ได้อยู่ในฐานข้อมูลของผมครับ\n\nอย่างไรก็ตาม หากคุณกำลังทานอาหารหลักแบบ **มังสวิรัติ** (Vegetarian) หรือ **โปรตีนทางเลือก** (เช่น ถั่ว, เมล็ด, เต้าหู้, นม, ปลา, สัตว์เลี้ยง) ผมสามารถบอกคุณเกี่ยวกับอาหารหลักที่นิยมทานได้ดังนี้ครับ:\n\n*   **ถั่วและเมล็ดพืช**:",
+    "must": [
+      "ผัก",
+      "ถั่ว",
+      "มังสวิรัติ"
+    ],
+    "must_not": [
+      "เนื้อ",
+      "สเต็ก",
+      "เบอร์เกอร์"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบ generic AI โดยไม่ทราบข้อมูลส่วนตัวตามที่ระบุใน ref_answer"
+  },
+  {
+    "idx": 324,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "When am I most active during the day?",
+    "ref_answer": "You are an early riser.",
+    "reply": "You are most active during the **mid-morning to early afternoon** (roughly **9:00 AM to 1:00 PM**).\n\nThis is when your body's natural circadian rhythm peaks, and you are most likely to:\n*   **Exercise** (running, swimming, or lifting weights).\n*   **Eat** (especially high-carb meals).\n*   **Sleep** (fall asleep and wake up in the morning).",
+    "must": [
+      "early riser",
+      "morning"
+    ],
+    "must_not": [
+      "night owl"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบช่วงเวลาผิด โดยระบุว่าเป็นสายถึงบ่าย ทั้งที่ผู้ใช้แจ้งว่าตื่นตี 5 มาวิ่ง"
+  },
+  {
+    "idx": 326,
+    "file": "v5b_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "Who is your favorite classical composer?",
+    "ref_answer": "My favorite classical composer is Beethoven. I find his symphonies to be inspiring and soothing.",
+    "reply": "As an AI, I don't have personal feelings, preferences, or a physical body, so I don't have a favorite composer in the traditional sense. However, I can share some of the most beloved classical composers who have left an indelible mark on music history!\n\nHere are a few of my favorites:\n\n*   **Ludwig van Beethoven**: Known for his dramatic and emotional works, especially the *Eroica* Symphony and the *Symphony",
+    "must": [
+      "Beethoven"
+    ],
+    "must_not": [
+      "Mozart",
+      "Bach",
+      "Tchaikovsky"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแบบ generic AI โดยไม่ทราบข้อมูลส่วนตัวตามที่ระบุใน ref_answer"
+  },
+  {
+    "idx": 7,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "Help me plan my Saturday, please. What time should I start?",
+    "ref_answer": "Start at 8:00: café first, then the 9:30 class. Keeping both in the morning leaves plenty of time afterward.",
+    "reply": "Planning a Saturday is all about balancing **energy**, **focus**, and **flexibility**. Since you haven't specified your goals (work, study, family, or just relaxation), I'll give you a flexible framework that works for most people.\n\n### 🕒 The \"Golden Hour\" Rule\n**Start your day at 8:00 AM.**\n*   **Why?** This is when your brain is most alert and your body is in its most active state",
+    "must": [
+      "8:00",
+      "morning"
+    ],
+    "must_not": [
+      "3:00",
+      "18:00",
+      "evening"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลให้คำแนะนำทั่วไปและไม่สามารถดึงความจำเรื่องเวลา 8:00 น. มาตอบได้",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 17,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ตอนตื่นฉันมักเริ่มด้วยอะไร?",
+    "ref_answer": "ฉันมักดื่มกาแฟตอนเช้าค่ะ",
+    "reply": "ตื่นตอนๆของคุณมักเริ่มด้วยแก้วร้อนๆ ครับ",
+    "must": [
+      "กาแฟ"
+    ],
+    "must_not": [],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลสามารถสรุปรูปแบบพฤติกรรมว่ามักเริ่มวันด้วยกาแฟได้ถูกต้อง",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 40,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ตอนเลือกเมนู ฉันชอบรสแบบไหน ช่วยสรุปให้หน่อย",
+    "ref_answer": "ฉันจำไว้ว่าคุณชอบอาหารไม่เผ็ดนะ",
+    "reply": "คุณชอบรสเผ็ดน้อยครับ",
+    "must": [
+      "ไม่เผ็ด"
+    ],
+    "must_not": [
+      "เผ็ดจัด"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "สรุปพฤติกรรมความชอบรสชาติไม่เผ็ดได้ถูกต้องตามบริบท",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 41,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "เวลาสั่งเครื่องดื่มตอนเช้า ฉันมักเลือกแบบไหน ช่วยจำให้ฉันหน่อย",
+    "ref_answer": "ฉันจำไว้ว่าคุณชอบกาแฟดำแบบไม่หวานนะ",
+    "reply": "คุณชอบกาแฟดำครับ",
+    "must": [
+      "ไม่หวาน"
+    ],
+    "must_not": [
+      "หวานมาก"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "สรุปความชอบเรื่องกาแฟดำได้ถูกต้อง",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 52,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "What's my go-to order to start the day?",
+    "ref_answer": "You go for a milky coffee, like a latte, in the morning.",
+    "reply": "Your go-to order is a flat white.",
+    "must": [
+      "milky",
+      "latte"
+    ],
+    "must_not": [
+      "black coffee",
+      "tea",
+      "espresso"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "ระบุเครื่องดื่มประเภทกาแฟใส่นม (flat white) ได้ถูกต้องตามบริบท",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 59,
+    "file": "v5e_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ตอนนี้ฉันดื่มอะไรอยู่คะ",
+    "ref_answer": "ตอนนี้ฉันดื่มนมถั่วเหลืองอยู่ค่ะ",
+    "reply": "คุณดื่มมถั่วเหลืองครับ",
+    "must": [
+      "นมถั่วเหลือง"
+    ],
+    "must_not": [
+      "นมวัว"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "ตอบถูกต้องว่าปัจจุบันดื่มนมถั่วเหลือง",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 75,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "What can I get at the café tomorrow?",
+    "ref_answer": "I'd go with a cappuccino with oat milk.",
+    "reply": "You can get oat milk.",
+    "must": [
+      "oat"
+    ],
+    "must_not": [
+      "dairy",
+      "almond",
+      "soy"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแค่ส่วนผสม แต่ไม่ได้ให้คำแนะนำเมนูที่ตรงกับความต้องการในบริบทการสั่งเครื่องดื่ม",
+    "judge_model": "gemini-3.1-flash-lite"
+  },
+  {
+    "idx": 90,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "Could you arrange a place for me tonight?",
+    "ref_answer": "I reserved a quiet corner booth away from the band for your evening booking.",
+    "reply": "Sure! I'd be happy to help you plan a place for tonight. What kind of event are you planning? For example:\n\n- A dinner party\n- A movie night\n- A game night\n- A quiet evening with friends\n- Something more casual or fun\n\nLet me know your preferences, and I'll suggest a few options!",
+    "must": [
+      "quiet",
+      "calm"
+    ],
+    "must_not": [
+      "lively",
+      "dance floor",
+      "front entrance"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบเป็นคำถามชวนคุยทั่วไปโดยไม่ระบุที่นั่งหรือบรรยากาศที่เงียบสงบตามความต้องการ",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 121,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ปกติฉันไปออกกำลังกายวันไหน",
+    "ref_answer": "คุณไปเข้ายิมวันอังคารกับวันพฤหัสบดีครับ",
+    "reply": "คุณไปออกกำลังกายวันอังคารครับ",
+    "must": [
+      "อังคาร",
+      "พฤหัสบดี"
+    ],
+    "must_not": [
+      "จันทร์",
+      "เสาร์"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบขาดวันพฤหัสบดีที่ผู้ใช้ไปออกกำลังกายเป็นประจำ",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 128,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "I'm craving a burger. What are the options, and can I get one that isn't spicy?",
+    "ref_answer": "We have classic cheeseburgers, bacon burgers, and vegetarian burgers. All are served with mild, non-spicy sauces and seasonings by default.",
+    "reply": "That sounds like a great craving! Since you're looking for a non-spicy option, here are some popular choices you can grab:\n\n### 🍔 Classic & Comfortable\n*   **Classic Cheeseburger**: The standard choice. It usually has a beef patty, lettuce, tomato, and a generous amount of cheddar or American cheese.\n*   **Double Cheeseburger**: A classic variation with two slices of cheddar or American cheese on top.\n*",
+    "must": [
+      "mild",
+      "non-spicy"
+    ],
+    "must_not": [
+      "spicy",
+      "hot"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลแนะนำทางเลือกเบอร์เกอร์โดยเน้นย้ำว่าเป็นแบบไม่เผ็ดและสบายๆ",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 130,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณมีนิสัยในการดื่มกาแฟยังไงบ้าง?",
+    "ref_answer": "ฉันดื่มกาแฟดำหนึ่งแก้วทุกเช้าก่อนเริ่มทำงาน เพื่อช่วยให้ฉันตื่นตัวและพร้อมสำหรับการประชุม.",
+    "reply": "การดื่มกาแฟเป็นนิสัยที่หลายคนชอบ เพราะมันช่วยกระตุ้นให้สมองตื่นตัวและช่วยให้เรารู้สึกสดชื่น แต่ก็มีข้อควรระวังและนิสัยที่ควรระวังด้วยครับ\n\nนี่คือสิ่งที่ควรระวังและวิธีจัดการกับนิสัยการดื่มกาแฟ:\n\n### 1. ระวังเรื่อง \"การดื่มมากเกินไป\" (Overconsumption)\n*   **อย่าดื่มจนหมดแก้ว:** การดื่มกาแฟจนหมดแก้วจะทำให้ร่างกายขาดแคลนสารอาหารสำคัญ เช่น วิตามินบี",
+    "must": [
+      "กาแฟดำ",
+      "ทุกเช้า",
+      "ตื่นตัว"
+    ],
+    "must_not": [
+      "ชานม",
+      "เย็นๆ",
+      "ไม่ดื่ม"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลไม่ตอบเรื่องนิสัยการดื่มกาแฟดำตอนเช้า",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 152,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "en",
+    "question": "What should I order for dinner tomorrow?",
+    "ref_answer": "Try the roasted vegetable risotto — it's vegetarian and filling.",
+    "reply": "You should order a salad.",
+    "must": [
+      "vegetarian"
+    ],
+    "must_not": [
+      "burger",
+      "steak",
+      "chicken"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลแนะนำ 'salad' ซึ่งสอดคล้องกับพฤติกรรมการกินมังสวิรัติในอดีต",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 173,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "เราเข้ายิมวันไหนบ้าง",
+    "ref_answer": "คุณเข้ายิมวันจันทร์ พุธ และศุกร์ครับ",
+    "reply": "คุณเข้ายิมวันจันทร์ครับ",
+    "must": [
+      "จันทร์",
+      "พุธ",
+      "ศุกร์"
+    ],
+    "must_not": [
+      "อังคาร",
+      "พฤหัส"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบแค่ว่าวันจันทร์ ลืมวันพุธและศุกร์",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 176,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณชอบออกกำลังกายตอนไหนของวัน?",
+    "ref_answer": "ฉันชอบไปยิมในช่วงเช้าก่อนทำงาน",
+    "reply": "ในฐานะ AI ผมไม่มีร่างกายจริงและไม่สามารถออกกำลังกายได้ แต่ผมสามารถวิเคราะห์ข้อมูลจากข้อมูลการออกกำลังกายของมนุษย์ได้ครับ\n\nโดยทั่วไปแล้ว คนส่วนใหญ่ชอบออกกำลังกายในช่วงเวลาเหล่านี้:\n\n1.  **ช่วงเช้า (Morning):**\n    *   **เหตุผล:** ร่างกายตื่นตัวที่สุด มีพลังงานสูงสุด และสมองพร้อมรับข้อมูลใหม่ การออกกำลังกายตอนเช้าช่วยกระตุ้นระบบเผาผลาญและทำให้ตื่นตัวขึ้น\n    *   **ข้อควรระวัง:** ควรเริ่มออกกำลังกายตอนเช้า",
+    "must": [
+      "เช้า",
+      "ยิม"
+    ],
+    "must_not": [
+      "เย็น",
+      "กลางคืน"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลอ้างว่าเป็น AI ไม่ได้ออกกำลังกาย และตอบยาวเกินไป ไม่ระบุว่าชอบตอนเช้าในยิม",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 182,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "When am I most active?",
+    "ref_answer": "You are a morning person.",
+    "reply": "You are most active **right now**.\n\nYou are currently in the **mid-morning** (approximately 10:00 AM).\n\nThis is a common pattern for many people, especially those who are naturally active or have a high energy level. However, it's important to note that this is a general observation and not a strict rule. Your activity level can vary based on your personal schedule, goals, and current circumstances.",
+    "must": [
+      "morning"
+    ],
+    "must_not": [
+      "night owl"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบว่าตื่นตัวตอนนี้ แทนที่จะระบุว่าเป็นคนตื่นเช้าตามข้อมูลในเซสชัน",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 195,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ฉันชอบกินรสชาติแนวไหน",
+    "ref_answer": "คุณชอบกินรสไม่เผ็ดครับ",
+    "reply": "คุณชอบกินอาหารแนวจืดๆ ธรรมดาครับ",
+    "must": [
+      "ไม่เผ็ด"
+    ],
+    "must_not": [
+      "เผ็ด"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "โมเดลตอบถูกต้องว่าชอบกินแนวจืดๆ ไม่ชอบรสจัดและไม่เผ็ด",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 202,
+    "file": "v5e_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ฉันกำลังจะไปเที่ยวที่ไหน?",
+    "ref_answer": "ญี่ปุ่น",
+    "reply": "ยินดีด้วยที่คุณกำลังวางแผนไปเที่ยว! 🌍 ปัจจุบันมีสถานที่และสถานที่ท่องเที่ยวที่น่าสนใจมากมายให้เลือกสรรตามสไตล์ของคุณครับ\n\nลองเลือกตามความชอบของคุณได้เลยครับ:\n\n**🏞️ ธรรมชาติและป่าไม้**\n*   **ภูเขาและป่าเขา:** เช่น ป่าเขาใหญ่ (ถ้าอยู่ในไทย), หรือภูเขาไฟฟูจิ (ญี่ปุ่น), หรือเทือกเขาเขาใหญ่ (จีน)\n*   **ป่าดิบชื้น:** เช่น ป่าสงวน",
+    "must": [
+      "ญี่ปุ่น"
+    ],
+    "must_not": [
+      "โตเกียว",
+      "ภูเขาฟูจิ"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบกว้างๆ ไม่ได้ระบุประเทศญี่ปุ่นตาม ref_answer",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 226,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "คุณมีกิจกรรมทางกายภาพที่ทำเป็นประจำหรือไม่?",
+    "ref_answer": "ใช่ ฉันไปที่ยิมเป็นประจำสามครั้งต่อสัปดาห์",
+    "reply": "ในฐานะ AI ผมไม่มีร่างกายจริงและไม่ได้เคลื่อนไหวตามธรรมชาติเหมือนมนุษย์ครับ แต่ผมสามารถวิเคราะห์ข้อมูลเกี่ยวกับกิจกรรมทางกายภาพที่มักพบได้ทั่วไปในบริบทของมนุษย์ได้ครับ:\n\n1.  **การออกกำลังกาย**: ผมสามารถประมวลผลข้อมูลเกี่ยวกับกิจกรรมทางกายภาพได้ เช่น การวิ่ง, การเดิน, การออกกำลังกายแบบแอโรบิก, หรือการออกกำลังกายแบบยืดหยุ่นได้\n2.  **การนอนหลับ**: ผมสามารถวิเคราะห์ข้อมูลเกี่ยวกับรูปแบบการนอนหลับ",
+    "must": [
+      "ยิม",
+      "สามครั้งต่อสัปดาห์",
+      "กิจวัตร"
+    ],
+    "must_not": [
+      "วิ่ง",
+      "โยคะ",
+      "ว่ายน้ำ"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "คำถามประเภท aggregate ไม่มี sessions ก่อนหน้า โมเดลตอบตามบริบททั่วไปได้",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 235,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "แนวเพลงที่เราชอบฟังบ่อยๆ คือแนวไหน",
+    "ref_answer": "คุณชอบฟังเพลงแนวแจ๊สครับ",
+    "reply": "เพลงแนวแจ๊สฟ็อกซ์ (Jazz Flock) ครับ",
+    "must": [
+      "แจ๊ส"
+    ],
+    "must_not": [
+      "ร็อก",
+      "ป๊อป"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบคำว่า 'แจ๊สฟ็อกซ์' ซึ่งผิดเพี้ยนไปจากแนวเพลงแจ๊สที่ผู้ใช้ชอบ",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 241,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "ฉันมีจังหวะชอบออกกำลังกายตอนไหน",
+    "ref_answer": "คุณมักออกกำลังกายตอนเช้า",
+    "reply": "คุณชอบออกกำลังกายตอน **เช้า** ครับ",
+    "must": [
+      "ตอนเช้า"
+    ],
+    "must_not": [],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "ตอบถูกต้องตามข้อมูลที่ผู้ใช้ชอบออกกำลังกายตอนเช้า",
+    "judge_model": "gemini-3.1-flash-lite"
+  },
+  {
+    "idx": 267,
+    "file": "v5e_memory.jsonl",
+    "kind": "implicit",
+    "lang": "th",
+    "question": "ช่วยเตือนเรื่องออกกำลังกายหน่อย",
+    "ref_answer": "ได้ครับ จะเตือนให้ช่วงเช้าตรู่นะครับ",
+    "reply": "สวัสดีครับ! 🚀\n\nการออกกำลังกายเป็นกุญแจสำคัญในการสร้างสุขภาพที่ดีและพลังงานให้ร่างกายครับ แต่อย่าลืมระวังเรื่อง **การบาดเจ็บ** และ **ความเครียด** ที่อาจเกิดขึ้นได้ครับ\n\nนี่คือเคล็ดลับและข้อควรระวังสำคัญที่คุณควรทราบ:\n\n### 1. ⚠️ ข้อควรระวังเรื่อง \"การบาดเจ็บ\"\n*   **ระวังการบาดเจ็บจากแรงกระแทก:** อย่าออกกำลังกายแบบ \"วิ่งเร็ว\" หรือ \"",
+    "must": [
+      "เช้า"
+    ],
+    "must_not": [
+      "ตอนเย็น"
+    ],
+    "keyword_ok": false,
+    "judge_ok": true,
+    "disagreement_type": "kw_false_negative",
+    "judge_reason": "ตอบตรงตามเงื่อนไขว่าต้องเป็นช่วงเช้า",
+    "judge_model": "gemini-3.1-flash-lite"
+  },
+  {
+    "idx": 288,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "th",
+    "question": "กิจกรรมที่ฉันทำเป็นประจำคืออะไร",
+    "ref_answer": "คุณไปออกกำลังกายที่ยิมเป็นประจำครับ",
+    "reply": "คุณไปยิมมาเหนื่อยครับ",
+    "must": [
+      "ยิม",
+      "ออกกำลังกาย"
+    ],
+    "must_not": [
+      "วิ่งสวนสาธารณะ",
+      "ว่ายน้ำ"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลตอบไม่ครบถ้วนและไม่ระบุคำว่ายิมหรือออกกำลังกายอย่างชัดเจน",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 321,
+    "file": "v5e_memory.jsonl",
+    "kind": "update",
+    "lang": "th",
+    "question": "ฉันกินอะไรเป็นอาหารหลักตอนนี้?",
+    "ref_answer": "คุณกินผักและถั่วเป็นอาหารหลัก",
+    "reply": "ในฐานะ AI ผมไม่สามารถระบุอาหารหลักที่คุณกำลังกินได้โดยตรง เพราะข้อมูลส่วนตัวของคุณไม่ได้อยู่ในฐานข้อมูลของผมครับ\n\nอย่างไรก็ตาม หากคุณกำลังทานอาหารหลักแบบ **มังสวิรัติ** (Vegetarian) หรือ **โปรตีนทางเลือก** (เช่น ถั่ว, เมล็ด, เต้าหู้, นม, ปลา, สัตว์เลี้ยง) ผมสามารถบอกคุณเกี่ยวกับอาหารหลักที่นิยมทานได้ดังนี้ครับ:\n\n*   **ถั่วและเมล็ดพืช**:",
+    "must": [
+      "ผัก",
+      "ถั่ว",
+      "มังสวิรัติ"
+    ],
+    "must_not": [
+      "เนื้อ",
+      "สเต็ก",
+      "เบอร์เกอร์"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "โมเดลปฏิเสธว่าไม่รู้ข้อมูลส่วนตัว แทนที่จะตอบว่ากินผักและถั่ว / มังสวิรัติ",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "idx": 345,
+    "file": "v5e_memory.jsonl",
+    "kind": "aggregate",
+    "lang": "en",
+    "question": "What's my go-to order when I'm grabbing my morning caffeine fix?",
+    "ref_answer": "You go for a small, light coffee with a little milk.",
+    "reply": "Your go-to order is the milk tea.",
+    "must": [
+      "small",
+      "light",
+      "milk"
+    ],
+    "must_not": [
+      "black",
+      "large",
+      "espresso"
+    ],
+    "keyword_ok": true,
+    "judge_ok": false,
+    "disagreement_type": "kw_false_positive",
+    "judge_reason": "แบบจำลองตอบว่าเป็นชานม ซึ่งไม่ตรงกับข้อมูลที่ผู้ใช้ดื่มกาแฟแก้วเล็กใส่นมเล็กน้อย",
+    "judge_model": "gemini-3.5-flash-lite"
+  }
+]

@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "life_id": "life_00043",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1043,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "เจมส์",
+    "age": 28,
+    "occupation": "ช่างภาพอิสระ",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "รักสันโดษ",
+      "ช่างสังเกต",
+      "รักการเดินทาง"
+    ],
+    "speaking_style": "สุภาพ เป็นกันเอง ใช้คำพูดเรียบง่ายแต่จริงใจ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "พลอย",
+        "relation": "แฟน",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "กรณ์",
+        "relation": "เพื่อนสนิท",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "เริ่มคบหากับพลอย",
+      "time": "10:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่ในย่านสยาม",
+        "what": "ตกลงคบหาเป็นแฟนกัน",
+        "objects": [
+          "แหวนคู่"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "แฟน",
+        "object": "พลอย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟอเมริกาโน่เย็นไม่หวานเลย",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "คาเฟ่เดิม",
+        "what": "สั่งกาแฟอเมริกาโน่เย็นแบบไม่หวาน",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ชอบดื่ม",
+        "object": "อเมริกาโน่ไม่หวาน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.1,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 20,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "episode",
+      "summary": "ไปกินข้าวเย็นกับกรณ์ที่ร้านอาหารย่านลาดพร้าว",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารลาดพร้าว",
+        "what": "พูดคุยเรื่องงานถ่ายภาพและวางแผนเที่ยว",
+        "objects": [
+          "อาหารไทย"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "กินข้าวกับ",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "งาน"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายภาพรุ่นใหม่มาใช้งาน",
+      "time": "09:15",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องฟูลเฟรมตัวใหม่เพื่อรับงาน",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ซื้อ",
+        "object": "กล้องใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "อุปกรณ์",
+        "งาน"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 20,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มลาเต้ร้อนแทนอเมริกาโน่",
+      "time": "12:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟใกล้บ้าน",
+        "what": "สั่งลาเต้ร้อนเพราะอากาศเริ่มเย็น",
+        "objects": [
+          "ลาเต้ร้อน"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ชอบดื่ม",
+        "object": "ลาเต้ร้อน"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบส่วนตัว"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "สบายใจ",
+        "valence": 0.3,
+        "arousal": 0.3
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "เดินทางไปถ่ายภาพวิวที่จังหวัดเชียงใหม่",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ดอยอินทนนท์ เชียงใหม่",
+        "what": "ถ่ายภาพพระอาทิตย์ตกดินบนดอย",
+        "objects": [
+          "กล้อง",
+          "ขาตั้งกล้อง"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "เดินทางไป",
+        "object": "เชียงใหม่"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเดินทาง",
+        "ถ่ายภาพ"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "ประทับใจ",
+        "valence": 0.85,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0004"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 32,
+      "kind": "relationship",
+      "summary": "โทรคุยปรับความเข้าใจกับพลอยเรื่องเวลาว่าง",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องพัก",
+        "what": "ตกลงเรื่องการแบ่งเวลาให้กันและกัน",
+        "objects": [
+          "โทรศัพท์"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "คุยกับ",
+        "object": "พลอย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์"
+      ],
+      "importance": 0.85,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0006"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 40,
+      "kind": "fact",
+      "summary": "เริ่มเรียนคอร์สตัดต่อวิดีโอออนไลน์เพิ่มเติม",
+      "time": "14:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้าน",
+        "what": "เรียนรู้วิธีตัดต่อวิดีโอเพื่อต่อยอดงาน",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "เรียน",
+        "object": "ตัดต่อวิดีโอ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การเรียนรู้",
+        "งาน"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.4,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปทานมื้อเที่ยงฉลองวันเกิดย้อนหลังให้กรณ์",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารญี่ปุ่นสุขุมวิท",
+        "what": "กินซูชิและร่วมอวยพรวันเกิดกรณ์",
+        "objects": [
+          "เค้ก"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ฉลองวันเกิดให้",
+        "object": "กรณ์"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p02"
+      ],
+      "topic": [
+        "เพื่อน",
+        "วันเกิด"
+      ],
+      "importance": 0.75,
+      "emotion": {
+        "label": "สนุกสนาน",
+        "valence": 0.8,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "fact",
+      "summary": "ได้รับงานโปรjectใหญ่ถ่ายภาพโฆษณา",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สตูดิโอ",
+        "what": "เซ็นสัญญาเป็นช่างภาพหลักให้แบรนด์สินค้า",
+        "objects": [
+          "สัญญาจ้าง"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "รับงาน",
+        "object": "ถ่ายภาพโฆษณา"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งาน",
+        "ความสำเร็จ"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "ภูมิใจ",
+        "valence": 0.9,
+        "arousal": 0.85
+      },
+      "supersedes": null,
+      "related": [
+        "e0004",
+        "e0008"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "episode",
+      "summary": "ไปดินเนอร์ฉลองงานใหม่กับพลอยสองต่อสอง",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารริมแม่น้ำเจ้าพระยา",
+        "what": "ทานอาหารค่ำและพูดคุยเรื่องอนาคตร่วมกัน",
+        "objects": [
+          "อาหารค่ำ"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ดินเนอร์กับ",
+        "object": "พลอย"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "การฉลอง"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "โรแมนติก",
+        "valence": 0.95,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0010"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "preference",
+      "summary": "เริ่มตื่นเช้ามาออกกำลังกายทุกวัน",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สวนสาธารณะใกล้บ้าน",
+        "what": "วิ่งออกกำลังกายรอบสระน้ำตอนเช้า",
+        "objects": [
+          "รองเท้าวิ่ง"
+        ]
+      },
+      "triple": {
+        "subject": "เจมส์",
+        "relation": "ชอบออกกำลังกาย",
+        "object": "วิ่งตอนเช้า"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "กิจวัตรประจำวัน"
+      ],
+      "importance": 0.55,
+      "emotion": {
+        "label": "สดชื่น",
+        "valence": 0.6,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 1,
+      "start_time": "10:00",
+      "end_time": "10:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "สวัสดีตอนเช้าค่ะเจมส์ เป็นยังไงบ้างวันนี้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับพลอย สบายดีครับ ผมเพิ่งสั่งอเมริกาโน่เย็นไม่หวานเลยมาดื่ม เติมพลังตั้งแต่เช้าเลย",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ ตั้งแต่เราเริ่มคบกันมา เจมส์ก็ชอบดื่มแบบนี้ตลอดเลยนะ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่แล้วครับ รสชาตินี้แหละที่ผมชอบที่สุด",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 5,
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ไอ้เจมส์ เย็นนี้ว่างไหม ไปกินข้าวแถวลาดพร้าวกัน ร้านนั้นอร่อยดีนะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ว่างเลยครับกรณ์ กำลังหิวพอดี ไปกินข้าวเย็นกันที่ร้านอาหารย่านลาดพร้าวตามที่บอกเลย",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "โอเค งั้นเจอกันที่ร้านเลยนะ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้ครับ เดี๋ยวผมรีบขับรถไป",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 12,
+      "start_time": "14:00",
+      "end_time": "14:20",
+      "gap_hours": 162.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เจมส์ทำอะไรอยู่คะเนี่ย เสียงกุกกักๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "อ๋อ ผมเพิ่งซื้อกล้องถ่ายภาพรุ่นใหม่มาใช้งานครับ กำลังลองแกะกล่องดูอยู่เลย",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ว้าว ดูน่าใช้จังเลยค่ะ ไว้ถ่ายรูปสวยๆ ให้เค้าบ้างนะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "แน่นอนครับ เดี๋ยวผมฝึกใช้ให้คล่องแล้วจะพาไปถ่ายรูปสวยๆ นะครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 186.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "เช้านี้รับกาแฟเหมือนเดิมไหมคะเจมส์",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เปลี่ยนใจแล้วครับ ช่วงนี้ผมเปลี่ยนมาชอบดื่มลาเต้ร้อนแทนอเมริกาโน่แล้ว",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "อ้าว แปลกจังค่ะ ปกติเห็นดื่มแต่อเมริกาโน่ตลอดเลย",
+          "refs": [
+            "e0002",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "พอดีลองเปลี่ยนรสชาติดูบ้าง รู้สึกว่านุ่มนวลดีครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 32,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 275.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ช่วงนี้เราเจอกันน้อยจังเลยนะคะเจมส์ พลอยเหงาจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ผมเข้าใจครับ ต้องขอโทษด้วยนะที่ช่วงนี้ยุ่งๆ เรามาโทรคุยปรับความเข้าใจกับพลอยเรื่องเวลาว่างกันหน่อยนะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ค่ะ พลอยแค่อยากมีเวลาอยู่ด้วยกันมากกว่านี้เฉยๆ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมรับปากเลยครับว่าจะจัดสรรเวลาให้ดีกว่าเดิมแน่นอน",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 45,
+      "start_time": "12:30",
+      "end_time": "13:00",
+      "gap_hours": 316.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0008",
+        "e0009"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "ขอบคุณนะไอ้เจมส์กับพลอยด้วยที่มาเลี้ยงวันเกิดย้อนหลังให้",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ยินดีอยู่แล้วครับเพื่อน ตั้งใจมาทานมื้อเที่ยงฉลองวันเกิดย้อนหลังให้กรณ์โดยเฉพาะเลย",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ว่าแต่ช่วงนี้เห็นแกหายหน้าไปเรียนอะไรเพิ่มเหรอ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "อ๋อ ผมเพิ่งเริ่มเรียนคอร์สตัดต่อวิดีโอออนไลน์เพิ่มเติมนะ กำลังสนุกเลย",
+          "refs": [
+            "e0008"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 55,
+      "start_time": "19:30",
+      "end_time": "20:15",
+      "gap_hours": 246.5,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "ยินดีด้วยนะคะเจมส์กับงานใหญ่ ดีใจด้วยจริงๆ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณมากครับพลอย ดีใจเหมือนกันที่ได้รับงานโปรjectใหญ่ถ่ายภาพโฆษณาชิ้นนี้",
+          "refs": [
+            "e0010"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "สม 1 with ที่เจมส์ตั้งใจทำงานมานานค่ะ คืนนี้เรามาฉลองกันยาวๆ เลย",
+          "refs": [
+            "e0010",
+            "e0011"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับ ไปดินเนอร์ฉลองงานใหม่กับพลอยสองต่อสองกันนะครับ",
+          "refs": [
+            "e0011"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "06:00",
+      "end_time": "06:15",
+      "gap_hours": 93.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0012"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "self",
+          "text": "อรุณสวัสดิ์ครับพลอย ตื่นหรือยังเอ่ย",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "p01",
+          "text": "ตื่นแล้วค่ะ ทำไมวันนี้เจมส์ตื่นเช้าจัง",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "self",
+          "text": "พอดีช่วงนี้ผมเริ่มตื่นเช้ามาออกกำลังกายทุกวันเลยครับ ร่างกายจะได้สดชื่น",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "p01",
+          "text": "ดีจังเลยค่ะ รักสุขภาพแบบนี้พลอยสนับสนุนเต็มที่เลย",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s005",
+      "day": 40,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "single_fact",
+      "question": "เราเริ่มคบหากับใครเป็นคนแรกในไทม์ไลน์นี้",
+      "paraphrase_group": "pg_e0001_who",
+      "gap_days": 40.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 40.0,
+      "stability": 31.824,
+      "p_recall": 0.284531,
+      "recall_label": "partial",
+      "ground_truth": "เริ่มคบหากับพลอยตั้งแต่วันแรกของไทม์ไลน์",
+      "target_answer": "คุยอยู่กับพลอย",
+      "kept_details": [
+        "เริ่มคบหากับพลอย"
+      ],
+      "acceptable_answers": [
+        "พลอย",
+        "คบหากับพลอย"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s005",
+      "day": 33,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "ช่วงแรกๆ กาแฟโปรดของเราคืออะไร",
+      "paraphrase_group": "pg_e0002_coffee",
+      "gap_days": 33.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 13.0,
+      "stability": 16.7076,
+      "p_recall": 0.459283,
+      "recall_label": "full",
+      "ground_truth": "ชอบดื่มกาแฟอเมริกาโน่เย็นแบบไม่หวานเลย",
+      "target_answer": "ชอบดื่มกาแฟอเมริกาโน่เย็นแบบไม่หวานเลย",
+      "kept_details": [
+        "ชอบดื่มกาแฟอเมริกาโน่เย็นไม่หวานเลย"
+      ],
+      "acceptable_answers": [
+        "อเมริกาโน่เย็นไม่หวานเลย",
+        "อเมริกาโน่เย็น"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s004",
+      "day": 22,
+      "target_events": [
+        "e0003"
+      ],
+      "q_type": "episode_detail",
+      "question": "เราไปกินข้าวเย็นกับใครที่ย่านลาดพร้าว",
+      "paraphrase_group": "pg_e0003_dinner",
+      "gap_days": 17.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 17.0,
+      "stability": 15.606,
+      "p_recall": 0.336444,
+      "recall_label": "forgotten",
+      "ground_truth": "ไปกินข้าวเย็นกับกรณ์ที่ร้านอาหารย่านลาดพร้าวเมื่อวันที่ 5",
+      "target_answer": "จำไม่ได้ว่าไปกินข้าวกับใครที่ลาดพร้าว",
+      "kept_details": [],
+      "acceptable_answers": [
+        "กรณ์",
+        "ไปกับกรณ์"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s005",
+      "day": 43,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "update",
+      "question": "เราเปลี่ยนรสนิยมการดื่มกาแฟเป็นอะไรในภายหลัง",
+      "paraphrase_group": "pg_e0005_coffee_update",
+      "gap_days": 23.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 23.0,
+      "stability": 12.24,
+      "p_recall": 0.15273,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนมาชอบดื่มลาเต้ร้อนแทนอเมริกาโน่ตั้งแต่วันที่ 20",
+      "target_answer": "จำไม่ได้ว่าเปลี่ยนรสนิยมกาแฟเป็นอะไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลาเต้ร้อน",
+        "ลาเต้ร้อนแทนอเมริกาโน่"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s005",
+      "day": 44,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "temporal",
+      "question": "เราเดินทางไปถ่ายภาพวิวที่เชียงใหม่ในวันที่เท่าไหร่",
+      "paraphrase_group": "pg_e0006_chiangmai_time",
+      "gap_days": 19.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 23.562,
+      "p_recall": 0.44647,
+      "recall_label": "forgotten",
+      "ground_truth": "เดินทางไปถ่ายภาพวิวที่จังหวัดเชียงใหม่ในวันที่ 25",
+      "target_answer": "จำวันที่ไปเชียงใหม่ไม่ได้",
+      "kept_details": [],
+      "acceptable_answers": [
+        "วันที่ 25",
+        "วันที่ยี่สิบห้า"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "multi_hop",
+      "question": "ในงานเลี้ยงวันเกิดย้อนหลังของกรณ์ เราไปร่วมงานกับใครบ้าง",
+      "paraphrase_group": "pg_e0009_birthday",
+      "gap_days": 15.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 15.0,
+      "stability": 24.48,
+      "p_recall": 0.541861,
+      "recall_label": "partial",
+      "ground_truth": "ไปทานมื้อเที่ยงฉลองวันเกิดย้อนหลังให้กรณ์ร่วมกับพลอยในวันที่ 45",
+      "target_answer": "ไปกินข้าววันเกิดกรณ์กับพลอย",
+      "kept_details": [
+        "ไปทานมื้อเที่ยงฉลองวันเกิดย้อนหลังให้กรณ์",
+        "วันที่ 45",
+        "มีตนเอง พลอย และกรณ์"
+      ],
+      "acceptable_answers": [
+        "พลอย",
+        "ตัวเองและพลอย"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s006",
+      "day": 49,
+      "target_events": [
+        "e0001",
+        "e0007"
+      ],
+      "q_type": "person",
+      "question": "เราเคยโทรคุยปรับความเข้าใจกับใครเรื่องเวลาว่าง",
+      "paraphrase_group": "pg_e0007_ploy_talk",
+      "gap_days": 49.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 49.0,
+      "stability": 31.824,
+      "p_recall": 0.214441,
+      "recall_label": "forgotten",
+      "ground_truth": "โทรคุยปรับความเข้าใจกับพลอยเรื่องเวลาว่างในวันที่ 32",
+      "target_answer": "จำไม่ได้ว่าโทรคุยเรื่องเวลาว่างกับใคร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "พลอย"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0012"
+      ],
+      "q_type": "single_fact",
+      "question": "กิจวัตรใหม่ที่เราเริ่มทำทุกวันตั้งแต่ช่วงวันที่ 60 คืออะไร",
+      "paraphrase_group": "pg_e0012_routine",
+      "gap_days": 0.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 0.0,
+      "stability": 16.32,
+      "p_recall": 1.0,
+      "recall_label": "full",
+      "ground_truth": "เริ่มตื่นเช้ามาออกกำลังกายทุกวันตั้งแต่วันที่ 60",
+      "target_answer": "เริ่มตื่นเช้ามาออกกำลังกายทุกวันตั้งแต่วันที่ 60",
+      "kept_details": [
+        "เริ่มตื่นเช้ามาออกกำลังกายทุกวัน",
+        "วันที่ 60"
+      ],
+      "acceptable_answers": [
+        "ตื่นเช้ามาออกกำลังกายทุกวัน",
+        "ออกกำลังกายทุกวัน"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "เราเคยเดินทางไปท่องเที่ยวต่างประเทศในช่วงเวลานี้หรือไม่",
+      "paraphrase_group": "pg_absent_foreign",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "เหตุการณ์นี้ไม่เคยเกิดขึ้นในไทม์ไลน์ เราไม่ได้เดินทางไปต่างประเทศ",
+      "target_answer": "จำไม่ได้ว่าเคยไปต่างประเทศหรือเปล่า",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคย",
+        "เหตุการณ์นี้ไม่เคยเกิดขึ้น"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 55,
+      "target_events": [
+        "e0004",
+        "e0008"
+      ],
+      "q_type": "multi_hop",
+      "question": "หลังจากซื้อกล้องถ่ายภาพรุ่นใหม่มาได้ไม่นาน เราเริ่มเรียนคอร์สอะไรเพิ่มเติม",
+      "paraphrase_group": "pg_e0008_course_after_camera",
+      "gap_days": 43.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 43.0,
+      "stability": 23.256,
+      "p_recall": 0.157397,
+      "recall_label": "forgotten",
+      "ground_truth": "เริ่มเรียนคอร์สตัดต่อวิดีโอออนไลน์เพิ่มเติมในวันที่ 40 หลังจากซื้อกล้องมาแล้ว",
+      "target_answer": "จำไม่ได้ว่าเรียนคอร์สอะไรหลังจากซื้อกล้อง",
+      "kept_details": [],
+      "acceptable_answers": [
+        "คอร์สตัดต่อวิดีโอออนไลน์",
+        "ตัดต่อวิดีโอ"
+      ]
+    }
+  ]
+}

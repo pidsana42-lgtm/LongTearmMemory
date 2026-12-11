@@ -1,0 +1,135 @@
+{
+ "base_oracle": "Qwen/Qwen3-0.6B-Base",
+ "post": [
+  "Qwen/Qwen3-0.6B"
+ ],
+ "notes": {
+  "Qwen/Qwen3-0.6B": "shares 100%",
+  "Qwen/Qwen3-Embedding-0.6B": "shares 100%",
+  "Qwen/Qwen3-Reranker-0.6B": "shares 100%",
+  "Qwen/Qwen3Guard-Gen-0.6B": "shares 100%",
+  "Qwen/Qwen3Guard-Stream-0.6B": "shares 100%"
+ },
+ "common_tensors": 309,
+ "chain_threshold": 19.26063632701936,
+ "variants": [
+  {
+   "variant": "Qwen/Qwen3-0.6B",
+   "cluster": 0,
+   "post_cluster": true,
+   "norm": 1394.0283298111285,
+   "dist_to_post": 0.0,
+   "oracle_rel_to_base": 0.05513106149199563
+  },
+  {
+   "variant": "Qwen/Qwen3-Embedding-0.6B",
+   "cluster": 1,
+   "post_cluster": false,
+   "norm": 1397.7691625280995,
+   "dist_to_post": 90.03445843863118,
+   "oracle_rel_to_base": 0.033443426949265456
+  },
+  {
+   "variant": "Qwen/Qwen3-Reranker-0.6B",
+   "cluster": 2,
+   "post_cluster": false,
+   "norm": 1394.2021838806913,
+   "dist_to_post": 22.196325085714903,
+   "oracle_rel_to_base": 0.0573598062010906
+  },
+  {
+   "variant": "Qwen/Qwen3Guard-Gen-0.6B",
+   "cluster": 3,
+   "post_cluster": false,
+   "norm": 1396.8717619425825,
+   "dist_to_post": 77.04254530807744,
+   "oracle_rel_to_base": 0.0022943009454585088
+  },
+  {
+   "variant": "Qwen/Qwen3Guard-Stream-0.6B",
+   "cluster": 0,
+   "post_cluster": true,
+   "norm": 1393.6858620085857,
+   "dist_to_post": 0.0,
+   "oracle_rel_to_base": 0.055413777703512475
+  }
+ ],
+ "pick": "Qwen/Qwen3-Embedding-0.6B",
+ "pick_oracle_rel": 0.033443426949265456,
+ "best_oracle": "Qwen/Qwen3Guard-Gen-0.6B",
+ "largest_norm": "Qwen/Qwen3-Embedding-0.6B",
+ "right_angle_pick": "Qwen/Qwen3Guard-Gen-0.6B",
+ "right_angle_oracle_rel": 0.0022943009454585088,
+ "right_angle_scores": {
+  "Qwen/Qwen3-0.6B": {
+   "max": 0.14588521982044556,
+   "mean": 0.025443716643744965
+  },
+  "Qwen/Qwen3-Embedding-0.6B": {
+   "max": 0.49801157022898,
+   "mean": 0.25499435283335187
+  },
+  "Qwen/Qwen3-Reranker-0.6B": {
+   "max": 0.27592038617117337,
+   "mean": 0.1983845873580228
+  },
+  "Qwen/Qwen3Guard-Gen-0.6B": {
+   "max": 0.04384220153620244,
+   "mean": 0.01622808412792258
+  },
+  "Qwen/Qwen3Guard-Stream-0.6B": {
+   "max": 0.32681458275583436,
+   "mean": 0.1196842142804309
+  }
+ },
+ "medoid_pick": "Qwen/Qwen3-0.6B",
+ "medoid_oracle_rel": 0.05513106149199563,
+ "apex_over_reps": {
+  "weights": {
+   "Qwen/Qwen3-0.6B": 0.4957369475360562,
+   "Qwen/Qwen3-Embedding-0.6B": 0.0032268528881230084,
+   "Qwen/Qwen3-Reranker-0.6B": 0.005035298501456428,
+   "Qwen/Qwen3Guard-Gen-0.6B": 0.49600090107436445
+  },
+  "oracle_rel": 0.027646301341181238,
+  "pred_h_rel": 0.015971104880908076
+ },
+ "dist_matrix": {
+  "Qwen/Qwen3-0.6B": {
+   "Qwen/Qwen3-0.6B": 0.0,
+   "Qwen/Qwen3-Embedding-0.6B": 90.03445843863118,
+   "Qwen/Qwen3-Reranker-0.6B": 22.196325085714903,
+   "Qwen/Qwen3Guard-Gen-0.6B": 77.04254530807744,
+   "Qwen/Qwen3Guard-Stream-0.6B": 7.6952176849761695
+  },
+  "Qwen/Qwen3-Embedding-0.6B": {
+   "Qwen/Qwen3-0.6B": 90.03445843863118,
+   "Qwen/Qwen3-Embedding-0.6B": 0.0,
+   "Qwen/Qwen3-Reranker-0.6B": 92.67643526985078,
+   "Qwen/Qwen3Guard-Gen-0.6B": 46.82574876481252,
+   "Qwen/Qwen3Guard-Stream-0.6B": 90.3670079171048
+  },
+  "Qwen/Qwen3-Reranker-0.6B": {
+   "Qwen/Qwen3-0.6B": 22.196325085714903,
+   "Qwen/Qwen3-Embedding-0.6B": 92.67643526985078,
+   "Qwen/Qwen3-Reranker-0.6B": 0.0,
+   "Qwen/Qwen3Guard-Gen-0.6B": 80.15404403264793,
+   "Qwen/Qwen3Guard-Stream-0.6B": 23.485966582668013
+  },
+  "Qwen/Qwen3Guard-Gen-0.6B": {
+   "Qwen/Qwen3-0.6B": 77.04254530807744,
+   "Qwen/Qwen3-Embedding-0.6B": 46.82574876481252,
+   "Qwen/Qwen3-Reranker-0.6B": 80.15404403264793,
+   "Qwen/Qwen3Guard-Gen-0.6B": 0.0,
+   "Qwen/Qwen3Guard-Stream-0.6B": 77.41212695499209
+  },
+  "Qwen/Qwen3Guard-Stream-0.6B": {
+   "Qwen/Qwen3-0.6B": 7.6952176849761695,
+   "Qwen/Qwen3-Embedding-0.6B": 90.3670079171048,
+   "Qwen/Qwen3-Reranker-0.6B": 23.485966582668013,
+   "Qwen/Qwen3Guard-Gen-0.6B": 77.41212695499209,
+   "Qwen/Qwen3Guard-Stream-0.6B": 0.0
+  }
+ },
+ "post_oracle_rel": 0.05513106149199563
+}

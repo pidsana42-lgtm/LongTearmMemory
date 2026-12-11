@@ -1,0 +1,1249 @@
+{
+  "meta": {
+    "life_id": "life_00024",
+    "schema_version": "1.0",
+    "language": "th",
+    "split": "train",
+    "seed": 1024,
+    "generator": "gemini-3.5-flash-lite",
+    "start_date": "2026-01-01",
+    "n_days": 60,
+    "forgetting_params": {
+      "model": "exp_stability_v1",
+      "S0_days": 3.0,
+      "a_importance": 4.0,
+      "b_arousal": 2.0,
+      "c_rehearsal": 0.8,
+      "partial_band": 0.2
+    }
+  },
+  "persona": {
+    "name": "ลาเต้",
+    "age": 32,
+    "occupation": "นักออกแบบกราฟิก",
+    "location": "กรุงเทพมหานคร",
+    "traits": [
+      "เงียบขรึม",
+      "รักสันโดษ",
+      "ชื่นชอบการดื่มกาแฟ"
+    ],
+    "speaking_style": "สุภาพ เป็นทางการเล็กน้อย ใช้คำว่าครับ",
+    "backstory": [
+      "e0001",
+      "e0002"
+    ],
+    "memory_tendency": 0.85,
+    "people": [
+      {
+        "person_id": "p01",
+        "name": "กานดา",
+        "relation": "ภรรยา",
+        "closeness": 0.95,
+        "first_met_day": 0,
+        "is_interlocutor": true
+      },
+      {
+        "person_id": "p02",
+        "name": "มานพ",
+        "relation": "เพื่อนร่วมงาน",
+        "closeness": 0.6,
+        "first_met_day": 5,
+        "is_interlocutor": false
+      },
+      {
+        "person_id": "p03",
+        "name": "สุดา",
+        "relation": "น้องสาว",
+        "closeness": 0.8,
+        "first_met_day": 0,
+        "is_interlocutor": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "e0001",
+      "day": 0,
+      "kind": "relationship",
+      "summary": "แต่งงานกับกานดา",
+      "time": "08:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "กรุงเทพมหานคร",
+        "what": "จดทะเบียนสมรสและจัดพิธีแต่งงานเล็กๆ",
+        "objects": [
+          "แหวนแต่งงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "แต่งงานกับ",
+        "object": "กานดา"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ความสัมพันธ์",
+        "ครอบครัว"
+      ],
+      "importance": 0.95,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.9,
+        "arousal": 0.7
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 35,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0002",
+      "day": 0,
+      "kind": "preference",
+      "summary": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "time": "14:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านกาแฟ",
+        "what": "เริ่มติดการดื่มกาแฟดำอเมริกาโน่ทุกเช้า",
+        "objects": [
+          "กาแฟ"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "ชอบดื่ม",
+        "object": "กาแฟดำ"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "ความชอบ",
+        "กิจวัตร"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.5,
+        "arousal": 0.2
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s006",
+          "day": 35,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0003",
+      "day": 5,
+      "kind": "relationship",
+      "summary": "เริ่มทำงานร่วมกับมานพ",
+      "time": "10:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "ได้พบและร่วมงานกับมานพในโปรเจกต์ออกแบบใหม่",
+        "objects": [
+          "คอมพิวเตอร์"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "ร่วมงานกับ",
+        "object": "มานพ"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "เพื่อนร่วมงาน"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ปกติ",
+        "valence": 0.2,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": [
+        {
+          "session_id": "s004",
+          "day": 20,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s005",
+          "day": 26,
+          "type": "mentioned"
+        },
+        {
+          "session_id": "s008",
+          "day": 60,
+          "type": "mentioned"
+        }
+      ]
+    },
+    {
+      "event_id": "e0004",
+      "day": 12,
+      "kind": "episode",
+      "summary": "ทานอาหารเย็นฉลองวันเกิดสุดา",
+      "time": "19:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านอาหารไทย",
+        "what": "ไปร่วมรับประทานอาหารเพื่ออวยพรวันเกิดให้น้องสาว",
+        "objects": [
+          "เค้กวันเกิด"
+        ]
+      },
+      "triple": {
+        "subject": "สุดา",
+        "relation": "มีวันเกิดวันที่",
+        "object": "วันที่สิบสอง"
+      },
+      "participants": [
+        "self",
+        "p01",
+        "p03"
+      ],
+      "topic": [
+        "ครอบครัว",
+        "วันเกิด"
+      ],
+      "importance": 0.7,
+      "emotion": {
+        "label": "อบอุ่น",
+        "valence": 0.8,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0005",
+      "day": 18,
+      "kind": "fact",
+      "summary": "ย้ายโต๊ะทำงานไปริมหน้าต่าง",
+      "time": "09:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "หัวหน้าอนุญาตให้ย้ายตำแหน่งโต๊ะทำงานมาริมหน้าต่างตึก",
+        "objects": [
+          "โต๊ะทำงาน"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "ย้ายไปที่",
+        "object": "โต๊ะริมหน้าต่าง"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "การทำงาน",
+        "สภาพแวดล้อม"
+      ],
+      "importance": 0.3,
+      "emotion": {
+        "label": "พึงพอใจ",
+        "valence": 0.4,
+        "arousal": 0.3
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0006",
+      "day": 25,
+      "kind": "episode",
+      "summary": "ทำแฟ้มงานออกแบบสูญหายชั่วคราว",
+      "time": "15:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ห้องประชุม",
+        "what": "ลืมแฟ้มงานไว้ในห้องประชุมแต่มานพช่วยเก็บไว้ให้",
+        "objects": [
+          "แฟ้มเอกสาร"
+        ]
+      },
+      "triple": {
+        "subject": "มานพ",
+        "relation": "ช่วย",
+        "object": "ลาเต้"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "ความผิดพลาด"
+      ],
+      "importance": 0.6,
+      "emotion": {
+        "label": "โล่งใจ",
+        "valence": 0.1,
+        "arousal": 0.8
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0007",
+      "day": 30,
+      "kind": "preference",
+      "summary": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "time": "20:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "เนื่องจากอาการนอนไม่หลับ จึงเปลี่ยนมาดื่มชาเขียวอุ่นๆ ตอนเย็น",
+        "objects": [
+          "ชาเขียว"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "ชอบดื่ม",
+        "object": "ชาเขียว"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "สุขภาพ",
+        "ความชอบ"
+      ],
+      "importance": 0.5,
+      "emotion": {
+        "label": "ผ่อนคลาย",
+        "valence": 0.6,
+        "arousal": 0.2
+      },
+      "supersedes": "e0002",
+      "related": [
+        "e0002"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0008",
+      "day": 38,
+      "kind": "fact",
+      "summary": "ซื้อกล้องถ่ายรูปดิจิทัลมือสอง",
+      "time": "11:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "ร้านขายกล้อง",
+        "what": "ซื้อกล้องฟิล์มเก่ามาสะสมและฝึกถ่ายภาพงานอดิเรก",
+        "objects": [
+          "กล้องถ่ายรูป"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "ซื้อ",
+        "object": "กล้องถ่ายรูป"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "งานอดิเรก",
+        "การถ่ายภาพ"
+      ],
+      "importance": 0.4,
+      "emotion": {
+        "label": "ตื่นเต้น",
+        "valence": 0.7,
+        "arousal": 0.6
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0009",
+      "day": 45,
+      "kind": "episode",
+      "summary": "ไปเดินงานศิลปะกับกานดา",
+      "time": "18:30",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "หอศิลปวัฒนธรรม",
+        "what": "ใช้เวลาวันหยุดเดินชมนิทรรศการภาพวาดร่วมกัน",
+        "objects": [
+          "ภาพวาด"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้และกานดา",
+        "relation": "เที่ยวที่",
+        "object": "หอศิลป์"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "ศิลปะ",
+        "เดท"
+      ],
+      "importance": 0.8,
+      "emotion": {
+        "label": "มีความสุข",
+        "valence": 0.85,
+        "arousal": 0.4
+      },
+      "supersedes": null,
+      "related": [
+        "e0001"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0010",
+      "day": 50,
+      "kind": "relationship",
+      "summary": "มานพลาออกจากงาน",
+      "time": "13:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "สำนักงาน",
+        "what": "มานพแจ้งข่าวการลาออกเพื่อไปทำธุรกิจส่วนตัว",
+        "objects": [
+          "จดหมายลาออก"
+        ]
+      },
+      "triple": {
+        "subject": "มานพ",
+        "relation": "ลาออกจาก",
+        "object": "บริษัท"
+      },
+      "participants": [
+        "self",
+        "p02"
+      ],
+      "topic": [
+        "การทำงาน",
+        "การเปลี่ยนแปลง"
+      ],
+      "importance": 0.65,
+      "emotion": {
+        "label": "ใจหาย",
+        "valence": -0.2,
+        "arousal": 0.5
+      },
+      "supersedes": null,
+      "related": [
+        "e0003"
+      ],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0011",
+      "day": 55,
+      "kind": "fact",
+      "summary": "เริ่มเลี้ยงปลาสวยงามในห้องทำงาน",
+      "time": "21:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "ซื้อตู้ปลาขนาดเล็กมาตั้งไว้เพื่อช่วยลดความเครียด",
+        "objects": [
+          "ตู้ปลา",
+          "ปลาหางนกยูง"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "เลี้ยง",
+        "object": "ปลา"
+      },
+      "participants": [
+        "self"
+      ],
+      "topic": [
+        "สัตว์เลี้ยง",
+        "การผ่อนคลาย"
+      ],
+      "importance": 0.35,
+      "emotion": {
+        "label": "สงบ",
+        "valence": 0.5,
+        "arousal": 0.1
+      },
+      "supersedes": null,
+      "related": [],
+      "rehearsals": []
+    },
+    {
+      "event_id": "e0012",
+      "day": 60,
+      "kind": "episode",
+      "summary": "ครบรอบวันเกิดเหตุการณ์สำคัญและวางแผนอนาคต",
+      "time": "16:00",
+      "details": {
+        "who": [
+          "self"
+        ],
+        "where": "บ้านพัก",
+        "what": "พูดคุยสรุปเป้าหมายชีวิตและการเปิดร้านออกแบบของตัวเอง",
+        "objects": [
+          "สมุดบันทึก"
+        ]
+      },
+      "triple": {
+        "subject": "ลาเต้",
+        "relation": "วางแผน",
+        "object": "เปิดร้าน"
+      },
+      "participants": [
+        "self",
+        "p01"
+      ],
+      "topic": [
+        "อนาคต",
+        "เป้าหมาย"
+      ],
+      "importance": 0.9,
+      "emotion": {
+        "label": "มุ่งมั่น",
+        "valence": 0.8,
+        "arousal": 0.75
+      },
+      "supersedes": null,
+      "related": [
+        "e0001",
+        "e0009"
+      ],
+      "rehearsals": []
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s001",
+      "day": 2,
+      "start_time": "09:00",
+      "end_time": "09:15",
+      "gap_hours": 1.0,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0001",
+        "e0002"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ตื่นเช้าจังเลยนะคะ ดื่มกาแฟเรียบร้อยแล้วใช่ไหมคะ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "เรียบร้อยแล้วครับคุณกานดา ผมชอบดื่มกาแฟดำไม่ใส่น้ำตาลเหมือนเดิมครับ ตั้งแต่วันที่เราแต่งงานกันมา ผมก็ดื่มแบบนี้มาตลอดเลยครับ",
+          "refs": [
+            "e0001",
+            "e0002"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ดีแล้วค่ะ เพื่อสุขภาพที่ดีนะคะ เดี๋ยววันนี้ฉันมีธุระต้องออกไปข้างนอกสักครู่ค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับ ระวังตัวด้วยนะครับ มีอะไรให้ผมช่วยบอกได้เลยนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s002",
+      "day": 6,
+      "start_time": "10:30",
+      "end_time": "10:45",
+      "gap_hours": 96.0,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0003"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "สวัสดีครับคุณลาเต้ โปรเจกต์ใหม่ที่เราต้องทำร่วมกันเมื่อวานนี้ เริ่มต้นได้ดีเลยนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "สวัสดีครับคุณมานพ ยินดีมากครับที่เราได้เริ่มทำงานร่วมกันตั้งแต่เมื่อวานนี้ หวังว่างานจะราบรื่นนะครับ",
+          "refs": [
+            "e0003"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "แน่นอนครับ ผมว่าพวกเราน่าจะช่วยกันพัฒนางานให้ออกมาดีที่สุดได้ครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "เห็นด้วยครับ มีอะไรปรึกษาผมได้ตลอดเวลาเลยนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s003",
+      "day": 13,
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "gap_hours": 164.25,
+      "interlocutor": "p03",
+      "new_events": [
+        "e0004"
+      ],
+      "rehearsed_events": [],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p03",
+          "text": "พี่ลาเต้คะ ขอบคุณมากนะคะสำหรับอาหารเย็นฉลองวันเกิดเมื่อวานนี้ อร่อยมากๆ เลยค่ะ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่เป็นไรเลยครับน้องสุดา ดีใจนะครับที่คุณกานดาและน้องสุดาชอบร้านที่เราไปทานกันเมื่อวานนี้ครับ",
+          "refs": [
+            "e0004"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p03",
+          "text": "ไว้โอกาสหน้าเราไปทานกันอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ได้เลยครับ ไว้รอโอกาสหน้าพี่พาไปอีกนะครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s004",
+      "day": 20,
+      "start_time": "14:00",
+      "end_time": "14:15",
+      "gap_hours": 162.66,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0005"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "คุณลาเต้ครับ โต๊ะทำงานใหม่ริมหน้าต่างของคุณบรรยากาศดีไหมครับ",
+          "refs": [
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ดีมากเลยครับคุณมานพ ตั้งแต่ผมย้ายโต๊ะทำงานไปริมหน้าต่างเมื่อไม่กี่วันก่อน รู้สึกว่ามีสมาธิในการทำงานร่วมกับคุณมากขึ้นเยอะเลยครับ",
+          "refs": [
+            "e0003",
+            "e0005"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "ดีจังครับ แสงธรรมชาติช่วยให้ไม่ล้าสายตาด้วยนะครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช่ครับ ส่งผลดีต่องานของเราจริงๆ ครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s005",
+      "day": 26,
+      "start_time": "16:30",
+      "end_time": "16:45",
+      "gap_hours": 146.25,
+      "interlocutor": "p02",
+      "new_events": [
+        "e0006"
+      ],
+      "rehearsed_events": [
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p02",
+          "text": "คุณลาเต้ครับ เรื่องแฟ้มงานออกแบบที่ทำสูญหายไปเมื่อวานนี้ ตอนนี้หาเจอแล้วนะครับ ต้องขอโทษด้วยนะครับ",
+          "refs": [
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ไม่เป็นไรเลยครับคุณมานพ โชคดีที่เราช่วยกันตามหาจนเจอชั่วคราวแล้ว ตั้งแต่เราเริ่มทำงานร่วมกันมา มีเรื่องให้ตื่นเต้นตลอดเลยนะครับ",
+          "refs": [
+            "e0003",
+            "e0006"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p02",
+          "text": "นั่นสครับ ครั้งต่อไปผมจะระมัดระวังให้มากกว่านี้ครับ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ครับผม ร่วมมือกันแบบนี้ผ่านไปได้ด้วยดีแน่นอนครับ",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s006",
+      "day": 35,
+      "start_time": "08:30",
+      "end_time": "08:45",
+      "gap_hours": 215.75,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0007"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0002"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ลองชิมชาเขียวแก้วนี้ดูนะคะ ฉันเพิ่งชงให้ค่ะ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ขอบคุณครับคุณกานดา ตั้งแต่เราแต่งงานกันมา คุณจำได้เสมอเลยนะครับว่าช่วงนี้ผมเปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟแล้ว",
+          "refs": [
+            "e0001",
+            "e0002",
+            "e0007"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "แน่นอนค่ะ ว่าแต่กล้องถ่ายรูปดิจิทัลมือสองที่คุณเพิ่งซื้อมาเมื่อสัปดาห์ก่อนใช้งานดีไหมคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ใช้งานได้ดีมากเลยครับ ไว้ผมจะถ่ายรูปคุณกับชาเขียวแก้วนี้เก็บไว้นะครับ",
+          "refs": [
+            "e0007"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s007",
+      "day": 48,
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "gap_hours": 313.25,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0009"
+      ],
+      "rehearsed_events": [
+        "e0008"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ รูปที่เราไปเดินงานศิลปะด้วยกันเมื่อไม่กี่วันก่อนสวยมากเลยนะคะ",
+          "refs": [
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ใช่ครับคุณกานดา ผมดีใจจริงๆ ที่ได้เอาความสามารถของกล้องถ่ายรูปดิจิทัลมือสองที่เพิ่งซื้อมา ไปใช้ถ่ายภาพบรรยากาศในงานวันนั้นครับ",
+          "refs": [
+            "e0008",
+            "e0009"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ไว้คราวหน้าเราไปเดินงานศิลปะกันอีกนะคะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ยินดีเลยครับ ผมพร้อมเสมอครับคุณกานดา",
+          "refs": [],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    },
+    {
+      "session_id": "s008",
+      "day": 60,
+      "start_time": "20:00",
+      "end_time": "20:30",
+      "gap_hours": 293.66,
+      "interlocutor": "p01",
+      "new_events": [
+        "e0010",
+        "e0011",
+        "e0012"
+      ],
+      "rehearsed_events": [
+        "e0001",
+        "e0002",
+        "e0003"
+      ],
+      "turns": [
+        {
+          "turn_id": 1,
+          "speaker": "p01",
+          "text": "คุณคะ วันนี้ครบรอบวันเกิดเหตุการณ์สำคัญของเรา และเป็นวันที่เรามานั่งวางแผนอนาคตด้วยกันนะคะ",
+          "refs": [
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 2,
+          "speaker": "self",
+          "text": "ครับคุณกานดา ตั้งแต่วันที่เราแต่งงานกันมาจนถึงวันนี้ เวลาผ่านไปเร็วมากเลยนะครับ แถมช่วงนี้ยังมีเรื่องราวเกิดขึ้นเยอะแยะเลย ทั้งมานพเพื่อนร่วมงานที่เริ่มทำงานด้วยกันมาตั้งแต่ตอนนั้นแล้วก็เพิ่งลาออกจากงานไปเมื่อสัปดาห์ก่อน และห้องทำงานของผมตอนนี้ก็เริ่มเลี้ยงปลาสวยงามไว้ดูเล่นแล้วด้วยครับ",
+          "refs": [
+            "e0001",
+            "e0003",
+            "e0010",
+            "e0011",
+            "e0012"
+          ],
+          "is_probe": false
+        },
+        {
+          "turn_id": 3,
+          "speaker": "p01",
+          "text": "ชีวิตเรามีเรื่องราวดีๆ เข้ามาเสมอเลยนะคะ ฉันดีใจจริงๆ ค่ะ",
+          "refs": [],
+          "is_probe": false
+        },
+        {
+          "turn_id": 4,
+          "speaker": "self",
+          "text": "ผมก็ดีใจครับ ดื่มชาเขียวไปด้วยคุยกันไปด้วยแบบนี้มีความสุขที่สุดเลยครับ",
+          "refs": [
+            "e0002"
+          ],
+          "is_probe": false
+        }
+      ],
+      "sleep_after": true
+    }
+  ],
+  "probes": [
+    {
+      "probe_id": "q0001",
+      "session_id": "s007",
+      "day": 54,
+      "target_events": [
+        "e0002"
+      ],
+      "q_type": "single_fact",
+      "question": "เดิมทีฉันชอบดื่มเครื่องดื่มอะไรมากที่สุด",
+      "paraphrase_group": "pg_e0002_preference",
+      "gap_days": 54.0,
+      "n_rehearsals": 1,
+      "days_since_last_rehearsal": 19.0,
+      "stability": 16.7076,
+      "p_recall": 0.320714,
+      "recall_label": "full",
+      "ground_truth": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "target_answer": "ชอบดื่มกาแฟดำไม่ใส่น้ำตาล",
+      "kept_details": [
+        "กาแฟดำ",
+        "ไม่ใส่น้ำตาล"
+      ],
+      "acceptable_answers": [
+        "กาแฟดำ",
+        "กาแฟดำไม่ใส่น้ำตาล"
+      ]
+    },
+    {
+      "probe_id": "q0002",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [
+        "e0007"
+      ],
+      "q_type": "update",
+      "question": "ความชอบเรื่องเครื่องดื่มของฉันเปลี่ยนไปอย่างไรหลังจากวันที่ 30",
+      "paraphrase_group": "pg_e0007_update",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 10.71,
+      "p_recall": 0.060742,
+      "recall_label": "forgotten",
+      "ground_truth": "เปลี่ยนมาชอบดื่มชาเขียวแทนกาแฟ",
+      "target_answer": "ไม่แน่ใจว่าความชอบเปลี่ยนไปอย่างไร",
+      "kept_details": [],
+      "acceptable_answers": [
+        "เปลี่ยนไปดื่มชาเขียว",
+        "ดื่มชาเขียวแทนกาแฟ"
+      ]
+    },
+    {
+      "probe_id": "q0003",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0004"
+      ],
+      "q_type": "episode_detail",
+      "question": "เหตุการณ์วันที่ 12 มีการฉลองวันเกิดให้ใคร",
+      "paraphrase_group": "pg_e0004_detail",
+      "gap_days": 36.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 36.0,
+      "stability": 19.38,
+      "p_recall": 0.156049,
+      "recall_label": "full",
+      "ground_truth": "ทานอาหารเย็นฉลองวันเกิดสุดา",
+      "target_answer": "ทานอาหารเย็นฉลองวันเกิดสุดา",
+      "kept_details": [
+        "วันที่ 12",
+        "ฉลองวันเกิด"
+      ],
+      "acceptable_answers": [
+        "สุดา",
+        "วันเกิดสุดา"
+      ]
+    },
+    {
+      "probe_id": "q0004",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0010"
+      ],
+      "q_type": "person",
+      "question": "เกิดอะไรขึ้นกับมานพในวันที่ 50",
+      "paraphrase_group": "pg_e0010_person",
+      "gap_days": 8.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 8.0,
+      "stability": 18.36,
+      "p_recall": 0.646792,
+      "recall_label": "forgotten",
+      "ground_truth": "มานพลาออกจากงาน",
+      "target_answer": "ไม่ทราบว่าเกิดอะไรขึ้นกับมานพ",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ลาออก",
+        "มานพลาออกจากงาน"
+      ]
+    },
+    {
+      "probe_id": "q0005",
+      "session_id": "s007",
+      "day": 58,
+      "target_events": [
+        "e0003",
+        "e0010"
+      ],
+      "q_type": "temporal",
+      "question": "ฉันทำงานร่วมกับมานพเป็นเวลากี่วันก่อนที่เขาจะลาออก",
+      "paraphrase_group": "pg_e0003_e0010_temporal",
+      "gap_days": 53.0,
+      "n_rehearsals": 2,
+      "days_since_last_rehearsal": 32.0,
+      "stability": 44.6148,
+      "p_recall": 0.488092,
+      "recall_label": "full",
+      "ground_truth": "45 วัน",
+      "target_answer": "45 วัน",
+      "kept_details": [
+        "มานพ",
+        "เริ่มทำงาน",
+        "ลาออก"
+      ],
+      "acceptable_answers": [
+        "45 วัน",
+        "สี่สิบห้าวัน"
+      ]
+    },
+    {
+      "probe_id": "q0006",
+      "session_id": "s005",
+      "day": 34,
+      "target_events": [
+        "e0006"
+      ],
+      "q_type": "multi_hop",
+      "question": "ตอนที่แฟ้มงานออกแบบหายไป ฉันกำลังทำงานร่วมกับใครอยู่",
+      "paraphrase_group": "pg_e0006_multihop",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 22.542,
+      "p_recall": 0.67082,
+      "recall_label": "partial",
+      "ground_truth": "ทำงานร่วมกับมานพ",
+      "target_answer": "ร่วมงานกับมานพ",
+      "kept_details": [
+        "แฟ้มงานออกแบบหาย",
+        "ทำงานร่วมกับ"
+      ],
+      "acceptable_answers": [
+        "มานพ",
+        "มานพ p02"
+      ]
+    },
+    {
+      "probe_id": "q0007",
+      "session_id": "s008",
+      "day": 60,
+      "target_events": [],
+      "q_type": "absent",
+      "question": "ฉันเคยไปเที่ยวทะเลกับกานดาในวันที่ 20 หรือไม่",
+      "paraphrase_group": "pg_absent_beach",
+      "gap_days": 60.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 60.0,
+      "stability": 0.0,
+      "p_recall": 0.0,
+      "recall_label": "forgotten",
+      "ground_truth": "ไม่เคยไปเที่ยวทะเลกับกานดาในวันนั้น",
+      "target_answer": "จำเหตุการณ์ช่วงนั้นไม่ได้เลย",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ไม่เคยไป",
+        "ไม่ได้ไป"
+      ]
+    },
+    {
+      "probe_id": "q0008",
+      "session_id": "s007",
+      "day": 50,
+      "target_events": [
+        "e0009"
+      ],
+      "q_type": "single_fact",
+      "question": "วันที่ 45 ฉันไปทำกิจกรรมอะไรกับกานดา",
+      "paraphrase_group": "pg_e0009_activity",
+      "gap_days": 5.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 5.0,
+      "stability": 19.278,
+      "p_recall": 0.771543,
+      "recall_label": "partial",
+      "ground_truth": "ไปเดินงานศิลปะ",
+      "target_answer": "ไปเดินดูงานศิลปะ",
+      "kept_details": [
+        "วันที่ 45",
+        "กานดา"
+      ],
+      "acceptable_answers": [
+        "เดินงานศิลปะ",
+        "ไปเดินงานศิลปะ"
+      ]
+    },
+    {
+      "probe_id": "q0009",
+      "session_id": "s002",
+      "day": 9,
+      "target_events": [
+        "e0001"
+      ],
+      "q_type": "person",
+      "question": "กานดาคือใครในชีวิตของฉัน",
+      "paraphrase_group": "pg_e0001_person",
+      "gap_days": 9.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 9.0,
+      "stability": 29.376,
+      "p_recall": 0.736112,
+      "recall_label": "full",
+      "ground_truth": "กานดาเป็นภรรยาที่แต่งงานด้วย",
+      "target_answer": "กานดาเป็นภรรยาที่แต่งงานด้วย",
+      "kept_details": [
+        "กานดา"
+      ],
+      "acceptable_answers": [
+        "ภรรยา",
+        "คู่สมรส"
+      ]
+    },
+    {
+      "probe_id": "q0010",
+      "session_id": "s007",
+      "day": 48,
+      "target_events": [
+        "e0005"
+      ],
+      "q_type": "single_fact",
+      "question": "มีการเปลี่ยนแปลงอะไรเกี่ยวกับโต๊ะทำงานของฉันในวันที่ 18",
+      "paraphrase_group": "pg_e0005_work",
+      "gap_days": 30.0,
+      "n_rehearsals": 0,
+      "days_since_last_rehearsal": 30.0,
+      "stability": 8.976,
+      "p_recall": 0.035357,
+      "recall_label": "forgotten",
+      "ground_truth": "ย้ายโต๊ะทำงานไปริมหน้าต่าง",
+      "target_answer": "จำไม่ได้ว่าเกิดอะไรขึ้นกับโต๊ะทำงาน",
+      "kept_details": [],
+      "acceptable_answers": [
+        "ย้ายไปริมหน้าต่าง",
+        "ย้ายโต๊ะทำงานไปริมหน้าต่าง"
+      ]
+    }
+  ]
+}
