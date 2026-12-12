@@ -21,7 +21,7 @@ app = modal.App("ltm-revert-grad2", image=image)
 @app.function(gpu="L4", timeout=2 * 3600, memory=32768)
 def run(it: str, base: str, name: str) -> dict:
     os.chdir("/root/w")
-    r = subprocess.run(f"python grad2_probe.py --it {it} --base {base} --out {name} > {name}.log 2>&1", shell=True)
+    r = subprocess.run(f"PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python grad2_probe.py --it {it} --base {base} --out {name} > {name}.log 2>&1", shell=True)
     return {"rc": r.returncode, "name": name,
             **{ext: open(f"{name}.{ext}").read() if os.path.exists(f"{name}.{ext}") else "" for ext in ("md", "json", "log")}}
 

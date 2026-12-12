@@ -79,7 +79,9 @@ def main():
     print("data:", info, flush=True)
 
     # delta = base - post, kept per parameter on GPU in bf16 to save memory
-    bsd = dict(base.named_parameters())
+    base.to("cpu")
+    torch.cuda.empty_cache()
+    bsd = {n: q.detach() for n, q in base.named_parameters()}
     names = [n for n, _ in it.named_parameters()]
 
     def grp(n):
@@ -106,17 +108,18 @@ def main():
             (loss / len(texts)).backward()
         sgn = -1.0 if kind != "chat" else 1.0  # descent for pretraining-like sets, ascent for the assistant set
         acc = {}
-        for n, p in it.named_parameters():
-            d = (bsd[n].float() - p.detach())
-            v = sgn * p.grad
-            for k in (grp(n), "ALL"):
-                s = acc.setdefault(k, [0.0, 0.0, 0.0, 0.0, 0.0])
-                s[0] += float((v * d).sum())
-                s[1] += float((v * v).sum())
-                s[2] += float((d * d).sum())
-                s[3] += float((torch.sign(v) * d).sum())
-                s[4] += v.numel()
-            del d
+        with torch.no_grad():
+            for n, p in it.named_parameters():
+                d = bsd[n].to(DEV, non_blocking=True).float().sub_(p).reshape(-1)
+                v = p.grad.reshape(-1).mul_(sgn)
+                st4 = (float(v @ d), float(v @ v), float(d @ d), float(torch.sign(v) @ d), v.numel())
+                del d
+                p.grad = None
+                for k in (grp(n), "ALL"):
+                    s = acc.setdefault(k, [0.0, 0.0, 0.0, 0.0, 0.0])
+                    for j in range(5):
+                        s[j] += st4[j]
+        torch.cuda.empty_cache()
         return {k: {"cos": s[0] / math.sqrt(s[1] * s[2] + 1e-30), "cos_sign": s[3] / math.sqrt(s[4] * s[2] + 1e-30),
                     "chance": 1 / math.sqrt(s[4])} for k, s in acc.items()}
 
