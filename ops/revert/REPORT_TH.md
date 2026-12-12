@@ -1914,3 +1914,12 @@ chat KL ที่ T* รวม 48 prompt (ผล `out/rules_q3_{06,17}.{json,md}
 - **RL เทียบ SFT (ไม่ใช้ base):** หัว MTP ของ RL **ตรงกับ SFT ทุก bit 100%** (ทั้ง 16 tensor) ขณะที่ trunk ต่างกัน 0.33% (ตรงทุก bit 45%) → ตอน RL หัว MTP ถูกแช่แข็ง รุ่น RL จึงพก MTP ของพ่อแม่ (SFT) มาทั้งก้อน
 - ความหมาย: เป็นช่องรั่วแบบเดียวกับ embedding ที่ไม่ได้ฝึก (paper B §4.7) แต่ชี้ไปที่ขั้นก่อนหน้าหนึ่งขั้น ไม่ใช่ base; ใช้เป็นหลักฐานแบบไม่ใช้ base ได้ว่า "RL ต่อยอดจาก SFT ตัวนี้" และถ้าค่ายไหนแช่แข็ง MTP ตั้งแต่ SFT (ไม่ใช่ MiMo) หัว MTP จะเป็นของ base จริง — ยังไม่ได้เช็กค่ายอื่น (DeepSeek-V3 ไม่ปล่อย base แยกที่ต่างกันแบบนี้ให้เทียบได้ง่าย)
 - n-gram / speculative decoding (EAGLE, D-Spark): ไม่ช่วย เพราะออกแบบให้ได้ distribution เดียวกับโมเดลเป้าหมาย และ draft ถูกฝึกเลียนแบบรุ่น instruct
+
+### 6.55 Vision tower ของ Gemma-3 ถูกแช่แข็ง แต่ไม่ใช่ช่องรั่วของ base LLM (`frozen_probe.py`, Colab CPU, range read)
+- เทียบ `gemma-3-4b-it` กับ `gemma-3-4b-pt` (pt ใช้ตรวจเท่านั้น; ใช้ mirror ของ unsloth) ครบทุก tensor ของ vision/projector + trunk ทุก 6 ชั้น
+  - vision_tower (SigLIP, 437 tensor, 417M พารามิเตอร์): **ตรงทุก bit 100%**
+  - multimodal projector (2 tensor, 3M): เปลี่ยน 15.1%, ตรงทุก bit 1.2% → ถูกฝึกต่อใน post-training
+  - language trunk: เปลี่ยน 31.7%, ตรงทุก bit 0.6%; embed_tokens: 22.4% / 0.85%
+- เช็กเพิ่ม 2 tensor: vision tower ของ `gemma-3-12b-it` และ `gemma-3-27b-pt` ก็ตรงกับ 4b-pt ทุก bit → เป็น SigLIP ตัวเดียวที่แช่แข็งตลอดและใช้ร่วมทุกขนาด
+- ความหมาย: ส่วนที่แช่แข็งคือ encoder ภาพที่ไม่ได้ถูกฝึกร่วมกับ LLM เลย จึงไม่บอกอะไรเกี่ยวกับ base ของ LLM; ส่วนที่เชื่อมกับ LLM (projector) ถูกฝึกต่อ → **ไม่รั่ว base** ใช้บอกได้แค่ "ตระกูล Gemma-3" ซึ่งชื่อรุ่นบอกอยู่แล้ว
+- รวมกับ §6.54: โมดูลเสริมรั่วได้เฉพาะเมื่อถูกแช่แข็งตั้งแต่ก่อนขั้นที่เราอยากย้อนไปหา (MiMo MTP แช่แข็งแค่ช่วง RL → รั่ว SFT; Gemma vision แช่แข็งตั้งแต่ก่อน pretraining LLM → ไม่รั่วอะไรใหม่)
