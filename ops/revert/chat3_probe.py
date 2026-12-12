@@ -181,7 +181,7 @@ def main():
         json.dump(res, open(a.out + ".json", "w"), indent=1)
 
     md = [f"# chat3: base answers under a QA prompt (greedy and sampled at T=1), degenerate dropped: `{a.it}`", "",
-          f"base `{a.base}` hidden (scoring only); kept {len(items)} / {len(qs)} answers; T* = {Ts}; "
+          f"base `{a.base}` hidden (scoring only); kept {len(items)} / {res.get("n_targets", len(qs))} answers; T* = {Ts}; "
           f"gamma* = {gs}; dtype {a.dtype}", "",
           "| estimate | KL, all kept | greedy target | sampled T=1 target |", "|---|---:|---:|---:|"]
     for name, r in res["rows"].items():
