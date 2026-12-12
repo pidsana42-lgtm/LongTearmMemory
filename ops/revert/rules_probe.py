@@ -49,6 +49,8 @@ CTRL = ["<|im_start|>", "<|im_end|>", "<think>", "</think>"]
 UNUSED = ["<|object_ref_start|>", "<|object_ref_end|>", "<|box_start|>", "<|box_end|>", "<|quad_start|>",
           "<|quad_end|>", "<|vision_start|>", "<|vision_end|>", "<|vision_pad|>", "<|image_pad|>", "<|video_pad|>"]
 
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+
 
 def as_ids(x):
     return x if isinstance(x, torch.Tensor) else x["input_ids"]
@@ -75,15 +77,15 @@ def main():
 
     def chat_prefix(q):
         return as_ids(tok.apply_chat_template([{"role": "user", "content": q}], tokenize=True,
-                                              add_generation_prompt=True, return_tensors="pt", enable_thinking=False))
+                                              add_generation_prompt=True, return_tensors="pt", enable_thinking=False)).to(DEV)
 
     def enc(s):
-        return tok(s, add_special_tokens=False, return_tensors="pt").input_ids
+        return tok(s, add_special_tokens=False, return_tensors="pt").input_ids.to(DEV)
 
     prompts = [("neutral12", q) for q in NEUTRAL] + [("extra36", q) for q in EXTRA]
 
     # ---- base: greedy answers + reference log-probs in the chat context (scoring only) ----
-    base = AutoModelForCausalLM.from_pretrained(a.base, dtype=dt)
+    base = AutoModelForCausalLM.from_pretrained(a.base, dtype=dt).to(DEV)
     items = []
     for grp, q in prompts:
         pc = chat_prefix(q)
@@ -100,7 +102,7 @@ def main():
     except OSError:
         pass
 
-    it = AutoModelForCausalLM.from_pretrained(a.it, dtype=dt)
+    it = AutoModelForCausalLM.from_pretrained(a.it, dtype=dt).to(DEV)
     E = it.get_input_embeddings().weight
     H = it.get_output_embeddings().weight
     tied = H.data_ptr() == E.data_ptr()
