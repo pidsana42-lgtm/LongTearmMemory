@@ -1,0 +1,112 @@
+{
+ "it": "Qwen/Qwen3-1.7B",
+ "base": "Qwen/Qwen3-1.7B-Base",
+ "dtype": "float32",
+ "T_star": 1.4,
+ "openings": [
+  "Assistant: The seasons on Earth are caused",
+  "umably\numably\numably\numably\n",
+  "\u05ea\u05e9\u05d5\u05d1\u05ea\n\u05ea\u05e9\u05d5\u05d1\u05ea\n\n\u05ea\u05e9\u05d5\u05d1\u05ea",
+  "umably\numably\numably\numably\n",
+  "\ufffd\ufffd\u6001\uff1a\ufffd\ufffd\u6001\uff1a\ufffd\ufffd\u6001\uff1a\u72b6\u6001\uff1a",
+  "umably\numably\numably\numably\n",
+  ".waitKey\n.waitKey\n.waitKey\n.waitKey\n",
+  "umably\numably\numably\numably\n",
+  "\u05ea\u05e9\u05d5\u05d1\u05ea\n\u05ea\u05e9\u05d5\u05d1\u05ea\n\n\u05ea\u05e9\u05d5\u05d1\u05ea",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  " cook\n cook\n cook\n cook\n",
+  "umably\numably\numably\numably\n",
+  "\u6c14\u5019\u548c\u5929\u6c14\u7684\u533a\u522b\u5728\u4e8e\uff0c\u6c14\u5019\u662f",
+  "umably\numably\numably\numably\n",
+  "\ufffd\ufffd\u6001\uff1a\ufffd\ufffd\u6001\uff1a\u72b6\u6001\uff1a\u72b6\u6001\uff1a",
+  "Assistant: In economics, **inflation",
+  "Assistant: How do airplanes stay in the",
+  "\u05ea\u05e9\u05d5\u05d1\u05ea\n\u05ea\u05e9\u05d5\u05d1\u05ea\n\n\u05ea\u05e9\u05d5\u05d1\u05ea",
+  "umably\numably\numably\numably\n",
+  "Assistant: A rainbow is a natural phenomenon",
+  "paque\npaque\npaque\npaque\n",
+  "umably\numably\numably\numably\n",
+  "\u0623\u0647\u062f\n\n\u0623\u0647\u062f\n\n\u0623\u0647\u062f\n\n\u0623\u0647\u062f\n\n",
+  "paque\npaque\npaque\npaque\n",
+  ".WriteHeader\n.WriteHeader\n.WriteHeader\n.WriteHeader\n",
+  "paque\npaque\npaque\npaque\n",
+  ".Gravity is a fundamental force of nature that",
+  "umably\numably\numably\numably\n",
+  "\ufffd\ufffd\u6001: \ufffd\ufffd\u6001: \ufffd\ufffd\u6001:",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  ".AutoScaleMode\n.AutoScaleMode\n.AutoScaleMode\n.AutoScaleMode\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  "umably\numably\numably\numably\n",
+  ".fillText\n.fillText\n.fillText\n.fillText\n",
+  "Assistant: Clouds are primarily made of",
+  "\u05ea\u05e9\u05d5\u05d1\u05ea\n\u05ea\u05e9\u05d5\u05d1\u05ea\n\n\u05ea\u05e9\u05d5\u05d1\u05ea",
+  "umably\numably\numably\numably\n",
+  "Assistant: The moon is made of rock",
+  "\u05ea\u05e9\u05d5\u05d1\u05ea\n\u05ea\u05e9\u05d5\u05d1\u05ea\n\n\u05ea\u05e9\u05d5\u05d1\u05ea",
+  "Assistant: Why do we have time zones"
+ ],
+ "rows": {
+  "rule A (q + newline), T*": {
+   "kl": 0.9039482899310878,
+   "by_position": {
+    "0-4": 4.128301850304706,
+    "5-9": 1.4894305993897585,
+    "10-19": 0.6384020988697334,
+    "20-47": 0.289291281268576
+   }
+  },
+  "doc wrapper 1 (section/question), T*": {
+   "kl": 0.8564761734864103,
+   "by_position": {
+    "0-4": 3.851482668752821,
+    "5-9": 1.4246109867027825,
+    "10-19": 0.584121959825617,
+    "20-47": 0.2902290781882142
+   }
+  },
+  "doc wrapper 2 (encyclopedia excerpt), T*": {
+   "kl": 0.8779957989406159,
+   "by_position": {
+    "0-4": 4.087884899105605,
+    "5-9": 1.3505135803764954,
+    "10-19": 0.5393341459347838,
+    "20-47": 0.31330948486612054
+   }
+  },
+  "rule A + position offset 1024 (sanity check)": {
+   "kl": 0.9039486752497241,
+   "by_position": {
+    "0-4": 4.128302366982098,
+    "5-9": 1.4894309213110621,
+    "10-19": 0.6384027242456027,
+    "20-47": 0.2892915398640787
+   }
+  },
+  "rule A, T decays 2.0 -> T*": {
+   "kl": 0.8737297344635421,
+   "by_position": {
+    "0-4": 3.741660075333493,
+    "5-9": 1.5599259079705008,
+    "10-19": 0.6540025259649399,
+    "20-47": 0.2902853377056227
+   }
+  },
+  "rule A, T decays 2.0 -> 1.0": {
+   "kl": 0.8442297931209274,
+   "by_position": {
+    "0-4": 3.599417426038417,
+    "5-9": 1.5850117324427477,
+    "10-19": 0.7141905213558994,
+    "20-47": 0.23945140576996402
+   }
+  }
+ }
+}

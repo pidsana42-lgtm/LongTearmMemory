@@ -1896,3 +1896,14 @@ chat KL ที่ T* รวม 48 prompt (ผล `out/rules_q3_{06,17}.{json,md}
 - **gated contrast α=0.25 บนกฎ A:** 0.938 / 1.100 (แย่กว่ากฎ A)
 - **ลบทิศ chat steering ที่ชั้น L/2 บนกฎ A:** 1.7B 1.543 (แย่ลงมาก); 4B ได้ NaN เพราะ fp16 overflow (แก้สคริปต์เป็น fp32 แล้ว ยังไม่รันซ้ำ)
 - ผล `out/diag_q3_{06,17,4}.{json,md}`, Kaggle log `out/kaggle_q3_4/`
+
+### 6.53 ปัญหาใหญ่: คำตอบ greedy ของ base ในบริบทแชตส่วนใหญ่เป็นขยะ → chat KL ทุกตัวต้องอ่านใหม่ (`opening_probe.py`, Colab)
+- เก็บ 8 token แรกของคำตอบ base (chat template, enable_thinking=False, greedy) ตามชุด prompt ของ family_free2 (Figure 7b) + EXTRA36:
+  - **1.7B-Base:** 48 ข้อมีแค่ราว 8 ข้อที่เป็นคำตอบจริง ที่เหลือซ้ำขยะ: `umably\n` ×22, `תשובת` ×5, `paque` ×3, `.waitKey`, `cook`, `状态：` ฯลฯ (`out/opening_q3_17.md`)
+  - **4B-Base (bf16, 12 NEUTRAL):** จริง 3/12 (ประวัติชาเป็นภาษาจีน, Kyoto, เคล็ดลับทำอาหาร) ที่เหลือ `czasownik\n`, `שחר`, `nächstes`, `<algorithm>` ซ้ำ (`out/base4b_chat_openings.txt`)
+  - **0.6B-Base:** `⚙ ⚙ ⚙` ทุกข้อ (§6.52)
+- **ผลกระทบ:** chat KL ในชุดนี้ส่วนใหญ่วัด "ทายขยะซ้ำของ base ได้แค่ไหน" ไม่ใช่สไตล์คำตอบของ base → กระทบ §6.28–6.29 (chat), §6.47–6.52 และ paper B §5 ฉบับที่ส่งแล้ว (chat KL 2.30/1.64/1.54/0.25 และ Figure 7b) รวมถึง v2 Table 9; ตัวเลขบนข้อความดิบ (raw-text KL) ไม่กระทบ
+  - การผสมกับ base เล็กได้ chat KL ต่ำมาก (0.25) อาจเพราะ base เล็กก็พ่นขยะซ้ำแบบเดียวกัน; paper B เคยเตือนเรื่อง repetition ไว้แล้วแต่ประเมินขนาดต่ำไป
+  - ชุด 12 prompt ของ damp_probe (§6.46–6.50) มีคำตอบจริงมากกว่า (เช่น "Assistant: The capital of France is Paris.") ยังไม่ได้นับสัดส่วน
+- ผล opening_probe 1.7B (อ่านอย่างระวังเพราะเหตุผลข้างบน): กฎ A 0.904; ห่อแบบเอกสาร 0.857 / 0.878; position offset +1024 = 0.904 เท่ากฎ A (ยืนยัน RoPE ขึ้นกับระยะสัมพัทธ์); T ลดตามตำแหน่ง → T* 0.874, → 1.0 0.844
+- **ห้ามอัป v2 จนกว่าจะออกแบบการวัด chat ใหม่** (เช่น ให้ base ตอบในรูป "Question: … Answer:" ที่ base เข้าใจ และ/หรือกรองคำตอบซ้ำขยะออก)
